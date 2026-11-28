@@ -1,5 +1,42 @@
 [
   {
+    "csv_id": "113962-lioness",
+    "tmdb_id": 113962,
+    "imdb_id": "",
+    "title": "Lioness",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Drama",
+      "War & Politics"
+    ],
+    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
+    "poster": "https://image.tmdb.org/t/p/w500/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
+    "rating": 8.3,
+    "release_date": "2023-07-23",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "uEjcXhW7CXo",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQAD-g4AAo1OWEThVVusokNiNhYE",
+        "season": "Season 1"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQAD_w4AAo1OWEQAAQ_WVgPzx4YWBA",
+        "season": "Season 2"
+      }
+    ]
+  },
+  {
     "csv_id": "63174-lucifer",
     "tmdb_id": 63174,
     "imdb_id": "",
