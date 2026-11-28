@@ -50,7 +50,8 @@
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADkRMAAo1OUEQh3P-3R5JcUhYE",
         "season": "Season 6"
       }
-    ]
+    ],
+    "current_season": 1
   },
   {
     "csv_id": "66558-voltron-legendary-defender",
@@ -132430,14 +132431,18 @@
     "trailer": "OKdLpBLp3nM",
     "runtime": "",
     "links": [
-      "https://t.me/filmHouseFile1bot?start=BQADAQADlB0AAq-ESEasbfDrK0Ic0xYE"
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADlB0AAq-ESEasbfDrK0Ic0xYE",
+        "quality": "720p",
+        "stream_url": "OTU2NToyYmI4YWIyYWZmMmY1NDg1"
+      }
     ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/OTU2NToyYmI4YWIyYWZmMmY1NDg1",
+    "stream_url": "OTU2NToyYmI4YWIyYWZmMmY1NDg1",
     "stream_links": [
       {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/OTU2NToyYmI4YWIyYWZmMmY1NDg1",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/OTU2NToyYmI4YWIyYWZmMmY1NDg1"
+        "quality": "720p",
+        "stream_url": "OTU2NToyYmI4YWIyYWZmMmY1NDg1",
+        "url": "OTU2NToyYmI4YWIyYWZmMmY1NDg1"
       }
     ]
   },
