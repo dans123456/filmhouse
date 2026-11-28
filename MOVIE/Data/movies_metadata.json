@@ -1,5 +1,45 @@
 [
   {
+    "csv_id": "70047-rapunzel-s-tangled-adventure",
+    "tmdb_id": 70047,
+    "imdb_id": "",
+    "title": "Rapunzel's Tangled Adventure",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Animated Movies",
+      "Kids Shows and Movies (Nickelodeon and Disney)",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Kids",
+      "Animation",
+      "Comedy"
+    ],
+    "overview": "Set between “Tangled” and “Tangled Ever After,” this animated adventure/comedy series unfolds as Rapunzel acquaints herself with her parents, her kingdom and the people of Corona.",
+    "poster": "https://image.tmdb.org/t/p/w500/s12Z2uGrvjj5sA7LsBStTtfTYjC.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/4aZJbmmLsWqMhYUOjBbB3308c7.jpg",
+    "rating": 7.4,
+    "release_date": "2017-03-24",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "yGkGMzupaVs",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADAhEAAo1OWESw_0bmvO8edxYE",
+        "season": "Season 1"
+      },
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADAxEAAo1OWERANxel27PSaRYE",
+        "season": "Season 2"
+      }
+    ]
+  },
+  {
     "csv_id": "113962-lioness",
     "tmdb_id": 113962,
     "imdb_id": "",
@@ -34,7 +74,8 @@
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQAD_w4AAo1OWEQAAQ_WVgPzx4YWBA",
         "season": "Season 2"
       }
-    ]
+    ],
+    "current_season": 1
   },
   {
     "csv_id": "63174-lucifer",
