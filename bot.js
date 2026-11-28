@@ -159,6 +159,18 @@ function titlesMatch(titleA, titleB) {
     if (!normA || !normB) return false;
     if (normA === normB) return true;
 
+    // Strict Sequel Number Guard FIRST: never cross-match Part 1 with Part 2 / II / 3 / etc.
+    const extractSequelTag = (s) => {
+        const wordNums = { two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
+        const m = s.match(/(?:^|\s)(?:part\s+|vol(?:ume)?\s+|chapter\s+)?([2-9]|1[0-9]|ii|iii|iv|v|vi|vii|viii|ix|two|three|four|five|six|seven|eight|nine|ten)(?:\s|$)/i);
+        if (!m) return "";
+        const tok = m[1].toLowerCase();
+        return wordNums[tok] || romanToNum(tok) || tok;
+    };
+    if (extractSequelTag(normA) !== extractSequelTag(normB)) {
+        return false;
+    }
+
     // Plural / singular tolerance: e.g. testament vs testaments
     if (normA.replace(/s$/, '') === normB.replace(/s$/, '')) return true;
 
@@ -243,18 +255,6 @@ function titlesMatch(titleA, titleB) {
         const dedupA = colA.replace(/(.)\1+/g, (m, c) => c);
         const dedupB = colB.replace(/(.)\1+/g, (m, c) => c);
         if (dedupA.length >= 5 && dedupA === dedupB) return true;
-    }
-
-    // Sequel number guard: never fuzzy-match Part 1 with Part 2 / II / 3, etc.
-    const extractSequelTag = (s) => {
-        const wordNums = { two: "2", three: "3", four: "4", five: "5", six: "6" };
-        const m = s.match(/(?:^|\s)(?:part\s+|vol(?:ume)?\s+|chapter\s+)?([2-9]|1[0-9]|ii|iii|iv|v|vi|vii|viii|ix|two|three|four|five)(?:\s|$)/i);
-        if (!m) return "";
-        const tok = m[1].toLowerCase();
-        return wordNums[tok] || romanToNum(tok) || tok;
-    };
-    if (extractSequelTag(normA) !== extractSequelTag(normB)) {
-        return false;
     }
 
     // Subtitle / Prefix match: e.g. "Maxton Hall — The World Between Us" vs "Maxton Hall"
@@ -4268,9 +4268,22 @@ function setupBot(bot, adminBot) {
                         return Boolean(parsed.isSeries) === mIsSeries;
                     };
 
+                    const hasExplicitYearMatch = (m) => {
+                        if (!pYear || isNaN(pYear)) return false;
+                        const mYearRaw = m.year || m.release_date || '';
+                        const mYear = mYearRaw ? parseInt(String(mYearRaw).substring(0, 4), 10) : null;
+                        if (!mYear || isNaN(mYear)) return false;
+                        return Math.abs(mYear - pYear) <= 1;
+                    };
+
                     if (pYear) {
                         catalogMatch = cachedMoviesMetadata.find(m =>
-                            m.title && normalizeTitleForComparison(m.title) === normParsed && yearsCompatible(m) && typeCompatible(m)
+                            m.title && normalizeTitleForComparison(m.title) === normParsed && hasExplicitYearMatch(m) && typeCompatible(m)
+                        );
+                    }
+                    if (!catalogMatch && pYear) {
+                        catalogMatch = cachedMoviesMetadata.find(m =>
+                            m.title && titlesMatch(m.title, parsed.cleanTitle) && hasExplicitYearMatch(m) && typeCompatible(m)
                         );
                     }
                     if (!catalogMatch) {

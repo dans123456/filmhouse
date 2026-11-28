@@ -2955,35 +2955,10 @@ if (testTmdbBtn) {
 async function loadCatalog() {
     const listContainer = document.getElementById("catalog-list");
     try {
-        // CHECK FOR LOCAL UNPUBLISHED DRAFT FIRST!
-        const draftStr = localStorage.getItem("filmhouse_unpublished_catalog");
-        if (draftStr) {
-            try {
-                const draft = JSON.parse(draftStr);
-                if (draft && draft.allCatalogMovies && draft.allCatalogMovies.length > 0) {
-                    if (confirm("You have unpublished changes (added/edited/deleted movies) from your last session. Would you like to restore them? Click Cancel to start fresh with the live catalog.")) {
-                        allCatalogMovies = draft.allCatalogMovies;
-                        invalidateCatalogLookupCache();
-                        newlyAddedIds = draft.newlyAddedIds || [];
-                        newlyUpdatedIds = draft.newlyUpdatedIds || [];
-                        newlyDeletedIds = draft.newlyDeletedIds || [];
-                        catalogChangesMade = true;
-                        originalCatalogCount = allCatalogMovies.length;
-                        updatePublishButtonState();
-                        renderCatalogList();
-                        renderEditorsChoiceSelectionList();
-                        renderRequestsList();
-                        if (typeof updateStatsCounters === 'function') updateStatsCounters();
-                        if (typeof initOngoingSeriesTracker === 'function') initOngoingSeriesTracker();
-                        return;
-                    } else {
-                        localStorage.removeItem("filmhouse_unpublished_catalog");
-                    }
-                }
-            } catch (draftErr) {
-                console.warn("Failed to parse local draft:", draftErr);
-            }
-        }
+        // Purge dangerous legacy full-catalog snapshot drafts so stale browser memory can NEVER overwrite live GitHub streams
+        try {
+            localStorage.removeItem("filmhouse_unpublished_catalog");
+        } catch (_) {}
 
         const token = (document.getElementById("github-token")?.value.trim()) || githubToken;
         let responseData = null;
@@ -3073,8 +3048,56 @@ async function loadCatalog() {
             responseData = mergedList;
         }
         allCatalogMovies = responseData;
-        invalidateCatalogLookupCache();
         originalCatalogCount = allCatalogMovies.length;
+
+        // Safe Delta-Only Draft Restore (never touches unedited catalog items or remote stream links!)
+        try {
+            const deltaStr = localStorage.getItem("filmhouse_unpublished_deltas");
+            if (deltaStr) {
+                const delta = JSON.parse(deltaStr);
+                const isFresh = delta && delta.savedAt && (Date.now() - delta.savedAt < 12 * 60 * 60 * 1000);
+                const hasChanges = delta && ((delta.deltaItems && delta.deltaItems.length > 0) || (delta.newlyDeletedIds && delta.newlyDeletedIds.length > 0));
+                if (isFresh && hasChanges) {
+                    if (confirm("You have unpublished edits from this session (< 12h ago). Restore ONLY those specific edited/added titles onto the latest live catalog?")) {
+                        newlyAddedIds = delta.newlyAddedIds || [];
+                        newlyUpdatedIds = delta.newlyUpdatedIds || [];
+                        newlyDeletedIds = delta.newlyDeletedIds || [];
+                        if (newlyDeletedIds.length > 0) {
+                            const delSet = new Set(newlyDeletedIds);
+                            allCatalogMovies = allCatalogMovies.filter(m => !delSet.has(m.csv_id));
+                        }
+                        if (Array.isArray(delta.deltaItems)) {
+                            delta.deltaItems.forEach(dm => {
+                                if (!dm || !dm.csv_id) return;
+                                const idx = allCatalogMovies.findIndex(m => m.csv_id === dm.csv_id);
+                                if (idx !== -1) {
+                                    const liveStreams = allCatalogMovies[idx].stream_links;
+                                    const liveStreamUrl = allCatalogMovies[idx].stream_url;
+                                    allCatalogMovies[idx] = { ...allCatalogMovies[idx], ...dm };
+                                    if ((!dm.stream_links || dm.stream_links.length === 0) && Array.isArray(liveStreams) && liveStreams.length > 0) {
+                                        allCatalogMovies[idx].stream_links = liveStreams;
+                                        if (!allCatalogMovies[idx].stream_url && liveStreamUrl) allCatalogMovies[idx].stream_url = liveStreamUrl;
+                                    }
+                                } else {
+                                    allCatalogMovies.unshift(dm);
+                                }
+                            });
+                        }
+                        catalogChangesMade = true;
+                        updatePublishButtonState();
+                    } else {
+                        localStorage.removeItem("filmhouse_unpublished_deltas");
+                    }
+                } else {
+                    localStorage.removeItem("filmhouse_unpublished_deltas");
+                }
+            }
+        } catch (deltaErr) {
+            console.warn("Delta draft restore skipped:", deltaErr);
+            localStorage.removeItem("filmhouse_unpublished_deltas");
+        }
+
+        invalidateCatalogLookupCache();
         renderCatalogList();
         renderEditorsChoiceSelectionList();
         renderRequestsList();
@@ -4548,17 +4571,29 @@ function updatePublishButtonState() {
         if (catalogChangesMade) {
             publishBtn.style.display = "inline-flex";
         const quickPub = document.getElementById("quick-bar-publish-btn"); if (quickPub) quickPub.style.display = "flex";
-            // Save draft locally
-            localStorage.setItem("filmhouse_unpublished_catalog", JSON.stringify({
-                allCatalogMovies,
-                newlyAddedIds,
-                newlyUpdatedIds,
-                newlyDeletedIds
-            }));
+            // Save lightweight delta-only draft locally (never save full 25MB catalog snapshot)
+            try {
+                localStorage.removeItem("filmhouse_unpublished_catalog");
+                const changedIdSet = new Set([...newlyAddedIds, ...newlyUpdatedIds]);
+                const deltaItems = allCatalogMovies.filter(m => m && changedIdSet.has(m.csv_id));
+                localStorage.setItem("filmhouse_unpublished_deltas", JSON.stringify({
+                    version: 2,
+                    savedAt: Date.now(),
+                    deltaItems,
+                    newlyAddedIds,
+                    newlyUpdatedIds,
+                    newlyDeletedIds
+                }));
+            } catch (qErr) {
+                console.warn("Delta draft save notice:", qErr);
+            }
         } else {
             publishBtn.style.display = "none";
         const quickPub = document.getElementById("quick-bar-publish-btn"); if (quickPub) quickPub.style.display = "none";
-            localStorage.removeItem("filmhouse_unpublished_catalog");
+            try {
+                localStorage.removeItem("filmhouse_unpublished_catalog");
+                localStorage.removeItem("filmhouse_unpublished_deltas");
+            } catch (_) {}
         }
     }
 }
@@ -5785,6 +5820,86 @@ async function putGitHubFileWithRetry(url, token, bodyObj, maxRetries = 3) {
     throw lastErr;
 }
 
+// Delta-Safe Reconciliation: Uses remote GitHub catalog as source of truth for ALL unedited titles
+// so stale browser memory can NEVER revert stream links, sequel fixes, or bot-scanned updates!
+function reconcileCatalogWithRemoteList(remoteMovies) {
+    if (!Array.isArray(remoteMovies) || remoteMovies.length === 0) return;
+    const deletedSet = new Set(newlyDeletedIds);
+    const editedSet = new Set([...newlyAddedIds, ...newlyUpdatedIds]);
+
+    const remoteMap = new Map();
+    const remoteOrder = [];
+    remoteMovies.forEach(rm => {
+        if (!rm || !rm.csv_id) return;
+        const key = String(rm.csv_id).trim();
+        if (deletedSet.has(key)) return;
+        if (!remoteMap.has(key)) {
+            const clone = { ...rm };
+            if (Array.isArray(rm.stream_links)) clone.stream_links = [...rm.stream_links];
+            remoteMap.set(key, clone);
+            remoteOrder.push(key);
+        } else {
+            const target = remoteMap.get(key);
+            if (Array.isArray(rm.stream_links) && rm.stream_links.length > 0) {
+                if (!Array.isArray(target.stream_links)) target.stream_links = [];
+                rm.stream_links.forEach(sl => {
+                    if (!sl) return;
+                    const sKey = `${sl.season || 1}_${sl.episode || sl.episodeNum || ""}_${sl.stream_url || sl.url || ""}`;
+                    if (!target.stream_links.some(t => `${t.season || 1}_${t.episode || t.episodeNum || ""}_${t.stream_url || t.url || ""}` === sKey)) {
+                        target.stream_links.push(sl);
+                    }
+                });
+            }
+            if (!target.stream_url && rm.stream_url) target.stream_url = rm.stream_url;
+        }
+    });
+
+    const localMap = new Map();
+    allCatalogMovies.forEach(lm => {
+        if (lm && lm.csv_id && !deletedSet.has(lm.csv_id)) {
+            localMap.set(String(lm.csv_id).trim(), lm);
+        }
+    });
+
+    const reconciled = [];
+    const seen = new Set();
+
+    newlyAddedIds.forEach(addId => {
+        const key = String(addId || "").trim();
+        if (!key || deletedSet.has(key) || seen.has(key)) return;
+        const localItem = localMap.get(key);
+        if (localItem) {
+            reconciled.push(localItem);
+            seen.add(key);
+        }
+    });
+
+    remoteOrder.forEach(key => {
+        if (seen.has(key) || deletedSet.has(key)) return;
+        const remoteItem = remoteMap.get(key);
+        if (editedSet.has(key) && localMap.has(key)) {
+            const localItem = { ...localMap.get(key) };
+            const localHasStreams = (Array.isArray(localItem.stream_links) && localItem.stream_links.length > 0) || !!localItem.stream_url;
+            const explicitlyCleared = Array.isArray(localItem.stream_links) && localItem.stream_links.length === 0 && localItem.stream_url === "";
+            if (!localHasStreams && !explicitlyCleared && remoteItem) {
+                if (Array.isArray(remoteItem.stream_links) && remoteItem.stream_links.length > 0) {
+                    localItem.stream_links = [...remoteItem.stream_links];
+                }
+                if (remoteItem.stream_url) {
+                    localItem.stream_url = remoteItem.stream_url;
+                }
+            }
+            reconciled.push(localItem);
+        } else if (remoteItem) {
+            reconciled.push(remoteItem);
+        }
+        seen.add(key);
+    });
+
+    allCatalogMovies = reconciled;
+    invalidateCatalogLookupCache();
+}
+
 // Publish Changes to GitHub
 const publishBtn = document.getElementById("btn-publish-catalog");
 if (publishBtn) {
@@ -5857,30 +5972,12 @@ if (publishBtn) {
             const shaCSV = csvData.sha;
             const shaJSON = jsonData.sha;
             
-            // Auto-Merge check: retrieve latest remote database list to prevent race conditions
             if (jsonData.content) {
                 try {
                     const decodedJSON = decodeURIComponent(escape(atob(jsonData.content.replace(/\s/g, ""))));
                     const remoteMovies = JSON.parse(decodedJSON);
-                    
-                    let mergedCount = 0;
-                    const localCsvIds = new Set(allCatalogMovies.map(m => m.csv_id));
-                    const deletedSet = new Set(newlyDeletedIds);
-                    
-                    remoteMovies.forEach(rm => {
-                        if (rm.csv_id && !localCsvIds.has(rm.csv_id) && !deletedSet.has(rm.csv_id)) {
-                            allCatalogMovies.push(rm);
-                            mergedCount++;
-                        }
-                    });
-                    
-                    if (mergedCount > 0) {
-                        invalidateCatalogLookupCache();
-                        console.log(`Auto-merged ${mergedCount} remote movies into local list to prevent overwrite deletion!`);
-                        // Ensure lists are sorted consistently
-                        allCatalogMovies.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
-                        renderCatalogList();
-                    }
+                    reconcileCatalogWithRemoteList(remoteMovies);
+                    renderCatalogList();
                 } catch (err) {
                     console.warn("Auto-merge remote verification check failed:", err);
                 }
@@ -5997,7 +6094,8 @@ if (publishBtn) {
             newlyAddedIds = [];
             newlyUpdatedIds = [];
             newlyDeletedIds = [];
-            localStorage.removeItem("filmhouse_unpublished_catalog"); // Clear draft!
+            localStorage.removeItem("filmhouse_unpublished_catalog");
+            localStorage.removeItem("filmhouse_unpublished_deltas");
             updatePublishButtonState();
             renderCatalogList();
         } catch (error) {
@@ -6329,8 +6427,12 @@ if (confirmCSVImportBtn && csvReviewModal) {
             let finalCatalog = [...allCatalogMovies];
             
             if (isOverwrite) {
-                // If overwrite mode is checked, remove all movies not in the imported CSV and record deletions
                 const importedIds = new Set(pendingImportChanges.importedList.map(m => m.csv_id));
+                const missingCount = finalCatalog.filter(ex => !importedIds.has(ex.csv_id)).length;
+                if (missingCount > 10) {
+                    const proceedWipe = confirm(`⚠️ WARNING: Overwrite mode will DELETE ${missingCount} existing movies and their stream links that are missing from this CSV file! Are you 100% sure you want to delete ${missingCount} titles? (Click Cancel to merge safely without deleting existing titles)`);
+                    if (!proceedWipe) return;
+                }
                 finalCatalog.forEach(ex => {
                     if (!importedIds.has(ex.csv_id) && !newlyDeletedIds.includes(ex.csv_id)) {
                         newlyDeletedIds.push(ex.csv_id);
@@ -8434,19 +8536,7 @@ if (fulfillForm && fulfillRequestModal) {
                         try {
                             const decodedJSON = decodeURIComponent(escape(atob(jsonData.content.replace(/\s/g, ""))));
                             const remoteMovies = JSON.parse(decodedJSON);
-                            const localCsvIds = new Set(allCatalogMovies.map(m => m.csv_id));
-                            const deletedSet = new Set(newlyDeletedIds);
-                            let mergedCount = 0;
-                            remoteMovies.forEach(rm => {
-                                if (rm.csv_id && !localCsvIds.has(rm.csv_id) && !deletedSet.has(rm.csv_id)) {
-                                    allCatalogMovies.push(rm);
-                                    mergedCount++;
-                                }
-                            });
-                            if (mergedCount > 0) {
-                                invalidateCatalogLookupCache();
-                                allCatalogMovies.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
-                            }
+                            reconcileCatalogWithRemoteList(remoteMovies);
                         } catch (mergeErr) {
                             console.warn("Fulfill auto-merge remote check warning:", mergeErr);
                         }
@@ -8505,6 +8595,7 @@ if (fulfillForm && fulfillRequestModal) {
                     newlyUpdatedIds = [];
                     newlyDeletedIds = [];
                     localStorage.removeItem("filmhouse_unpublished_catalog");
+                    localStorage.removeItem("filmhouse_unpublished_deltas");
                     
                     // Trigger instant catalog sync on the server/bot
                     if (typeof db !== "undefined" && db) {
