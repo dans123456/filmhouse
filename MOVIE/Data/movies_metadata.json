@@ -167852,7 +167852,11 @@
     "csv_id": "335983-venom",
     "type": "Movie",
     "links": [
-      "https://t.me/FilmHouseFilebot?start=BQADAQADZBwAArFaKUYibZQh_KuPAAEWBA"
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADZBwAArFaKUYibZQh_KuPAAEWBA",
+        "quality": "720p",
+        "stream_url": "MTU1NjA6YWJhZDliMDEzYTBjNGFjNg"
+      }
     ],
     "poster": "https://image.tmdb.org/t/p/w500/2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg",
     "rating": 6.8,
@@ -167869,7 +167873,15 @@
     "tmdb_id": 335983,
     "overview": "Investigative journalist Eddie Brock attempts a comeback following a scandal, but accidentally becomes the host of Venom, a violent, super powerful alien symbiote. Soon, he must rely on his newfound powers to protect the world from a shadowy organization looking for a symbiote of their own.",
     "backdrop": "https://image.tmdb.org/t/p/w1280/hNsYUryiwxcdeTMkaBcPF3iEg0p.jpg",
-    "language": "en"
+    "language": "en",
+    "stream_url": "MTU1NjA6YWJhZDliMDEzYTBjNGFjNg",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTU1NjA6YWJhZDliMDEzYTBjNGFjNg",
+        "url": "MTU1NjA6YWJhZDliMDEzYTBjNGFjNg"
+      }
+    ]
   },
   {
     "title": "Venom: Let There Be Carnage",
