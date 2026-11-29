@@ -1,5 +1,37 @@
 [
   {
+    "csv_id": "322267-newlyweds",
+    "tmdb_id": 322267,
+    "imdb_id": "",
+    "title": "Newlyweds",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Comedy"
+    ],
+    "overview": "A mature romance about a free-spirited woman and a reserved professor who marry quickly after a brief, passionate courtship.",
+    "poster": "https://image.tmdb.org/t/p/w500/9ZAPU2IRSdI9xdVb42z2F1momJc.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/n0RJ41WxoROYkKOdJP0NU1hEktJ.jpg",
+    "rating": 5.6,
+    "release_date": "2026-10-23",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADPRgAAnOZYESPXnpBByyq-RYE",
+        "season": "Season 1"
+      }
+    ]
+  },
+  {
     "csv_id": "694190-the-newly-weds",
     "tmdb_id": 694190,
     "imdb_id": "",
