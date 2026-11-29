@@ -1,5 +1,44 @@
 [
   {
+    "csv_id": "1747034-agadha",
+    "tmdb_id": 1747034,
+    "imdb_id": "",
+    "title": "Agadha",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Bollywood"
+    ],
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Mystery",
+      "Thriller"
+    ],
+    "overview": "A solitary girl encounters a towering twelve-handed mystical idol in a torch lit shadowy cave, creating an atmosphere of spirituality and dark intrigue.",
+    "poster": "https://image.tmdb.org/t/p/w500/jc8tGN6w8Gc6yGkELxfUZAYQqYz.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ofJLY9eDdOaKMD5TeCd39qhfL7z.jpg",
+    "rating": 6,
+    "release_date": "2026-08-13",
+    "language": "te",
+    "cast": [],
+    "director": "",
+    "trailer": "LHxKhCcMFl8",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADUQsAAnOZWETVZgldKu9Z3hYE",
+        "quality": "720p"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADVQsAAnOZWERtT_tdPIGAvhYE",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
     "csv_id": "71915-good-omens",
     "tmdb_id": 71915,
     "imdb_id": "",
@@ -157,7 +196,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY1MDU6MGIyODYzYzMxNTY0MTdiZQ"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 3,
+    "last_uploaded_episode": 1
   },
   {
     "csv_id": "340979-tangled-the-series-short-cuts",
@@ -603,7 +644,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY0OTI6Mjg2OTAzNGRmY2ZjNjViYg"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 2,
+    "last_uploaded_episode": 21
   },
   {
     "csv_id": "47933-independence-day-resurgence",
@@ -788,7 +831,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNDE6NzMyMTJiNWNmOTUwNzUzMQ"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 12
   },
   {
     "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
@@ -818,6 +863,356 @@
     "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDU6NGFjZDg5ZWViOGRlMGQwMA",
     "stream_links": [
       {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTA6OTY3N2QyYWRhODFjY2ZiZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTA6OTY3N2QyYWRhODFjY2ZiZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTE6OWFhM2Q0ZDAxYzI1NDc5ZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTE6OWFhM2Q0ZDAxYzI1NDc5ZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTI6ZDYyODk5NGI3NjkzZjZiMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTI6ZDYyODk5NGI3NjkzZjZiMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTM6ZWU5N2Q5MjljNTZkMWNlMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTM6ZWU5N2Q5MjljNTZkMWNlMg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTQ6MmI1NGIwMTk2MjYwMDAxOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTQ6MmI1NGIwMTk2MjYwMDAxOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTU6MTQ0ODVjY2ZlNTA5ODY5ZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTU6MTQ0ODVjY2ZlNTA5ODY5ZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTY6ZmQ4NzdjMzM5ZjNhODJiYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTY6ZmQ4NzdjMzM5ZjNhODJiYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTc6MTJjNDMxNTgwMGJkM2EzNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTc6MTJjNDMxNTgwMGJkM2EzNA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTg6ODJmMDAwZDZlNjMxZDQzNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTg6ODJmMDAwZDZlNjMxZDQzNA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "720P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTk6MzY2YWZlYTYxYzQ3MGVlNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTk6MzY2YWZlYTYxYzQ3MGVlNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "720P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjA6OGQ4ODAzMjg4YzAxMTk1YQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjA6OGQ4ODAzMjg4YzAxMTk1YQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "720P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjE6MDE4NjkwNDRmZDY4MmVkYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjE6MDE4NjkwNDRmZDY4MmVkYQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E13",
+        "episode": 13,
+        "episodeNum": 13,
+        "quality": "720P",
+        "name": "Episode 13",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjI6N2MwM2MzZDgxYzA1ZGUxZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjI6N2MwM2MzZDgxYzA1ZGUxZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E14",
+        "episode": 14,
+        "episodeNum": 14,
+        "quality": "720P",
+        "name": "Episode 14",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjM6OTU0MzcwOGEyOWVkMzBjMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjM6OTU0MzcwOGEyOWVkMzBjMw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E15",
+        "episode": 15,
+        "episodeNum": 15,
+        "quality": "720P",
+        "name": "Episode 15",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjQ6Njc4MTM5OWMzZWM4MzRiZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjQ6Njc4MTM5OWMzZWM4MzRiZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E16",
+        "episode": 16,
+        "episodeNum": 16,
+        "quality": "720P",
+        "name": "Episode 16",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjU6MzBiZGIxZGY0ZjFiMGE5Nw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjU6MzBiZGIxZGY0ZjFiMGE5Nw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E17",
+        "episode": 17,
+        "episodeNum": 17,
+        "quality": "720P",
+        "name": "Episode 17",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjY6OWI3ZmM1N2FjMzczOWQzOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjY6OWI3ZmM1N2FjMzczOWQzOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E18",
+        "episode": 18,
+        "episodeNum": 18,
+        "quality": "720P",
+        "name": "Episode 18",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjc6MDc0ZDM0MjE3NjcwYjk3Mg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjc6MDc0ZDM0MjE3NjcwYjk3Mg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E19",
+        "episode": 19,
+        "episodeNum": 19,
+        "quality": "720P",
+        "name": "Episode 19",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjg6YWUzMDQ4YzVjN2VmYTBmOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjg6YWUzMDQ4YzVjN2VmYTBmOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E20",
+        "episode": 20,
+        "episodeNum": 20,
+        "quality": "720P",
+        "name": "Episode 20",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjk6NDJmZjg0MDE0YjdlNDA4NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjk6NDJmZjg0MDE0YjdlNDA4NA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E21",
+        "episode": 21,
+        "episodeNum": 21,
+        "quality": "720P",
+        "name": "Episode 21",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzA6NzRjNWVkMDAxNWFkYWFmNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzA6NzRjNWVkMDAxNWFkYWFmNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E22",
+        "episode": 22,
+        "episodeNum": 22,
+        "quality": "720P",
+        "name": "Episode 22",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzE6M2I5NjgzZGRlNzU0NzQyNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzE6M2I5NjgzZGRlNzU0NzQyNA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E23",
+        "episode": 23,
+        "episodeNum": 23,
+        "quality": "720P",
+        "name": "Episode 23",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzI6MGQ2ZDFiNWU1M2M1NzlhYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzI6MGQ2ZDFiNWU1M2M1NzlhYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E24",
+        "episode": 24,
+        "episodeNum": 24,
+        "quality": "720P",
+        "name": "Episode 24",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzM6N2RlNThmN2Q3YTFiNzYyMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzM6N2RlNThmN2Q3YTFiNzYyMQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzQ6ODMyM2FkYTAxNDczZTVhMA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzQ6ODMyM2FkYTAxNDczZTVhMA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzU6ZjBmMzZlZjZmMzU0Mjg4OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzU6ZjBmMzZlZjZmMzU0Mjg4OA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzY6NjM1MTNkZTg0ZjdhYmRlYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzY6NjM1MTNkZTg0ZjdhYmRlYg"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzc6NTUyMDI5MWNjMmRkMTU0YQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzc6NTUyMDI5MWNjMmRkMTU0YQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzg6MWYzNGZiYjBkMGE3NTViNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzg6MWYzNGZiYjBkMGE3NTViNQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzk6NjBhMWZkZTBhODA3YzIwMA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzk6NjBhMWZkZTBhODA3YzIwMA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDA6NDAzNTBiNWVlZGQzYjY1YQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDA6NDAzNTBiNWVlZGQzYjY1YQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDE6ZWFkOTQ3MTE0OTM3ZDBjMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDE6ZWFkOTQ3MTE0OTM3ZDBjMw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDI6ZmYyMjZjZjg5NmIwNGFmNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDI6ZmYyMjZjZjg5NmIwNGFmNQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "720P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDM6N2NiNWE1MmQ5YTMwYjBlOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDM6N2NiNWE1MmQ5YTMwYjBlOQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "720P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDQ6ZDRiZmI0NjFjOTVjMzY1ZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDQ6ZDRiZmI0NjFjOTVjMzY1ZQ"
+      },
+      {
         "season": 2,
         "seasonOrPart": "S02E12",
         "episode": 12,
@@ -828,1407 +1223,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDU6NGFjZDg5ZWViOGRlMGQwMA"
       }
     ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDQ6ZDRiZmI0NjFjOTVjMzY1ZQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E11",
-        "episode": 11,
-        "episodeNum": 11,
-        "quality": "720P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDQ6ZDRiZmI0NjFjOTVjMzY1ZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDQ6ZDRiZmI0NjFjOTVjMzY1ZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDM6N2NiNWE1MmQ5YTMwYjBlOQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E10",
-        "episode": 10,
-        "episodeNum": 10,
-        "quality": "720P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDM6N2NiNWE1MmQ5YTMwYjBlOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDM6N2NiNWE1MmQ5YTMwYjBlOQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDI6ZmYyMjZjZjg5NmIwNGFmNQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "720P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDI6ZmYyMjZjZjg5NmIwNGFmNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDI6ZmYyMjZjZjg5NmIwNGFmNQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDE6ZWFkOTQ3MTE0OTM3ZDBjMw",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDE6ZWFkOTQ3MTE0OTM3ZDBjMw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDE6ZWFkOTQ3MTE0OTM3ZDBjMw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDA6NDAzNTBiNWVlZGQzYjY1YQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDA6NDAzNTBiNWVlZGQzYjY1YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNDA6NDAzNTBiNWVlZGQzYjY1YQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzk6NjBhMWZkZTBhODA3YzIwMA",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzk6NjBhMWZkZTBhODA3YzIwMA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzk6NjBhMWZkZTBhODA3YzIwMA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzg6MWYzNGZiYjBkMGE3NTViNQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzg6MWYzNGZiYjBkMGE3NTViNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzg6MWYzNGZiYjBkMGE3NTViNQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzc6NTUyMDI5MWNjMmRkMTU0YQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzc6NTUyMDI5MWNjMmRkMTU0YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzc6NTUyMDI5MWNjMmRkMTU0YQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzY6NjM1MTNkZTg0ZjdhYmRlYg",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzY6NjM1MTNkZTg0ZjdhYmRlYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzY6NjM1MTNkZTg0ZjdhYmRlYg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzU6ZjBmMzZlZjZmMzU0Mjg4OA",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzU6ZjBmMzZlZjZmMzU0Mjg4OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzU6ZjBmMzZlZjZmMzU0Mjg4OA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzQ6ODMyM2FkYTAxNDczZTVhMA",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzQ6ODMyM2FkYTAxNDczZTVhMA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzQ6ODMyM2FkYTAxNDczZTVhMA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzM6N2RlNThmN2Q3YTFiNzYyMQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E24",
-        "episode": 24,
-        "episodeNum": 24,
-        "quality": "720P",
-        "name": "Episode 24",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzM6N2RlNThmN2Q3YTFiNzYyMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzM6N2RlNThmN2Q3YTFiNzYyMQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzI6MGQ2ZDFiNWU1M2M1NzlhYg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E23",
-        "episode": 23,
-        "episodeNum": 23,
-        "quality": "720P",
-        "name": "Episode 23",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzI6MGQ2ZDFiNWU1M2M1NzlhYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzI6MGQ2ZDFiNWU1M2M1NzlhYg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzE6M2I5NjgzZGRlNzU0NzQyNA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E22",
-        "episode": 22,
-        "episodeNum": 22,
-        "quality": "720P",
-        "name": "Episode 22",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzE6M2I5NjgzZGRlNzU0NzQyNA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzE6M2I5NjgzZGRlNzU0NzQyNA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzA6NzRjNWVkMDAxNWFkYWFmNQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E21",
-        "episode": 21,
-        "episodeNum": 21,
-        "quality": "720P",
-        "name": "Episode 21",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzA6NzRjNWVkMDAxNWFkYWFmNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMzA6NzRjNWVkMDAxNWFkYWFmNQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjk6NDJmZjg0MDE0YjdlNDA4NA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E20",
-        "episode": 20,
-        "episodeNum": 20,
-        "quality": "720P",
-        "name": "Episode 20",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjk6NDJmZjg0MDE0YjdlNDA4NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjk6NDJmZjg0MDE0YjdlNDA4NA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjg6YWUzMDQ4YzVjN2VmYTBmOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E19",
-        "episode": 19,
-        "episodeNum": 19,
-        "quality": "720P",
-        "name": "Episode 19",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjg6YWUzMDQ4YzVjN2VmYTBmOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjg6YWUzMDQ4YzVjN2VmYTBmOQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjc6MDc0ZDM0MjE3NjcwYjk3Mg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E18",
-        "episode": 18,
-        "episodeNum": 18,
-        "quality": "720P",
-        "name": "Episode 18",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjc6MDc0ZDM0MjE3NjcwYjk3Mg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjc6MDc0ZDM0MjE3NjcwYjk3Mg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjY6OWI3ZmM1N2FjMzczOWQzOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E17",
-        "episode": 17,
-        "episodeNum": 17,
-        "quality": "720P",
-        "name": "Episode 17",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjY6OWI3ZmM1N2FjMzczOWQzOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjY6OWI3ZmM1N2FjMzczOWQzOQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjU6MzBiZGIxZGY0ZjFiMGE5Nw",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E16",
-        "episode": 16,
-        "episodeNum": 16,
-        "quality": "720P",
-        "name": "Episode 16",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjU6MzBiZGIxZGY0ZjFiMGE5Nw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjU6MzBiZGIxZGY0ZjFiMGE5Nw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjQ6Njc4MTM5OWMzZWM4MzRiZQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E15",
-        "episode": 15,
-        "episodeNum": 15,
-        "quality": "720P",
-        "name": "Episode 15",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjQ6Njc4MTM5OWMzZWM4MzRiZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjQ6Njc4MTM5OWMzZWM4MzRiZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjM6OTU0MzcwOGEyOWVkMzBjMw",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E14",
-        "episode": 14,
-        "episodeNum": 14,
-        "quality": "720P",
-        "name": "Episode 14",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjM6OTU0MzcwOGEyOWVkMzBjMw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjM6OTU0MzcwOGEyOWVkMzBjMw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjI6N2MwM2MzZDgxYzA1ZGUxZQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E13",
-        "episode": 13,
-        "episodeNum": 13,
-        "quality": "720P",
-        "name": "Episode 13",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjI6N2MwM2MzZDgxYzA1ZGUxZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjI6N2MwM2MzZDgxYzA1ZGUxZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjE6MDE4NjkwNDRmZDY4MmVkYQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E12",
-        "episode": 12,
-        "episodeNum": 12,
-        "quality": "720P",
-        "name": "Episode 12",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjE6MDE4NjkwNDRmZDY4MmVkYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjE6MDE4NjkwNDRmZDY4MmVkYQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjA6OGQ4ODAzMjg4YzAxMTk1YQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E11",
-        "episode": 11,
-        "episodeNum": 11,
-        "quality": "720P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjA6OGQ4ODAzMjg4YzAxMTk1YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMjA6OGQ4ODAzMjg4YzAxMTk1YQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTk6MzY2YWZlYTYxYzQ3MGVlNQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E10",
-        "episode": 10,
-        "episodeNum": 10,
-        "quality": "720P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTk6MzY2YWZlYTYxYzQ3MGVlNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTk6MzY2YWZlYTYxYzQ3MGVlNQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTg6ODJmMDAwZDZlNjMxZDQzNA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "720P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTg6ODJmMDAwZDZlNjMxZDQzNA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTg6ODJmMDAwZDZlNjMxZDQzNA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTc6MTJjNDMxNTgwMGJkM2EzNA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTc6MTJjNDMxNTgwMGJkM2EzNA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTc6MTJjNDMxNTgwMGJkM2EzNA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTY6ZmQ4NzdjMzM5ZjNhODJiYg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTY6ZmQ4NzdjMzM5ZjNhODJiYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTY6ZmQ4NzdjMzM5ZjNhODJiYg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTU6MTQ0ODVjY2ZlNTA5ODY5ZA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTU6MTQ0ODVjY2ZlNTA5ODY5ZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTU6MTQ0ODVjY2ZlNTA5ODY5ZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTQ6MmI1NGIwMTk2MjYwMDAxOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTQ6MmI1NGIwMTk2MjYwMDAxOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTQ6MmI1NGIwMTk2MjYwMDAxOQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTM6ZWU5N2Q5MjljNTZkMWNlMg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTM6ZWU5N2Q5MjljNTZkMWNlMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTM6ZWU5N2Q5MjljNTZkMWNlMg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTI6ZDYyODk5NGI3NjkzZjZiMQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTI6ZDYyODk5NGI3NjkzZjZiMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTI6ZDYyODk5NGI3NjkzZjZiMQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTE6OWFhM2Q0ZDAxYzI1NDc5ZQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTE6OWFhM2Q0ZDAxYzI1NDc5ZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTE6OWFhM2Q0ZDAxYzI1NDc5ZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "218843-the-seven-deadly-sins-four-knights-of-the-apocalypse",
-    "tmdb_id": 218843,
-    "imdb_id": "",
-    "title": "The Seven Deadly Sins: Four Knights of the Apocalypse",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
-    "poster": "https://image.tmdb.org/t/p/w1280/6SWVJvCIC9B16u6wASZ8FEaNssz.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dd1tEbUU9NLLo3drq39NknpHQ6v.jpg",
-    "rating": 8.1,
-    "release_date": "2023-10-08",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTA6OTY3N2QyYWRhODFjY2ZiZA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTA6OTY3N2QyYWRhODFjY2ZiZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMTA6OTY3N2QyYWRhODFjY2ZiZA"
-      }
-    ],
-    "links": []
+    "links": [],
+    "current_season": 2,
+    "last_uploaded_episode": 12
   },
   {
     "csv_id": "239385-the-manipulated",
@@ -2377,7 +1374,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxMDU6NTBkMGE5NzE3MDBjMDdkNg"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 12
   },
   {
     "csv_id": "258579-let-this-grieving-soul-retire",
@@ -2537,7 +1536,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwNzQ6MmJkYzE4ZjhlNjgxNGUzMg"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 13
   },
   {
     "csv_id": "106651-hellbound",
@@ -2687,7 +1688,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwNjM6MWUyZDgxOWJiMzNiMTJlZA"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 2,
+    "last_uploaded_episode": 6
   },
   {
     "csv_id": "156057-gods-games-we-play",
@@ -2847,7 +1850,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwNTE6MTkyYjRjNzQyYzBhYzY0OA"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 13
   },
   {
     "csv_id": "226905-bucchigiri",
@@ -2968,7 +1973,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwMzg6ZDQ1M2YzMWQ5ZDM1OGUzNg"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 9
   },
   {
     "csv_id": "102788-fog-hill-of-five-elements",
@@ -3068,7 +2075,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwMjk6MTMwMTkzODY2ZjQ5NWQyYQ"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 2,
+    "last_uploaded_episode": 4
   },
   {
     "csv_id": "82591-goblin-slayer",
@@ -3218,7 +2227,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwMDU6M2FlMTE4MmU5NzExNzY2Mw"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 2,
+    "last_uploaded_episode": 12
   },
   {
     "csv_id": "62773-god-eater",
@@ -3377,7 +2388,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTU5OTM6ZWU0M2NjNTk3ZjI1Y2Q3MQ"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 13
   },
   {
     "csv_id": "60833-the-irregular-at-magic-high-school",
@@ -3777,7 +2790,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTU5ODA6OTk4MDM2ZmI1Zjk5OTYwYQ"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 2,
+    "last_uploaded_episode": 13
   },
   {
     "csv_id": "65816-undefeated-bahamut-chronicle",
@@ -3928,7 +2943,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTU5MzM6YzNkN2M3ZDZhYTAyYTc3YQ"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 12
   },
   {
     "csv_id": "134742-classroom-for-heroes",
@@ -3968,7 +2985,9 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTU5MzQ6NTkxYjVmMDEzZTg5NjNmMQ"
       }
     ],
-    "links": []
+    "links": [],
+    "current_season": 1,
+    "last_uploaded_episode": 3
   },
   {
     "csv_id": "799882-the-bluff",
@@ -40649,7 +39668,7 @@
     ],
     "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYxNTc6NGUzYmY1Yzc2ZjJmNzEyMw",
     "current_season": 2,
-    "last_uploaded_episode": 9
+    "last_uploaded_episode": 10
   },
   {
     "csv_id": "300507-crew-girl",
@@ -57597,7 +56616,8 @@
         "url": "https://filmhouse-stream.duckdns.org/dl/MTYwODE6NzAzODhmM2FiOTRkMDZkMg",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwODE6NzAzODhmM2FiOTRkMDZkMg"
       }
-    ]
+    ],
+    "last_uploaded_episode": 5
   },
   {
     "csv_id": "62104-the-seven-deadly-sins",
@@ -65656,7 +64676,8 @@
         "url": "https://filmhouse-stream.duckdns.org/dl/MTYwOTM6MjEzYjkzZjE2NTIxYWU4MQ",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwOTM6MjEzYjkzZjE2NTIxYWU4MQ"
       }
-    ]
+    ],
+    "last_uploaded_episode": 12
   },
   {
     "csv_id": "28136-rurouni-kenshin",
@@ -121391,7 +120412,8 @@
         "url": "https://filmhouse-stream.duckdns.org/dl/MTYyMzI6MDQzNGU4ZWUyMWYzZjY2ZQ",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYyMzI6MDQzNGU4ZWUyMWYzZjY2ZQ"
       }
-    ]
+    ],
+    "last_uploaded_episode": 170
   },
   {
     "csv_id": "1339713-obsession",
@@ -156710,7 +155732,8 @@
         "url": "https://filmhouse-stream.duckdns.org/dl/MTYwMjI6NjZiODU4NWRjMDBlNzQyNw",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYwMjI6NjZiODU4NWRjMDBlNzQyNw"
       }
-    ]
+    ],
+    "last_uploaded_episode": 11
   },
   {
     "title": "Daredevil",
@@ -180133,8 +179156,309 @@
         "name": "Episode 1",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzI6YTAyMTdmYzg0ZGY3Zjk3Mg",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzI6YTAyMTdmYzg0ZGY3Zjk3Mg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzM6NTg2YmQ0YTdjMzE0ZGY2YQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzM6NTg2YmQ0YTdjMzE0ZGY2YQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzU6OGFjMWIzNTYyNTdkM2FhOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzU6OGFjMWIzNTYyNTdkM2FhOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "1080P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzg6OWJjMmI5YzZmNzI4YTAzNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzg6OWJjMmI5YzZmNzI4YTAzNA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "1080P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzk6Y2NiMjE1MjZiMDYzNTQ3NQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzk6Y2NiMjE1MjZiMDYzNTQ3NQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "1080P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDA6NDRhMjM5ZGUwOWQ2Zjc3OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDA6NDRhMjM5ZGUwOWQ2Zjc3OQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "1080P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDE6MzFmNjAyNTk5ODUzNGZhZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDE6MzFmNjAyNTk5ODUzNGZhZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "1080P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDI6OTM0NzgwNGFjOTNjODVjYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDI6OTM0NzgwNGFjOTNjODVjYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "1080P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDM6YTFiMzAxNjIxYmE2OGJkOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDM6YTFiMzAxNjIxYmE2OGJkOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E14",
+        "episode": 14,
+        "episodeNum": 14,
+        "quality": "1080P",
+        "name": "Episode 14",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDU6ZDRmMDZkMGFlYzViN2NjZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDU6ZDRmMDZkMGFlYzViN2NjZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E15",
+        "episode": 15,
+        "episodeNum": 15,
+        "quality": "1080P",
+        "name": "Episode 15",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDY6ZDA4MGY2ZjVmNzdlYzI5OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDY6ZDA4MGY2ZjVmNzdlYzI5OQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E16",
+        "episode": 16,
+        "episodeNum": 16,
+        "quality": "1080P",
+        "name": "Episode 16",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDc6ZDRjM2ZiY2Q5ZjU0NmQ2MQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDc6ZDRjM2ZiY2Q5ZjU0NmQ2MQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E19",
+        "episode": 19,
+        "episodeNum": 19,
+        "quality": "1080P",
+        "name": "Episode 19",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTA6OGU3ZGYxODg0ODg5ZjU3Yw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTA6OGU3ZGYxODg0ODg5ZjU3Yw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E21",
+        "episode": 21,
+        "episodeNum": 21,
+        "quality": "1080P",
+        "name": "Episode 21",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTI6MWFmYzE3NGU0NDdkNDMyOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTI6MWFmYzE3NGU0NDdkNDMyOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E22",
+        "episode": 22,
+        "episodeNum": 22,
+        "quality": "1080P",
+        "name": "Episode 22",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTM6ODdiY2MzMmU0MmMyNGE1Mg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTM6ODdiY2MzMmU0MmMyNGE1Mg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E25",
+        "episode": 25,
+        "episodeNum": 25,
+        "quality": "1080P",
+        "name": "Episode 25",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTY6MzQ3ZjJiYjEwMGMxOWFmZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTY6MzQ3ZjJiYjEwMGMxOWFmZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E26",
+        "episode": 26,
+        "episodeNum": 26,
+        "quality": "1080P",
+        "name": "Episode 26",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTc6MDQ1Nzk1Mjg3ZTc3OTVhOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTc6MDQ1Nzk1Mjg3ZTc3OTVhOQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjA6NDZmZGI5Mzg1YTkyNzAzYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjA6NDZmZGI5Mzg1YTkyNzAzYw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "1080P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjQ6ZDZmMzkxZWI3NDk2MDNmYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjQ6ZDZmMzkxZWI3NDk2MDNmYQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "1080P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjY6ZmY1ODlkZDE0NjRmOWY3YQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjY6ZmY1ODlkZDE0NjRmOWY3YQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "1080P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njc6MmYyMjZmZjM2Y2Q4NGVmZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njc6MmYyMjZmZjM2Y2Q4NGVmZQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "1080P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njg6NzQ4MjBiNWMxMGMwOGIzYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njg6NzQ4MjBiNWMxMGMwOGIzYw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "1080P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njk6M2NhMmNjNjM4MTNjMDJlYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njk6M2NhMmNjNjM4MTNjMDJlYg"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E14",
+        "episode": 14,
+        "episodeNum": 14,
+        "quality": "1080P",
+        "name": "Episode 14",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzE6NGE2MTI4ODUzN2JkOTg0Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzE6NGE2MTI4ODUzN2JkOTg0Ng"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E16",
+        "episode": 16,
+        "episodeNum": 16,
+        "quality": "1080P",
+        "name": "Episode 16",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzM6MzA1OTkxMjgwZDI4ZTBhNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzM6MzA1OTkxMjgwZDI4ZTBhNg"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E18",
+        "episode": 18,
+        "episodeNum": 18,
+        "quality": "1080P",
+        "name": "Episode 18",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzU6NDZjYWYyMmQ1Y2Y2ZDBkZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzU6NDZjYWYyMmQ1Y2Y2ZDBkZQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E19",
+        "episode": 19,
+        "episodeNum": 19,
+        "quality": "1080P",
+        "name": "Episode 19",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzY6MmQ4MjNiZWUzYWJmYjA4Nw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzY6MmQ4MjNiZWUzYWJmYjA4Nw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E20",
+        "episode": 20,
+        "episodeNum": 20,
+        "quality": "1080P",
+        "name": "Episode 20",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzc6MjM3MThlNmJkZDlhZDM4MA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzc6MjM3MThlNmJkZDlhZDM4MA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E21",
+        "episode": 21,
+        "episodeNum": 21,
+        "quality": "1080P",
+        "name": "Episode 21",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzg6ZDQzNDE3ZWVjYmE1MDE2MA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzg6ZDQzNDE3ZWVjYmE1MDE2MA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E22",
+        "episode": 22,
+        "episodeNum": 22,
+        "quality": "1080P",
+        "name": "Episode 22",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzk6NGNlYmIwMmU5MGM1NGFmOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzk6NGNlYmIwMmU5MGM1NGFmOA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E23",
+        "episode": 23,
+        "episodeNum": 23,
+        "quality": "1080P",
+        "name": "Episode 23",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4ODA6NGU2M2U1YTllNmI5MWIzYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4ODA6NGU2M2U1YTllNmI5MWIzYQ"
       }
-    ]
+    ],
+    "last_uploaded_episode": 26
   },
   {
     "title": "Marvel's Inhumans",
@@ -182422,7 +181746,8 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTU0OTk6N2ZlODNkNGM3NWEwOTNlMg"
       }
     ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTU0NTA6MjMwZmM1MTRiZGVkNTk0ZA"
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTU0NTA6MjMwZmM1MTRiZGVkNTk0ZA",
+    "last_uploaded_episode": 2
   },
   {
     "title": "Marvel's The Defenders",
@@ -230102,6 +229427,76 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTA6M2Y4MjY5Y2Q4NTNmYmVlMw"
       },
       {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTE6YzU2YjM4OGFlMzIzYWQwYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTE6YzU2YjM4OGFlMzIzYWQwYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTI6YjYzNmUxMjgwZjM2MjhkNw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTI6YjYzNmUxMjgwZjM2MjhkNw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTM6OWJkMTU3ZThiZTI2NDVhMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTM6OWJkMTU3ZThiZTI2NDVhMw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTQ6ZTUzMjZjMGRkM2M0MzIzZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTQ6ZTUzMjZjMGRkM2M0MzIzZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTU6MzBkYTc2YWU0ZjBjZTIyOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTU6MzBkYTc2YWU0ZjBjZTIyOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTY6ZDc0ZjdkNGFkNzI4OTE0OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTY6ZDc0ZjdkNGFkNzI4OTE0OQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTc6MWY4YjliNDJkY2QxYjRlYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTc6MWY4YjliNDJkY2QxYjRlYQ"
+      },
+      {
         "season": 2,
         "seasonOrPart": "S02E01",
         "episode": 1,
@@ -230243,6 +229638,16 @@
       },
       {
         "season": 3,
+        "seasonOrPart": "S03E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTY0NTA6ZDJkNGViY2ZmNmQ2MDMyMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY0NTA6ZDJkNGViY2ZmNmQ2MDMyMg"
+      },
+      {
+        "season": 3,
         "seasonOrPart": "S03E08",
         "episode": 8,
         "episodeNum": 8,
@@ -230262,7 +229667,8 @@
         "season": "Season 2"
       }
     ],
-    "current_season": 1
+    "current_season": 1,
+    "last_uploaded_episode": 8
   },
   {
     "csv_id": "66558-voltron-legendary-defender",
@@ -230830,7 +230236,8 @@
         "season": "Season 8"
       }
     ],
-    "current_season": 1
+    "current_season": 1,
+    "last_uploaded_episode": 11
   },
   {
     "csv_id": "1595124-steps",
@@ -231274,1517 +230681,5 @@
       }
     ],
     "is_ongoing": false
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzM6NTg2YmQ0YTdjMzE0ZGY2YQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "1080P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzM6NTg2YmQ0YTdjMzE0ZGY2YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzM6NTg2YmQ0YTdjMzE0ZGY2YQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzU6OGFjMWIzNTYyNTdkM2FhOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "1080P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzU6OGFjMWIzNTYyNTdkM2FhOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4MzU6OGFjMWIzNTYyNTdkM2FhOQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzg6OWJjMmI5YzZmNzI4YTAzNA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "1080P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzg6OWJjMmI5YzZmNzI4YTAzNA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzg6OWJjMmI5YzZmNzI4YTAzNA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzk6Y2NiMjE1MjZiMDYzNTQ3NQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "1080P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzk6Y2NiMjE1MjZiMDYzNTQ3NQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Mzk6Y2NiMjE1MjZiMDYzNTQ3NQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDA6NDRhMjM5ZGUwOWQ2Zjc3OQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "1080P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDA6NDRhMjM5ZGUwOWQ2Zjc3OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDA6NDRhMjM5ZGUwOWQ2Zjc3OQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDE6MzFmNjAyNTk5ODUzNGZhZQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E10",
-        "episode": 10,
-        "episodeNum": 10,
-        "quality": "1080P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDE6MzFmNjAyNTk5ODUzNGZhZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDE6MzFmNjAyNTk5ODUzNGZhZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDI6OTM0NzgwNGFjOTNjODVjYg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E11",
-        "episode": 11,
-        "episodeNum": 11,
-        "quality": "1080P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDI6OTM0NzgwNGFjOTNjODVjYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDI6OTM0NzgwNGFjOTNjODVjYg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDM6YTFiMzAxNjIxYmE2OGJkOA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E12",
-        "episode": 12,
-        "episodeNum": 12,
-        "quality": "1080P",
-        "name": "Episode 12",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDM6YTFiMzAxNjIxYmE2OGJkOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDM6YTFiMzAxNjIxYmE2OGJkOA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDU6ZDRmMDZkMGFlYzViN2NjZg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E14",
-        "episode": 14,
-        "episodeNum": 14,
-        "quality": "1080P",
-        "name": "Episode 14",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDU6ZDRmMDZkMGFlYzViN2NjZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDU6ZDRmMDZkMGFlYzViN2NjZg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDY6ZDA4MGY2ZjVmNzdlYzI5OQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E15",
-        "episode": 15,
-        "episodeNum": 15,
-        "quality": "1080P",
-        "name": "Episode 15",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDY6ZDA4MGY2ZjVmNzdlYzI5OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDY6ZDA4MGY2ZjVmNzdlYzI5OQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDc6ZDRjM2ZiY2Q5ZjU0NmQ2MQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E16",
-        "episode": 16,
-        "episodeNum": 16,
-        "quality": "1080P",
-        "name": "Episode 16",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDc6ZDRjM2ZiY2Q5ZjU0NmQ2MQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NDc6ZDRjM2ZiY2Q5ZjU0NmQ2MQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTA6OGU3ZGYxODg0ODg5ZjU3Yw",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E19",
-        "episode": 19,
-        "episodeNum": 19,
-        "quality": "1080P",
-        "name": "Episode 19",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTA6OGU3ZGYxODg0ODg5ZjU3Yw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTA6OGU3ZGYxODg0ODg5ZjU3Yw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTI6MWFmYzE3NGU0NDdkNDMyOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E21",
-        "episode": 21,
-        "episodeNum": 21,
-        "quality": "1080P",
-        "name": "Episode 21",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTI6MWFmYzE3NGU0NDdkNDMyOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTI6MWFmYzE3NGU0NDdkNDMyOQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTM6ODdiY2MzMmU0MmMyNGE1Mg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E22",
-        "episode": 22,
-        "episodeNum": 22,
-        "quality": "1080P",
-        "name": "Episode 22",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTM6ODdiY2MzMmU0MmMyNGE1Mg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTM6ODdiY2MzMmU0MmMyNGE1Mg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTY6MzQ3ZjJiYjEwMGMxOWFmZg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E25",
-        "episode": 25,
-        "episodeNum": 25,
-        "quality": "1080P",
-        "name": "Episode 25",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTY6MzQ3ZjJiYjEwMGMxOWFmZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTY6MzQ3ZjJiYjEwMGMxOWFmZg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTc6MDQ1Nzk1Mjg3ZTc3OTVhOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E26",
-        "episode": 26,
-        "episodeNum": 26,
-        "quality": "1080P",
-        "name": "Episode 26",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTc6MDQ1Nzk1Mjg3ZTc3OTVhOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NTc6MDQ1Nzk1Mjg3ZTc3OTVhOQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjA6NDZmZGI5Mzg1YTkyNzAzYw",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "1080P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjA6NDZmZGI5Mzg1YTkyNzAzYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjA6NDZmZGI5Mzg1YTkyNzAzYw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjQ6ZDZmMzkxZWI3NDk2MDNmYQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "1080P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjQ6ZDZmMzkxZWI3NDk2MDNmYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjQ6ZDZmMzkxZWI3NDk2MDNmYQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjY6ZmY1ODlkZDE0NjRmOWY3YQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "1080P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjY6ZmY1ODlkZDE0NjRmOWY3YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NjY6ZmY1ODlkZDE0NjRmOWY3YQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njc6MmYyMjZmZjM2Y2Q4NGVmZQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E10",
-        "episode": 10,
-        "episodeNum": 10,
-        "quality": "1080P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njc6MmYyMjZmZjM2Y2Q4NGVmZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njc6MmYyMjZmZjM2Y2Q4NGVmZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njg6NzQ4MjBiNWMxMGMwOGIzYw",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E11",
-        "episode": 11,
-        "episodeNum": 11,
-        "quality": "1080P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njg6NzQ4MjBiNWMxMGMwOGIzYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njg6NzQ4MjBiNWMxMGMwOGIzYw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njk6M2NhMmNjNjM4MTNjMDJlYg",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E12",
-        "episode": 12,
-        "episodeNum": 12,
-        "quality": "1080P",
-        "name": "Episode 12",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njk6M2NhMmNjNjM4MTNjMDJlYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Njk6M2NhMmNjNjM4MTNjMDJlYg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzE6NGE2MTI4ODUzN2JkOTg0Ng",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E14",
-        "episode": 14,
-        "episodeNum": 14,
-        "quality": "1080P",
-        "name": "Episode 14",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzE6NGE2MTI4ODUzN2JkOTg0Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzE6NGE2MTI4ODUzN2JkOTg0Ng"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzM6MzA1OTkxMjgwZDI4ZTBhNg",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E16",
-        "episode": 16,
-        "episodeNum": 16,
-        "quality": "1080P",
-        "name": "Episode 16",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzM6MzA1OTkxMjgwZDI4ZTBhNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzM6MzA1OTkxMjgwZDI4ZTBhNg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzU6NDZjYWYyMmQ1Y2Y2ZDBkZQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E18",
-        "episode": 18,
-        "episodeNum": 18,
-        "quality": "1080P",
-        "name": "Episode 18",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzU6NDZjYWYyMmQ1Y2Y2ZDBkZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzU6NDZjYWYyMmQ1Y2Y2ZDBkZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzY6MmQ4MjNiZWUzYWJmYjA4Nw",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E19",
-        "episode": 19,
-        "episodeNum": 19,
-        "quality": "1080P",
-        "name": "Episode 19",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzY6MmQ4MjNiZWUzYWJmYjA4Nw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4NzY6MmQ4MjNiZWUzYWJmYjA4Nw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzc6MjM3MThlNmJkZDlhZDM4MA",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E20",
-        "episode": 20,
-        "episodeNum": 20,
-        "quality": "1080P",
-        "name": "Episode 20",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzc6MjM3MThlNmJkZDlhZDM4MA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzc6MjM3MThlNmJkZDlhZDM4MA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzg6ZDQzNDE3ZWVjYmE1MDE2MA",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E21",
-        "episode": 21,
-        "episodeNum": 21,
-        "quality": "1080P",
-        "name": "Episode 21",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzg6ZDQzNDE3ZWVjYmE1MDE2MA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzg6ZDQzNDE3ZWVjYmE1MDE2MA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzk6NGNlYmIwMmU5MGM1NGFmOA",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E22",
-        "episode": 22,
-        "episodeNum": 22,
-        "quality": "1080P",
-        "name": "Episode 22",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzk6NGNlYmIwMmU5MGM1NGFmOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4Nzk6NGNlYmIwMmU5MGM1NGFmOA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "40044-marvel-s-hulk-and-the-agents-of-s-m-a-s-h",
-    "tmdb_id": 40044,
-    "imdb_id": "",
-    "title": "Marvel's Hulk and the Agents of S.M.A.S.H.",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "Joined by the Agents of S.M.A.S.H., a humorously dysfunctional group of teammates who double as family, Hulk tackles threats that are too enormous for any other heroes to handle.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gkGIiIIkHOeVXzwjBNFTRqTCnqF.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7p0QLfjFx1iJzJ6iB82mp7E9qIH.jpg",
-    "rating": 6.3,
-    "release_date": "2013-08-11",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4ODA6NGU2M2U1YTllNmI5MWIzYQ",
-    "stream_links": [
-      {
-        "season": 2,
-        "seasonOrPart": "S02E23",
-        "episode": 23,
-        "episodeNum": 23,
-        "quality": "1080P",
-        "name": "Episode 23",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ4ODA6NGU2M2U1YTllNmI5MWIzYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ4ODA6NGU2M2U1YTllNmI5MWIzYQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTE6YzU2YjM4OGFlMzIzYWQwYg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTE6YzU2YjM4OGFlMzIzYWQwYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTE6YzU2YjM4OGFlMzIzYWQwYg"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTI6YjYzNmUxMjgwZjM2MjhkNw",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTI6YjYzNmUxMjgwZjM2MjhkNw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTI6YjYzNmUxMjgwZjM2MjhkNw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTM6OWJkMTU3ZThiZTI2NDVhMw",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTM6OWJkMTU3ZThiZTI2NDVhMw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTM6OWJkMTU3ZThiZTI2NDVhMw"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTQ6ZTUzMjZjMGRkM2M0MzIzZQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTQ6ZTUzMjZjMGRkM2M0MzIzZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTQ6ZTUzMjZjMGRkM2M0MzIzZQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTU6MzBkYTc2YWU0ZjBjZTIyOA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTU6MzBkYTc2YWU0ZjBjZTIyOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTU6MzBkYTc2YWU0ZjBjZTIyOA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTY6ZDc0ZjdkNGFkNzI4OTE0OQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTY6ZDc0ZjdkNGFkNzI4OTE0OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTY6ZDc0ZjdkNGFkNzI4OTE0OQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTc6MWY4YjliNDJkY2QxYjRlYQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTc6MWY4YjliNDJkY2QxYjRlYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTYzNTc6MWY4YjliNDJkY2QxYjRlYQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "113962-lioness",
-    "tmdb_id": 113962,
-    "imdb_id": "",
-    "title": "Lioness",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Drama",
-      "War & Politics"
-    ],
-    "overview": "Cruz Manuelos, a rough-around-the-edges but passionate young Marine, is recruited to join the CIA's Lioness Engagement Team to help bring down a terrorist organization from within. Joe, the station chief of the Lioness program, is tasked with training, managing and leading her female undercover operatives.",
-    "poster": "https://image.tmdb.org/t/p/w1280/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mU7l9UaEItxHbg2YBNs0sHjoFVY.jpg",
-    "rating": 8.3,
-    "release_date": "2023-07-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY0NTA6ZDJkNGViY2ZmNmQ2MDMyMg",
-    "stream_links": [
-      {
-        "season": 3,
-        "seasonOrPart": "S03E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTY0NTA6ZDJkNGViY2ZmNmQ2MDMyMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY0NTA6ZDJkNGViY2ZmNmQ2MDMyMg"
-      }
-    ],
-    "links": []
   }
 ]
