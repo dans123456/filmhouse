@@ -112960,6 +112960,10 @@
       {
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADcxAAAhzcUEdXrQ1anzsZDBYE",
         "season": "Season 6"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADBBgAAnOZYES2BU_80QcQxRYE",
+        "season": "Season 6 Ep 6"
       }
     ],
     "stream_links": [
@@ -113942,11 +113946,21 @@
         "name": "Episode 5",
         "url": "https://filmhouse-stream.duckdns.org/dl/OTIyODo0ZjkwODVlYjJjNTkzN2E0",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/OTIyODo0ZjkwODVlYjJjNTkzN2E0"
+      },
+      {
+        "episode": 6,
+        "episodeNum": 6,
+        "season": 6,
+        "quality": "720p",
+        "name": "Episode 6",
+        "seasonOrPart": "S06E06",
+        "stream_url": "MTY1NTA6ZjhmZGJiN2NiYzE0MzU5Mg",
+        "url": "MTY1NTA6ZjhmZGJiN2NiYzE0MzU5Mg"
       }
     ],
     "stream_url": "https://filmhouse-stream.duckdns.org/dl/NzE3MDphYmZmNmQwMmM3MThiNWY2",
     "current_season": 6,
-    "last_uploaded_episode": 5,
+    "last_uploaded_episode": 6,
     "status": "Ongoing",
     "is_ongoing": true,
     "total_episodes": 9,
