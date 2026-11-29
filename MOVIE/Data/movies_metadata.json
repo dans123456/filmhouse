@@ -1,5 +1,43 @@
 [
   {
+    "csv_id": "1400940-clayface",
+    "tmdb_id": 1400940,
+    "imdb_id": "",
+    "title": "Clayface",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Horror",
+      "Thriller",
+      "Science Fiction"
+    ],
+    "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
+    "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
+    "rating": 7.4,
+    "release_date": "2026-10-19",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "f7jlCqdtwdM",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADHxgAAnOZYERIS36fcAq9-xYE",
+        "quality": "720p"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADIBgAAnOZYEQbfTv2IUGcKhYE",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
     "csv_id": "1429520-sidelined-2-intercepted",
     "tmdb_id": 1429520,
     "imdb_id": "",
