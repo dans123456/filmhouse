@@ -4712,6 +4712,67 @@ function getHighestUploadedEpisodeForSeason(movie, targetSeason = 1) {
     return maxEp;
 }
 
+function extractEpisodeSeasonNums(item, fallbackIdx = 0) {
+    if (!item || typeof item !== "object") return { season: 1, episode: fallbackIdx + 1 };
+    let sNum = parseInt(item.season || item.season_number, 10);
+    let eNum = parseInt(item.episode || item.episodeNum || item.episode_number || item.ep, 10);
+    const labelText = String(item.seasonOrPart || item.name || item.title || "");
+    if (isNaN(sNum) || sNum <= 0) {
+        const sm = labelText.match(/\bs(?:eason)?\s*0*(\d+)/i);
+        sNum = sm ? parseInt(sm[1], 10) : 1;
+    }
+    if (isNaN(eNum) || eNum <= 0) {
+        const em = labelText.match(/\be(?:p(?:isode)?)?\s*0*(\d+)/i);
+        eNum = em ? parseInt(em[1], 10) : (fallbackIdx + 1);
+    }
+    return { season: sNum || 1, episode: eNum || 1 };
+}
+
+function sortSeriesStreamLinksAscending(links) {
+    if (!Array.isArray(links) || links.length <= 1) return Array.isArray(links) ? links : [];
+    return [...links].sort((a, b) => {
+        const posA = extractEpisodeSeasonNums(a, 0);
+        const posB = extractEpisodeSeasonNums(b, 0);
+        if (posA.season !== posB.season) return posA.season - posB.season;
+        if (posA.episode !== posB.episode) return posA.episode - posB.episode;
+        const qA = /720/i.test(String(a?.quality || a?.name || "")) ? 0 : 1;
+        const qB = /720/i.test(String(b?.quality || b?.name || "")) ? 0 : 1;
+        return qA - qB;
+    });
+}
+
+function getFirstEpisodeStreamInfo(movieObj, targetSeasonNum = null) {
+    if (!movieObj) return null;
+    const isValid = (u) => u && typeof u === "string" && !u.includes("t.me/") && !u.includes("telegram.me/");
+    if (Array.isArray(movieObj.stream_links) && movieObj.stream_links.length > 0) {
+        const sorted = sortSeriesStreamLinksAscending(
+            movieObj.stream_links.filter(s => s && isValid(s.stream_url || s.url))
+        );
+        if (sorted.length > 0) {
+            const seasonFiltered = targetSeasonNum
+                ? sorted.filter(s => extractEpisodeSeasonNums(s, 0).season === parseInt(targetSeasonNum, 10))
+                : sorted;
+            const pool = seasonFiltered.length > 0 ? seasonFiltered : sorted;
+            const firstPos = extractEpisodeSeasonNums(pool[0], 0);
+            const sameEpPool = pool.filter(s => {
+                const p = extractEpisodeSeasonNums(s, 0);
+                return p.season === firstPos.season && p.episode === firstPos.episode;
+            });
+            const pick = sameEpPool.find(s => /720/i.test(String(s.quality || s.name || s.seasonOrPart || ""))) || sameEpPool[0] || pool[0];
+            if (pick) {
+                const pickPos = extractEpisodeSeasonNums(pick, 0);
+                return {
+                    url: pick.stream_url || pick.url,
+                    season: pickPos.season,
+                    episode: pickPos.episode,
+                    linkObj: pick
+                };
+            }
+        }
+    }
+    return null;
+}
+
 function updateMediaSeriesTracker(movie, isTVShow, skipFirestoreSync = false) {
     const banner = document.getElementById("media-series-tracker-banner");
     if (!banner) return;
@@ -4757,8 +4818,13 @@ function updateMediaSeriesTracker(movie, isTVShow, skipFirestoreSync = false) {
                     }
                     if (Array.isArray(d.stream_links) && d.stream_links.length > 0) {
                         const prevLen = Array.isArray(movie.stream_links) ? movie.stream_links.length : 0;
-                        movie.stream_links = d.stream_links;
-                        if (d.stream_links.length !== prevLen) changed = true;
+                        const sortedLiveStreams = sortSeriesStreamLinksAscending(d.stream_links);
+                        movie.stream_links = sortedLiveStreams;
+                        const firstLiveUrl = sortedLiveStreams[0] ? (sortedLiveStreams[0].stream_url || sortedLiveStreams[0].url || "") : "";
+                        if (firstLiveUrl && !firstLiveUrl.includes("t.me")) {
+                            movie.stream_url = firstLiveUrl;
+                        }
+                        if (sortedLiveStreams.length !== prevLen) changed = true;
                     }
                     if (Array.isArray(d.links) && d.links.length > 0) {
                         const prevLinksLen = Array.isArray(movie.links) ? movie.links.length : 0;
@@ -5425,8 +5491,16 @@ function openMediaDetailPage(movie) {
     // 5. Live Streaming Controller (Option 2: Dedicated In-App Cinema Theater Modal)
     async function playMediaStream(customUrl, optTitle) {
         let streamTarget = customUrl || "";
-        // Prioritize 720p HD stream link by default for universal browser & mobile compatibility
-        if (!streamTarget && movie.stream_links && Array.isArray(movie.stream_links)) {
+        // For TV Series without an explicit episode URL, strictly start on Season 1 Episode 1 (never the last uploaded episode!)
+        if (!streamTarget && isTVShow) {
+            const firstEp = getFirstEpisodeStreamInfo(movie);
+            if (firstEp && firstEp.url) {
+                streamTarget = firstEp.url;
+                if (!optTitle) optTitle = `${movie.title} • S${firstEp.season}:E${firstEp.episode}`;
+            }
+        }
+        // Prioritize 720p HD stream link by default for Movies
+        if (!streamTarget && !isTVShow && movie.stream_links && Array.isArray(movie.stream_links)) {
             const sl720 = movie.stream_links.find(s => s && (s.stream_url || s.url) && /720/i.test(s.quality || s.name || s.seasonOrPart || ''));
             const sl = sl720 || movie.stream_links.find(s => s && (s.stream_url || s.url));
             if (sl) streamTarget = sl.stream_url || sl.url;
@@ -5446,14 +5520,16 @@ function openMediaDetailPage(movie) {
         if (!streamTarget && state.movies && Array.isArray(state.movies)) {
             const localMatch = state.movies.find(m => isSameCatalogMedia(m, movie));
             if (localMatch) {
-                streamTarget = isTVShow ? "" : (localMatch.stream_url || "");
-                if (!streamTarget && localMatch.stream_links && Array.isArray(localMatch.stream_links)) {
-                    if (isTVShow) {
-                        const s1e1 = localMatch.stream_links.find(s => s && (parseInt(s.season || s.season_number, 10) === 1) && (parseInt(s.episode || s.episode_number, 10) === 1) && (s.stream_url || s.url));
-                        const s1 = localMatch.stream_links.find(s => s && (parseInt(s.season || s.season_number, 10) === 1) && (s.stream_url || s.url));
-                        const sl = s1e1 || s1 || localMatch.stream_links.find(s => s && (s.stream_url || s.url));
-                        if (sl) streamTarget = sl.stream_url || sl.url;
-                    } else {
+                if (isTVShow) {
+                    const firstLocalEp = getFirstEpisodeStreamInfo(localMatch);
+                    if (firstLocalEp && firstLocalEp.url) {
+                        streamTarget = firstLocalEp.url;
+                        movie.stream_links = sortSeriesStreamLinksAscending(localMatch.stream_links);
+                        if (!optTitle) optTitle = `${movie.title} • S${firstLocalEp.season}:E${firstLocalEp.episode}`;
+                    }
+                } else {
+                    streamTarget = localMatch.stream_url || "";
+                    if (!streamTarget && localMatch.stream_links && Array.isArray(localMatch.stream_links)) {
                         const sl = localMatch.stream_links.find(s => s && (s.stream_url || s.url));
                         if (sl) streamTarget = sl.stream_url || sl.url;
                     }
@@ -5477,19 +5553,20 @@ function openMediaDetailPage(movie) {
                 if (snap.exists) {
                     const data = snap.data() || {};
                     if (data.stream_links && Array.isArray(data.stream_links) && data.stream_links.length > 0) {
-                        movie.stream_links = data.stream_links;
+                        movie.stream_links = isTVShow ? sortSeriesStreamLinksAscending(data.stream_links) : data.stream_links;
                         if (isTVShow) {
-                            const s1e1 = data.stream_links.find(s => s && (parseInt(s.season || s.season_number, 10) === 1) && (parseInt(s.episode || s.episode_number, 10) === 1) && (s.stream_url || s.url) && !String(s.stream_url || s.url).includes("t.me"));
-                            const s1 = data.stream_links.find(s => s && (parseInt(s.season || s.season_number, 10) === 1) && (s.stream_url || s.url) && !String(s.stream_url || s.url).includes("t.me"));
-                            const validStream = s1e1 || s1 || data.stream_links.find(s => s && (s.stream_url || s.url) && !String(s.stream_url || s.url).includes("t.me"));
-                            if (validStream) streamTarget = validStream.stream_url || validStream.url;
+                            const firstFsEp = getFirstEpisodeStreamInfo(movie);
+                            if (firstFsEp && firstFsEp.url) {
+                                streamTarget = firstFsEp.url;
+                                if (!optTitle) optTitle = `${movie.title} • S${firstFsEp.season}:E${firstFsEp.episode}`;
+                            }
                         } else {
                             const validStream = data.stream_links.find(s => s && (s.stream_url || s.url) && !String(s.stream_url || s.url).includes("t.me"));
                             if (validStream) streamTarget = validStream.stream_url || validStream.url;
                         }
                     }
                     if (data.stream_url && !String(data.stream_url).includes("t.me")) {
-                        movie.stream_url = data.stream_url;
+                        if (!isTVShow || !streamTarget) movie.stream_url = data.stream_url;
                         if (!streamTarget) streamTarget = data.stream_url;
                     }
                     if (data.links && Array.isArray(data.links) && data.links.length > 0) {
@@ -8174,12 +8251,17 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
     const titleEl = document.getElementById("cinema-modal-title");
     const detailsContainer = document.getElementById("cinema-details-container");
     if (!modal || !container || !movie) return;
+    modal.scrollLeft = 0;
 
     const baseTitle = movie.title || "Film House Cinema";
-    const initialTitle = customTitle || baseTitle;
+    let initialTitle = customTitle || baseTitle;
     const isTVShow = (movie.type || "").toLowerCase() === "series" ||
         (movie.type || "").toLowerCase() === "tv" ||
         (movie.categories && movie.categories.some(c => c.toLowerCase().includes("series")));
+
+    if (isTVShow && Array.isArray(movie.stream_links) && movie.stream_links.length > 1) {
+        movie.stream_links = sortSeriesStreamLinksAscending(movie.stream_links);
+    }
 
     let currentSeason = isTVShow ? { seasonNumber: 1, name: "Season 1" } : null;
     let currentEpisodeNum = 1;
@@ -9219,21 +9301,30 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         }
     }
 
-    // Resolve initial stream parameter: prioritize 720p HD as default streaming quality
+    // Resolve initial stream parameter: for Series without explicit episode selection, strictly start on S1:E1!
     const isStreamLinkValid = (u) => u && typeof u === "string" && !u.includes("t.me/") && !u.includes("telegram.me/");
+    const hasExplicitEpisodeInTitle = /\bS\d+\s*:\s*E\d+\b|\bEpisode\s*\d+\b/i.test(String(customTitle || ""));
     let streamTarget = isStreamLinkValid(customStreamUrl) ? customStreamUrl : "";
+    let resolvedFirstEpInfo = null;
+
+    if (isTVShow) {
+        resolvedFirstEpInfo = getFirstEpisodeStreamInfo(movie);
+        // If caller passed no URL or accidentally passed series-level movie.stream_url (which on legacy entries was the last episode) without an explicit episode title, snap strictly to S1:E1!
+        if (resolvedFirstEpInfo && resolvedFirstEpInfo.url && (!streamTarget || (!hasExplicitEpisodeInTitle && customStreamUrl === movie.stream_url && customStreamUrl !== resolvedFirstEpInfo.url))) {
+            streamTarget = resolvedFirstEpInfo.url;
+            customStreamUrl = resolvedFirstEpInfo.url;
+            if (!hasExplicitEpisodeInTitle) {
+                initialTitle = `${baseTitle} • S${resolvedFirstEpInfo.season}:E${resolvedFirstEpInfo.episode}`;
+            }
+        } else if (resolvedFirstEpInfo && !hasExplicitEpisodeInTitle && streamTarget === resolvedFirstEpInfo.url) {
+            initialTitle = `${baseTitle} • S${resolvedFirstEpInfo.season}:E${resolvedFirstEpInfo.episode}`;
+        }
+    }
+
     if (!streamTarget && movie.stream_links && Array.isArray(movie.stream_links)) {
-        if (isTVShow) {
-            const ep1Links = movie.stream_links.filter(s => s && (s.episode == 1 || s.episodeNum == 1 || s.episode_number == 1 || /e0?1\b/i.test(s.seasonOrPart || s.name || "")));
-            const ep1_720 = ep1Links.find(s => isStreamLinkValid(s.stream_url || s.url) && /720/i.test(String(s.quality || s.name || s.seasonOrPart || "")));
-            const ep1 = ep1_720 || ep1Links.find(s => isStreamLinkValid(s.stream_url || s.url));
-            if (ep1) streamTarget = ep1.stream_url || ep1.url;
-        }
-        if (!streamTarget) {
-            const sl720 = movie.stream_links.find(s => s && isStreamLinkValid(s.stream_url || s.url) && /720/i.test(String(s.quality || s.name || s.seasonOrPart || "")));
-            const sl = sl720 || movie.stream_links.find(s => s && isStreamLinkValid(s.stream_url || s.url));
-            if (sl) streamTarget = sl.stream_url || sl.url;
-        }
+        const sl720 = movie.stream_links.find(s => s && isStreamLinkValid(s.stream_url || s.url) && /720/i.test(String(s.quality || s.name || s.seasonOrPart || "")));
+        const sl = sl720 || movie.stream_links.find(s => s && isStreamLinkValid(s.stream_url || s.url));
+        if (sl) streamTarget = sl.stream_url || sl.url;
     }
     if (!streamTarget && movie.links && Array.isArray(movie.links)) {
         const l720 = movie.links.find(l => l && isStreamLinkValid(l.stream_url || l.url) && /720/i.test(String(l.quality || l.name || l.title || "")));
@@ -9563,11 +9654,10 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             if (isTVShow && movie.stream_links && Array.isArray(movie.stream_links) && customStreamUrl) {
                 const matchedLink = movie.stream_links.find(s => (s.stream_url === customStreamUrl || s.url === customStreamUrl));
                 if (matchedLink) {
-                    if (matchedLink.season) {
-                        const foundSeason = detectedSeasons.find(s => s.seasonNumber === parseInt(matchedLink.season, 10));
-                        if (foundSeason) currentSeason = foundSeason;
-                    }
-                    currentEpisodeNum = parseInt(matchedLink.episode || matchedLink.episodeNum || 1, 10);
+                    const matchedPos = extractEpisodeSeasonNums(matchedLink, 0);
+                    const foundSeason = detectedSeasons.find(s => s.seasonNumber === matchedPos.season);
+                    if (foundSeason) currentSeason = foundSeason;
+                    currentEpisodeNum = matchedPos.episode;
                 }
             }
 
@@ -9690,7 +9780,12 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                     const cardEl = episodesGrid.querySelector(`.cinema-episode-card[data-ep="${nextEpNum}"]`);
                     if (cardEl) {
                         cardEl.click();
-                        cardEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                        try {
+                            episodesGrid.scrollTo({
+                                left: Math.max(0, cardEl.offsetLeft - 12),
+                                behavior: "smooth"
+                            });
+                        } catch (_) { }
                     }
                 }
             };
@@ -10814,13 +10909,28 @@ function openDownloadModal(movie) {
             actionsGroup.className = "download-link-actions-group";
 
             const isObj = typeof link === 'object' && link !== null;
-            const streamTarget = (isObj && link.stream_url) ? link.stream_url : (movie.stream_url || "");
+            let streamTarget = "";
+            let streamEpTitle = "";
+            if (isTVShow) {
+                const rawRowS = isObj && (link.season || link.seasonOrPart) ? (link.season || link.seasonOrPart) : (idx + 1);
+                const rowSMatch = String(rawRowS).match(/\d+/);
+                const rowSNum = rowSMatch ? parseInt(rowSMatch[0], 10) : (idx + 1);
+                const seasonEp1 = getFirstEpisodeStreamInfo(movie, rowSNum);
+                if (seasonEp1 && seasonEp1.url) {
+                    streamTarget = seasonEp1.url;
+                    streamEpTitle = `${movie.title} • S${seasonEp1.season}:E${seasonEp1.episode}`;
+                } else {
+                    streamTarget = (isObj && link.stream_url && !String(link.stream_url).includes("t.me")) ? link.stream_url : (movie.stream_url || "");
+                }
+            } else {
+                streamTarget = (isObj && link.stream_url) ? link.stream_url : (movie.stream_url || "");
+            }
 
             if (streamTarget) {
                 const streamBtn = document.createElement("button");
                 streamBtn.type = "button";
                 streamBtn.className = "download-link-stream-btn";
-                streamBtn.innerHTML = `<span>▶️</span><span>Stream</span>`;
+                streamBtn.innerHTML = `<span>▶️</span><span>${isTVShow ? 'Stream S' + (streamEpTitle ? streamEpTitle.split('• S')[1] : '1:E1') : 'Stream'}</span>`;
                 let _streamBtnThrottle = 0;
                 streamBtn.addEventListener("click", (e) => {
                     if (e) {
@@ -10832,7 +10942,7 @@ function openDownloadModal(movie) {
                     _streamBtnThrottle = now;
 
                     modal.classList.remove("active");
-                    openCinemaModal(movie, streamTarget);
+                    openCinemaModal(movie, streamTarget, streamEpTitle || undefined);
                 });
                 actionsGroup.appendChild(streamBtn);
             }

@@ -4171,7 +4171,6 @@ function setupBot(bot, adminBot) {
                                 if (live) {
                                     m._docId = live._docId;
                                     m._ref = live._ref;
-                                    if (live.stream_url) m.stream_url = live.stream_url;
                                     if (Array.isArray(live.stream_links) && live.stream_links.length > 0) {
                                         if (!Array.isArray(m.stream_links)) m.stream_links = [];
                                         live.stream_links.forEach(ls => {
@@ -4180,6 +4179,24 @@ function setupBot(bot, adminBot) {
                                             const exists = m.stream_links.some(ms => (ms.stream_url || ms.url || "") === lUrl);
                                             if (lUrl && !exists) m.stream_links.push(ls);
                                         });
+                                        if (m.stream_links.length > 1) {
+                                            m.stream_links.sort((a, b) => {
+                                                const sA = parseInt(a.season, 10) || 1;
+                                                const sB = parseInt(b.season, 10) || 1;
+                                                if (sA !== sB) return sA - sB;
+                                                const eA = parseInt(a.episode || a.episodeNum, 10) || 0;
+                                                const eB = parseInt(b.episode || b.episodeNum, 10) || 0;
+                                                return eA - eB;
+                                            });
+                                        }
+                                        const firstEpUrl = m.stream_links[0] && (m.stream_links[0].stream_url || m.stream_links[0].url);
+                                        if (firstEpUrl && !String(firstEpUrl).includes("t.me")) {
+                                            m.stream_url = firstEpUrl;
+                                        } else if (live.stream_url && !m.stream_url) {
+                                            m.stream_url = live.stream_url;
+                                        }
+                                    } else if (live.stream_url) {
+                                        m.stream_url = live.stream_url;
                                     }
                                     if (Array.isArray(live.links) && live.links.length > 0) m.links = live.links;
                                 }
@@ -4480,17 +4497,22 @@ function setupBot(bot, adminBot) {
                     });
                 }
 
+                // Always keep primary stream_url pinned to Episode 1 (currentStreamLinks[0]) on multi-episode series so clicking Stream never opens on the last episode!
+                const primaryStreamUrl = (Array.isArray(currentStreamLinks) && currentStreamLinks.length > 0 && (currentStreamLinks[0].stream_url || currentStreamLinks[0].url))
+                    ? (currentStreamLinks[0].stream_url || currentStreamLinks[0].url)
+                    : (streamUrl || catalogMatch.stream_url);
+
                 // Update catalogMatch in memory immediately
                 catalogMatch.links = currentLinks;
                 catalogMatch.stream_links = currentStreamLinks;
-                catalogMatch.stream_url = streamUrl || catalogMatch.stream_url;
+                catalogMatch.stream_url = primaryStreamUrl;
 
                 // Queue batch update (merge full card properties so newly ingested titles are saved with full metadata)
                 const batchPayload = {
                     ...catalogMatch,
                     links: currentLinks,
                     stream_links: currentStreamLinks,
-                    stream_url: streamUrl || catalogMatch.stream_url,
+                    stream_url: primaryStreamUrl,
                     updatedAt: new Date().toISOString()
                 };
                 delete batchPayload._docId;
