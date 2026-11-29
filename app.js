@@ -10917,9 +10917,6 @@ function openDownloadModal(movie) {
                         });
 
                         reqActionBtn.addEventListener("click", (e) => {
-                            e.stopPropagation();
-                            logMovieRequestToFirestore(movie, reqQualityStr);
-                            reqActionBtn.textContent = `Requested ⏳`;
                             reqActionBtn.style.cssText = "background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 6px; cursor: default;";
                             sublabel.textContent = "Pending Admin Fulfillment ⏳";
                         });
