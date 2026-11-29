@@ -681,6 +681,9 @@ const _channelPostingLocks = new Set();
 const adminRequestMsgMap = new Map(); // message_id -> request info for instant reply-to-fulfill
 const notifiedRequestDocIds = new Set(); // Prevent duplicate admin alert delivery on Firestore reconnect/snapshot reload
 const recentUserRequestDedupeMap = new Map(); // key -> last alerted timestamp (prevents multi-tap spam from user)
+const notifiedFulfillDocIds = new Set(); // Synchronous in-memory lock to block race-condition double DMs on fulfillment
+const recentUserFulfillDedupeMap = new Map(); // userKey_movieKey_mode -> timestamp (prevents double DM to same user in batch)
+const recentAdminFulfillDedupeMap = new Map(); // movieKey_mode_spec -> timestamp (prevents duplicate Admin DMs on multi-doc fulfill)
 
 // Categorized in-memory ring buffers for live tracing
 const categorizedLogs = {
@@ -1861,6 +1864,9 @@ function setupBot(bot, adminBot) {
                     });
                     if (adminObj.titles.length > 30) adminObj.titles = adminObj.titles.slice(0, 30);
                     statsData[adminKey] = adminObj;
+
+                    // Pre-register docId in notifiedFulfillDocIds before Firestore commit so onSnapshot never double-sends
+                    notifiedFulfillDocIds.add(docId);
 
                     // Atomic Writes
                     transaction.update(reqRef, {
@@ -8601,16 +8607,22 @@ async function init() {
                         const rawClean = String(title || "").toLowerCase().replace(/\s*\([^)]+\)\s*$/g, "").trim();
                         const movieKey = String(data.csv_id || data.tmdb_id || rawClean || docId).toLowerCase().trim();
                         const isStreamFulfill = isStreamFulfillDoc(data);
-                        const specKey = String(data.seasonOrPart || (isStreamFulfill ? "stream_available" : "")).toLowerCase().trim();
+                        const rawSpec = String(data.seasonOrPart || "").toLowerCase().trim();
+                        const isSeriesSpec = /\b(season\s*\d+|s\d{1,2}\s*e?\d*|episode\s*\d+|part\s*\d+)\b/i.test(rawSpec);
+                        const specKey = isStreamFulfill
+                            ? (isSeriesSpec ? `stream_${rawSpec}` : "stream_available")
+                            : (isSeriesSpec ? rawSpec : "");
                         const fullKey = specKey ? `${movieKey}_${specKey}` : movieKey;
+                        const batchChannelLockKey = `${movieKey}_${isStreamFulfill ? "stream" : "download"}_${isSeriesSpec ? rawSpec : "movie"}`;
 
-                        const isAlreadyBroadcasted = isStreamFulfill
+                        const isAlreadyBroadcasted = _channelPostingLocks.has(batchChannelLockKey) || (isStreamFulfill
                             ? _channelPostingLocks.has(fullKey)
                             : (specKey 
                                 ? (broadcastedCatalogIds.has(fullKey) || _channelPostingLocks.has(fullKey))
-                                : (broadcastedCatalogIds.has(movieKey) || broadcastedCatalogIds.has(rawClean) || _channelPostingLocks.has(movieKey) || _channelPostingLocks.has(rawClean)));
+                                : (broadcastedCatalogIds.has(movieKey) || broadcastedCatalogIds.has(rawClean) || _channelPostingLocks.has(movieKey) || _channelPostingLocks.has(rawClean))));
 
                         if (!isAlreadyBroadcasted) {
+                            _channelPostingLocks.add(batchChannelLockKey);
                             _channelPostingLocks.add(fullKey);
                             if (!specKey) _channelPostingLocks.add(movieKey);
                             (async () => {
@@ -8699,12 +8711,14 @@ async function init() {
                                         }).catch(() => {});
                                     } else {
                                         console.warn(`[CHANNEL PUBLISH] publishMovieToChannel returned null/skipped for "${title}".`);
+                                        _channelPostingLocks.delete(batchChannelLockKey);
                                         _channelPostingLocks.delete(fullKey);
                                         _channelPostingLocks.delete(movieKey);
                                         _channelPostingLocks.delete(rawClean);
                                     }
                                 } catch (cpErr) {
                                     console.error(`[CHANNEL PUBLISH] Failed to auto-publish "${title}" to main channel:`, cpErr);
+                                    _channelPostingLocks.delete(batchChannelLockKey);
                                     _channelPostingLocks.delete(fullKey);
                                     _channelPostingLocks.delete(movieKey);
                                     _channelPostingLocks.delete(rawClean);
@@ -8718,40 +8732,69 @@ async function init() {
                         ? !!(data.stream_url || data.streamUrl || data.csv_id || data.tmdb_id || title)
                         : !!(downloadLink || data.csv_id);
 
-                    if (data.status === "fulfilled" && data.notifiedFulfilled !== true && hasFulfillTarget) {
+                    if (data.status === "fulfilled" && data.notifiedFulfilled !== true && !notifiedFulfillDocIds.has(docId) && hasFulfillTarget) {
+                        // Lock docId synchronously BEFORE any await so concurrent Firestore snapshot updates (e.g. channelPosted) never fire a 2nd message
+                        notifiedFulfillDocIds.add(docId);
+                        if (notifiedFulfillDocIds.size > 3000) {
+                            notifiedFulfillDocIds.delete(notifiedFulfillDocIds.values().next().value);
+                        }
+
+                        const rawFulfillBase = String(title || "").toLowerCase().replace(/\s*\([^)]+\)\s*$/g, "").trim();
+                        const dedupeMovieKey = String(data.csv_id || data.tmdb_id || rawFulfillBase || docId).toLowerCase().trim();
+                        const dedupeModeKey = isDocStreamFulfill ? "stream" : "download";
+                        const rawFulfillSpec = String(data.seasonOrPart || "").toLowerCase().trim();
+                        const isFulfillSeriesSpec = /\b(season\s*\d+|s\d{1,2}\s*e?\d*|episode\s*\d+|part\s*\d+)\b/i.test(rawFulfillSpec);
+                        const dedupeSpecKey = isFulfillSeriesSpec ? rawFulfillSpec : "base";
+
                         const notifyPayload = buildUserFulfillmentNotification(data, title, year, downloadLink);
                         if (userId) {
-                            try {
-                                await callTelegramWithRetry('sendMessage', userId, notifyPayload.text, {
-                                    parse_mode: "HTML",
-                                    reply_markup: {
-                                        inline_keyboard: [
-                                            [
-                                                {
-                                                    text: notifyPayload.buttonText,
-                                                    url: notifyPayload.buttonUrl
-                                                }
-                                            ]
-                                        ]
-                                    }
-                                });
-                                await db.collection("requests").doc(docId).update({ 
+                            const userFulfillKey = `${userId}_${dedupeMovieKey}_${dedupeModeKey}_${dedupeSpecKey}`;
+                            const lastUserSent = recentUserFulfillDedupeMap.get(userFulfillKey) || 0;
+                            if (Date.now() - lastUserSent < 2 * 60 * 1000) {
+                                // Same user had 2 request docs swept in the same batch — mark 2nd doc notified without sending duplicate DM
+                                await db.collection("requests").doc(docId).update({
                                     notifiedFulfilled: true,
-                                    notificationStatus: "delivered",
+                                    notificationStatus: "delivered_deduped",
                                     notificationError: null,
                                     notifiedAt: admin.firestore.FieldValue.serverTimestamp()
                                 }).catch(() => {});
-                            } catch (e) {
-                                console.warn(`Failed to send request fulfillment to ${userId}:`, e.message);
-                                const isBlocked = e.message && (e.message.includes("blocked") || e.message.includes("chat not found") || e.message.includes("deactivated"));
-                                if (isBlocked) await db.collection("users").doc(userId).set({ blockedBot: true }, { merge: true }).catch(() => {});
-                                await db.collection("requests").doc(docId).update({ 
-                                    notifiedFulfilled: true,
-                                    notificationStatus: "failed",
-                                    notificationError: e.message,
-                                    isBlockedUser: isBlocked,
-                                    notifiedAt: admin.firestore.FieldValue.serverTimestamp()
-                                }).catch(() => {});
+                            } else {
+                                recentUserFulfillDedupeMap.set(userFulfillKey, Date.now());
+                                if (recentUserFulfillDedupeMap.size > 2000) {
+                                    recentUserFulfillDedupeMap.delete(recentUserFulfillDedupeMap.keys().next().value);
+                                }
+                                try {
+                                    await callTelegramWithRetry('sendMessage', userId, notifyPayload.text, {
+                                        parse_mode: "HTML",
+                                        reply_markup: {
+                                            inline_keyboard: [
+                                                [
+                                                    {
+                                                        text: notifyPayload.buttonText,
+                                                        url: notifyPayload.buttonUrl
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    });
+                                    await db.collection("requests").doc(docId).update({ 
+                                        notifiedFulfilled: true,
+                                        notificationStatus: "delivered",
+                                        notificationError: null,
+                                        notifiedAt: admin.firestore.FieldValue.serverTimestamp()
+                                    }).catch(() => {});
+                                } catch (e) {
+                                    console.warn(`Failed to send request fulfillment to ${userId}:`, e.message);
+                                    const isBlocked = e.message && (e.message.includes("blocked") || e.message.includes("chat not found") || e.message.includes("deactivated"));
+                                    if (isBlocked) await db.collection("users").doc(userId).set({ blockedBot: true }, { merge: true }).catch(() => {});
+                                    await db.collection("requests").doc(docId).update({ 
+                                        notifiedFulfilled: true,
+                                        notificationStatus: "failed",
+                                        notificationError: e.message,
+                                        isBlockedUser: isBlocked,
+                                        notifiedAt: admin.firestore.FieldValue.serverTimestamp()
+                                    }).catch(() => {});
+                                }
                             }
                         } else {
                             await db.collection("requests").doc(docId).update({
@@ -8761,88 +8804,96 @@ async function init() {
                             }).catch(() => {});
                         }
 
-                        // Notify admins of the fulfillment
-                        try {
-                            const allAdmins = await getAllAdminIds();
-
-                            const pendingCount = cachedPendingRequests.length;
-                            const fulfilledBy = data.fulfilledBy || data.adminClaimName || "An Admin";
-                            const cleanAdminTitle = escapeHtml(title || "Movie");
-                            const cleanAdminYear = year ? ` (${escapeHtml(year)})` : "";
-                            const cleanFulfilledBy = escapeHtml(fulfilledBy);
-                            const cleanReqUser = escapeHtml(username || `User ${userId}`);
-                            const displayUser = cleanReqUser.startsWith('@') ? cleanReqUser : `@${cleanReqUser}`;
-
-                            // Track fulfillment counts per admin in Firestore safely (verified admin only)
-                            let adminTotalFulfillCount = 0;
-                            const rawAdminId = data.fulfilledById || (fulfilledBy && fulfilledBy.toLowerCase() !== 'admin' ? fulfilledBy : null);
-                            if (rawAdminId) {
-                                const adminIdKey = String(rawAdminId).replace(/[^a-zA-Z0-9_]/g, "_");
-                                try {
-                                    const statsDocRef = db.collection("settings").doc("admin_stats");
-                                    const statsDoc = await statsDocRef.get();
-                                    let currentStats = statsDoc && statsDoc.exists ? statsDoc.data() || {} : {};
-                                    // Purge fake legacy "admin" or "Admin" key if present
-                                    delete currentStats.admin;
-                                    delete currentStats.Admin;
-                                    const adminStat = currentStats[adminIdKey] || { count: 0, fulfillments: 0, name: fulfilledBy };
-                                    adminStat.count = (adminStat.count || 0) + 1;
-                                    adminStat.fulfillments = (adminStat.fulfillments || 0) + 1;
-                                    adminStat.name = fulfilledBy || adminStat.name;
-                                    adminStat.lastFulfilledAt = Date.now();
-                                    adminStat.lastActiveAt = Date.now();
-                                    adminTotalFulfillCount = adminStat.fulfillments || adminStat.count;
-                                    currentStats[adminIdKey] = adminStat;
-                                    await statsDocRef.set(currentStats, { merge: true });
-                                } catch (statErr) {
-                                    console.warn("Could not update admin fulfillment stats:", statErr.message);
-                                }
+                        // Notify admins ONCE per title+mode fulfillment batch (prevents 2x-5x duplicate Admin DMs when multiple docs are swept at once)
+                        const adminFulfillDedupeKey = `${dedupeMovieKey}_${dedupeModeKey}_${dedupeSpecKey}`;
+                        const lastAdminSent = recentAdminFulfillDedupeMap.get(adminFulfillDedupeKey) || 0;
+                        if (Date.now() - lastAdminSent >= 60 * 1000) {
+                            recentAdminFulfillDedupeMap.set(adminFulfillDedupeKey, Date.now());
+                            if (recentAdminFulfillDedupeMap.size > 2000) {
+                                recentAdminFulfillDedupeMap.delete(recentAdminFulfillDedupeMap.keys().next().value);
                             }
+                            try {
+                                const allAdmins = await getAllAdminIds();
 
-                            const reqModeLabel = isDocStreamFulfill ? "Stream" : "Download";
-                            recordLog("admin_app", `${reqModeLabel} request fulfilled: "${cleanAdminTitle}" by ${cleanFulfilledBy}`);
+                                const pendingCount = cachedPendingRequests.length;
+                                const fulfilledBy = data.fulfilledBy || data.adminClaimName || "An Admin";
+                                const cleanAdminTitle = escapeHtml(title || "Movie");
+                                const cleanAdminYear = year ? ` (${escapeHtml(year)})` : "";
+                                const cleanFulfilledBy = escapeHtml(fulfilledBy);
+                                const cleanReqUser = escapeHtml(username || `User ${userId}`);
+                                const displayUser = cleanReqUser.startsWith('@') ? cleanReqUser : `@${cleanReqUser}`;
 
-                            const fulfillDateFormatted = formatRequestDateTime(new Date(), true);
-                            const countBadge = adminTotalFulfillCount > 0 ? ` (${adminTotalFulfillCount} Fulfilled 🏆)` : "";
-                            const adminHeader = isDocStreamFulfill
-                                ? `✅🟣 <b>Stream Request Fulfilled!</b>`
-                                : `✅📥 <b>Download Request Fulfilled!</b>`;
-                            const adminTypeLine = isDocStreamFulfill
-                                ? `📌 <b>Request Type:</b> 🟣 Online Stream\n`
-                                : `📌 <b>Request Type:</b> 📥 Telegram Download\n`;
-                            const adminNotifyText = `${adminHeader}\n\n` +
-                                                 `🎬 <b>Title:</b> <b>${cleanAdminTitle}</b>${cleanAdminYear}\n` +
-                                                 adminTypeLine +
-                                                 `👤 <b>Fulfilled by:</b> ${cleanFulfilledBy}${countBadge}\n` +
-                                                 `🍿 <b>Requested for:</b> ${displayUser} (ID: <code>${escapeHtml(userId)}</code>)\n` +
-                                                 `📅 <b>Fulfilled:</b> ${fulfillDateFormatted}\n\n` +
-                                                 `⚡ <b>Remaining Queue:</b> <code>${pendingCount}</code> pending request(s) left.`;
-
-                            for (const adminId of allAdmins) {
-                                try {
-                                    const adminUrl = `https://dans123456.github.io/filmhouse/admin.html?tg_id=${adminId}`;
-                                    const adminPanelBtn = String(adminId).startsWith("-")
-                                        ? { text: "👑 Open Film House Admin 🚀", url: adminUrl }
-                                        : { text: "👑 Open Film House Admin 🚀", web_app: { url: adminUrl } };
-                                    const mediaActionRow = isDocStreamFulfill
-                                        ? [[{ text: "▶️ Open Stream in Film House 🍿", url: notifyPayload.buttonUrl }]]
-                                        : (downloadLink ? [[{ text: "📥 Download Movie / Series 🍿", url: downloadLink }]] : []);
-                                    const adminReplyMarkup = {
-                                        inline_keyboard: [
-                                            ...mediaActionRow,
-                                            [adminPanelBtn]
-                                        ]
-                                    };
-                                    await callAdminTelegramWithRetry('sendMessage', adminId, adminNotifyText, {
-                                        parse_mode: "HTML",
-                                        reply_markup: adminReplyMarkup
-                                    });
-                                } catch (err) {
-                                    console.warn(`Failed to notify admin ${adminId} of fulfillment:`, err.message);
+                                // Track fulfillment counts per admin in Firestore safely (verified admin only)
+                                let adminTotalFulfillCount = 0;
+                                const rawAdminId = data.fulfilledById || (fulfilledBy && fulfilledBy.toLowerCase() !== 'admin' ? fulfilledBy : null);
+                                if (rawAdminId) {
+                                    const adminIdKey = String(rawAdminId).replace(/[^a-zA-Z0-9_]/g, "_");
+                                    try {
+                                        const statsDocRef = db.collection("settings").doc("admin_stats");
+                                        const statsDoc = await statsDocRef.get();
+                                        let currentStats = statsDoc && statsDoc.exists ? statsDoc.data() || {} : {};
+                                        // Purge fake legacy "admin" or "Admin" key if present
+                                        delete currentStats.admin;
+                                        delete currentStats.Admin;
+                                        const adminStat = currentStats[adminIdKey] || { count: 0, fulfillments: 0, name: fulfilledBy };
+                                        adminStat.count = (adminStat.count || 0) + 1;
+                                        adminStat.fulfillments = (adminStat.fulfillments || 0) + 1;
+                                        adminStat.name = fulfilledBy || adminStat.name;
+                                        adminStat.lastFulfilledAt = Date.now();
+                                        adminStat.lastActiveAt = Date.now();
+                                        adminTotalFulfillCount = adminStat.fulfillments || adminStat.count;
+                                        currentStats[adminIdKey] = adminStat;
+                                        await statsDocRef.set(currentStats, { merge: true });
+                                    } catch (statErr) {
+                                        console.warn("Could not update admin fulfillment stats:", statErr.message);
+                                    }
                                 }
+
+                                const reqModeLabel = isDocStreamFulfill ? "Stream" : "Download";
+                                recordLog("admin_app", `${reqModeLabel} request fulfilled: "${cleanAdminTitle}" by ${cleanFulfilledBy}`);
+
+                                const fulfillDateFormatted = formatRequestDateTime(new Date(), true);
+                                const countBadge = adminTotalFulfillCount > 0 ? ` (${adminTotalFulfillCount} Fulfilled 🏆)` : "";
+                                const adminHeader = isDocStreamFulfill
+                                    ? `✅🟣 <b>Stream Request Fulfilled!</b>`
+                                    : `✅📥 <b>Download Request Fulfilled!</b>`;
+                                const adminTypeLine = isDocStreamFulfill
+                                    ? `📌 <b>Request Type:</b> 🟣 Online Stream\n`
+                                    : `📌 <b>Request Type:</b> 📥 Telegram Download\n`;
+                                const adminNotifyText = `${adminHeader}\n\n` +
+                                                     `🎬 <b>Title:</b> <b>${cleanAdminTitle}</b>${cleanAdminYear}\n` +
+                                                     adminTypeLine +
+                                                     `👤 <b>Fulfilled by:</b> ${cleanFulfilledBy}${countBadge}\n` +
+                                                     `🍿 <b>Requested for:</b> ${displayUser} (ID: <code>${escapeHtml(userId)}</code>)\n` +
+                                                     `📅 <b>Fulfilled:</b> ${fulfillDateFormatted}\n\n` +
+                                                     `⚡ <b>Remaining Queue:</b> <code>${pendingCount}</code> pending request(s) left.`;
+
+                                for (const adminId of allAdmins) {
+                                    try {
+                                        const adminUrl = `https://dans123456.github.io/filmhouse/admin.html?tg_id=${adminId}`;
+                                        const adminPanelBtn = String(adminId).startsWith("-")
+                                            ? { text: "👑 Open Film House Admin 🚀", url: adminUrl }
+                                            : { text: "👑 Open Film House Admin 🚀", web_app: { url: adminUrl } };
+                                        const mediaActionRow = isDocStreamFulfill
+                                            ? [[{ text: "▶️ Open Stream in Film House 🍿", url: notifyPayload.buttonUrl }]]
+                                            : (downloadLink ? [[{ text: "📥 Download Movie / Series 🍿", url: downloadLink }]] : []);
+                                        const adminReplyMarkup = {
+                                            inline_keyboard: [
+                                                ...mediaActionRow,
+                                                [adminPanelBtn]
+                                            ]
+                                        };
+                                        await callAdminTelegramWithRetry('sendMessage', adminId, adminNotifyText, {
+                                            parse_mode: "HTML",
+                                            reply_markup: adminReplyMarkup
+                                        });
+                                    } catch (err) {
+                                        console.warn(`Failed to notify admin ${adminId} of fulfillment:`, err.message);
+                                    }
+                                }
+                            } catch (adminErr) {
+                                console.error("Error in admin notification:", adminErr);
                             }
-                        } catch (adminErr) {
-                            console.error("Error in admin notification:", adminErr);
                         }
                     }
                     }

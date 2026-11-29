@@ -3353,8 +3353,13 @@ function renderFeaturedGrid(preservePagination = false) {
 
             // ALSO merge TMDB live category movies for this active category if available!
             if (state.categoryTmdbMovies && state.categoryTmdbMovies[state.activeCategory] && state.categoryTmdbMovies[state.activeCategory].length > 0) {
-                const localTmdbIds = new Set(list.map(m => m.tmdb_id).filter(id => id));
-                const categoryTmdbList = state.categoryTmdbMovies[state.activeCategory].filter(ext => !localTmdbIds.has(ext.tmdb_id));
+                const localTmdbIds = new Set(list.map(m => String(m.tmdb_id || "")).filter(Boolean));
+                const categoryTmdbList = state.categoryTmdbMovies[state.activeCategory]
+                    .filter(ext => !localTmdbIds.has(String(ext.tmdb_id || "")))
+                    .map(ext => {
+                        const catalogMatch = Array.isArray(state.movies) ? state.movies.find(lm => isSameCatalogMedia(lm, ext)) : null;
+                        return catalogMatch || ext;
+                    });
                 list = [...list, ...categoryTmdbList];
             }
         }
@@ -5924,10 +5929,12 @@ function renderMediaDownloadRows(movie, container) {
         reqBtn.innerHTML = `<span>Request ⚡</span>`;
 
         row.onclick = () => {
+            const reqQualCode = qItem.code === "4k" ? "2160p" : qItem.code;
+            const reqQualSpec = `${reqQualCode} Quality`;
             if (typeof showRequestSpecsDrawer === "function") {
-                showRequestSpecsDrawer(movie);
+                showRequestSpecsDrawer(movie, reqQualSpec);
             } else if (typeof openManualRequestModal === "function") {
-                openManualRequestModal(`${movie.title} (${qItem.label})`);
+                openManualRequestModal(`${movie.title} (${reqQualSpec})`);
             }
         };
 
@@ -13380,6 +13387,38 @@ function initManualRequestModal() {
                 return;
             }
 
+            // Guard: Check if this movie/series already exists in our catalog with active download links
+            if (Array.isArray(state.movies) && state.movies.length > 0) {
+                const cleanManualTitle = rawTitle.replace(/\s*\(\d{4}\)\s*$/g, "").trim();
+                const existingCatalogMatch = state.movies.find(m => {
+                    if (!m || !m.title || !Array.isArray(m.links) || m.links.length === 0) return false;
+                    const hasActiveLink = m.links.some(l => {
+                        const u = typeof l === "object" && l !== null ? (l.url || l.downloadLink) : l;
+                        return u && String(u).trim().length > 0;
+                    });
+                    if (!hasActiveLink) return false;
+                    const mIsSeries = /series|tv/i.test(String(m.type || ""));
+                    const reqIsSeries = selectedType === "Series";
+                    if (mIsSeries !== reqIsSeries) return false;
+                    if (!titlesMatch(m.title, cleanManualTitle)) return false;
+                    if (enteredYear) {
+                        const mYear = String(m.year || (m.release_date ? m.release_date.slice(0, 4) : "")).trim();
+                        if (mYear && mYear !== String(enteredYear).trim()) return false;
+                    }
+                    return true;
+                });
+                if (existingCatalogMatch) {
+                    closeManualRequestModal();
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Submit Request 🚀";
+                    }
+                    showToast(`🍿 Good news! "${existingCatalogMatch.title}" already has download links ready — opening now!`, "success");
+                    openMediaDetailPage(existingCatalogMatch);
+                    return;
+                }
+            }
+
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.textContent = "Submitting... ⏳";
@@ -14359,14 +14398,65 @@ function updateHeaderNotificationDot() {
 const recentMovieRequestsLock = new Map();
 
 function logMovieRequestToFirestore(movie, specs = "") {
-    if (!movie) return;
+    if (!movie) return false;
+
+    // Guard: Prevent submitting a Download Request when the requested download link/quality/season is already in the catalog
+    const catalogItem = (Array.isArray(state.movies) ? state.movies.find(m => isSameCatalogMedia(m, movie)) : null) || movie;
+    const activeLinks = Array.isArray(catalogItem.links) ? catalogItem.links.filter(l => {
+        const u = typeof l === "object" && l !== null ? (l.url || l.downloadLink) : l;
+        return u && String(u).trim().length > 0;
+    }) : [];
+
+    if (activeLinks.length > 0) {
+        const lowerSpec = String(specs || "").toLowerCase().trim();
+        const isGenericSpec = !lowerSpec || lowerSpec === "full movie" || lowerSpec === "all seasons";
+        if (isGenericSpec) {
+            const hasHdLink = activeLinks.some(l => {
+                const q = typeof l === "object" && l !== null ? String(l.quality || "").toLowerCase() : "";
+                return !q.includes("cam") && !q.includes("cinema");
+            });
+            if (hasHdLink) {
+                showToast(`✅ "${catalogItem.title || movie.title}" already has download links ready!`, "info");
+                return false;
+            }
+        } else {
+            const seasonReqMatch = lowerSpec.match(/\bseason\s*(\d+)\b/i) || lowerSpec.match(/\bs(\d+)\b/i);
+            if (seasonReqMatch) {
+                const reqSNum = parseInt(seasonReqMatch[1], 10);
+                const hasSeasonUploaded = activeLinks.some((l, idx) => {
+                    const rawS = typeof l === "object" && l !== null ? (l.season || l.seasonOrPart || (idx + 1)) : (idx + 1);
+                    const sm = String(rawS).match(/\d+/);
+                    return sm && parseInt(sm[0], 10) === reqSNum;
+                });
+                if (hasSeasonUploaded) {
+                    showToast(`✅ Season ${reqSNum} of "${catalogItem.title || movie.title}" is already available to download!`, "info");
+                    return false;
+                }
+            } else {
+                const reqQCode = lowerSpec.includes("2160") || lowerSpec.includes("4k") ? "4k"
+                    : (lowerSpec.includes("1080") ? "1080p" : (lowerSpec.includes("720") ? "720p" : (lowerSpec.includes("480") ? "480p" : "")));
+                if (reqQCode) {
+                    const hasQualUploaded = activeLinks.some((l, idx) => {
+                        const q = typeof l === "object" && l !== null && l.quality ? String(l.quality).toLowerCase() : (idx === 0 ? "720p" : "1080p");
+                        if (q.includes("cam") || q.includes("cinema")) return false;
+                        if (reqQCode === "4k") return q.includes("4k") || q.includes("2160");
+                        return q.includes(reqQCode.replace("p", ""));
+                    });
+                    if (hasQualUploaded) {
+                        showToast(`✅ ${specs} for "${catalogItem.title || movie.title}" is already available to download!`, "info");
+                        return false;
+                    }
+                }
+            }
+        }
+    }
 
     // Debounce / anti-spam guard: prevent rapid duplicate clicks for the same movie/quality
     const movieReqKey = `${movie.csv_id || movie.tmdb_id || movie.title}_${specs || ''}`;
     const lastAttempt = recentMovieRequestsLock.get(movieReqKey);
     if (lastAttempt && (Date.now() - lastAttempt < 8000)) {
         showToast(`Request already submitted for "${movie.title}"! ⏳`, "info");
-        return;
+        return false;
     }
     recentMovieRequestsLock.set(movieReqKey, Date.now());
 
@@ -14395,7 +14485,7 @@ function logMovieRequestToFirestore(movie, specs = "") {
                 reqBtn.style.borderColor = "var(--primary-color)";
             }
         }
-        return; // Prevent duplicate Firestore write
+        return false; // Prevent duplicate Firestore write
     }
 
     const isTVShow = (movie.type || "").toLowerCase() === "series" || (movie.type || "").toLowerCase() === "tv";
@@ -14509,9 +14599,10 @@ function logMovieRequestToFirestore(movie, specs = "") {
             console.error("Error logging movie request:", err);
         });
     }
+    return true;
 }
 
-function showRequestSpecsDrawer(movie) {
+function showRequestSpecsDrawer(movie, specs = "") {
     if (!movie) return;
     if (isMovieUnreleased(movie)) {
         const notifyBtn = document.getElementById("btn-movie-unreleased-notify");
@@ -14522,7 +14613,8 @@ function showRequestSpecsDrawer(movie) {
         }
         return;
     }
-    logMovieRequestToFirestore(movie);
+    const logged = logMovieRequestToFirestore(movie, specs);
+    if (logged === false) return;
     showConnectionDrawer("https://t.me/+09ahNmGdB1U2MzFk", ADSGRAM_REQUEST_BLOCK_ID);
 }
 

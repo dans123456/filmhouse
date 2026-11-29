@@ -1647,9 +1647,17 @@ function renderRequestsList() {
                 ? matchedCatMovie.stream_links.filter(s => s && (s.stream_url || s.url)).length
                 : (matchedCatMovie.stream_url ? 1 : 0))
             : 0;
+        const catDlCount = matchedCatMovie && Array.isArray(matchedCatMovie.links)
+            ? matchedCatMovie.links.filter(l => {
+                const u = typeof l === "object" && l !== null ? (l.url || l.link) : l;
+                return u && String(u).trim().length > 0;
+            }).length
+            : 0;
         const syncedStreamCallout = (req.isStreamRequest && catStreamCount > 0)
             ? `<div style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: #4cd964; background: rgba(76, 217, 100, 0.12); border: 1px solid rgba(76, 217, 100, 0.3); padding: 2px 8px; border-radius: 6px; font-weight: 700;">⚡ ${catStreamCount} Stream Link${catStreamCount > 1 ? 's' : ''} Auto-Detected in Catalog — Tap Fulfill Stream to Publish!</div>`
-            : "";
+            : ((!req.isStreamRequest && !req.isFulfilled && hasCatalogMatch(req) && catDlCount > 0)
+                ? `<div style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: #00c8ff; background: rgba(0, 200, 255, 0.12); border: 1px solid rgba(0, 200, 255, 0.35); padding: 2px 8px; border-radius: 6px; font-weight: 700;">📥 ${catDlCount} Download Link${catDlCount > 1 ? 's' : ''} Already in Catalog — Tap Fulfill Download to Resolve & Notify!</div>`
+                : "");
 
         row.innerHTML = `
             <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
