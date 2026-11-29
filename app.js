@@ -8882,8 +8882,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
             const tabAudioEl = document.getElementById("cinema-hub-tab-audio");
             if (tabAudioEl) {
-                tabAudioEl.innerHTML = receivedAudios.length > 1 
-                    ? `<svg><use href="#icon-speaker"></use></svg> Audio (${receivedAudios.length})` 
+                tabAudioEl.innerHTML = receivedAudios.length > 1
+                    ? `<svg><use href="#icon-speaker"></use></svg> Audio (${receivedAudios.length})`
                     : `<svg><use href="#icon-speaker"></use></svg> Audio`;
             }
 
@@ -9059,7 +9059,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         const playerBase = (typeof window !== "undefined" && window.location.hostname.includes("github.io"))
             ? "https://dans123456.github.io/filmhouse/player.html"
             : "./player.html";
-        const cacheBuster = `v=171_${Date.now()}`;
+        const cacheBuster = `v=172_${Date.now()}`;
         const _savedTheme = localStorage.getItem("filmhouse_theme_accent") || "gold";
         const themeParam = `&theme=${encodeURIComponent(_savedTheme)}`;
         const tried720Param = tried720Fallback ? "&tried720=1" : "";
@@ -10115,6 +10115,24 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                         const s1 = document.getElementById("cinema-server-1");
                         if (s1) s1.click();
                     }
+                } else if (e.data.action === "toggleParentFullscreen") {
+                    const fsBtnEl = document.getElementById("btn-cinema-fullscreen");
+                    if (fsBtnEl) fsBtnEl.click();
+                } else if (e.data.action === "exitParentFullscreen") {
+                    const theater = document.querySelector(".cinema-theater-container");
+                    const fsBtnEl = document.getElementById("btn-cinema-fullscreen");
+                    if (theater && theater.classList.contains("is-fullscreen") && fsBtnEl) {
+                        fsBtnEl.click();
+                    }
+                } else if (e.data.action === "playerControlsVisibility") {
+                    const theater = document.querySelector(".cinema-theater-container");
+                    if (theater && theater.classList.contains("is-fullscreen")) {
+                        if (e.data.visible) {
+                            theater.classList.remove("controls-hidden");
+                        } else {
+                            theater.classList.add("controls-hidden");
+                        }
+                    }
                 } else if (e.data.action === "playerEnteredFullscreen") {
                     try {
                         if (screen.orientation && screen.orientation.lock) {
@@ -10331,14 +10349,20 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                         }
                     }, 600);
                     if (frame && frame.contentWindow) {
-                        frame.contentWindow.postMessage({ action: "enterFullscreen" }, "*");
+                        frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: true }, "*");
                     }
-                    if (typeof refreshCinemaControls === "function") refreshCinemaControls();
+                    theater.classList.remove("controls-hidden");
                 } else {
                     if (fsLabel) fsLabel.textContent = "Full";
+                    theater.classList.remove("theater-pseudo-landscape");
                     try {
                         if (window.Telegram?.WebApp?.exitFullscreen) {
                             window.Telegram.WebApp.exitFullscreen();
+                        }
+                    } catch (e) { }
+                    try {
+                        if (window.Telegram?.WebApp?.unlockOrientation) {
+                            window.Telegram.WebApp.unlockOrientation();
                         }
                     } catch (e) { }
                     try {
@@ -10350,6 +10374,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                         document.exitFullscreen().catch(() => { });
                     }
                     if (frame && frame.contentWindow) {
+                        frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: false }, "*");
                         frame.contentWindow.postMessage({ action: "exitFullscreen" }, "*");
                     }
                     theater.classList.remove("controls-hidden");
@@ -10364,9 +10389,19 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         document.addEventListener("fullscreenchange", () => {
             const theater = document.querySelector(".cinema-theater-container");
             const cinemaModal = document.getElementById("cinema-modal");
+            const frame = document.querySelector("#cinema-iframe-container iframe");
+            const fsBtnEl = document.getElementById("btn-cinema-fullscreen");
+            const fsLabel = fsBtnEl ? (fsBtnEl.querySelector(".tool-label") || fsBtnEl.querySelector("span")) : null;
             if (!document.fullscreenElement) {
-                if (theater) theater.classList.remove("is-fullscreen");
-                if (cinemaModal) cinemaModal.classList.remove("has-fullscreen");
+                if (theater && !theater.classList.contains("theater-pseudo-landscape")) {
+                    theater.classList.remove("is-fullscreen");
+                    theater.classList.remove("controls-hidden");
+                    if (cinemaModal) cinemaModal.classList.remove("has-fullscreen");
+                    if (fsLabel) fsLabel.textContent = "Full";
+                    if (frame && frame.contentWindow) {
+                        frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: false }, "*");
+                    }
+                }
             }
         });
     }
@@ -13683,6 +13718,12 @@ function applyThemeAccent(themeName) {
     });
 
     localStorage.setItem("filmhouse_theme_accent", themeName);
+    try {
+        const activeFrame = document.querySelector("#cinema-iframe-container iframe");
+        if (activeFrame && activeFrame.contentWindow) {
+            activeFrame.contentWindow.postMessage({ action: "themeChanged", theme: themeName }, "*");
+        }
+    } catch (_) { }
 }
 
 // Loyalty Reward Center & Requests Tracker Logic

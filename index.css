@@ -3607,8 +3607,8 @@ body.tg-back-visible #btn-close-cinema {
     }
 }
 
-/* Responsive Cinema Theater: Mobile Landscape Mode (Phone turned sideways or compact landscape window) */
-@media (orientation: landscape) and (max-height: 850px) {
+/* Responsive Cinema Theater: Mobile Landscape Mode (Phone turned sideways — strictly excluded from PC >= 900px) */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 850px) {
     #cinema-modal.active {
         display: flex !important;
         flex-direction: column !important;
@@ -3771,20 +3771,36 @@ body.tg-back-visible #btn-close-cinema {
     .cinema-sticky-player {
         position: relative !important;
         width: 100% !important;
-        max-width: 1100px !important;
+        max-width: min(1100px, calc((100dvh - 150px) * 16 / 9)) !important;
+        aspect-ratio: 16 / 9 !important;
+        max-height: calc(100dvh - 150px) !important;
+        height: auto !important;
         margin: 0 auto !important;
         background: #000 !important;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9) !important;
         flex-shrink: 0 !important;
+        overflow: hidden !important;
+        z-index: 10 !important;
     }
 
     .cinema-iframe-wrapper {
         position: relative !important;
         width: 100% !important;
-        padding-top: 56.25% !important;
-        /* Full 16:9 cinematic widescreen stage */
-        height: 0 !important;
+        height: 100% !important;
+        aspect-ratio: 16 / 9 !important;
+        padding-top: 0 !important;
         background: #000 !important;
+    }
+
+    .cinema-player-controls-bar {
+        width: 100% !important;
+        max-width: min(1100px, calc((100dvh - 150px) * 16 / 9)) !important;
+        margin: 0 auto !important;
+        position: relative !important;
+        z-index: 15 !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0 0 10px 10px;
     }
 
     .cinema-details-scroll-body {
@@ -8736,9 +8752,13 @@ body.desktop-wide-layout .mining-card-container {
         top: 50% !important;
         left: 50% !important;
         width: 100vh !important;
+        width: 100dvh !important;
         height: 100vw !important;
+        height: 100dvw !important;
         max-width: 100vh !important;
+        max-width: 100dvh !important;
         max-height: 100vw !important;
+        max-height: 100dvw !important;
         transform: translate(-50%, -50%) rotate(90deg) !important;
         transform-origin: center center !important;
         z-index: 99999 !important;
@@ -8746,14 +8766,17 @@ body.desktop-wide-layout .mining-card-container {
         margin: 0 !important;
         padding: 0 !important;
         background: #000 !important;
+        overflow: hidden !important;
     }
 
+    .cinema-theater-container.theater-pseudo-landscape .cinema-sticky-player,
     .cinema-theater-container.theater-pseudo-landscape .cinema-player-wrapper,
     .cinema-theater-container.theater-pseudo-landscape .cinema-iframe-wrapper,
     .cinema-theater-container.theater-pseudo-landscape .cinema-iframe-wrapper iframe {
         width: 100% !important;
         height: 100% !important;
         max-height: 100% !important;
+        padding-top: 0 !important;
     }
 
     .cinema-theater-container.theater-pseudo-landscape .cinema-details-scroll-body {

@@ -74,7 +74,7 @@
       --plyr-menu-color: #e2e8f0;
       --plyr-menu-border-color: rgba(255, 188, 0, 0.25);
       --plyr-range-fill-background: #ffbc00;
-      --plyr-video-controls-background: linear-gradient(180deg, transparent 0%, rgba(8, 10, 16, 0.92) 100%);
+      --plyr-video-controls-background: none;
       --plyr-control-spacing: 8px;
       --plyr-control-radius: 6px;
       --plyr-focus-ring-color: #ffbc00;
@@ -84,17 +84,27 @@
       width: 100% !important;
       height: 100% !important;
       background: #000 !important;
+      z-index: 5 !important;
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }
 
+    /* Zero translucent gradient curtain over the video — pure bright picture edge-to-edge */
     .plyr--video .plyr__controls {
       z-index: 45 !important;
       flex-wrap: wrap !important;
       align-items: center;
       row-gap: 2px;
-      padding: 6px 12px 8px !important;
-      background: linear-gradient(180deg, transparent 0%, rgba(6, 8, 14, 0.94) 100%) !important;
+      padding: 4px 12px 8px !important;
+      background: none !important;
+      box-shadow: none !important;
       touch-action: manipulation;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.95));
+    }
+
+    .plyr--video .plyr__controls::before,
+    .plyr--video .plyr__controls::after {
+      display: none !important;
+      content: none !important;
     }
 
     .plyr--video .plyr__controls button,
@@ -139,30 +149,163 @@
       display: none !important;
     }
 
-    .plyr--video:not(.plyr--hide-controls) .plyr__controls,
-    .plyr--video.fh-controls-visible .plyr__controls {
+    /* Hide bottom controls & center controls before stream starts */
+    body:not(.stream-started) .plyr__controls,
+    body:not(.stream-started) .fh-center-controls {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
+    /* Visible state: when controls are shown OR whenever video is paused */
+    body.stream-started .plyr--video:not(.plyr--hide-controls) .plyr__controls,
+    body.stream-started .plyr--video.fh-controls-visible .plyr__controls,
+    body.stream-started .plyr--video.plyr--paused .plyr__controls {
       opacity: 1 !important;
       pointer-events: auto !important;
       visibility: visible !important;
       transform: translateY(0) !important;
     }
 
+    /* Hidden state while actively playing */
+    body.stream-started .plyr--video.plyr--hide-controls:not(.fh-controls-visible):not(.plyr--paused) .plyr__controls {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
+    /* Permanently disable Plyr's built-in overlaid big play circle (replaced by solid theme-matched Center HUD) */
     .plyr__control--overlaid {
-      background: linear-gradient(135deg, #ffd700, #ff9900) !important;
-      color: #0b0d14 !important;
-      box-shadow: 0 4px 20px rgba(255, 188, 0, 0.5) !important;
-      border-radius: 50% !important;
-      padding: 18px !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
-    .plyr__control--overlaid svg {
-      fill: #0b0d14 !important;
+    /* Hide duplicate Play/Rewind/Forward cluster in bottom bar since they live in the Center HUD */
+    .plyr__controls-center,
+    .plyr__controls [data-plyr="play"],
+    .plyr__controls [data-plyr="rewind"],
+    .plyr__controls [data-plyr="fast-forward"] {
+      display: none !important;
     }
 
-    .plyr__control--overlaid:hover {
-      transform: scale(1.08) !important;
-      box-shadow: 0 6px 28px rgba(255, 188, 0, 0.7) !important;
+    /* Solid, Crisp Theme-Matched Center Controls ([ ⏪ 10s ]  [ ⏸ / ▶ ]  [ 10s ⏩ ]) — Zero Translucency */
+    .fh-center-controls {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 7vw, 46px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fh-center-btn {
+      background: #0b0d14 !important;
+      color: #ffffff;
+      border: 1.5px solid var(--border-color-glow, rgba(255, 188, 0, 0.55));
+      border-radius: 50%;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 0;
+      outline: none;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .fh-center-btn.fh-seek-btn {
+      width: 44px;
+      height: 44px;
+      gap: 1px;
+    }
+
+    .fh-center-btn.fh-seek-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: #ffffff;
+      display: block;
+    }
+
+    .fh-center-btn.fh-seek-btn .fh-seek-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--primary-color, #ffbc00);
+      letter-spacing: 0.2px;
+    }
+
+    .fh-center-btn.fh-play-btn {
+      width: 56px;
+      height: 56px;
+      border: 2px solid var(--primary-color, #ffbc00);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 16px var(--primary-glow, rgba(255, 188, 0, 0.35));
+    }
+
+    .fh-center-btn.fh-play-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary-color, #ffbc00);
+      display: block;
+    }
+
+    .fh-center-btn:hover {
+      border-color: var(--primary-color, #ffbc00);
+      transform: scale(1.06);
+    }
+
+    .fh-center-btn:active {
+      transform: scale(0.92);
+    }
+
+    :fullscreen .fh-center-btn.fh-seek-btn,
+    :-webkit-full-screen .fh-center-btn.fh-seek-btn,
+    .plyr--fullscreen-active .fh-center-btn.fh-seek-btn,
+    body.is-fullscreen .fh-center-btn.fh-seek-btn {
+      width: 50px;
+      height: 50px;
+    }
+
+    :fullscreen .fh-center-btn.fh-play-btn,
+    :-webkit-full-screen .fh-center-btn.fh-play-btn,
+    .plyr--fullscreen-active .fh-center-btn.fh-play-btn,
+    body.is-fullscreen .fh-center-btn.fh-play-btn {
+      width: 64px;
+      height: 64px;
+    }
+
+    body.stream-started .plyr--video:not(.plyr--hide-controls) .fh-center-controls,
+    body.stream-started .plyr--video.fh-controls-visible .fh-center-controls,
+    body.stream-started .plyr--video.plyr--paused .fh-center-controls {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    body.stream-started .plyr--video:not(.plyr--hide-controls) .fh-center-btn,
+    body.stream-started .plyr--video.fh-controls-visible .fh-center-btn,
+    body.stream-started .plyr--video.plyr--paused .fh-center-btn {
+      pointer-events: auto !important;
+    }
+
+    body.stream-started .plyr--video.plyr--hide-controls:not(.fh-controls-visible):not(.plyr--paused) .fh-center-controls {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    body.stream-started .plyr--video.plyr--hide-controls:not(.fh-controls-visible):not(.plyr--paused) .fh-center-btn {
+      pointer-events: none !important;
     }
 
     .plyr__menu__container {
@@ -389,13 +532,14 @@
       display: inline-flex;
     }
 
-    .plyr--hide-controls:not(.fh-controls-visible) .fh-exit-fs-btn {
+    .plyr--hide-controls:not(.fh-controls-visible):not(.plyr--paused) .fh-exit-fs-btn {
       opacity: 0 !important;
       pointer-events: none !important;
     }
 
     .plyr:not(.plyr--hide-controls) .fh-exit-fs-btn,
-    .plyr.fh-controls-visible .fh-exit-fs-btn {
+    .plyr.fh-controls-visible .fh-exit-fs-btn,
+    .plyr.plyr--paused .fh-exit-fs-btn {
       opacity: 1 !important;
       pointer-events: auto !important;
     }
@@ -510,6 +654,18 @@
       background: transparent !important;
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
       position: relative;
+      z-index: 5 !important;
+    }
+
+    /* Completely remove dark vignette & poster layers once stream starts so movie is 100% bright & clear */
+    body.stream-started .video-viewport::before,
+    body.has-active-video .video-viewport::before,
+    body.stream-started .plyr__poster,
+    body.has-active-video .plyr__poster {
+      display: none !important;
+      content: none !important;
+      opacity: 0 !important;
+      background: none !important;
     }
 
     .plyr__video-wrapper {
@@ -994,8 +1150,9 @@
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
-        overflow: hidden !important;
-        background: linear-gradient(180deg, transparent 0%, rgba(6, 8, 14, 0.94) 100%) !important;
+        overflow: visible !important;
+        background: none !important;
+        box-shadow: none !important;
       }
 
       /* Row 1: full-width sleek progress scrubber */
@@ -1400,6 +1557,31 @@
         </div>
       </div>
 
+      <!-- Solid Crisp Theme-Matched Center Controls ([ ⏪ 10s ] [ ⏸ / ▶ ] [ 10s ⏩ ]) -->
+      <div class='fh-center-controls' id='fhCenterControls'>
+        <button type='button' class='fh-center-btn fh-seek-btn' id='fhCenterRewindBtn' aria-label='Rewind 10 seconds'>
+          <svg viewBox='0 0 24 24'>
+            <path d='M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z' />
+          </svg>
+          <span class='fh-seek-label'>10s</span>
+        </button>
+        <button type='button' class='fh-center-btn fh-play-btn' id='fhCenterPlayBtn' aria-label='Play or Pause'>
+          <svg id='fhCenterPlayIcon' viewBox='0 0 24 24'>
+            <polygon points='7 4 20 12 7 20 7 4' />
+          </svg>
+          <svg id='fhCenterPauseIcon' viewBox='0 0 24 24' style='display:none;'>
+            <rect x='6' y='4' width='4.5' height='16' rx='1.2' />
+            <rect x='13.5' y='4' width='4.5' height='16' rx='1.2' />
+          </svg>
+        </button>
+        <button type='button' class='fh-center-btn fh-seek-btn' id='fhCenterForwardBtn' aria-label='Forward 10 seconds'>
+          <svg viewBox='0 0 24 24'>
+            <path d='M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z' />
+          </svg>
+          <span class='fh-seek-label'>10s</span>
+        </button>
+      </div>
+
       <!-- Universal In-Player Subtitle Overlay (Guaranteed 100% Display) -->
       <div class='custom-sub-overlay' id='customSubtitleOverlay'>
         <span class='custom-sub-text' id='customSubtitleText'></span>
@@ -1653,16 +1835,31 @@
           controls.appendChild(row);
           row.style.order = '2';
 
-          // Move tap gestures & custom subtitles inside .plyr so they work in all fullscreen modes
+          // Move tap gestures, center controls & custom subtitles inside .plyr so they work in all fullscreen modes
           const plyrRoot = controls.closest('.plyr');
           const tapG = document.getElementById('tapGestures');
+          const centerCtrls = document.getElementById('fhCenterControls');
           const subOv = document.getElementById('customSubtitleOverlay');
           if (plyrRoot) {
             if (tapG && tapG.parentNode !== plyrRoot) {
               plyrRoot.insertBefore(tapG, controls);
             }
+            if (centerCtrls && centerCtrls.parentNode !== plyrRoot) {
+              plyrRoot.insertBefore(centerCtrls, controls);
+            }
             if (subOv && subOv.parentNode !== plyrRoot) {
               plyrRoot.insertBefore(subOv, controls);
+            }
+            if (fs && !fs._fhBoundUnifiedFs) {
+              fs._fhBoundUnifiedFs = true;
+              fs.addEventListener('click', function (ev) {
+                if (window.parent && window.parent !== window) {
+                  ev.preventDefault();
+                  ev.stopPropagation();
+                  ev.stopImmediatePropagation();
+                  window.parent.postMessage({ action: 'toggleParentFullscreen' }, '*');
+                }
+              }, true);
             }
             if (!document.getElementById('exitFullscreenBtn')) {
               const exitBtn = document.createElement('button');
@@ -1674,7 +1871,9 @@
               exitBtn.addEventListener('click', function (ev) {
                 ev.preventDefault();
                 ev.stopPropagation();
-                if (window.plyrInstance && window.plyrInstance.fullscreen && window.plyrInstance.fullscreen.active) {
+                if (window.parent && window.parent !== window && document.body.classList.contains('is-fullscreen')) {
+                  window.parent.postMessage({ action: 'exitParentFullscreen' }, '*');
+                } else if (window.plyrInstance && window.plyrInstance.fullscreen && window.plyrInstance.fullscreen.active) {
                   window.plyrInstance.fullscreen.exit();
                 } else {
                   toggleFullscreenState();
@@ -2490,32 +2689,38 @@
     // =======================================================================
     // 4-Hour Watch-Time Ad Pass (Option B) & Pre-Roll Engine
     // =======================================================================
-    // Apply user theme accent from URL param
+    // Apply user theme accent from URL param or saved Film House preference
     (function applyUrlTheme() {
       const _urlParams = new URLSearchParams(window.location.search);
-      const _theme = _urlParams.get("theme") || "gold";
+      let _savedLocal = "";
+      try { _savedLocal = localStorage.getItem("filmhouse_theme_accent") || ""; } catch (_) { }
+      const _initialTheme = _urlParams.get("theme") || _savedLocal || "gold";
       const _themes = {
-        gold: { color: "#ffbc00", glow: "rgba(255,188,0,0.4)", gradient: "linear-gradient(135deg,#ffbc00 0%,#ff7b00 100%)", border: "rgba(255,188,0,0.3)" },
-        crimson: { color: "#e50914", glow: "rgba(229,9,20,0.4)", gradient: "linear-gradient(135deg,#e50914 0%,#b81d24 100%)", border: "rgba(229,9,20,0.3)" },
-        azure: { color: "#1a9cff", glow: "rgba(26,156,255,0.4)", gradient: "linear-gradient(135deg,#1a9cff 0%,#0056b3 100%)", border: "rgba(26,156,255,0.3)" },
-        amethyst: { color: "#a855f7", glow: "rgba(168,85,247,0.4)", gradient: "linear-gradient(135deg,#a855f7 0%,#7e22ce 100%)", border: "rgba(168,85,247,0.3)" },
-        blossom: { color: "#ff8da1", glow: "rgba(255,141,161,0.4)", gradient: "linear-gradient(135deg,#ff8da1 0%,#ff527b 100%)", border: "rgba(255,141,161,0.3)" },
-        barbie: { color: "#ec4899", glow: "rgba(236,72,153,0.4)", gradient: "linear-gradient(135deg,#ec4899 0%,#db2777 100%)", border: "rgba(236,72,153,0.3)" },
-        emerald: { color: "#10b981", glow: "rgba(16,185,129,0.4)", gradient: "linear-gradient(135deg,#10b981 0%,#047857 100%)", border: "rgba(16,185,129,0.3)" }
+        gold: { color: "#ffbc00", glow: "rgba(255,188,0,0.4)", gradient: "linear-gradient(135deg,#ffbc00 0%,#ff7b00 100%)", border: "rgba(255,188,0,0.55)" },
+        crimson: { color: "#e50914", glow: "rgba(229,9,20,0.4)", gradient: "linear-gradient(135deg,#e50914 0%,#b81d24 100%)", border: "rgba(229,9,20,0.55)" },
+        azure: { color: "#1a9cff", glow: "rgba(26,156,255,0.4)", gradient: "linear-gradient(135deg,#1a9cff 0%,#0056b3 100%)", border: "rgba(26,156,255,0.55)" },
+        amethyst: { color: "#a855f7", glow: "rgba(168,85,247,0.4)", gradient: "linear-gradient(135deg,#a855f7 0%,#7e22ce 100%)", border: "rgba(168,85,247,0.55)" },
+        blossom: { color: "#ff8da1", glow: "rgba(255,141,161,0.4)", gradient: "linear-gradient(135deg,#ff8da1 0%,#ff527b 100%)", border: "rgba(255,141,161,0.55)" },
+        barbie: { color: "#ec4899", glow: "rgba(236,72,153,0.4)", gradient: "linear-gradient(135deg,#ec4899 0%,#db2777 100%)", border: "rgba(236,72,153,0.55)" },
+        emerald: { color: "#10b981", glow: "rgba(16,185,129,0.4)", gradient: "linear-gradient(135deg,#10b981 0%,#047857 100%)", border: "rgba(16,185,129,0.55)" }
       };
-      const _t = _themes[_theme] || _themes.gold;
-      const _r = document.documentElement;
-      _r.style.setProperty("--primary-color", _t.color);
-      _r.style.setProperty("--primary-glow", _t.glow);
-      _r.style.setProperty("--primary-gradient", _t.gradient);
-      _r.style.setProperty("--border-color-glow", _t.border);
-      // Dynamic theme styling for Play Circle, Pass Pill Button, and Plyr controls
       const _style = document.createElement("style");
-      _style.textContent = `
+      document.head.appendChild(_style);
+
+      window.applyPlayerTheme = function (themeKey) {
+        const _t = _themes[themeKey] || _themes.gold;
+        const _r = document.documentElement;
+        _r.style.setProperty("--primary-color", _t.color);
+        _r.style.setProperty("--primary-glow", _t.glow);
+        _r.style.setProperty("--primary-gradient", _t.gradient);
+        _r.style.setProperty("--border-color-glow", _t.border);
+        _style.textContent = `
           :root {
             --plyr-color-main: ${_t.color} !important;
             --primary-color: ${_t.color} !important;
             --primary-gradient: ${_t.gradient} !important;
+            --primary-glow: ${_t.glow} !important;
+            --border-color-glow: ${_t.border} !important;
           }
           .stream-play-overlay:not(.connecting) .stream-play-circle {
             background: ${_t.gradient} !important;
@@ -2538,8 +2743,22 @@
           .plyr__progress__buffer, .plyr__volume__track {
             --plyr-range-fill-background: ${_t.color} !important;
           }
+          .fh-center-btn.fh-play-btn {
+            border-color: ${_t.color} !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.9), 0 0 16px ${_t.glow} !important;
+          }
+          .fh-center-btn.fh-play-btn svg {
+            fill: ${_t.color} !important;
+          }
+          .fh-center-btn.fh-seek-btn {
+            border-color: ${_t.border} !important;
+          }
+          .fh-center-btn.fh-seek-btn .fh-seek-label {
+            color: ${_t.color} !important;
+          }
         `;
-      document.head.appendChild(_style);
+      };
+      window.applyPlayerTheme(_initialTheme);
     })();
 
     const FOUR_HOURS_SEC = 4 * 3600; // 14,400 seconds (kept for reference — actual pass sec read from localStorage)
@@ -2656,6 +2875,51 @@
     }
 
     let _connectTimeoutTimer = null;
+    let _silentWarmupTimer = null;
+    let _didSilentWarmupRetry = false;
+
+    function armStreamConnectTimeout(customMs) {
+      if (_connectTimeoutTimer) {
+        clearTimeout(_connectTimeoutTimer);
+        _connectTimeoutTimer = null;
+      }
+      if (_silentWarmupTimer) {
+        clearTimeout(_silentWarmupTimer);
+        _silentWarmupTimer = null;
+      }
+      const isHlsStream = (finalStreamUrl && finalStreamUrl.includes('.m3u8')) || !!window._currentHls;
+      const totalMs = customMs || (isHlsStream ? 22000 : 16000);
+
+      // Silent auto-recovery at 9s for cold Telegram chunks before ever bothering the viewer
+      _silentWarmupTimer = setTimeout(function () {
+        if (!_didSilentWarmupRetry && videoEl && videoEl.readyState === 0 && !document.body.classList.contains('has-active-video')) {
+          _didSilentWarmupRetry = true;
+          try {
+            if (window._currentHls) window._currentHls.startLoad();
+            else videoEl.load();
+            videoEl.play().catch(() => { });
+          } catch (_) { }
+        }
+      }, 9000);
+
+      _connectTimeoutTimer = setTimeout(function () {
+        if (!videoEl || ((videoEl.paused || videoEl.currentTime < 0.1) && videoEl.readyState < 2)) {
+          console.warn("[Player] Stream connection timeout after silent retry");
+          if (errorCard) {
+            errorCard.style.display = 'flex';
+            errorCard.innerHTML = `
+                <span>⚡ Stream still warming up...</span>
+                <button type="button" onclick="window.retryStreamPlayback()" style="background:var(--primary-color,#ffd700);color:#0b0d14;border:none;border-radius:12px;padding:3px 10px;font-size:10.5px;font-weight:800;cursor:pointer;">⚡ Retry</button>
+                <button type="button" onclick="window.switchToServer2()" style="background:var(--primary-gradient,linear-gradient(135deg,#ffd700,#ff9900));color:#0b0d14;border:none;border-radius:12px;padding:3px 10px;font-size:10.5px;font-weight:800;cursor:pointer;">⚡ Server 2 (VIP)</button>
+              `;
+          }
+          restoreInteractivePlayOverlay(
+            '▶ Tap to Retry Stream',
+            '⚡ Stream took longer than usual • Tap here to reconnect'
+          );
+        }
+      }, totalMs);
+    }
 
     function restoreInteractivePlayOverlay(titleMsg, subMsg) {
       if (!playOverlay) return;
@@ -2723,24 +2987,8 @@
           }
         } catch (_) { }
 
-        if (_connectTimeoutTimer) clearTimeout(_connectTimeoutTimer);
-        const _timeoutMs1 = (finalStreamUrl && finalStreamUrl.includes('.m3u8')) || window._currentHls ? 18000 : 10000;
-        _connectTimeoutTimer = setTimeout(function () {
-          if (!videoEl || ((videoEl.paused || videoEl.currentTime < 0.1) && videoEl.readyState < 2)) {
-            if (errorCard) {
-              errorCard.style.display = 'flex';
-              errorCard.innerHTML = `
-                  <span>⚡ Server 1 connection is slow...</span>
-                  <button type="button" onclick="window.retryStreamPlayback()" style="background:#ffd700;color:#000;border:none;border-radius:12px;padding:3px 10px;font-size:10.5px;font-weight:800;cursor:pointer;">⚡ Retry</button>
-                  <button type="button" onclick="window.switchToServer2()" style="background:linear-gradient(135deg,#ffd700,#ff9900);color:#0b0d14;border:none;border-radius:12px;padding:3px 10px;font-size:10.5px;font-weight:800;cursor:pointer;">⚡ Server 2 (VIP)</button>
-                `;
-            }
-            restoreInteractivePlayOverlay(
-              '▶ Tap to Retry Stream',
-              '⚡ Slow response from Server 1 • Tap here or switch to Server 2 below'
-            );
-          }
-        }, _timeoutMs1);
+        _didSilentWarmupRetry = false;
+        armStreamConnectTimeout();
 
         try {
           const p = videoEl.play();
@@ -3069,25 +3317,8 @@
           if (playTitle) playTitle.textContent = `▶ Playing "${activeTitle}"...`;
           if (playSub) playSub.textContent = 'Loading stream...';
 
-          if (_connectTimeoutTimer) clearTimeout(_connectTimeoutTimer);
-          const _timeoutMs2 = (finalStreamUrl && finalStreamUrl.includes('.m3u8')) || window._currentHls ? 18000 : 10000;
-          _connectTimeoutTimer = setTimeout(function () {
-            if (!videoEl || ((videoEl.paused || videoEl.currentTime < 0.1) && videoEl.readyState < 2)) {
-              console.warn("[Player] Stream connection timeout on primary server");
-              if (errorCard) {
-                errorCard.style.display = 'flex';
-                errorCard.innerHTML = `
-                    <span>⚡ Server 1 connection is slow...</span>
-                    <button type="button" onclick="window.retryStreamPlayback()" style="background:#ffd700;color:#000;border:none;border-radius:12px;padding:3px 10px;font-size:10.5px;font-weight:800;cursor:pointer;">⚡ Retry</button>
-                    <button type="button" onclick="window.switchToServer2()" style="background:linear-gradient(135deg,#ffd700,#ff9900);color:#0b0d14;border:none;border-radius:12px;padding:3px 10px;font-size:10.5px;font-weight:800;cursor:pointer;">⚡ Server 2 (VIP)</button>
-                  `;
-              }
-              restoreInteractivePlayOverlay(
-                '▶ Tap to Retry Stream',
-                '⚡ Slow response from Server 1 • Tap here or switch to Server 2 below'
-              );
-            }
-          }, _timeoutMs2);
+          _didSilentWarmupRetry = false;
+          armStreamConnectTimeout();
 
           try {
             const p = videoEl.play();
@@ -3291,6 +3522,10 @@
     }
 
     function toggleFullscreenState() {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ action: 'toggleParentFullscreen' }, '*');
+        return;
+      }
       if (window.plyrInstance && window.plyrInstance.fullscreen) {
         window.plyrInstance.fullscreen.toggle();
       } else if (document.fullscreenElement) {
@@ -3302,11 +3537,26 @@
       }
     }
 
+    function syncCenterPlayIcon() {
+      const playIcon = document.getElementById('fhCenterPlayIcon');
+      const pauseIcon = document.getElementById('fhCenterPauseIcon');
+      const isPaused = !videoEl || videoEl.paused || videoEl.ended;
+      if (playIcon) playIcon.style.display = isPaused ? 'block' : 'none';
+      if (pauseIcon) pauseIcon.style.display = isPaused ? 'none' : 'block';
+    }
+
     let _controlsAutoHideTimer = null;
     function setControlsVisible(show) {
       const plyrEl = document.querySelector('.plyr');
       const pill = document.getElementById('watchPassPill');
       clearTimeout(_controlsAutoHideTimer);
+
+      // Ironclad Pause Lock: NEVER hide media controls while the video is paused!
+      if (!show && videoEl && videoEl.paused && document.body.classList.contains('stream-started')) {
+        show = true;
+      }
+
+      syncCenterPlayIcon();
 
       if (show) {
         if (plyrEl) {
@@ -3314,10 +3564,15 @@
           plyrEl.classList.add('fh-controls-visible');
         }
         if (pill) pill.classList.remove('pass-auto-hidden');
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ action: 'playerControlsVisibility', visible: true }, '*');
+          }
+        } catch (_) { }
         if (videoEl && !videoEl.paused && !videoEl.ended) {
           _controlsAutoHideTimer = setTimeout(() => {
             setControlsVisible(false);
-          }, 4500);
+          }, 3000);
         }
       } else {
         if (plyrEl) {
@@ -3325,6 +3580,11 @@
           plyrEl.classList.remove('fh-controls-visible');
         }
         if (pill) pill.classList.add('pass-auto-hidden');
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ action: 'playerControlsVisibility', visible: false }, '*');
+          }
+        } catch (_) { }
       }
     }
 
@@ -3335,10 +3595,59 @@
     }
 
     document.addEventListener('pointerdown', function (e) {
-      if (e.target && e.target.closest && e.target.closest('.plyr__controls')) {
+      if (e.target && e.target.closest && (e.target.closest('.plyr__controls') || e.target.closest('.fh-center-controls'))) {
         setControlsVisible(true);
       }
     }, { passive: true });
+
+    // Wire Solid Theme-Matched Center Controls ([ ⏪ 10s ] [ ⏸ / ▶ ] [ 10s ⏩ ])
+    const fhRewindBtn = document.getElementById('fhCenterRewindBtn');
+    const fhPlayBtn = document.getElementById('fhCenterPlayBtn');
+    const fhForwardBtn = document.getElementById('fhCenterForwardBtn');
+
+    if (fhRewindBtn) {
+      fhRewindBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        seekDelta(-10);
+        showRippleIndicator('left');
+        setControlsVisible(true);
+      });
+    }
+    if (fhPlayBtn) {
+      fhPlayBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        togglePlayState();
+        setTimeout(() => {
+          syncCenterPlayIcon();
+          setControlsVisible(true);
+        }, 20);
+      });
+    }
+    if (fhForwardBtn) {
+      fhForwardBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        seekDelta(10);
+        showRippleIndicator('right');
+        setControlsVisible(true);
+      });
+    }
+
+    // Desktop mouse movement wakes HUD cleanly for 3s
+    const vpMouseEl = document.getElementById('viewport');
+    if (vpMouseEl && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      let _lastMouseWake = 0;
+      vpMouseEl.addEventListener('mousemove', function () {
+        if (!document.body.classList.contains('stream-started')) return;
+        const now = Date.now();
+        if (now - _lastMouseWake > 250) {
+          _lastMouseWake = now;
+          setControlsVisible(true);
+        }
+      }, { passive: true });
+    }
 
     function toggleMuteState() {
       if (window.plyrInstance) {
@@ -3359,9 +3668,8 @@
       }, 700);
     }
 
-    // YouTube-style Tap Controls:
-    // Single tap Center -> Instant Play / Pause + Show Controls
-    // Single tap Left/Right -> Toggle Media Controls HUD
+    // Clean Cinema Tap Controls:
+    // Single tap anywhere on empty video -> Toggle Center + Bottom HUD (locked visible when paused)
     // Double tap Left -> Rewind 10s
     // Double tap Right -> Forward 10s
     let lastTapTime = 0;
@@ -3381,11 +3689,10 @@
         clearTimeout(tapTimeout);
         lastTapTime = 0;
         lastTapZone = null;
-        if (controlsHidden) {
+        if (videoEl && videoEl.paused) {
           setControlsVisible(true);
         } else {
-          togglePlayState();
-          setControlsVisible(true);
+          setControlsVisible(controlsHidden);
         }
         return;
       }
@@ -3406,13 +3713,18 @@
           seekDelta(10);
           showRippleIndicator('right');
         }
+        if (!controlsHidden) setControlsVisible(true);
       } else {
         // First tap candidate on side zone
         lastTapTime = now;
         lastTapZone = zone;
         clearTimeout(tapTimeout);
         tapTimeout = setTimeout(() => {
-          setControlsVisible(controlsHidden);
+          if (videoEl && videoEl.paused) {
+            setControlsVisible(true);
+          } else {
+            setControlsVisible(controlsHidden);
+          }
           lastTapTime = 0;
           lastTapZone = null;
         }, 220);
@@ -3434,14 +3746,17 @@
           if (e.code === 'Space' || e.key === ' ' || e.key === 'k' || e.key === 'K') {
             e.preventDefault();
             togglePlayState();
+            setControlsVisible(true);
           } else if (e.key === 'ArrowLeft' || e.key === 'j' || e.key === 'J') {
             e.preventDefault();
             seekDelta(-10);
             showRippleIndicator('left');
+            setControlsVisible(true);
           } else if (e.key === 'ArrowRight' || e.key === 'l' || e.key === 'L') {
             e.preventDefault();
             seekDelta(10);
             showRippleIndicator('right');
+            setControlsVisible(true);
           } else if (e.key === 'f' || e.key === 'F') {
             e.preventDefault();
             toggleFullscreenState();
@@ -3451,9 +3766,25 @@
           }
         });
 
-        // Always keep controls visible when paused
+        // Always keep controls locked visible when paused, and sync Center Play/Pause icon
         if (videoEl) {
-          videoEl.addEventListener('pause', () => setControlsVisible(true));
+          videoEl.addEventListener('pause', () => {
+            syncCenterPlayIcon();
+            setControlsVisible(true);
+          });
+          videoEl.addEventListener('play', () => {
+            syncCenterPlayIcon();
+            if (document.body.classList.contains('stream-started')) {
+              setControlsVisible(true);
+            }
+          });
+          videoEl.addEventListener('playing', () => {
+            syncCenterPlayIcon();
+          });
+          videoEl.addEventListener('ended', () => {
+            syncCenterPlayIcon();
+            setControlsVisible(true);
+          });
         }
 
         // Orientation lock when Plyr triggers fullscreen
@@ -3522,22 +3853,31 @@
               attachStreamSource();
               if (videoEl) videoEl.play().catch(() => { });
             }
-          } else if (ev.data.action === 'enterFullscreen') {
-            lockToLandscape();
-            if (window.plyrInstance && window.plyrInstance.fullscreen) {
-              window.plyrInstance.fullscreen.enter();
-            } else if (videoEl && videoEl.requestFullscreen) {
-              videoEl.requestFullscreen().catch(() => { });
+          } else if (ev.data.action === 'syncParentFullscreen') {
+            if (ev.data.active) {
+              document.body.classList.add('is-fullscreen');
+              setControlsVisible(true);
+            } else {
+              document.body.classList.remove('is-fullscreen');
+              setControlsVisible(true);
             }
+          } else if (ev.data.action === 'themeChanged' && ev.data.theme) {
+            if (typeof window.applyPlayerTheme === 'function') {
+              window.applyPlayerTheme(ev.data.theme);
+            }
+          } else if (ev.data.action === 'enterFullscreen') {
+            document.body.classList.add('is-fullscreen');
+            setControlsVisible(true);
           } else if (ev.data.action === 'exitFullscreen') {
-            unlockFromLandscape();
-            if (window.plyrInstance && window.plyrInstance.fullscreen) {
+            document.body.classList.remove('is-fullscreen');
+            if (window.plyrInstance && window.plyrInstance.fullscreen && window.plyrInstance.fullscreen.active) {
               window.plyrInstance.fullscreen.exit();
-            } else if (document.exitFullscreen) {
+            } else if (document.fullscreenElement && document.exitFullscreen) {
               document.exitFullscreen().catch(() => { });
-            } else if (document.webkitExitFullscreen) {
+            } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
               document.webkitExitFullscreen();
             }
+            setControlsVisible(true);
           } else if (ev.data.action === 'togglePlay') {
             togglePlayState();
           } else if (ev.data.action === 'seek') {
@@ -3904,8 +4244,24 @@
             clearTimeout(_connectTimeoutTimer);
             _connectTimeoutTimer = null;
           }
+          if (_silentWarmupTimer) {
+            clearTimeout(_silentWarmupTimer);
+            _silentWarmupTimer = null;
+          }
+          const wasAlreadyStarted = document.body.classList.contains('stream-started');
           document.body.classList.add('stream-started');
           document.body.classList.add('has-active-video');
+          if (!wasAlreadyStarted) {
+            // Start with 100% pure unobstructed movie screen after brief 1.8s HUD glimpse
+            syncCenterPlayIcon();
+            setControlsVisible(true);
+            clearTimeout(_controlsAutoHideTimer);
+            _controlsAutoHideTimer = setTimeout(() => {
+              if (videoEl && !videoEl.paused && !videoEl.ended) {
+                setControlsVisible(false);
+              }
+            }, 1800);
+          }
           const vpEl = document.getElementById('viewport');
           if (vpEl) {
             vpEl.style.backgroundImage = 'none';
@@ -4052,7 +4408,11 @@
 
                   finalStreamUrl = hlsUrl;
                   window._isSwappingToHls = true;
-                  setTimeout(() => { window._isSwappingToHls = false; }, 1000);
+                  setTimeout(() => { window._isSwappingToHls = false; }, 1200);
+                  // Reset connection timeout to 22s so FFmpeg HLS segment spin-up never triggers false Server 1 slow warning
+                  if (playOverlay && playOverlay.classList.contains('connecting') && !document.body.classList.contains('has-active-video')) {
+                    armStreamConnectTimeout(22000);
+                  }
                   if (window._currentHls) {
                     try { window._currentHls.destroy(); } catch (_) { }
                     window._currentHls = null;
