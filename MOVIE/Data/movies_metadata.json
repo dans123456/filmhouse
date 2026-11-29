@@ -23558,11 +23558,21 @@
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADjhAAAsQ14Eatt6iEuUb4xBYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTY1NTI6MmFmOWJmYTQxNjk0YTgyOA"
       },
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADtBAAAsQ14EYncfVbstWoSxYE",
-        "quality": "1080p"
+        "quality": "1080p",
+        "stream_url": ""
+      }
+    ],
+    "stream_url": "MTY1NTI6MmFmOWJmYTQxNjk0YTgyOA",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTY1NTI6MmFmOWJmYTQxNjk0YTgyOA",
+        "url": "MTY1NTI6MmFmOWJmYTQxNjk0YTgyOA"
       }
     ]
   },
