@@ -167,23 +167,60 @@
         .search-container {
             display: flex;
             align-items: center;
-            background: rgba(0, 0, 0, 0.3);
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.38);
             border: 1px solid var(--border-color);
             border-radius: var(--border-radius-sm);
-            padding: 6px 12px;
+            padding: 10px 14px;
+            min-height: 44px;
             margin-bottom: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-container:focus-within {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.16);
         }
         .search-container input {
             background: none;
             border: none;
             color: #ffffff;
             font-family: var(--font-primary);
-            font-size: 13px;
+            font-size: 14px;
+            line-height: 1.4;
+            min-width: 0;
             width: 100%;
             outline: none;
         }
         .search-container input::placeholder {
             color: var(--text-muted);
+        }
+        .fulfill-link-url-input,
+        .fulfill-stream-url-input,
+        #fulfill-request-modal input[type="text"],
+        #fulfill-request-modal input[type="url"],
+        #edit-movie-modal input[type="text"],
+        #edit-movie-modal input[type="url"] {
+            min-height: 42px;
+            min-width: 0;
+            padding: 9px 12px !important;
+            font-size: 14px !important;
+            line-height: 1.4;
+            box-sizing: border-box;
+        }
+        @media (max-width: 640px) {
+            .search-container {
+                min-height: 48px;
+                padding: 10px 14px;
+            }
+            .search-container input,
+            .fulfill-link-url-input,
+            .fulfill-stream-url-input,
+            #fulfill-request-modal input[type="text"],
+            #fulfill-request-modal input[type="url"],
+            #edit-movie-modal input[type="text"],
+            #edit-movie-modal input[type="url"] {
+                font-size: 16px !important;
+            }
         }
         
         .section-header {
@@ -1758,6 +1795,6 @@
     </div>
 
     <script src="seriesSchema.js?v=4"></script>
-    <script src="admin.js?v=129"></script>
+    <script src="admin.js?v=130"></script>
 </body>
 </html>

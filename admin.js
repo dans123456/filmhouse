@@ -11195,28 +11195,38 @@ window.markSeasonCompleted = async function(series) {
 
     try {
         if (typeof db !== "undefined" && db) {
-            await db.collection("movies").doc(series.csv_id).set({
-                status: "Completed",
-                is_ongoing: false,
-                last_updated_timestamp: new Date().toISOString()
-            }, { merge: true });
+            await db.collection("admin_broadcast_queue").add({
+                type: "series_mark_completed",
+                csv_id: series.csv_id,
+                tmdb_id: series.tmdb_id || "",
+                status: "pending",
+                adminId: String(getCurrentAdminIdentity().id),
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            try {
+                await db.collection("movies").doc(series.csv_id).set({
+                    status: "Completed",
+                    is_ongoing: false,
+                    last_updated_timestamp: new Date().toISOString()
+                }, { merge: true });
+            } catch (directMovieErr) {
+                console.warn("[SeriesTracker] Direct movie completion write deferred to bot queue:", directMovieErr.message);
+            }
 
             if (series.tmdb_id) {
-                await db.collection("admin_broadcast_queue").add({
-                    type: "series_purge_subscriptions",
-                    tmdb_id: series.tmdb_id,
-                    status: "pending",
-                    adminId: String(getCurrentAdminIdentity().id),
-                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
-                });
-                const purgeSnap = await db.collection("subscriptions").where("tmdb_id", "in", [series.tmdb_id, String(series.tmdb_id)]).get();
-                if (!purgeSnap.empty) {
-                    const docs = purgeSnap.docs;
-                    for (let i = 0; i < docs.length; i += 450) {
-                        const batch = db.batch();
-                        docs.slice(i, i + 450).forEach(d => batch.delete(d.ref));
-                        await batch.commit();
+                try {
+                    const purgeSnap = await db.collection("subscriptions").where("tmdb_id", "in", [series.tmdb_id, String(series.tmdb_id)]).get();
+                    if (!purgeSnap.empty) {
+                        const docs = purgeSnap.docs;
+                        for (let i = 0; i < docs.length; i += 450) {
+                            const batch = db.batch();
+                            docs.slice(i, i + 450).forEach(d => batch.delete(d.ref));
+                            await batch.commit();
+                        }
                     }
+                } catch (directPurgeErr) {
+                    console.warn("[SeriesTracker] Direct subscription purge deferred to bot queue:", directPurgeErr.message);
                 }
             }
         }

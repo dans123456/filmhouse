@@ -210,8 +210,8 @@ function titlesMatch(titleA, titleB) {
     if (normA.includes('anikulapo') && normB.includes('anikulapo')) return true;
     // Aiyetoro <-> Aiyetoro Town
     if (normA.startsWith('aiyetoro') && normB.startsWith('aiyetoro')) return true;
-    // Avatar Aang / The Legend of Aang
-    if ((normA.includes('aang') || normA.includes('airbender')) && (normB.includes('aang') || normB.includes('airbender'))) return true;
+    // Avatar Aang alias removed: caused Avatar: The Last Airbender (Series) episodes to pollute Avatar Aang (2026 Movie)
+    if (normA === normB) return true;
     // The -> The Vampire Diaries
     if ((normA === 'the' && normB.includes('vampire diaries')) || (normB === 'the' && normA.includes('vampire diaries'))) return true;
 
@@ -1888,6 +1888,30 @@ function setupBot(bot, adminBot) {
                         }
                     }
 
+                    // Prepare updated stream_links array when fulfilling a stream request
+                    const currentStreamLinks = Array.isArray(movieData.stream_links) ? movieData.stream_links : [];
+                    const updatedStreamLinks = [...currentStreamLinks];
+                    if (isStreamReq) {
+                        for (const pq of parsedQualities) {
+                            const sEntry = {
+                                url: pq.url,
+                                quality: pq.quality || "HD",
+                                ...(reqSeason ? { season: reqSeason } : {})
+                            };
+                            const sIdx = updatedStreamLinks.findIndex(l => {
+                                if (!l || typeof l === "string") return false;
+                                const lSeason = String(l.season || "").trim().toLowerCase();
+                                const lQuality = String(l.quality || "").toUpperCase();
+                                if (cleanReqSeason || lSeason) {
+                                    return lSeason === cleanReqSeason && lQuality === String(pq.quality || "HD").toUpperCase();
+                                }
+                                return lQuality === String(pq.quality || "HD").toUpperCase();
+                            });
+                            if (sIdx >= 0) updatedStreamLinks[sIdx] = sEntry;
+                            else updatedStreamLinks.push(sEntry);
+                        }
+                    }
+
                     // Build updated movie payload
                     const updatedMoviePayload = {
                         csv_id: movieDocKey,
@@ -1897,6 +1921,7 @@ function setupBot(bot, adminBot) {
                         links: isStreamReq ? (movieData.links || []) : updatedLinks,
                         downloadLink: isStreamReq ? (movieData.downloadLink || "") : primaryLink,
                         stream_url: isStreamReq ? primaryLink : (movieData.stream_url || ""),
+                        ...(isStreamReq ? { stream_links: updatedStreamLinks } : {}),
                         last_updated: admin.firestore.FieldValue.serverTimestamp()
                     };
 
@@ -1955,28 +1980,63 @@ function setupBot(bot, adminBot) {
                 throw transErr;
             }
 
-            // Sync with local in-memory catalog cache and local disk (zero Firestore cost)
+            // Sync with local in-memory catalog cache, local disk, and GitHub Pages (zero Firestore cost)
             if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
                 let localTarget = cachedMoviesMetadata.find(m => m.csv_id === movieDocKey);
-                if (localTarget) {
-                    if (isStreamReq) {
-                        localTarget.stream_url = primaryLink;
-                    } else {
-                        localTarget.downloadLink = primaryLink;
-                        localTarget.links = localTarget.links || [];
-                        for (const pq of parsedQualities) {
-                            const entry = { url: pq.url, quality: pq.quality, ...(reqSeason ? { season: reqSeason } : {}) };
-                            const idx = localTarget.links.findIndex(l => l && l.quality === pq.quality && (!reqSeason || l.season === reqSeason));
-                            if (idx >= 0) localTarget.links[idx] = entry;
-                            else localTarget.links.push(entry);
-                        }
+                if (!localTarget) {
+                    let tmdbEnrich = null;
+                    if (!existingMovie || !existingMovie.poster) {
+                        try {
+                            tmdbEnrich = await fetchTmdbMetadata(reqTitle, reqData.year || "", isSeries);
+                        } catch (e) {}
+                    }
+                    localTarget = {
+                        csv_id: movieDocKey,
+                        tmdb_id: (existingMovie && existingMovie.tmdb_id) || reqData.tmdb_id || (tmdbEnrich && tmdbEnrich.tmdb_id) || "",
+                        title: (existingMovie && existingMovie.title) || (tmdbEnrich && tmdbEnrich.title) || reqTitle,
+                        year: (existingMovie && existingMovie.year) || reqData.year || (tmdbEnrich && tmdbEnrich.year) || "",
+                        type: isSeries ? "Series" : "Movie",
+                        genre: (existingMovie && existingMovie.genre) || (tmdbEnrich && tmdbEnrich.genre) || "",
+                        rating: (existingMovie && existingMovie.rating) || (tmdbEnrich && tmdbEnrich.rating) || "",
+                        poster: (existingMovie && existingMovie.poster) || reqData.poster || (tmdbEnrich && tmdbEnrich.poster) || "",
+                        backdrop: (existingMovie && existingMovie.backdrop) || (tmdbEnrich && tmdbEnrich.backdrop) || "",
+                        overview: (existingMovie && existingMovie.overview) || (tmdbEnrich && tmdbEnrich.overview) || "",
+                        links: [],
+                        stream_links: []
+                    };
+                    cachedMoviesMetadata.unshift(localTarget);
+                }
+
+                if (isStreamReq) {
+                    localTarget.stream_url = primaryLink;
+                    localTarget.stream_links = Array.isArray(localTarget.stream_links) ? localTarget.stream_links : [];
+                    for (const pq of parsedQualities) {
+                        const sEntry = { url: pq.url, quality: pq.quality || "HD", ...(reqSeason ? { season: reqSeason } : {}) };
+                        const sIdx = localTarget.stream_links.findIndex(l => l && l.quality === sEntry.quality && (!reqSeason || l.season === reqSeason));
+                        if (sIdx >= 0) localTarget.stream_links[sIdx] = sEntry;
+                        else localTarget.stream_links.push(sEntry);
+                    }
+                } else {
+                    localTarget.downloadLink = primaryLink;
+                    localTarget.links = localTarget.links || [];
+                    for (const pq of parsedQualities) {
+                        const entry = { url: pq.url, quality: pq.quality, ...(reqSeason ? { season: reqSeason } : {}) };
+                        const idx = localTarget.links.findIndex(l => l && l.quality === pq.quality && (!reqSeason || l.season === reqSeason));
+                        if (idx >= 0) localTarget.links[idx] = entry;
+                        else localTarget.links.push(entry);
                     }
                 }
+                localTarget.last_updated = new Date().toISOString();
+
                 try {
                     const tmpMeta = `${localMetaPathGlobal}.${process.pid}.${Date.now()}.tmp`;
                     fs.writeFileSync(tmpMeta, JSON.stringify(cachedMoviesMetadata, null, 2), "utf8");
                     fs.renameSync(tmpMeta, localMetaPathGlobal);
                 } catch (e) {}
+
+                publishMetadataToGitHub(`Fulfill request: ${reqTitle}`).catch(e => {
+                    console.warn(`[Fulfill] GitHub publish error for ${reqTitle}:`, e.message);
+                });
             }
 
             // 6. Post-Fulfillment Alerts
@@ -8360,6 +8420,71 @@ async function init() {
                             await db.collection("admin_broadcast_queue").doc(docId).update({
                                 status: "failed",
                                 error: epErr.message
+                            }).catch(() => {});
+                        }
+                    } else if (data.type === "series_mark_completed") {
+                        try {
+                            const csvId = String(data.csv_id || "").trim();
+                            if (!csvId) throw new Error("Missing csv_id");
+                            const nowIso = new Date().toISOString();
+                            await db.collection("movies").doc(csvId).set({
+                                status: "Completed",
+                                is_ongoing: false,
+                                last_updated_timestamp: nowIso
+                            }, { merge: true });
+
+                            if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
+                                const localSeries = cachedMoviesMetadata.find(m => m.csv_id === csvId);
+                                if (localSeries) {
+                                    localSeries.status = "Completed";
+                                    localSeries.is_ongoing = false;
+                                    localSeries.last_updated = nowIso;
+                                    try {
+                                        const tmpMeta = `${localMetaPathGlobal}.${process.pid}.${Date.now()}.tmp`;
+                                        fs.writeFileSync(tmpMeta, JSON.stringify(cachedMoviesMetadata, null, 2), "utf8");
+                                        fs.renameSync(tmpMeta, localMetaPathGlobal);
+                                    } catch (e) {}
+                                    publishMetadataToGitHub(`Mark completed: ${localSeries.title || csvId}`).catch(() => {});
+                                }
+                            }
+
+                            const tmdbId = parseInt(data.tmdb_id, 10);
+                            let purgedCount = 0;
+                            if (!isNaN(tmdbId)) {
+                                const purgeDocs = [];
+                                const pSnap1 = await db.collection("subscriptions").where("tmdb_id", "==", tmdbId).get();
+                                pSnap1.forEach(d => purgeDocs.push(d.ref));
+                                const pSnap2 = await db.collection("subscriptions").where("tmdb_id", "==", String(tmdbId)).get();
+                                pSnap2.forEach(d => purgeDocs.push(d.ref));
+                                for (let i = 0; i < purgeDocs.length; i += 450) {
+                                    const pBatch = db.batch();
+                                    purgeDocs.slice(i, i + 450).forEach(ref => pBatch.delete(ref));
+                                    await pBatch.commit();
+                                }
+                                purgedCount = purgeDocs.length;
+
+                                const uSnap = await db.collection("users").where("series_subscriptions", "array-contains", tmdbId).get();
+                                for (let i = 0; i < uSnap.docs.length; i += 450) {
+                                    const uBatch = db.batch();
+                                    uSnap.docs.slice(i, i + 450).forEach(d => {
+                                        uBatch.update(d.ref, {
+                                            series_subscriptions: admin.firestore.FieldValue.arrayRemove(tmdbId)
+                                        });
+                                    });
+                                    await uBatch.commit();
+                                }
+                            }
+
+                            await db.collection("admin_broadcast_queue").doc(docId).update({
+                                status: "completed",
+                                purgedCount,
+                                processedAt: admin.firestore.FieldValue.serverTimestamp()
+                            }).catch(() => {});
+                        } catch (compErr) {
+                            console.error(`[SecurityQueue] series_mark_completed failed:`, compErr.message);
+                            await db.collection("admin_broadcast_queue").doc(docId).update({
+                                status: "failed",
+                                error: compErr.message
                             }).catch(() => {});
                         }
                     } else if (data.type === "series_purge_subscriptions") {
