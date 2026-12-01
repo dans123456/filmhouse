@@ -1,5 +1,42 @@
 [
   {
+    "csv_id": "1007757-swapped",
+    "tmdb_id": 1007757,
+    "imdb_id": "",
+    "title": "Swapped",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Animated Movies",
+      "Kids Shows and Movies (Nickelodeon and Disney)",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "overview": "A small woodland creature and a majestic bird, two natural sworn enemies of the Valley, magically trade places and set off on an adventure of a lifetime to switch back. Their journey soon uncovers a greater threat—one that could endanger not only their species, but the entire valley they call home.",
+    "poster": "https://image.tmdb.org/t/p/w500/tHhxWxge06goXU6ZQH1hj7vK8Hd.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zMwhWailP1WY7sb6AoE6b8ugoy.jpg",
+    "rating": 8.8,
+    "release_date": "2026-05-01",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "glgmAwRDP8s",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADVxcAArZleERlCR3P5yAyKxYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "291507-the-body",
     "tmdb_id": 291507,
     "imdb_id": "",
@@ -671,8 +708,14 @@
     "director": "",
     "trailer": "sBgu9UAp3Ns",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2NjI6MzlhM2E4Y2QxMGY4OTMxZQ",
+    "stream_links": [
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTY2NjI6MzlhM2E4Y2QxMGY4OTMxZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2NjI6MzlhM2E4Y2QxMGY4OTMxZQ"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADrRIAAnOZYESJVXvOZvJrAhYE",
@@ -233959,40 +234002,6 @@
         "quality": "1080P",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTY1MjQ6MjdmOWNjZDFhMTVkOTAxMA",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY1MjQ6MjdmOWNjZDFhMTVkOTAxMA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "1590666-evil-eye",
-    "tmdb_id": 1590666,
-    "imdb_id": "",
-    "title": "Evil Eye",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Horror",
-      "Thriller"
-    ],
-    "overview": "Driven by childhood traumas of neglect and severe body image issues, a prominent beauty influencer's obsessive pursuit of online validation triggers a devastating spiritual curse, resulting in a gruesome physical deterioration that challenges her vanity.",
-    "poster": "https://image.tmdb.org/t/p/w1280/u4zui9IkRaIuCZwSogAMQSpjWax.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/nqDROnbKp52GQEgqz1B7OTs0bOR.jpg",
-    "rating": 3.5,
-    "release_date": "2026-05-07",
-    "language": "id",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2NjI6MzlhM2E4Y2QxMGY4OTMxZQ",
-    "stream_links": [
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTY2NjI6MzlhM2E4Y2QxMGY4OTMxZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2NjI6MzlhM2E4Y2QxMGY4OTMxZQ"
       }
     ],
     "links": []
