@@ -41,8 +41,31 @@ class LocalUserStore {
         if (this.saveTimeout) return;
         this.saveTimeout = setTimeout(() => {
             this.saveTimeout = null;
-            this.flushToDisk();
+            this.flushToDiskAsync();
         }, 1000); // 1-second debounce
+    }
+
+    async flushToDiskAsync() {
+        if (this._isWritingAsync) {
+            this._needsAnotherAsyncWrite = true;
+            return;
+        }
+        this._isWritingAsync = true;
+        const tempPath = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
+        try {
+            const arr = Array.from(this.users.values());
+            await fs.promises.writeFile(tempPath, JSON.stringify(arr, null, 2), "utf8");
+            await fs.promises.rename(tempPath, this.filePath);
+        } catch (err) {
+            console.error("[LocalUserStore] Error writing users asynchronously:", err.message);
+            try { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); } catch (_) {}
+        } finally {
+            this._isWritingAsync = false;
+            if (this._needsAnotherAsyncWrite) {
+                this._needsAnotherAsyncWrite = false;
+                this.flushToDiskAsync();
+            }
+        }
     }
 
     flushToDisk() {
@@ -139,8 +162,20 @@ class LocalUserStore {
     async syncFromFirestore(db) {
         if (!db) return;
         try {
-            console.log("[LocalUserStore] Attempting one-time background sync from Firestore users collection...");
-            const snapshot = await db.collection("users").get();
+            const metaPath = path.join(path.dirname(this.filePath), "users_sync_meta.json");
+            let lastSyncMs = 0;
+            if (this.users.size > 0 && fs.existsSync(metaPath)) {
+                try { lastSyncMs = parseInt(JSON.parse(fs.readFileSync(metaPath, "utf8")).lastSyncMs || "0", 10) || 0; } catch (_) {}
+            }
+            let snapshot;
+            if (this.users.size > 0 && lastSyncMs > 0) {
+                console.log(`[LocalUserStore] Incremental Firestore sync (lastSeen > ${new Date(lastSyncMs).toISOString()})...`);
+                snapshot = await db.collection("users").where("lastSeen", ">", new Date(lastSyncMs)).get();
+            } else {
+                console.log("[LocalUserStore] Initial background sync from Firestore users collection...");
+                snapshot = await db.collection("users").get();
+            }
+            try { fs.writeFileSync(metaPath, JSON.stringify({ lastSyncMs: Date.now() }), "utf8"); } catch (_) {}
             let addedCount = 0;
             const parseTs = (val) => {
                 if (!val) return Date.now();

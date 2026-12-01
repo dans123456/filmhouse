@@ -121,8 +121,13 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
     try {
         const activeSnap = await db.collection("movies")
             .where("status", "in", [SeriesStatus.ONGOING, SeriesStatus.ON_BREAK])
+            .orderBy("last_tracker_sync", "asc")
             .limit(50)
-            .get();
+            .get()
+            .catch(() => db.collection("movies")
+                .where("status", "in", [SeriesStatus.ONGOING, SeriesStatus.ON_BREAK])
+                .limit(50)
+                .get());
 
         for (const doc of activeSnap.docs) {
             const data = doc.data();
@@ -179,8 +184,15 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
                     console.warn(`[SeriesTracker] Season fetch notice for "${seriesTitle}":`, sErr.message);
                 }
 
-                // 3. HIATUS HANDLING
-                if (!nextEpisodeToAir) {
+                // 3. HIATUS HANDLING (keep Ongoing if an aired episode is still awaiting upload)
+                const hasUnuploadedAired = Boolean(
+                    lastEpisodeToAir &&
+                    lastEpisodeToAir.air_date &&
+                    lastEpisodeToAir.air_date <= todayIso &&
+                    lastEpisodeToAir.season_number === currentSeasonNum &&
+                    lastEpisodeToAir.episode_number > lastUploaded
+                );
+                if (!nextEpisodeToAir && !hasUnuploadedAired) {
                     // No upcoming episode scheduled
                     updatedStatus = SeriesStatus.ON_BREAK;
                     updatedNextAirDate = null;
@@ -190,6 +202,10 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
                     updatedNextPollDate = futureDate.toISOString().split("T")[0];
                     stats.hiatusMarked++;
                     console.log(`[SeriesTracker] "${seriesTitle}" set to 'On Break'. Next check: ${updatedNextPollDate}`);
+                } else if (!nextEpisodeToAir && hasUnuploadedAired) {
+                    updatedStatus = SeriesStatus.ONGOING;
+                    updatedNextAirDate = lastEpisodeToAir.air_date;
+                    updatedNextPollDate = null;
                 } else {
                     updatedStatus = SeriesStatus.ONGOING;
                     updatedNextAirDate = nextEpisodeToAir.air_date || null;
@@ -264,7 +280,7 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
 
         for (const doc of completedSnap.docs) {
             const data = doc.data();
-            const rawTs = data.last_updated_timestamp;
+            const rawTs = data.last_updated_timestamp || data.updatedAt || data.last_updated || data.last_tracker_sync;
             let lastUpdated = 0;
             if (rawTs) {
                 if (typeof rawTs.toMillis === "function") lastUpdated = rawTs.toMillis();
@@ -292,7 +308,13 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
         const { userBot } = resolveBots(botInstance);
         const remindersSnap = await db.collection("release_reminders")
             .where("status", "==", "pending")
-            .get();
+            .where("release_date", "<=", todayIso)
+            .limit(50)
+            .get()
+            .catch(() => db.collection("release_reminders")
+                .where("status", "==", "pending")
+                .limit(100)
+                .get());
 
         let processedDueCount = 0;
         for (const rDoc of remindersSnap.docs) {

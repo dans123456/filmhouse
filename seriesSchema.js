@@ -23,11 +23,11 @@ function buildSubscriptionDocId(userTelegramId, tmdbId) {
  */
 function sanitizeSeriesTrackerData(data = {}) {
     return {
-        tmdb_id: data.tmdb_id ? parseInt(data.tmdb_id, 10) : null,
+        tmdb_id: parseInt(data.tmdb_id, 10) || null,
         status: [SeriesStatus.ONGOING, SeriesStatus.ON_BREAK, SeriesStatus.COMPLETED].includes(data.status)
             ? data.status
             : null,
-        current_season: data.current_season ? parseInt(data.current_season, 10) : 1,
+        current_season: parseInt(data.current_season, 10) || 1,
         last_uploaded_episode: typeof data.last_uploaded_episode === "number"
             ? data.last_uploaded_episode
             : parseInt(data.last_uploaded_episode, 10) || 0,
@@ -95,6 +95,10 @@ function getSeriesCountdownBadge(series = {}) {
 
     if (diffDays === 0) {
         return { label: "New Episode Today", variant: "today" };
+    }
+
+    if (diffDays < 0 && status === SeriesStatus.ONGOING) {
+        return { label: "Aired • Awaiting Upload", variant: "today" };
     }
 
     return status ? { label: status, variant: "status" } : null;

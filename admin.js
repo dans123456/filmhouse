@@ -694,8 +694,12 @@ function initUsersSync(force = false) {
     });
 }
 
-// Bind Live Snapshot Listeners
-if (db) {
+// Bind Live Snapshot Listeners ONLY after verifyAdminAccess() succeeds!
+let _adminListenersInitialized = false;
+function initProtectedAdminListeners() {
+    if (_adminListenersInitialized || !db) return;
+    _adminListenersInitialized = true;
+
     // 1. Synchronize Users using intelligent cache
     initUsersSync();
 
@@ -836,6 +840,11 @@ function hasCatalogMatch(r) {
             const reqE = parseInt(seMatch[2], 10) || 1;
             return streams.some(s => (parseInt(s.season, 10) || 1) === reqS && (parseInt(s.episode || s.episodeNum, 10) || 1) === reqE);
         }
+        const sOnlyMatch = specCombined.match(/\b(?:season\s*0*(\d+)|s0*(\d+))\b/i);
+        if (sOnlyMatch) {
+            const reqS = parseInt(sOnlyMatch[1] || sOnlyMatch[2], 10) || 1;
+            return streams.some(s => (parseInt(s.season, 10) || 1) === reqS);
+        }
         return true;
     }
 
@@ -875,7 +884,9 @@ function hasCatalogMatch(r) {
             const lUrl = typeof link === 'object' && link !== null ? (link.url || link.link) : link;
             if (!lUrl || String(lUrl).trim() === "") return false;
             if (sNum) {
-                return sLabel.includes(`season ${sNum}`) || sLabel.includes(`s${sNum}`);
+                const sNumNorm = String(parseInt(sNum, 10));
+                const sRegex = new RegExp(`\\b(?:season\\s*0*${sNumNorm}|s0*${sNumNorm})(?:\\b|e\\d)`, "i");
+                return sRegex.test(sLabel);
             }
             return sLabel.includes(reqSpecClean);
         });
@@ -1501,13 +1512,15 @@ function renderRequestsList() {
         let claimBadgeMarkup = "";
         let catalogBadgeMarkup = "";
 
-        if (req.isPriority) {
-            badgeMarkup = `<span style="font-size: 10px; background: rgba(255, 59, 48, 0.15); border: 1px solid rgba(255, 59, 48, 0.3); color: #ff3b30; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 8px;">🔥 High Priority</span>`;
-        } else if (req.isFulfilled) {
+        if (req.isFulfilled) {
             const fulfillerText = req.fulfilledBy ? ` by ${escapeHTML(req.fulfilledBy)}` : "";
             badgeMarkup = `<span style="font-size: 10px; background: rgba(76, 175, 80, 0.15); border: 1px solid rgba(76, 175, 80, 0.3); color: #4caf50; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 8px;">🟢 Fulfilled${fulfillerText}</span>`;
         } else {
-            badgeMarkup = `<span style="font-size: 10px; background: rgba(255, 188, 0, 0.15); border: 1px solid rgba(255, 188, 0, 0.3); color: #ffbc00; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 8px;">🟠 Pending</span>`;
+            if (req.isPriority) {
+                badgeMarkup = `<span style="font-size: 10px; background: rgba(255, 59, 48, 0.15); border: 1px solid rgba(255, 59, 48, 0.3); color: #ff3b30; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 8px;">🔥 High Priority</span>`;
+            } else {
+                badgeMarkup = `<span style="font-size: 10px; background: rgba(255, 188, 0, 0.15); border: 1px solid rgba(255, 188, 0, 0.3); color: #ffbc00; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 8px;">🟠 Pending</span>`;
+            }
             if (hasCatalogMatch(req)) {
                 catalogBadgeMarkup = `<span style="font-size: 10px; background: rgba(0, 200, 255, 0.15); border: 1px solid rgba(0, 200, 255, 0.3); color: #00c8ff; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 8px;" title="This title exists in the catalog with active links">✨ In Catalog</span>`;
             }
@@ -1790,21 +1803,26 @@ function fulfillMovieTitleRequests(title, docIds, reqMeta = null) {
             return;
         }
 
-        // Set the lock claim for current admin in a batch update
-        const batch = db.batch();
-        let count = 0;
-        snapshots.forEach(docSnap => {
-            if (!docSnap.exists) return;
+        // Set the lock claim for current admin in chunked batch updates (< 500 ops per batch)
+        const claimTargets = snapshots.filter(docSnap => {
+            if (!docSnap.exists) return false;
             const data = docSnap.data();
-            if (data.status !== "fulfilled" && data.status !== "claimed") {
+            return data.status !== "fulfilled" && data.status !== "claimed";
+        });
+        const count = claimTargets.length;
+        const claimBatchPromises = [];
+        for (let i = 0; i < claimTargets.length; i += 450) {
+            const batch = db.batch();
+            claimTargets.slice(i, i + 450).forEach(docSnap => {
                 batch.update(docSnap.ref, {
                     adminClaimId: currentAdminId,
                     adminClaimName: currentAdminName,
                     adminClaimTime: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                count++;
-            }
-        });
+            });
+            claimBatchPromises.push(batch.commit());
+        }
+        const batch = { commit: () => Promise.all(claimBatchPromises) };
 
         const proceedToModal = () => {
             const modal = document.getElementById("fulfill-request-modal");
@@ -2042,212 +2060,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    loadCatalog();
-    initAdminLeaderboardListener();
-    listenToActiveStreamers();
-    
-    // 2. Fetch token from Firestore to sync/update
-    if (db) {
-        try {
-            const doc = await db.collection("settings").doc("github").get();
-            if (doc.exists) {
-                const dbToken = doc.data().token || "";
-                if (dbToken && dbToken !== githubToken) {
-                    githubToken = dbToken;
-                    localStorage.setItem("filmhouse_github_token", dbToken);
-                    const tokenInput = document.getElementById("github-token");
-                    if (tokenInput) {
-                        tokenInput.value = githubToken;
-                    }
-                    // Reload catalog with the new synced token
-                    loadCatalog();
-                }
-            }
-        } catch (e) {
-            console.error("Error loading GitHub token from Firestore:", e);
-        }
-
-        try {
-            const tgDoc = await db.collection("settings").doc("telegram").get();
-            if (tgDoc.exists) {
-                const dbTgToken = tgDoc.data().botToken || "";
-                if (dbTgToken && dbTgToken !== telegramBotToken) {
-                    telegramBotToken = dbTgToken;
-                    localStorage.setItem("filmhouse_telegram_bot_token", dbTgToken);
-                    const tgTokenInput = document.getElementById("telegram-bot-token");
-                    if (tgTokenInput) {
-                        tgTokenInput.value = telegramBotToken;
-                    }
-                }
-                const dbTgWebhook = tgDoc.data().webhookUrl || "";
-                if (dbTgWebhook && dbTgWebhook !== telegramWebhookUrl) {
-                    telegramWebhookUrl = dbTgWebhook;
-                    localStorage.setItem("filmhouse_telegram_webhook_url", dbTgWebhook);
-                    const tgWebhookInput = document.getElementById("telegram-webhook-url");
-                    if (tgWebhookInput) {
-                        tgWebhookInput.value = telegramWebhookUrl;
-                    }
-                }
-                const dbTgPings = tgDoc.data().pingUrls || "";
-                if (dbTgPings) {
-                    localStorage.setItem("filmhouse_telegram_ping_urls", dbTgPings);
-                    const tgPingsInput = document.getElementById("telegram-ping-urls");
-                    if (tgPingsInput) {
-                        tgPingsInput.value = dbTgPings;
-                    }
-                }
-            }
-        } catch (e) {
-            console.error("Error loading Telegram settings from Firestore:", e);
-        }
-
-        // Setup real-time listener for Telegram Bot Status
-        db.collection("settings").doc("bot_status").onSnapshot((doc) => {
-            const badge = document.getElementById("bot-status-badge");
-            const details = document.getElementById("bot-status-details");
-            if (!badge || !details) return;
-
-            if (doc.exists) {
-                const data = doc.data();
-                const lastPing = data.lastPing;
-                const status = data.status || "offline";
-                const mode = data.mode || "polling";
-                
-                let lastPingMs = 0;
-                if (lastPing) {
-                    lastPingMs = lastPing.toMillis ? lastPing.toMillis() : new Date(lastPing).getTime();
-                }
-
-                const now = Date.now();
-                const isRecent = lastPingMs && (now - lastPingMs < 3 * 60 * 1000); // 3 minutes threshold
-
-                if (status === "online" && isRecent) {
-                    badge.textContent = "ONLINE";
-                    badge.style.background = "rgba(40, 167, 69, 0.15)";
-                    badge.style.color = "#28a745";
-                    badge.style.borderColor = "rgba(40, 167, 69, 0.3)";
-                    
-                    const timeStr = new Date(lastPingMs).toLocaleTimeString();
-                    details.textContent = `Mode: ${mode.toUpperCase()} | Last Active: ${timeStr}`;
-                } else {
-                    badge.textContent = "OFFLINE";
-                    badge.style.background = "rgba(220, 53, 69, 0.15)";
-                    badge.style.color = "#dc3545";
-                    badge.style.borderColor = "rgba(220, 53, 69, 0.3)";
-                    
-                    if (lastPingMs) {
-                        const timeStr = new Date(lastPingMs).toLocaleTimeString();
-                        details.textContent = `Offline since: ${timeStr}`;
-                    } else {
-                        details.textContent = "No status ping received yet.";
-                    }
-                }
-            } else {
-                badge.textContent = "OFFLINE";
-                badge.style.background = "rgba(220, 53, 69, 0.15)";
-                badge.style.color = "#dc3545";
-                badge.style.borderColor = "rgba(220, 53, 69, 0.3)";
-                details.textContent = "No bot status document found.";
-            }
-        }, (err) => {
-            console.error("Error listening to bot status:", err);
-        });
-
-        try {
-            const tmdbDoc = await db.collection("settings").doc("tmdb").get();
-            if (tmdbDoc.exists) {
-                const dbTmdbKey = tmdbDoc.data().apiKey || "";
-                if (dbTmdbKey && dbTmdbKey !== TMDB_API_KEY) {
-                    TMDB_API_KEY = dbTmdbKey;
-                    localStorage.setItem("filmhouse_tmdb_key", dbTmdbKey);
-                    const tmdbKeyInput = document.getElementById("tmdb-api-key");
-                    if (tmdbKeyInput) {
-                        tmdbKeyInput.value = TMDB_API_KEY;
-                    }
-                }
-            }
-        } catch (e) {
-            console.error("Error loading TMDB key from Firestore:", e);
-        }
-    }
-
-    // Tab Switching for Settings Panel
-    const tabBtns = document.querySelectorAll(".settings-tab-btn");
-    tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-            tabBtns.forEach(b => {
-                b.classList.remove("active");
-                b.style.background = "transparent";
-                b.style.color = "var(--text-secondary)";
-            });
-            btn.classList.add("active");
-            btn.style.background = "var(--primary-gradient)";
-            btn.style.color = "#000";
-
-            const contents = document.querySelectorAll(".settings-tab-content");
-            contents.forEach(c => c.style.display = "none");
-
-            const targetId = btn.getAttribute("data-target");
-            const targetContent = document.getElementById(targetId);
-            if (targetContent) {
-                targetContent.style.display = "block";
-            }
-        });
-    });
-
-    // Initialize Editor's Choice Manager
-    if (db) {
-        db.collection("settings").doc("admin_picks").get().then(doc => {
-            if (doc.exists) {
-                selectedEditorPicks = doc.data().ids || [];
-                const titleInput = document.getElementById("editors-choice-title-input");
-                if (titleInput) {
-                    titleInput.value = doc.data().title || "Editor's Choice 🎬";
-                }
-            }
-            renderEditorsChoiceSelectionList();
-        }).catch(err => {
-            console.warn("Failed to load admin picks on load:", err);
-            renderEditorsChoiceSelectionList();
-        });
-    }
-
-    const edSearch = document.getElementById("editors-choice-search");
-    if (edSearch) {
-        edSearch.addEventListener("input", () => {
-            renderEditorsChoiceSelectionList();
-        });
-    }
-
-    const edSaveBtn = document.getElementById("btn-save-editors-choice");
-    if (edSaveBtn) {
-        edSaveBtn.addEventListener("click", () => {
-            if (typeof firebase === "undefined" || !db) {
-                alert("Database connection offline!");
-                return;
-            }
-            edSaveBtn.disabled = true;
-            edSaveBtn.textContent = "Saving Spotlight Picks... ⏳";
-            
-            const customTitle = document.getElementById("editors-choice-title-input")?.value.trim() || "Editor's Choice 🎬";
-            db.collection("settings").doc("admin_picks").set({
-                ids: selectedEditorPicks,
-                title: customTitle
-            }).then(() => {
-                showToast("Editor's Choice spotlight updated successfully! 🎬", "success");
-                edSaveBtn.disabled = false;
-                edSaveBtn.textContent = "Save Spotlight Picks 💾";
-            }).catch(err => {
-                console.error("Error saving editor picks:", err);
-                alert("Failed to save picks: " + err.message);
-                edSaveBtn.disabled = false;
-                edSaveBtn.textContent = "Save Spotlight Picks 💾";
-            });
-        });
-    }
-
-    // Verify Admin Access
-    verifyAdminAccess();
+    // Verify Admin Access FIRST before fetching catalog or initializing listeners
+    await verifyAdminAccess();
 });
 
 // Admin Access Control Verification
@@ -2306,13 +2120,25 @@ async function verifyAdminAccess() {
     const queryTgName = urlParams.get("admin_name") || urlParams.get("username") || urlParams.get("name");
     const authToken = urlParams.get("auth_token");
 
-    // Support 1-click magic token generated by /login command on Telegram
+    // Support 1-click magic token generated by /login command on Telegram (validated against Firestore nonce when available)
     if (authToken) {
         try {
             const decoded = atob(authToken);
-            const [tokenAdminId, tokenExpiry] = decoded.split(":");
+            const [tokenAdminId, tokenExpiry, tokenNonce] = decoded.split(":");
             if (tokenAdminId && tokenExpiry && Date.now() < parseInt(tokenExpiry, 10)) {
-                if (authorizedIds.includes(tokenAdminId) || masters.includes(tokenAdminId) || ["1329840839", "1175336733"].includes(tokenAdminId)) {
+                let tokenValid = false;
+                if (tokenNonce && db) {
+                    try {
+                        const tokSnap = await db.collection("settings").doc("admin_tokens").get();
+                        const rec = tokSnap.exists ? tokSnap.data()?.[tokenNonce] : null;
+                        if (rec && String(rec.adminId) === String(tokenAdminId) && (!rec.expiresAt || Date.now() < rec.expiresAt)) {
+                            tokenValid = true;
+                        }
+                    } catch (_) { }
+                } else if (!tokenNonce && (authorizedIds.includes(tokenAdminId) || masters.includes(tokenAdminId))) {
+                    tokenValid = true;
+                }
+                if (tokenValid && (authorizedIds.includes(tokenAdminId) || masters.includes(tokenAdminId) || ["1329840839", "1175336733"].includes(tokenAdminId))) {
                     sessionStorage.setItem("admin_auth_id", tokenAdminId);
                     sessionStorage.setItem("admin_auth_name", masters.includes(tokenAdminId) ? `Master Admin (${tokenAdminId})` : `Admin (${tokenAdminId})`);
                     console.log(`[Security] Authenticated via 1-Click Magic Login Token for Admin ${tokenAdminId}`);
@@ -2323,10 +2149,10 @@ async function verifyAdminAccess() {
         }
     }
 
-    if (queryTgId) {
+    if (isLocal && queryTgId) {
         sessionStorage.setItem("admin_auth_id", queryTgId.trim());
     }
-    if (queryTgName) {
+    if (isLocal && queryTgName) {
         sessionStorage.setItem("admin_auth_name", queryTgName.trim());
     }
     if (queryTgId || queryTgName || authToken) {
@@ -2374,6 +2200,10 @@ async function verifyAdminAccess() {
             const el = document.getElementById(id);
             if (el) el.style.display = "none";
         });
+        const quickStreamBtn = document.querySelector('#admin-mobile-quick-bar [onclick*="openLiveStreamersModal"]');
+        if (quickStreamBtn) quickStreamBtn.style.display = "none";
+        const quickRankBtn = document.querySelector('#admin-mobile-quick-bar [onclick*="openAdminRankingsModal"]');
+        if (quickRankBtn) quickRankBtn.style.display = "none";
         renderUsersList();
         renderRequestsList();
 
@@ -2404,19 +2234,117 @@ async function verifyAdminAccess() {
     }
 
     // In production, block access if not authorized
-    if (!isLocal) {
-        if (!currentTgId || !authorizedIds.includes(currentTgId)) {
-            const overlay = document.getElementById("unauthorized-overlay");
-            if (overlay) {
-                overlay.style.display = "flex";
+    if (!isLocal && (!currentTgId || !authorizedIds.includes(currentTgId))) {
+        const overlay = document.getElementById("unauthorized-overlay");
+        if (overlay) overlay.style.display = "flex";
+        return;
+    } else {
+        const overlay = document.getElementById("unauthorized-overlay");
+        if (overlay) overlay.style.display = "none";
+    }
+
+    // Authenticated: initialize protected listeners, catalog & dashboard widgets
+    initProtectedAdminListeners();
+    loadCatalog();
+    initAdminLeaderboardListener();
+    listenToActiveStreamers();
+
+    if (db) {
+        db.collection("settings").doc("bot_status").onSnapshot((doc) => {
+            const badge = document.getElementById("bot-status-badge");
+            const details = document.getElementById("bot-status-details");
+            if (!badge || !details) return;
+            if (doc.exists) {
+                const data = doc.data();
+                const lastPing = data.lastPing;
+                const status = data.status || "offline";
+                const mode = data.mode || "polling";
+                let lastPingMs = lastPing ? (lastPing.toMillis ? lastPing.toMillis() : new Date(lastPing).getTime()) : 0;
+                const isRecent = lastPingMs && (Date.now() - lastPingMs < 3 * 60 * 1000);
+                if (status === "online" && isRecent) {
+                    badge.textContent = "ONLINE";
+                    badge.style.background = "rgba(40, 167, 69, 0.15)";
+                    badge.style.color = "#28a745";
+                    badge.style.borderColor = "rgba(40, 167, 69, 0.3)";
+                    details.textContent = `Mode: ${mode.toUpperCase()} | Last Active: ${new Date(lastPingMs).toLocaleTimeString()}`;
+                } else {
+                    badge.textContent = "OFFLINE";
+                    badge.style.background = "rgba(220, 53, 69, 0.15)";
+                    badge.style.color = "#dc3545";
+                    badge.style.borderColor = "rgba(220, 53, 69, 0.3)";
+                    details.textContent = lastPingMs ? `Offline since: ${new Date(lastPingMs).toLocaleTimeString()}` : "No status ping received yet.";
+                }
+            } else {
+                badge.textContent = "OFFLINE";
+                badge.style.background = "rgba(220, 53, 69, 0.15)";
+                badge.style.color = "#dc3545";
+                badge.style.borderColor = "rgba(220, 53, 69, 0.3)";
+                details.textContent = "No bot status document found.";
             }
-        } else {
-            // Hide unauthorized overlay if previously shown or bypassed via query parameter
-            const overlay = document.getElementById("unauthorized-overlay");
-            if (overlay) {
-                overlay.style.display = "none";
+        }, (err) => console.error("Error listening to bot status:", err));
+
+        try {
+            const tmdbDoc = await db.collection("settings").doc("tmdb").get();
+            if (tmdbDoc.exists) {
+                const dbTmdbKey = tmdbDoc.data().apiKey || "";
+                if (dbTmdbKey && dbTmdbKey !== TMDB_API_KEY) {
+                    TMDB_API_KEY = dbTmdbKey;
+                    localStorage.setItem("filmhouse_tmdb_key", dbTmdbKey);
+                    const tmdbKeyInput = document.getElementById("tmdb-api-key");
+                    if (tmdbKeyInput) tmdbKeyInput.value = TMDB_API_KEY;
+                }
             }
+        } catch (e) {
+            console.error("Error loading TMDB key from Firestore:", e);
         }
+
+        db.collection("settings").doc("admin_picks").get().then(doc => {
+            if (doc.exists) {
+                selectedEditorPicks = doc.data().ids || [];
+                const titleInput = document.getElementById("editors-choice-title-input");
+                if (titleInput) titleInput.value = doc.data().title || "Editor's Choice 🎬";
+            }
+            renderEditorsChoiceSelectionList();
+        }).catch(() => renderEditorsChoiceSelectionList());
+    }
+
+    const tabBtns = document.querySelectorAll(".settings-tab-btn");
+    tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            tabBtns.forEach(b => {
+                b.classList.remove("active");
+                b.style.background = "transparent";
+                b.style.color = "var(--text-secondary)";
+            });
+            btn.classList.add("active");
+            btn.style.background = "var(--primary-gradient)";
+            btn.style.color = "#000";
+            document.querySelectorAll(".settings-tab-content").forEach(c => c.style.display = "none");
+            const targetContent = document.getElementById(btn.getAttribute("data-target"));
+            if (targetContent) targetContent.style.display = "block";
+        });
+    });
+
+    const edSearch = document.getElementById("editors-choice-search");
+    if (edSearch) edSearch.addEventListener("input", () => renderEditorsChoiceSelectionList());
+
+    const edSaveBtn = document.getElementById("btn-save-editors-choice");
+    if (edSaveBtn) {
+        edSaveBtn.addEventListener("click", () => {
+            if (typeof firebase === "undefined" || !db) { alert("Database connection offline!"); return; }
+            edSaveBtn.disabled = true;
+            edSaveBtn.textContent = "Saving Spotlight Picks... ⏳";
+            const customTitle = document.getElementById("editors-choice-title-input")?.value.trim() || "Editor's Choice 🎬";
+            db.collection("settings").doc("admin_picks").set({ ids: selectedEditorPicks, title: customTitle }).then(() => {
+                showToast("Editor's Choice spotlight updated successfully! 🎬", "success");
+                edSaveBtn.disabled = false;
+                edSaveBtn.textContent = "Save Spotlight Picks 💾";
+            }).catch(err => {
+                alert("Failed to save picks: " + err.message);
+                edSaveBtn.disabled = false;
+                edSaveBtn.textContent = "Save Spotlight Picks 💾";
+            });
+        });
     }
 }
 
@@ -2467,57 +2395,28 @@ if (saveAdminsBtn) {
 // Save GitHub token to Firestore & localStorage
 const saveTokenBtn = document.getElementById("btn-save-github-token");
 if (saveTokenBtn) {
-    saveTokenBtn.addEventListener("click", async () => {
+    saveTokenBtn.addEventListener("click", () => {
         const tokenInput = document.getElementById("github-token");
         if (tokenInput) {
             const token = tokenInput.value.trim();
-            // Save locally first for instant access
+            // Save strictly in browser localStorage (never expose GitHub PAT in public Firestore)
             localStorage.setItem("filmhouse_github_token", token);
             githubToken = token;
-            
-            if (db) {
-                try {
-                    await db.collection("settings").doc("github").set({
-                        token: token,
-                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                    });
-                    showToast("GitHub Personal Access Token saved securely in Firestore! 🚀", "success");
-                } catch (e) {
-                    console.error("Error saving token to Firestore:", e);
-                    showToast("Token saved locally! (Note: Firestore database sync failed).", "warning");
-                }
-            } else {
-                showToast("GitHub Personal Access Token saved locally!", "info");
-            }
+            showToast("GitHub Personal Access Token saved locally in this browser! 🔒", "success");
         }
     });
 }
 
-// Save Telegram Bot Token to Firestore & localStorage
+// Save Telegram Bot Token locally (server uses .env)
 const saveTelegramTokenBtn = document.getElementById("btn-save-telegram-token");
 if (saveTelegramTokenBtn) {
-    saveTelegramTokenBtn.addEventListener("click", async () => {
+    saveTelegramTokenBtn.addEventListener("click", () => {
         const tokenInput = document.getElementById("telegram-bot-token");
         if (tokenInput) {
             const token = tokenInput.value.trim();
-            // Save locally first for instant access
             localStorage.setItem("filmhouse_telegram_bot_token", token);
             telegramBotToken = token;
-            
-            if (db) {
-                try {
-                    await db.collection("settings").doc("telegram").set({
-                        botToken: token,
-                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
-                    showToast("Telegram Bot Token saved securely in Firestore! 🤖", "success");
-                } catch (e) {
-                    console.error("Error saving Telegram token to Firestore:", e);
-                    showToast("Token saved locally! (Note: Firestore database sync failed).", "warning");
-                }
-            } else {
-                showToast("Telegram Bot Token saved locally!", "info");
-            }
+            showToast("Telegram Bot Token saved locally in this browser! 🔒", "success");
         }
     });
 }
@@ -2975,23 +2874,11 @@ async function loadCatalog() {
             const owner = "dans123456";
             const repo = "filmhouse";
             const pathJSON = "MOVIE/Data/movies_metadata.json";
-            const apiJSONUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathJSON}`;
             
             try {
-                const response = await fetch(`${apiJSONUrl}?t=${Date.now()}`, {
-                    headers: {
-                        "Authorization": `token ${token}`,
-                        "Accept": "application/vnd.github.v3+json",
-                        "Cache-Control": "no-cache, no-store, must-revalidate",
-                        "Pragma": "no-cache"
-                    }
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    lastKnownJsonSha = data.sha; // Set the fresh SHA directly
-                    const jsonText = decodeURIComponent(escape(atob(data.content.replace(/\s/g, ""))));
-                    responseData = JSON.parse(jsonText);
-                }
+                const fetched = await fetchRemoteGitHubJsonWithSha(owner, repo, pathJSON, token);
+                if (fetched && fetched.sha) lastKnownJsonSha = fetched.sha;
+                if (fetched && Array.isArray(fetched.movies)) responseData = fetched.movies;
             } catch (err) {
                 console.warn("Failed to load catalog from GitHub API, falling back to local file:", err);
             }
@@ -3081,8 +2968,9 @@ async function loadCatalog() {
                                 if (idx !== -1) {
                                     const liveStreams = allCatalogMovies[idx].stream_links;
                                     const liveStreamUrl = allCatalogMovies[idx].stream_url;
+                                    const explicitlyCleared = Array.isArray(dm.stream_links) && dm.stream_links.length === 0 && dm.stream_url === "";
                                     allCatalogMovies[idx] = { ...allCatalogMovies[idx], ...dm };
-                                    if ((!dm.stream_links || dm.stream_links.length === 0) && Array.isArray(liveStreams) && liveStreams.length > 0) {
+                                    if (!explicitlyCleared && (!dm.stream_links || dm.stream_links.length === 0) && Array.isArray(liveStreams) && liveStreams.length > 0) {
                                         allCatalogMovies[idx].stream_links = liveStreams;
                                         if (!allCatalogMovies[idx].stream_url && liveStreamUrl) allCatalogMovies[idx].stream_url = liveStreamUrl;
                                     }
@@ -3645,15 +3533,7 @@ function showMovieDetails(movie) {
                 if (!confirm(`Are you sure you want to delete the streaming link for "${removedLabel}"?`)) return;
                 
                 streams.splice(idx, 1);
-                
-                // Re-sequence series episode numbers
-                if (isSeries) {
-                    streams = streams.map((s, newIdx) => ({
-                        ...s,
-                        episode: newIdx + 1
-                    }));
-                }
-                
+
                 targetMovie.stream_links = streams;
                 targetMovie.stream_url = streams.length > 0 ? (streams[0].stream_url || streams[0].url || "") : "";
                 
@@ -3806,13 +3686,25 @@ function showMovieDetails(movie) {
             const formattedStreams = parsed.map((s, idx) => {
                 const u = cleanStreamInput(s.url || s.stream_url);
                 if (isCurrentSeries) {
-                    return { episode: s.episode || (idx + 1), season: 1, stream_url: u, url: u };
+                    return { episode: s.episode || (idx + 1), season: parseInt(s.season, 10) || 1, stream_url: u, url: u };
                 }
                 return { quality: s.quality || '720p', stream_url: u, url: u };
             });
 
-            allCatalogMovies[movieIndex].stream_links = formattedStreams;
-            allCatalogMovies[movieIndex].stream_url = formattedStreams[0].stream_url;
+            if (isCurrentSeries && Array.isArray(allCatalogMovies[movieIndex].stream_links)) {
+                const mergedMap = new Map();
+                allCatalogMovies[movieIndex].stream_links.forEach((ex, i) => {
+                    if (!ex) return;
+                    mergedMap.set(`s${parseInt(ex.season, 10) || 1}_e${parseInt(ex.episode, 10) || (i + 1)}`, ex);
+                });
+                formattedStreams.forEach(fs => {
+                    mergedMap.set(`s${fs.season}_e${fs.episode}`, fs);
+                });
+                allCatalogMovies[movieIndex].stream_links = Array.from(mergedMap.values()).sort((a, b) => (a.season - b.season) || (a.episode - b.episode));
+            } else {
+                allCatalogMovies[movieIndex].stream_links = formattedStreams;
+            }
+            allCatalogMovies[movieIndex].stream_url = allCatalogMovies[movieIndex].stream_links[0]?.stream_url || formattedStreams[0].stream_url;
             if (Array.isArray(allCatalogMovies[movieIndex].links)) {
                 allCatalogMovies[movieIndex].links.forEach((l, idx) => {
                     if (typeof l === 'object' && l !== null) {
@@ -4163,7 +4055,8 @@ function showMovieDetails(movie) {
             }).map((l, idx) => {
                 const urlVal = typeof l === 'object' && l !== null ? l.url : l;
                 if (isSeriesType) {
-                    return { url: urlVal, season: `Season ${idx + 1}` };
+                    const preservedSeason = (typeof l === 'object' && l !== null && l.season) ? l.season : `Season ${idx + 1}`;
+                    return { url: urlVal, season: preservedSeason };
                 }
                 const qualityVal = typeof l === 'object' && l !== null && l.quality ? l.quality : "720p";
                 return { url: urlVal, quality: qualityVal };
@@ -4280,19 +4173,17 @@ function showMovieDetails(movie) {
                 }
                 
                 if (prevId !== newId) {
-                    if (newlyAddedIds.includes(prevId)) {
-                        newlyAddedIds = newlyAddedIds.filter(id => id !== prevId);
-                        newlyAddedIds.push(newId);
-                    } else if (!newlyDeletedIds.includes(prevId)) {
+                    newlyDeletedIds = newlyDeletedIds.filter(id => id !== newId);
+                    if (!newlyAddedIds.includes(prevId) && !newlyDeletedIds.includes(prevId)) {
                         newlyDeletedIds.push(prevId);
                     }
-                    if (newlyUpdatedIds.includes(prevId)) {
-                        newlyUpdatedIds = newlyUpdatedIds.filter(id => id !== prevId);
-                        newlyUpdatedIds.push(newId);
-                    } else if (!newlyUpdatedIds.includes(newId)) {
-                        newlyUpdatedIds.push(newId);
+                    newlyAddedIds = newlyAddedIds.filter(id => id !== prevId);
+                    if (!newlyAddedIds.includes(newId)) {
+                        newlyAddedIds.push(newId);
                     }
+                    newlyUpdatedIds = newlyUpdatedIds.filter(id => id !== prevId && id !== newId);
                 } else {
+                    newlyDeletedIds = newlyDeletedIds.filter(id => id !== newId);
                     if (!newlyUpdatedIds.includes(newId) && !newlyAddedIds.includes(newId)) {
                         newlyUpdatedIds.push(newId);
                     }
@@ -4370,8 +4261,8 @@ function showMovieDetails(movie) {
     
     movieDetailsModal.classList.add("active");
 
-    // Live Firestore background sync to pull latest aired episodes & links without requiring full reload
-    if (typeof db !== "undefined" && db && movie.csv_id) {
+    // Live Firestore background sync (skip when local edits are pending so deleted/edited streams aren't resurrected)
+    if (typeof db !== "undefined" && db && movie.csv_id && !newlyUpdatedIds.includes(movie.csv_id) && !newlyAddedIds.includes(movie.csv_id)) {
         db.collection("movies").doc(movie.csv_id).get().then(liveSnap => {
             if (liveSnap && liveSnap.exists) {
                 const liveData = liveSnap.data() || {};
@@ -5904,8 +5795,58 @@ function reconcileCatalogWithRemoteList(remoteMovies) {
         seen.add(key);
     });
 
+    // Safety net: ensure any edited item not yet in remoteOrder or newlyAddedIds is never dropped
+    editedSet.forEach(editKey => {
+        const k = String(editKey || "").trim();
+        if (!k || deletedSet.has(k) || seen.has(k)) return;
+        const localItem = localMap.get(k);
+        if (localItem) {
+            reconciled.push(localItem);
+            seen.add(k);
+        }
+    });
+
     allCatalogMovies = reconciled;
     invalidateCatalogLookupCache();
+}
+
+// Fetch GitHub JSON file reliably even when > 1 MB (uses Git Blobs raw API when contents.content is empty)
+async function fetchRemoteGitHubJsonWithSha(owner, repo, filePath, token) {
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+    const res = await fetch(`${apiUrl}?t=${Date.now()}`, {
+        headers: {
+            "Authorization": `token ${token}`,
+            "Accept": "application/vnd.github.v3+json"
+        }
+    });
+    if (!res.ok) {
+        let errMsg = res.statusText;
+        try {
+            const errData = await res.json();
+            if (errData && errData.message) errMsg = errData.message;
+        } catch (_) {}
+        if (res.status === 401 || res.status === 403) {
+            throw new Error(`GitHub Authentication Failed (HTTP ${res.status}: ${errMsg}). Your Personal Access Token (PAT) is invalid, revoked, or expired. Please update it in ⚙️ System Configuration.`);
+        }
+        throw new Error(`GitHub API error fetching ${filePath} (${res.status}): ${errMsg}`);
+    }
+    const meta = await res.json();
+    let movies = null;
+    if (meta.content && meta.content.trim().length > 0) {
+        const decoded = decodeURIComponent(escape(atob(meta.content.replace(/\s/g, ""))));
+        movies = JSON.parse(decoded);
+    } else if (meta.sha) {
+        const blobRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs/${meta.sha}`, {
+            headers: {
+                "Authorization": `token ${token}`,
+                "Accept": "application/vnd.github.raw"
+            }
+        });
+        if (blobRes.ok) {
+            movies = await blobRes.json();
+        }
+    }
+    return { sha: meta.sha, movies };
 }
 
 // Publish Changes to GitHub
@@ -5934,20 +5875,15 @@ if (publishBtn) {
         const apiJSONUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathJSON}`;
         
         try {
-            // 1. Fetch CSV and JSON SHA details in parallel (adding cache-buster parameters/headers to bypass browser cache)
-            const [getCSVResponse, getJSONResponse] = await Promise.all([
+            // 1. Fetch CSV metadata and full JSON (using Git Blobs API fallback when > 1 MB) in parallel
+            const [getCSVResponse, remoteJsonMeta] = await Promise.all([
                 fetch(`${apiCSVUrl}?t=${Date.now()}`, {
                     headers: {
                         "Authorization": `token ${token}`,
                         "Accept": "application/vnd.github.v3+json"
                     }
                 }),
-                fetch(`${apiJSONUrl}?t=${Date.now()}`, {
-                    headers: {
-                        "Authorization": `token ${token}`,
-                        "Accept": "application/vnd.github.v3+json"
-                    }
-                })
+                fetchRemoteGitHubJsonWithSha(owner, repo, pathJSON, token)
             ]);
 
             if (!getCSVResponse.ok) {
@@ -5961,30 +5897,14 @@ if (publishBtn) {
                 }
                 throw new Error(`GitHub API error fetching datafile.csv (${getCSVResponse.status}): ${errMsg}`);
             }
-            if (!getJSONResponse.ok) {
-                let errMsg = getJSONResponse.statusText;
-                try {
-                    const errData = await getJSONResponse.json();
-                    if (errData && errData.message) errMsg = errData.message;
-                } catch (_) {}
-                if (getJSONResponse.status === 401 || getJSONResponse.status === 403) {
-                    throw new Error(`GitHub Authentication Failed (HTTP ${getJSONResponse.status}: ${errMsg}). Your Personal Access Token (PAT) is invalid, revoked, or expired. Please update it in ⚙️ System Configuration.`);
-                }
-                throw new Error(`GitHub API error fetching movies_metadata.json (${getJSONResponse.status}): ${errMsg}`);
-            }
 
-            const [csvData, jsonData] = await Promise.all([
-                getCSVResponse.json(),
-                getJSONResponse.json()
-            ]);
+            const csvData = await getCSVResponse.json();
             const shaCSV = csvData.sha;
-            const shaJSON = jsonData.sha;
+            const shaJSON = remoteJsonMeta.sha;
             
-            if (jsonData.content) {
+            if (Array.isArray(remoteJsonMeta.movies)) {
                 try {
-                    const decodedJSON = decodeURIComponent(escape(atob(jsonData.content.replace(/\s/g, ""))));
-                    const remoteMovies = JSON.parse(decodedJSON);
-                    reconcileCatalogWithRemoteList(remoteMovies);
+                    reconcileCatalogWithRemoteList(remoteJsonMeta.movies);
                     renderCatalogList();
                 } catch (err) {
                     console.warn("Auto-merge remote verification check failed:", err);
@@ -6377,8 +6297,13 @@ function showCSVReviewModal(importedMovies) {
     renderReviewUI();
     modal.classList.add("active");
 
-    // Fetch TMDB rich previews in-browser for newly added titles in parallel
-    added.forEach(async m => {
+    // Fetch TMDB rich previews in-browser for newly added titles in parallel (disable Confirm until done)
+    const confirmBtnWait = document.getElementById("btn-confirm-csv-import");
+    if (confirmBtnWait && added.length > 0) {
+        confirmBtnWait.disabled = true;
+        confirmBtnWait.textContent = "Loading TMDB Info... ⏳";
+    }
+    Promise.allSettled(added.map(async m => {
         const preview = await fetchTMDBPreview(m.csv_id, m.type);
         const row = document.getElementById(`preview-row-${m.csv_id}`);
         if (row && preview) {
@@ -6402,6 +6327,14 @@ function showCSVReviewModal(importedMovies) {
             m.language = preview.language;
             m.genres = preview.genres;
             m.trailer = preview.trailer;
+            if (typeof determineAutoCategories === "function") {
+                m.categories = determineAutoCategories(preview, m.title, m.type);
+            }
+        }
+    })).finally(() => {
+        if (confirmBtnWait) {
+            confirmBtnWait.disabled = false;
+            confirmBtnWait.textContent = "Apply Changes ✓";
         }
     });
 }
@@ -6485,8 +6418,8 @@ if (confirmCSVImportBtn && csvReviewModal) {
                         categories: imported.categories || ["Main"],
                         genres: imported.genres || [],
                         overview: imported.overview || "No synopsis available.",
-                        poster: imported.poster || "MOVIE/img/FilmHouse3_nobg.png",
-                        backdrop: imported.backdrop || "MOVIE/img/FilmHouse.png",
+                        poster: imported.poster || "img/FilmHouse3_nobg.png",
+                        backdrop: imported.backdrop || "img/FilmHouse.png",
                         rating: imported.rating || 0,
                         release_date: imported.release_date || "",
                         language: imported.language || "en",
@@ -6500,6 +6433,11 @@ if (confirmCSVImportBtn && csvReviewModal) {
             
             allCatalogMovies = finalCatalog;
             invalidateCatalogLookupCache();
+            const restoredCsvIds = new Set([
+                ...pendingImportChanges.added.map(m => m.csv_id),
+                ...pendingImportChanges.updated.map(u => u.newMovie.csv_id)
+            ]);
+            newlyDeletedIds = newlyDeletedIds.filter(id => !restoredCsvIds.has(id));
             newlyAddedIds = Array.from(new Set([...newlyAddedIds, ...pendingImportChanges.added.map(m => m.csv_id)]));
             newlyUpdatedIds = Array.from(new Set([...newlyUpdatedIds, ...pendingImportChanges.updated.map(u => u.newMovie.csv_id)]));
             
@@ -6983,7 +6921,7 @@ window.recordAdminBatchActivity = function(type, titles) {
     try {
         localStorage.setItem("filmhouse_admin_stats_cache", JSON.stringify(adminStatsCache));
         if (db) {
-            db.collection("settings").doc("admin_stats").set(adminStatsCache, { merge: true }).catch(err => {
+            db.collection("settings").doc("admin_stats").set({ [adminKey]: adminStatsCache[adminKey] }, { merge: true }).catch(err => {
                 console.warn("Could not save batch admin stats to Firestore:", err.message);
             });
         }
@@ -8064,9 +8002,12 @@ if (fulfillForm && fulfillRequestModal) {
             const url = urlInput ? urlInput.value.trim() : "";
             const quality = qualitySelect ? qualitySelect.value : "720p";
             const seasonLabel = row.dataset.seriesLabel || `Season ${idx + 1}`;
+            const isReqRow = row.dataset.requested === "true" || row.style.borderColor === "rgb(255, 188, 0)";
 
-            linksToSave.push({ seasonLabel, quality, url, index: idx });
-            if (url && (!primaryNotificationLink || idx === 0)) {
+            linksToSave.push({ seasonLabel, quality, url, index: idx, isReqRow });
+            if (url && isReqRow) {
+                primaryNotificationLink = url;
+            } else if (url && !primaryNotificationLink) {
                 primaryNotificationLink = url;
             }
         });
@@ -8081,15 +8022,19 @@ if (fulfillForm && fulfillRequestModal) {
         const matchedReq = (currentFulfillReq && currentFulfillReq.title) ? currentFulfillReq : (allRequests.find(r => (r.title || "").toLowerCase().trim() === matchTitle) || allRequests.find(r => (currentFulfillDocIds || []).includes(r.docId)));
         const reqTmdbId = matchedReq ? (matchedReq.tmdb_id || matchedReq.tmdbId) : null;
         const reqYear = matchedReq ? (matchedReq.year || (matchedReq.release_date ? String(matchedReq.release_date).substring(0, 4) : "")) : "";
-        const isSeries = isRequestSeries(matchedReq);
+        const existingMovie = findCatalogMovieForRequest(matchedReq, currentFulfillTitle, reqYear);
+        const isSeries = isRequestSeries(matchedReq, existingMovie);
 
+        let requestedStreamNotificationVal = "";
         streamRows.forEach((row, idx) => {
             const urlInput = row.querySelector(".fulfill-stream-url-input");
             const qualitySelect = row.querySelector(".fulfill-stream-quality-select");
             const epInput = row.querySelector(".fulfill-stream-episode-val");
             const rawUrl = urlInput ? urlInput.value.trim() : "";
             const cleanToken = cleanStreamInput(rawUrl);
+            const isReqRow = row.dataset.requested === "true";
             if (cleanToken) {
+                if (isReqRow && !requestedStreamNotificationVal) requestedStreamNotificationVal = cleanToken;
                 if (isSeries) {
                     const epNum = epInput ? parseInt(epInput.value, 10) : (idx + 1);
                     const rowSeason = parseInt(row.dataset.season, 10) || 1;
@@ -8111,7 +8056,8 @@ if (fulfillForm && fulfillRequestModal) {
             return;
         }
 
-        const cleanStreamVal = validFulfillStreams.length > 0 ? (validFulfillStreams[0].stream_url || validFulfillStreams[0].url) : "";
+        const primaryCatalogStreamVal = validFulfillStreams.length > 0 ? (validFulfillStreams[0].stream_url || validFulfillStreams[0].url) : "";
+        const cleanStreamVal = requestedStreamNotificationVal || primaryCatalogStreamVal;
 
         const downloadLink = primaryNotificationLink;
         
@@ -8125,27 +8071,6 @@ if (fulfillForm && fulfillRequestModal) {
 
         const cleanTitle = currentFulfillTitle.replace(/\s*\([^)]+\)\s*$/g, "").trim();
         const cleanMatchTitle = cleanTitle.toLowerCase();
-        
-        const existingMovie = allCatalogMovies.find(m => {
-            const mTmdb = m.tmdb_id ? String(m.tmdb_id).trim() : (m.csv_id && !isNaN(m.csv_id) ? String(m.csv_id).trim() : "");
-            if (reqTmdbId && mTmdb) {
-                return String(reqTmdbId).trim() === mTmdb;
-            }
-            if (reqTmdbId && !mTmdb) {
-                if (titlesMatch(m.title, currentFulfillTitle)) {
-                    if (reqYear && m.year && String(m.year) === String(reqYear)) return true;
-                    if (!reqYear) return true;
-                }
-                return false;
-            }
-            if (!reqTmdbId && !mTmdb) {
-                if (titlesMatch(m.title, currentFulfillTitle)) {
-                    if (reqYear && m.year && String(m.year) === String(reqYear)) return true;
-                    if (!reqYear) return true;
-                }
-            }
-            return false;
-        });
 
         let movieToSync = null;
 
@@ -8166,14 +8091,14 @@ if (fulfillForm && fulfillRequestModal) {
                 });
             }
 
-            if (cleanStreamVal) {
-                existingMovie.stream_url = cleanStreamVal;
+            if (primaryCatalogStreamVal) {
+                existingMovie.stream_url = primaryCatalogStreamVal;
                 existingMovie.stream_links = validFulfillStreams;
                 if (existingMovie.links && existingMovie.links.length > 0) {
                     existingMovie.links.forEach((l, idx) => {
                         if (typeof l === 'object' && l !== null) {
                             if (idx === 0) {
-                                l.stream_url = cleanStreamVal;
+                                l.stream_url = primaryCatalogStreamVal;
                             } else if (!isSeries) {
                                 const match = validFulfillStreams.find(vs => normalizeQualityName(vs.quality) === normalizeQualityName(l.quality));
                                 if (match) l.stream_url = match.stream_url;
@@ -8502,20 +8427,15 @@ if (fulfillForm && fulfillRequestModal) {
                 const apiJSONUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathJSON}`;
                 
                 try {
-                    // Fetch SHA values with cache busters
-                    const [getCSVResponse, getJSONResponse] = await Promise.all([
+                    // Fetch CSV & full JSON (Git Blobs API fallback when > 1 MB)
+                    const [getCSVResponse, remoteJsonMeta] = await Promise.all([
                         fetch(`${apiCSVUrl}?t=${Date.now()}`, {
                             headers: {
                                 "Authorization": `token ${token}`,
                                 "Accept": "application/vnd.github.v3+json"
                             }
                         }),
-                        fetch(`${apiJSONUrl}?t=${Date.now()}`, {
-                            headers: {
-                                "Authorization": `token ${token}`,
-                                "Accept": "application/vnd.github.v3+json"
-                            }
-                        })
+                        fetchRemoteGitHubJsonWithSha(owner, repo, pathJSON, token)
                     ]);
                     
                     if (!getCSVResponse.ok) {
@@ -8526,25 +8446,14 @@ if (fulfillForm && fulfillRequestModal) {
                         }
                         throw new Error(`Failed to fetch CSV: ${errMsg}`);
                     }
-                    if (!getJSONResponse.ok) {
-                        let errMsg = getJSONResponse.statusText;
-                        try { const d = await getJSONResponse.json(); if (d && d.message) errMsg = d.message; } catch (_) {}
-                        if (getJSONResponse.status === 401 || getJSONResponse.status === 403) {
-                            throw new Error(`GitHub PAT invalid or expired (${getJSONResponse.status}: ${errMsg})`);
-                        }
-                        throw new Error(`Failed to fetch JSON: ${errMsg}`);
-                    }
 
                     const csvData = await getCSVResponse.json();
-                    const jsonData = await getJSONResponse.json();
                     const shaCSV = csvData.sha;
-                    const shaJSON = jsonData.sha;
+                    const shaJSON = remoteJsonMeta.sha;
 
-                    if (jsonData.content) {
+                    if (Array.isArray(remoteJsonMeta.movies)) {
                         try {
-                            const decodedJSON = decodeURIComponent(escape(atob(jsonData.content.replace(/\s/g, ""))));
-                            const remoteMovies = JSON.parse(decodedJSON);
-                            reconcileCatalogWithRemoteList(remoteMovies);
+                            reconcileCatalogWithRemoteList(remoteJsonMeta.movies);
                         } catch (mergeErr) {
                             console.warn("Fulfill auto-merge remote check warning:", mergeErr);
                         }
@@ -8595,6 +8504,28 @@ if (fulfillForm && fulfillRequestModal) {
                             }
                         } catch (fsErr) {
                             console.warn("Fulfill auto-publish Firestore sync warning:", fsErr);
+                        }
+                    }
+
+                    // Broadcast any previously staged additions (excluding the fulfilled request item itself which bot.js handles)
+                    if (typeof db !== "undefined" && db && newlyAddedIds.length > 0) {
+                        const stagedAdditions = allCatalogMovies.filter(m =>
+                            newlyAddedIds.includes(m.csv_id) && (!movieToSync || m.csv_id !== movieToSync.csv_id) && m.channelBroadcasted !== true
+                        );
+                        for (const item of stagedAdditions) {
+                            try {
+                                await db.collection("admin_broadcast_queue").add({
+                                    type: "channel_post",
+                                    adminId: String(currentAdminId || "1175336733"),
+                                    movie: JSON.parse(JSON.stringify(item)),
+                                    status: "pending",
+                                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                                });
+                                item.channelBroadcasted = true;
+                            } catch (_) {}
+                        }
+                        if (stagedAdditions.length > 0 && typeof window.recordAdminBatchActivity === "function") {
+                            window.recordAdminBatchActivity("publication", stagedAdditions.map(m => m.title));
                         }
                     }
 
@@ -8993,6 +8924,19 @@ document.addEventListener("DOMContentLoaded", () => {
                         btnStartBroadcast.textContent = "Send Broadcast Message ✈️";
                         showToast("📢 Broadcast completed successfully!", "success");
                         unsubscribe();
+                    } else if (taskData.status === "processing") {
+                        clearTimeout(broadcastWatchdog);
+                        broadcastWatchdog = setTimeout(() => {
+                            if (isBroadcasting) {
+                                isBroadcasting = false;
+                                btnStartBroadcast.disabled = false;
+                                btnStartBroadcast.textContent = "Send Broadcast Message ✈️";
+                                if (statusLabel) statusLabel.textContent = "Broadcast timed out waiting for final server report.";
+                                try { unsubscribe(); } catch (_) {}
+                            }
+                        }, 15 * 60 * 1000);
+                        if (statusLabel) statusLabel.textContent = "Server is actively delivering messages to users...";
+                        if (progressBar) progressBar.style.width = "45%";
                     } else if (taskData.status === "failed" || taskData.status === "expired") {
                         clearTimeout(broadcastWatchdog);
                         if (statusLabel) statusLabel.textContent = `Broadcast ${taskData.status}: ${taskData.error || taskData.reason || 'Server error'}`;
@@ -9089,9 +9033,11 @@ function loadActivityRankings(duration, metric) {
         cutoffDate = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
     }
     
-    // Query by type and filter timestamp in memory to avoid missing index exceptions
+    // Query bounded recent logs to protect Firebase Spark daily read quota
     db.collection("activity_logs")
         .where("type", "==", metric)
+        .orderBy("timestamp", "desc")
+        .limit(1500)
         .get()
         .then(snapshot => {
             const counts = {};
@@ -11140,9 +11086,11 @@ window.submitEpisodeUpload = async function() {
 
             await movieDocRef.set({
                 status: newStatus,
+                is_ongoing: !isFinale,
                 current_season: seasonNum,
                 last_uploaded_episode: epNum,
                 last_updated_timestamp: new Date().toISOString(),
+                stream_url: streamLinks[0]?.stream_url || streamLinks[0]?.url || existingData.stream_url || "",
                 stream_links: streamLinks,
                 links: links
             }, { merge: true });
@@ -11152,7 +11100,7 @@ window.submitEpisodeUpload = async function() {
             // 2. Queue Telegram Push Notification to Subscribed Users & Updates Channel
             if ((notifySubscribers || postToChannel) && (tmdbId || csvId)) {
                 const currentAdminId = getCurrentAdminIdentity().id;
-                const streamMiniAppUrl = `https://dans123456.github.io/filmhouse/?stream_id=${encodeURIComponent(csvId)}&season=${seasonNum}&ep=${epNum}`;
+                const streamMiniAppUrl = `https://dans123456.github.io/filmhouse/?movie=${encodeURIComponent(csvId)}&season=${seasonNum}&ep=${epNum}`;
                 const targetChannel = localStorage.getItem("filmhouse_updates_channel_id") || "-1004272961286";
 
                 await db.collection("admin_broadcast_queue").add({
@@ -11204,6 +11152,8 @@ window.submitEpisodeUpload = async function() {
                 allCatalogMovies[catIdx].last_uploaded_episode = epNum;
                 allCatalogMovies[catIdx].current_season = seasonNum;
                 allCatalogMovies[catIdx].status = isFinale ? "Completed" : "Ongoing";
+                allCatalogMovies[catIdx].is_ongoing = !isFinale;
+                allCatalogMovies[catIdx].stream_url = streamLinks[0]?.stream_url || streamLinks[0]?.url || allCatalogMovies[catIdx].stream_url || "";
                 allCatalogMovies[catIdx].stream_links = streamLinks;
                 allCatalogMovies[catIdx].links = links;
                 if (!newlyUpdatedIds.includes(allCatalogMovies[catIdx].csv_id)) {
@@ -11247,10 +11197,18 @@ window.markSeasonCompleted = async function(series) {
         if (typeof db !== "undefined" && db) {
             await db.collection("movies").doc(series.csv_id).set({
                 status: "Completed",
+                is_ongoing: false,
                 last_updated_timestamp: new Date().toISOString()
             }, { merge: true });
 
             if (series.tmdb_id) {
+                await db.collection("admin_broadcast_queue").add({
+                    type: "series_purge_subscriptions",
+                    tmdb_id: series.tmdb_id,
+                    status: "pending",
+                    adminId: String(getCurrentAdminIdentity().id),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
                 const purgeSnap = await db.collection("subscriptions").where("tmdb_id", "in", [series.tmdb_id, String(series.tmdb_id)]).get();
                 if (!purgeSnap.empty) {
                     const docs = purgeSnap.docs;

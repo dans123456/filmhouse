@@ -90,7 +90,7 @@
 
     /* Zero translucent gradient curtain over the video — pure bright picture edge-to-edge */
     .plyr--video .plyr__controls {
-      z-index: 45 !important;
+      z-index: 52 !important;
       flex-wrap: wrap !important;
       align-items: center;
       row-gap: 2px;
@@ -186,6 +186,19 @@
     .plyr__controls [data-plyr="play"],
     .plyr__controls [data-plyr="rewind"],
     .plyr__controls [data-plyr="fast-forward"] {
+      display: none !important;
+    }
+
+    /* Always keep [CC] visible on PC & mobile even before external tracks are attached */
+    .plyr__controls [data-plyr="captions"] {
+      display: inline-flex !important;
+    }
+
+    /* Sync fullscreen icon state when parent container holds unified fullscreen */
+    body.is-fullscreen .plyr [data-plyr="fullscreen"] .icon--pressed {
+      display: inline-block !important;
+    }
+    body.is-fullscreen .plyr [data-plyr="fullscreen"] .icon--not-pressed {
       display: none !important;
     }
 
@@ -318,8 +331,15 @@
       min-width: 140px !important;
       width: max-content !important;
       max-width: 220px !important;
+      max-height: calc(100dvh - 60px) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
       padding: 6px !important;
-      z-index: 50 !important;
+      z-index: 60 !important;
+    }
+
+    .plyr__menu__container > div {
+      height: auto !important;
     }
 
     .plyr__menu__container [role="menu"] {
@@ -485,6 +505,13 @@
       bottom: 26px !important;
     }
 
+    /* Lift subtitles above slim bottom scrubber bar whenever controls are shown or paused */
+    body.stream-started .plyr--video:not(.plyr--hide-controls) .custom-sub-overlay,
+    body.stream-started .plyr--video.fh-controls-visible .custom-sub-overlay,
+    body.stream-started .plyr--video.plyr--paused .custom-sub-overlay {
+      bottom: 64px !important;
+    }
+
     :fullscreen .plyr__controls,
     :-webkit-full-screen .plyr__controls,
     .plyr--fullscreen-active .plyr__controls,
@@ -501,23 +528,22 @@
     .fh-exit-fs-btn {
       display: none;
       position: absolute;
-      top: max(14px, env(safe-area-inset-top));
-      right: 16px;
-      z-index: 65;
+      top: max(12px, env(safe-area-inset-top));
+      left: 14px;
+      right: auto;
+      z-index: 68;
       align-items: center;
       gap: 6px;
       padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(10, 12, 18, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 188, 0, 0.4);
+      background: #0b0d14;
       color: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       pointer-events: auto;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
       transition: opacity 0.25s ease, transform 0.2s ease;
     }
 
@@ -532,11 +558,13 @@
       display: inline-flex;
     }
 
+    body.fh-hud-hidden .fh-exit-fs-btn,
     .plyr--hide-controls:not(.fh-controls-visible):not(.plyr--paused) .fh-exit-fs-btn {
       opacity: 0 !important;
       pointer-events: none !important;
     }
 
+    body:not(.fh-hud-hidden) .fh-exit-fs-btn,
     .plyr:not(.plyr--hide-controls) .fh-exit-fs-btn,
     .plyr.fh-controls-visible .fh-exit-fs-btn,
     .plyr.plyr--paused .fh-exit-fs-btn {
@@ -553,6 +581,7 @@
       font-size: calc(clamp(12px, 2.4vw, 24px) * var(--sub-scale, 1));
       font-weight: 600;
       line-height: 1.25;
+      white-space: pre-line;
       letter-spacing: 0.2px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1189,12 +1218,11 @@
         overflow: hidden !important;
       }
 
-      .plyr__controls-center {
-        flex: 0 0 auto !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 4px !important;
+      .plyr__controls-center,
+      .plyr__controls [data-plyr="play"],
+      .plyr__controls [data-plyr="rewind"],
+      .plyr__controls [data-plyr="fast-forward"] {
+        display: none !important;
       }
 
       .plyr__controls-right {
@@ -1202,7 +1230,7 @@
         display: flex !important;
         align-items: center !important;
         justify-content: flex-end !important;
-        gap: 1px !important;
+        gap: 2px !important;
         min-width: 0 !important;
         position: relative !important;
       }
@@ -1219,60 +1247,6 @@
 
       .plyr__controls .plyr__time--duration {
         display: none !important;
-      }
-
-      /* Proportioned center playback buttons */
-      .plyr__controls [data-plyr="play"] {
-        width: 34px !important;
-        height: 34px !important;
-        min-width: 34px !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
-        background: rgba(255, 188, 0, 0.18) !important;
-        border: 1px solid rgba(255, 188, 0, 0.45) !important;
-        color: #ffd700 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        box-shadow: 0 0 10px rgba(255, 188, 0, 0.25) !important;
-        transition: transform 0.15s ease, background 0.15s ease !important;
-      }
-
-      .plyr__controls [data-plyr="play"]:active {
-        transform: scale(0.92) !important;
-      }
-
-      .plyr__controls [data-plyr="play"] svg {
-        width: 15px !important;
-        height: 15px !important;
-        fill: #ffd700 !important;
-      }
-
-      .plyr__controls [data-plyr="rewind"],
-      .plyr__controls [data-plyr="fast-forward"] {
-        width: 28px !important;
-        height: 28px !important;
-        min-width: 28px !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
-        background: transparent !important;
-        color: #f1f5f9 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        transition: transform 0.15s ease !important;
-      }
-
-      .plyr__controls [data-plyr="rewind"]:active,
-      .plyr__controls [data-plyr="fast-forward"]:active {
-        transform: scale(0.9) !important;
-      }
-
-      .plyr__controls [data-plyr="rewind"] svg,
-      .plyr__controls [data-plyr="fast-forward"] svg {
-        width: 14px !important;
-        height: 14px !important;
-        fill: #f1f5f9 !important;
       }
 
       /* Secondary action tools on the right */
@@ -1296,9 +1270,8 @@
         box-sizing: border-box !important;
       }
 
-      /* On mobile & touch screens, hide the redundant volume slider/button to prevent cramping */
+      /* On mobile & touch screens, hide the volume slider (hardware volume works) while keeping compact mute toggle */
       @media (max-width: 650px), (pointer: coarse) {
-        .plyr__controls [data-plyr="mute"],
         .plyr__controls .plyr__volume {
           display: none !important;
         }
@@ -1486,6 +1459,15 @@
               Connecting to OpenSubtitles (60+ languages)...
             </div>
           </div>
+
+          <!-- Local .SRT / .VTT File Upload -->
+          <div style='margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:flex-end;flex-shrink:0;'>
+            <input type='file' id='inPlayerUploadSubInput' accept='.srt,.vtt,text/vtt,application/x-subrip' style='display:none;' />
+            <button id='inPlayerUploadSubBtn' type='button'
+              style='background:rgba(255,255,255,0.08);border:1px solid rgba(255,188,0,0.35);color:#ffd700;border-radius:7px;padding:4px 10px;font-size:10.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;'>
+              📂 Upload .SRT / .VTT
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1519,13 +1501,13 @@
 
       <!-- Subtle Floating Pass Alert Toast -->
       <div id='passAlertToast'
-        style='display:none;position:absolute;bottom:64px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,188,0,0.5);color:#ffd700;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;z-index:53;box-shadow:0 6px 20px rgba(0,0,0,0.8);white-space:nowrap;pointer-events:none;text-align:center;'>
+        style='display:none;position:absolute;bottom:64px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,188,0,0.5);color:#ffd700;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;z-index:53;box-shadow:0 6px 20px rgba(0,0,0,0.8);white-space:normal;max-width:90%;width:max-content;pointer-events:none;text-align:center;'>
         <span>⚡ Watch 2 sponsor ads below to unlock 90-Minute Stream!</span>
       </div>
 
       <!-- Sleek Floating Glassmorphic Resume Pill -->
       <div id='resumeToast'
-        style='display:none;position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,188,0,0.4);padding:5px 10px 5px 14px;border-radius:30px;box-shadow:0 8px 25px rgba(0,0,0,0.75);z-index:54;align-items:center;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:11.5px;color:#f1f5f9;pointer-events:auto;'>
+        style='display:none;position:absolute;bottom:66px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,188,0,0.4);padding:5px 10px 5px 14px;border-radius:30px;box-shadow:0 8px 25px rgba(0,0,0,0.75);z-index:54;align-items:center;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:11.5px;color:#f1f5f9;pointer-events:auto;'>
         <div style='display:flex;align-items:center;gap:5px;'>
           <span style='font-size:12px;'>⏱️</span>
           <span>Resume at <b id='resumeTimeText' style='color:#ffd700;font-weight:700;'>00:00</b>?</span>
@@ -1593,7 +1575,7 @@
       </video>
       <!-- Sleek Floating In-Player Error Toast (Discreet, non-blocking) -->
       <div class='error-card' id='errorCard'
-        style='display:none;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,188,0,0.35);color:#ffffff;padding:6px 14px;border-radius:24px;font-size:11px;font-weight:600;z-index:56;box-shadow:0 6px 25px rgba(0,0,0,0.8);text-align:center;max-width:92%;pointer-events:auto;align-items:center;justify-content:center;gap:8px;'>
+        style='display:none;position:absolute;bottom:66px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,188,0,0.35);color:#ffffff;padding:6px 14px;border-radius:24px;font-size:11px;font-weight:600;z-index:56;box-shadow:0 6px 25px rgba(0,0,0,0.8);text-align:center;max-width:92%;pointer-events:auto;align-items:center;justify-content:center;gap:8px;'>
         <span>⚠️ Stream server is connecting...</span>
       </div>
     </div>
@@ -1652,6 +1634,7 @@
 
       const videoEl = document.getElementById('mainVideo');
       let finalStreamUrl = "";
+      let directStreamFallbackUrl = "";
 
       function attachStreamSource() {
         if (!finalStreamUrl || !videoEl) return;
@@ -1663,13 +1646,19 @@
             }
             const hls = new Hls({ enableWorker: true, lowLatencyMode: true });
             window._currentHls = hls;
+            let recoveredMediaErr = false;
             hls.loadSource(finalStreamUrl);
             hls.attachMedia(videoEl);
             hls.on(Hls.Events.MANIFEST_PARSED, function () {
               if (loaderEl) loaderEl.style.opacity = '0';
               setTimeout(() => { if (loaderEl) loaderEl.style.display = 'none'; }, 400);
-              if (hls.audioTracks && hls.audioTracks.length > 0 && hls.audioTrack === -1) {
-                try { hls.audioTrack = 0; } catch (_) { }
+              if (hls.audioTracks && hls.audioTracks.length > 0) {
+                const preferredAudio = (typeof window._selectedAudioTrackIndex === 'number')
+                  ? window._selectedAudioTrackIndex
+                  : (audioParam !== '' ? parseInt(audioParam, 10) : 0);
+                try {
+                  hls.audioTrack = (!isNaN(preferredAudio) && hls.audioTracks[preferredAudio]) ? preferredAudio : 0;
+                } catch (_) { }
               }
               if (typeof detectAndBroadcastTracks === 'function') detectAndBroadcastTracks();
             });
@@ -1681,14 +1670,24 @@
             });
             hls.on(Hls.Events.ERROR, function (evt, data) {
               if (data.fatal) {
+                if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recoveredMediaErr) {
+                  recoveredMediaErr = true;
+                  try { hls.recoverMediaError(); return; } catch (_) { }
+                }
                 console.warn("HLS streaming error, falling back to direct video.src:", data);
+                const wasAttemptingPlay = (videoEl && !videoEl.paused) || !!(playOverlay && playOverlay.classList.contains('connecting'));
                 try { hls.destroy(); } catch (_) { }
                 if (window._currentHls === hls) window._currentHls = null;
+                if (directStreamFallbackUrl) finalStreamUrl = directStreamFallbackUrl;
                 videoEl.src = finalStreamUrl;
+                if (wasAttemptingPlay) {
+                  try { videoEl.play().catch(() => { }); } catch (_) { }
+                }
               }
             });
           } catch (hErr) {
             window._currentHls = null;
+            if (directStreamFallbackUrl) finalStreamUrl = directStreamFallbackUrl;
             videoEl.src = finalStreamUrl;
           }
         } else {
@@ -1766,14 +1765,14 @@
               'pip',
               'fullscreen'
             ],
-            settings: ['captions', 'quality', 'speed'],
+            settings: ['speed'],
             speed: { selected: 1, options: [0.5, 0.75, 1, 1.25, 1.5, 2] },
             seekTime: 10,
             clickToPlay: false,
             hideControls: false,
             tooltips: { controls: true, seek: true },
-            keyboard: { focused: true, global: true },
-            fullscreen: { enabled: true, fallback: true, iosNative: false, container: '#viewport' }
+            keyboard: { focused: false, global: false },
+            fullscreen: { enabled: true, fallback: true, iosNative: (window.self === window.top), container: '#viewport' }
           });
           window.plyrInstance = plyrInstance;
           plyrInstance.on('ready', arrangePlyrControls);
@@ -1879,7 +1878,8 @@
                   toggleFullscreenState();
                 }
               });
-              plyrRoot.appendChild(exitBtn);
+              const vpHost = document.getElementById('viewport') || plyrRoot;
+              vpHost.appendChild(exitBtn);
             }
           }
 
@@ -1898,6 +1898,7 @@
       const loaderEl = document.getElementById('loader');
       const playOverlay = document.getElementById('playOverlay');
       const titleEl = document.getElementById('movieTitle');
+      const cleanTitle = titleParam ? safeDecodeParam(titleParam).trim() : '';
       const qualityEl = document.getElementById('qualityTag');
       const downloadBtn = document.getElementById('btnDownload');
       const errorCard = document.getElementById('errorCard');
@@ -2022,9 +2023,9 @@
       // Positive offset = Delay subtitles (cue appears later in video time)
       // Negative offset = Advance subtitles (cue appears earlier in video time)
       const subFileTime = (videoEl ? videoEl.currentTime : 0) - currentSubOffset;
-      const currentCue = activeCues.find(c => subFileTime >= c.start && subFileTime <= c.end);
-      if (currentCue && currentCue.text) {
-        customSubEl.textContent = currentCue.text;
+      const matchingCues = activeCues.filter(c => subFileTime >= c.start && subFileTime <= c.end && c.text);
+      if (matchingCues.length > 0) {
+        customSubEl.textContent = matchingCues.map(c => c.text).join('\n');
         customSubEl.style.display = 'inline-block';
       } else {
         customSubEl.style.display = 'none';
@@ -2382,6 +2383,9 @@
         if (paneAudio) paneAudio.style.display = 'none';
         if (paneSubs) paneSubs.style.display = 'flex';
         if (offBtn) offBtn.style.display = 'inline-block';
+        if (loadedSubtitlesList.length === 0 && typeof fetchMovieSubtitles === 'function') {
+          fetchMovieSubtitles();
+        }
       }
     }
 
@@ -2424,7 +2428,8 @@
           window._selectedAudioTrackIndex = track.index;
           tracks.forEach(t => t.enabled = (t.index === track.index));
           renderInPlayerAudioTracks();
-          showNotificationToast(`🔊 Audio: ${track.label}`);
+          showSubToast(`Audio: ${track.label}`, '🔊');
+          if (modalSubs) modalSubs.style.display = 'none';
         };
         container.appendChild(item);
       });
@@ -2469,29 +2474,53 @@
       }
     }, true);
 
-    // Vertical volume popup (touch): tapping the speaker toggles mute and shows a slim vertical slider for 3s
+    // Vertical volume popup: hover on desktop reveals slider without muting; input keeps it open
     (function bindVolumePopup() {
       let hideTimer = null;
-      const isTouchLayout = () => window.matchMedia('(pointer: coarse), (max-width: 600px)').matches;
-      function openVolumePopup() {
+      const isFinePointer = () => window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      function openVolumePopup(ms) {
         const c = document.querySelector('.plyr__controls');
         if (!c) return;
         const mute = c.querySelector('[data-plyr="mute"]');
         const vol = c.querySelector('.plyr__volume');
         if (mute && vol) {
-          vol.style.left = Math.max(2, mute.offsetLeft + mute.offsetWidth / 2 - 17) + 'px';
+          vol.style.left = Math.max(2, mute.offsetLeft + mute.offsetWidth / 2 - 16) + 'px';
         }
         c.classList.add('fh-vol-open');
         clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => c.classList.remove('fh-vol-open'), 3000);
+        hideTimer = setTimeout(() => c.classList.remove('fh-vol-open'), ms || 3000);
       }
-      document.addEventListener('click', function (e) {
-        if (e.target && e.target.closest && e.target.closest('.plyr__controls [data-plyr="mute"]')) openVolumePopup();
+      document.addEventListener('mouseover', function (e) {
+        if (!isFinePointer()) return;
+        if (e.target && e.target.closest && (e.target.closest('.plyr__controls [data-plyr="mute"]') || e.target.closest('.plyr__controls .plyr__volume'))) {
+          openVolumePopup(2500);
+        }
       });
       document.addEventListener('input', function (e) {
-        if (e.target && e.target.matches && e.target.matches('[data-plyr="volume"]')) openVolumePopup();
+        if (e.target && e.target.matches && e.target.matches('[data-plyr="volume"]')) openVolumePopup(3000);
       });
     })();
+
+    const inPlayerUploadBtn = document.getElementById('inPlayerUploadSubBtn');
+    const inPlayerUploadInput = document.getElementById('inPlayerUploadSubInput');
+    if (inPlayerUploadBtn && inPlayerUploadInput) {
+      inPlayerUploadBtn.onclick = () => inPlayerUploadInput.click();
+      inPlayerUploadInput.onchange = (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (re) => {
+          const text = String(re.target?.result || '');
+          if (text.trim()) {
+            await attachSubtitleTrack(text, `📂 ${file.name.slice(0, 18)}`, true);
+            showSubToast(`Loaded ${file.name}`, '🟢');
+            if (modalSubs) modalSubs.style.display = 'none';
+          }
+        };
+        reader.readAsText(file);
+        inPlayerUploadInput.value = '';
+      };
+    }
     if (closeSubBtn) closeSubBtn.onclick = () => { modalSubs.style.display = 'none'; };
 
     if (subSearchInput) {
@@ -2768,13 +2797,30 @@
     // 2. Banked Streaming Time (filmhouse_stream_bank_sec): Purchased/Mined time (only ticks while playing)
     // =======================================================================
     function getActivePassState() {
-      const expiresAt = parseInt(localStorage.getItem('filmhouse_watch_pass_until') || '0', 10);
+      const now = Date.now();
+      const passKeys = [
+        'filmhouse_watch_pass_until',
+        'ad_free_until',
+        'cinema_fast_stream_until',
+        'cinema_stream_unlocked_until'
+      ];
+      let expiresAt = 0;
+      let hadAnyTimedPass = false;
+      passKeys.forEach(k => {
+        const val = parseInt(localStorage.getItem(k) || '0', 10);
+        if (!isNaN(val) && val > 0) {
+          hadAnyTimedPass = true;
+          if (val > expiresAt) expiresAt = val;
+          if (val <= now && k === 'filmhouse_watch_pass_until') {
+            localStorage.removeItem(k);
+          }
+        }
+      });
       let realTimeRemaining = 0;
-      if (expiresAt > Date.now()) {
-        realTimeRemaining = Math.floor((expiresAt - Date.now()) / 1000);
-      } else if (expiresAt > 0) {
+      if (expiresAt > now) {
+        realTimeRemaining = Math.floor((expiresAt - now) / 1000);
+      } else if (hadAnyTimedPass) {
         localStorage.setItem('fh_had_pass', '1');
-        localStorage.removeItem('filmhouse_watch_pass_until');
       }
 
       let bankRemaining = parseInt(localStorage.getItem('filmhouse_stream_bank_sec') || '0', 10);
@@ -2966,7 +3012,7 @@
         playOverlay.classList.add('connecting');
         const playTitle = document.getElementById('streamPlayTitle');
         const playSub = document.getElementById('streamPlaySub');
-        const activeTitle = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'Movie';
+        const activeTitle = cleanTitle || ((titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'Movie');
         if (playTitle) playTitle.textContent = `▶ Playing "${activeTitle}"...`;
         if (playSub) playSub.textContent = 'Loading stream...';
       }
@@ -2995,7 +3041,7 @@
           if (p !== undefined) {
             p.then(() => {
               setTimeout(() => {
-                if (videoEl.paused || videoEl.currentTime < 0.05) onAutoplayBlocked();
+                if (videoEl.paused) onAutoplayBlocked();
               }, 1400);
             }).catch(() => {
               // Mobile WebView blocked non-gesture autoplay after returning from sponsor tab
@@ -3006,10 +3052,10 @@
           onAutoplayBlocked();
         }
 
-        // Fast fallback for mobile WebViews: if frames haven't started advancing within 1.2s without a direct tap, prompt instant 1-tap Play
+        // Fast fallback for mobile WebViews: if autoplay remained paused without a direct tap, prompt instant 1-tap Play
         if (!fromUserGesture) {
           setTimeout(() => {
-            if (videoEl && (videoEl.paused || videoEl.currentTime < 0.05) && !document.body.classList.contains('stream-started')) {
+            if (videoEl && videoEl.paused && !document.body.classList.contains('stream-started')) {
               onAutoplayBlocked();
             }
           }, 1200);
@@ -3086,6 +3132,11 @@
       if (elapsed >= 2200) {
         const watched = parseInt(localStorage.getItem('fh_ads_4h') || '0', 10) + 1;
         localStorage.setItem('fh_ads_4h', String(watched));
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ action: "watchAdForPass", tierId: "90m" }, "*");
+          }
+        } catch (_) { }
         if (watched >= 2) {
           showPassAlert("🎉 90-Minute Cinema Pass Activated!");
           activateWatchPass(!!fromUserGesture);
@@ -3188,14 +3239,7 @@
         }
       }, 600);
 
-      // Inform parent app in case parent maintains daily stats
-      try {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ action: "watchAdForPass", tierId: "90m" }, "*");
-        }
-      } catch (_) { }
-
-      // Safety timeout if user clicked Cancel on Telegram prompt or never left
+      // Safety timeout if user clicked Cancel on Telegram prompt or never left (60s so iPhone SFSafariViewController visits aren't wiped early)
       if (_playerCancelTimer) clearTimeout(_playerCancelTimer);
       _playerCancelTimer = setTimeout(function () {
         if (_playerAdPending) {
@@ -3208,7 +3252,7 @@
             showPassAlert("⚠️ Sponsor visit not detected. Tap \"Open\" when Telegram asks!");
           }
         }
-      }, 12000);
+      }, 60000);
     }
 
     const btnGetPill = document.getElementById('btnGetPassPill');
@@ -3294,7 +3338,7 @@
 
         // If an ad was pending and >= 2.2s elapsed, complete it right on this tap!
         if (_playerAdPending && (Date.now() - _playerAdStartTime >= 2200)) {
-          verifyAndCompletePlayerAd(true);
+          if (verifyAndCompletePlayerAd(true) === 'unlocked') return;
         }
 
         const passState = getActivePassState();
@@ -3313,7 +3357,7 @@
           playOverlay.classList.add('connecting');
           const playTitle = document.getElementById('streamPlayTitle');
           const playSub = document.getElementById('streamPlaySub');
-          const activeTitle = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'Movie';
+          const activeTitle = cleanTitle || ((titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'Movie');
           if (playTitle) playTitle.textContent = `▶ Playing "${activeTitle}"...`;
           if (playSub) playSub.textContent = 'Loading stream...';
 
@@ -3551,14 +3595,16 @@
       const pill = document.getElementById('watchPassPill');
       clearTimeout(_controlsAutoHideTimer);
 
-      // Ironclad Pause Lock: NEVER hide media controls while the video is paused!
-      if (!show && videoEl && videoEl.paused && document.body.classList.contains('stream-started')) {
+      // Ironclad Pause & Menu Lock: NEVER hide media controls while paused or while Settings / Volume menu is open!
+      const isMenuOrPopupOpen = !!document.querySelector('.plyr__menu [aria-expanded="true"], .plyr__controls.fh-vol-open');
+      if (!show && ((videoEl && videoEl.paused && document.body.classList.contains('stream-started')) || isMenuOrPopupOpen)) {
         show = true;
       }
 
       syncCenterPlayIcon();
 
       if (show) {
+        document.body.classList.remove('fh-hud-hidden');
         if (plyrEl) {
           plyrEl.classList.remove('plyr--hide-controls');
           plyrEl.classList.add('fh-controls-visible');
@@ -3575,6 +3621,7 @@
           }, 3000);
         }
       } else {
+        document.body.classList.add('fh-hud-hidden');
         if (plyrEl) {
           plyrEl.classList.add('plyr--hide-controls');
           plyrEl.classList.remove('fh-controls-visible');
@@ -3594,11 +3641,13 @@
       setControlsVisible(isHidden);
     }
 
-    document.addEventListener('pointerdown', function (e) {
-      if (e.target && e.target.closest && (e.target.closest('.plyr__controls') || e.target.closest('.fh-center-controls'))) {
-        setControlsVisible(true);
-      }
-    }, { passive: true });
+    ['pointerdown', 'input', 'touchmove'].forEach(function (evName) {
+      document.addEventListener(evName, function (e) {
+        if (e.target && e.target.closest && (e.target.closest('.plyr__controls') || e.target.closest('.fh-center-controls'))) {
+          setControlsVisible(true);
+        }
+      }, { passive: true });
+    });
 
     // Wire Solid Theme-Matched Center Controls ([ ⏪ 10s ] [ ⏸ / ▶ ] [ 10s ⏩ ])
     const fhRewindBtn = document.getElementById('fhCenterRewindBtn');
@@ -3635,11 +3684,12 @@
       });
     }
 
-    // Desktop mouse movement wakes HUD cleanly for 3s
+    // Desktop mouse movement wakes HUD cleanly for 3s (ignore touch synthetic pointermove so tap-to-hide works on touchscreen laptops)
     const vpMouseEl = document.getElementById('viewport');
-    if (vpMouseEl && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    if (vpMouseEl) {
       let _lastMouseWake = 0;
-      vpMouseEl.addEventListener('mousemove', function () {
+      vpMouseEl.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
         if (!document.body.classList.contains('stream-started')) return;
         const now = Date.now();
         if (now - _lastMouseWake > 250) {
@@ -3700,7 +3750,7 @@
       const now = Date.now();
       const diff = now - lastTapTime;
 
-      if (diff < 300 && lastTapZone === zone) {
+      if (diff < 280 && lastTapZone === zone) {
         // Double-tap detected on same side zone
         clearTimeout(tapTimeout);
         lastTapTime = 0;
@@ -3727,7 +3777,7 @@
           }
           lastTapTime = 0;
           lastTapZone = null;
-        }, 220);
+        }, 280);
       }
     }
 
@@ -4022,11 +4072,21 @@
                   }
                   videoEl.removeAttribute('src');
                   attachStreamSource();
+                  if (!window._currentHls) {
+                    try { videoEl.load(); } catch (_) { }
+                  }
+                  if (wasPlaying) {
+                    armStreamConnectTimeout();
+                  }
 
                   let resumeApplied = false;
                   const resumeHandler = function () {
                     if (resumeApplied) return;
                     resumeApplied = true;
+                    if (loaderEl) {
+                      loaderEl.style.opacity = '0';
+                      setTimeout(() => { if (loaderEl) loaderEl.style.display = 'none'; }, 250);
+                    }
                     try {
                       if (curTime > 0) {
                         videoEl.currentTime = curTime;
@@ -4094,7 +4154,6 @@
 
         const playTitleEl = document.getElementById('streamPlayTitle');
         const playSubEl = document.getElementById('streamPlaySub');
-        const cleanTitle = titleParam ? safeDecodeParam(titleParam).trim() : '';
 
         if (playTitleEl) {
           if (isSeries) {
@@ -4153,7 +4212,10 @@
           }
           // Case 2: Just a raw hex/token ID (e.g. MzE6YjE3NTE5M2ZhNzI5OWYwNg)
           else {
-            finalStreamUrl = defaultStreamServer + "/dl/" + encodeURIComponent(clean);
+            const qIdx = clean.indexOf('?');
+            const rawTok = qIdx >= 0 ? clean.slice(0, qIdx) : clean;
+            const rawQs = qIdx >= 0 ? clean.slice(qIdx) : '';
+            finalStreamUrl = defaultStreamServer + "/dl/" + encodeURIComponent(rawTok) + rawQs;
           }
         }
 
@@ -4188,9 +4250,12 @@
         const btnDismissResume = document.getElementById('btnDismissResume');
 
         function formatTime(secs) {
-          const m = Math.floor(secs / 60);
-          const s = Math.floor(secs % 60);
-          return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+          const total = Math.max(0, Math.floor(secs || 0));
+          const h = Math.floor(total / 3600);
+          const m = Math.floor((total % 3600) / 60);
+          const s = total % 60;
+          const pad = n => (n < 10 ? '0' : '') + n;
+          return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
         }
 
         const initialSeekTime = parseFloat(urlParams.get('t') || urlParams.get('time') || '0');
@@ -4208,23 +4273,34 @@
           videoEl.addEventListener('canplay', applySeek, { once: true });
         }
 
+        let _pendingResumeSeconds = 0;
+        let _resumePromptShown = false;
+        function maybeShowResumeToast() {
+          if (_resumePromptShown || _pendingResumeSeconds <= 15) return;
+          if (!document.body.classList.contains('stream-started')) return;
+          _resumePromptShown = true;
+          const saved = _pendingResumeSeconds;
+          if (resumeTimeText) resumeTimeText.textContent = formatTime(saved);
+          if (resumeToast) resumeToast.style.display = 'flex';
+          if (btnResume) {
+            btnResume.onclick = function () {
+              if (window.plyrInstance) { window.plyrInstance.currentTime = saved; window.plyrInstance.play(); } else { videoEl.currentTime = saved; videoEl.play().catch(() => { }); }
+              if (resumeToast) resumeToast.style.display = 'none';
+            };
+          }
+          if (btnDismissResume) {
+            btnDismissResume.onclick = function () {
+              if (resumeToast) resumeToast.style.display = 'none';
+            };
+          }
+          setTimeout(function () { if (resumeToast) resumeToast.style.display = 'none'; }, 7000);
+        }
+
         videoEl.addEventListener('loadedmetadata', function () {
           const saved = parseFloat(localStorage.getItem(resumeKey) || '0');
           if (saved > 15 && videoEl.duration && (videoEl.duration - saved) > 30) {
-            if (resumeTimeText) resumeTimeText.textContent = formatTime(saved);
-            if (resumeToast) resumeToast.style.display = 'flex';
-            if (btnResume) {
-              btnResume.onclick = function () {
-                if (window.plyrInstance) { window.plyrInstance.currentTime = saved; window.plyrInstance.play(); } else { videoEl.currentTime = saved; videoEl.play().catch(() => { }); }
-                if (resumeToast) resumeToast.style.display = 'none';
-              };
-            }
-            if (btnDismissResume) {
-              btnDismissResume.onclick = function () {
-                if (resumeToast) resumeToast.style.display = 'none';
-              };
-            }
-            setTimeout(function () { if (resumeToast) resumeToast.style.display = 'none'; }, 6000);
+            _pendingResumeSeconds = saved;
+            maybeShowResumeToast();
           }
         });
 
@@ -4251,6 +4327,7 @@
           const wasAlreadyStarted = document.body.classList.contains('stream-started');
           document.body.classList.add('stream-started');
           document.body.classList.add('has-active-video');
+          maybeShowResumeToast();
           if (!wasAlreadyStarted) {
             // Start with 100% pure unobstructed movie screen after brief 1.8s HUD glimpse
             syncCenterPlayIcon();
@@ -4347,7 +4424,7 @@
               loaderEl.style.display = 'flex';
               loaderEl.style.opacity = '1';
               const lt = loaderEl.querySelector('.loader-text');
-              const activeName = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'Movie';
+              const activeName = cleanTitle || ((titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'Movie');
               if (lt) lt.textContent = `▶ Playing "${activeName}"...`;
             }
           }
@@ -4403,9 +4480,12 @@
                   const hlsUrl = `${u.origin}${data.hls_path}`;
                   if (finalStreamUrl === hlsUrl) return;
 
-                  const wasPlaying = videoEl && !videoEl.paused && !videoEl.ended && videoEl.currentTime > 0;
+                  const wasPlaying = (videoEl && !videoEl.paused && !videoEl.ended) || !!(playOverlay && playOverlay.classList.contains('connecting'));
                   const resumeAt = (videoEl && videoEl.currentTime > 1) ? videoEl.currentTime : 0;
 
+                  if (!directStreamFallbackUrl && finalStreamUrl && !finalStreamUrl.includes('.m3u8')) {
+                    directStreamFallbackUrl = finalStreamUrl;
+                  }
                   finalStreamUrl = hlsUrl;
                   window._isSwappingToHls = true;
                   setTimeout(() => { window._isSwappingToHls = false; }, 1200);
@@ -4476,19 +4556,24 @@
             try {
               if (window.parent && window.parent !== window) {
                 window.parent.postMessage({ action: "selectServer", server: 2 }, "*");
+                return;
               }
             } catch (e) { }
-            // Local fallback: update video source with server 2 param if parent does not immediately reload iframe
+            // Standalone fallback when opened directly outside parent app
             if (finalStreamUrl) {
               const sep = finalStreamUrl.includes('?') ? '&' : '?';
               const s2Url = finalStreamUrl.includes('server=2') ? finalStreamUrl : `${finalStreamUrl}${sep}server=2`;
               finalStreamUrl = s2Url;
+              if (playOverlay && playOverlay.style.display !== 'none') {
+                playOverlay.classList.add('connecting');
+              }
               if (loaderEl) {
                 loaderEl.style.display = 'flex';
                 loaderEl.style.opacity = '1';
                 const lt = loaderEl.querySelector('.loader-text');
                 if (lt) lt.textContent = '⚡ Connecting to Server 2 (VIP)...';
               }
+              armStreamConnectTimeout();
               if (videoEl) {
                 if (window._currentHls) {
                   try { window._currentHls.destroy(); } catch (_) { }
@@ -4513,12 +4598,22 @@
           // Helper to retry stream playback on demand
           window.retryStreamPlayback = function () {
             if (errorCard) errorCard.style.display = 'none';
+            if (playOverlay && playOverlay.style.display !== 'none') {
+              playOverlay.classList.add('connecting');
+              const playTitle = document.getElementById('streamPlayTitle');
+              const playSub = document.getElementById('streamPlaySub');
+              const activeName = cleanTitle || 'Movie';
+              if (playTitle) playTitle.textContent = `▶ Playing "${activeName}"...`;
+              if (playSub) playSub.textContent = '⚡ Reconnecting stream...';
+            }
             if (loaderEl) {
               loaderEl.style.display = 'flex';
               loaderEl.style.opacity = '1';
               const lt = loaderEl.querySelector('.loader-text');
               if (lt) lt.textContent = '⚡ Reconnecting Stream...';
             }
+            _didSilentWarmupRetry = false;
+            armStreamConnectTimeout();
             try {
               if (window._currentHls) {
                 window._currentHls.startLoad();

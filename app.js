@@ -934,6 +934,20 @@ async function initializeDatabase() {
                             }
                         }
                         if (!target.stream_url && item.stream_url) target.stream_url = item.stream_url;
+                        if (Array.isArray(item.links) && item.links.length > 0) {
+                            if (!Array.isArray(target.links)) target.links = [];
+                            item.links.forEach(dl => {
+                                if (!dl) return;
+                                const dUrl = typeof dl === "object" ? (dl.url || dl.stream_url || "") : String(dl);
+                                if (!dUrl) return;
+                                const dKey = `${dUrl}|${dl.quality || ""}|${dl.season || ""}`;
+                                const exists = target.links.some(x => {
+                                    const xUrl = typeof x === "object" && x ? (x.url || x.stream_url || "") : String(x || "");
+                                    return `${xUrl}|${(x && x.quality) || ""}|${(x && x.season) || ""}` === dKey;
+                                });
+                                if (!exists) target.links.push(dl);
+                            });
+                        }
                         if (Array.isArray(item.series_links) && item.series_links.length > 0) {
                             if (!Array.isArray(target.series_links)) target.series_links = [];
                             item.series_links.forEach(dl => {
@@ -2001,7 +2015,6 @@ function awardPoints(points, reason, silent = false) {
     } else if (reason === "watched") {
         if (pts > 0) {
             state.user.pointsBreakdown.watched = (state.user.pointsBreakdown.watched || 0) + 1;
-            updateMissionProgress("ad", 1);
         } else {
             state.user.pointsBreakdown.watched = Math.max(0, (state.user.pointsBreakdown.watched || 0) - 1);
         }
@@ -2149,6 +2162,23 @@ function updatePointsUI() {
                 btnEl.style.background = "";
                 btnEl.style.borderColor = "";
             }
+        }
+    }
+
+    // 6b. Update 4h Stream Pass active/banked status in Reward Center
+    const streamPassCard = document.querySelector('[data-reward-id="stream-pass"]')?.closest('.reward-item-card');
+    if (streamPassCard) {
+        const descEl = streamPassCard.querySelector('p');
+        const bankSec = parseInt(localStorage.getItem("filmhouse_stream_bank_sec") || "0", 10);
+        const fastUntil = parseInt(localStorage.getItem("cinema_fast_stream_until") || "0", 10);
+        if (bankSec > 60 || fastUntil > Date.now()) {
+            const totalHrs = Math.max(
+                bankSec > 0 ? (bankSec / 3600) : 0,
+                fastUntil > Date.now() ? ((fastUntil - Date.now()) / 3600000) : 0
+            );
+            if (descEl) descEl.innerHTML = `<span style="color: #10b981; font-weight: 700;">⚡ Active Stream Time: ${totalHrs.toFixed(1)}h</span><br><span style="color: var(--text-secondary); font-size: 10px;">Redeem again anytime to stack +4 hours.</span>`;
+        } else if (descEl) {
+            descEl.textContent = "Unlock 4 hours of ad-free Cinema Player streaming (+4h banked time).";
         }
     }
 
@@ -2913,14 +2943,15 @@ function clearWatchHistory() {
 }
 
 // View Routing Manager
-function navigateToScreen(targetScreenId) {
-    // If navigating away from media-detail, ensure proper cleanup of video and body state
+function navigateToScreen(targetScreenId, opts = {}) {
+    const preserveFilters = Boolean(opts && opts.preserveFilters);
+    // If navigating away from media-detail, ensure proper cleanup of video and body state without mutual recursion
     if (targetScreenId !== "media-detail") {
         if (typeof stopAllBackgroundTrailers === "function") {
             stopAllBackgroundTrailers();
         }
-        if (typeof closeMediaDetailPage === "function" && document.body.classList.contains("media-detail-active")) {
-            closeMediaDetailPage();
+        if (typeof cleanupMediaDetailDOM === "function" && document.body.classList.contains("media-detail-active")) {
+            cleanupMediaDetailDOM();
         }
         document.body.classList.remove("media-detail-active");
     }
@@ -2964,38 +2995,40 @@ function navigateToScreen(targetScreenId) {
 
     // Custom view actions
     if (targetScreenId === "home") {
-        // Reset category and genre filters so Home button returns user to clean default home
-        state.activeCategory = "Main";
-        if (state.filters) {
-            state.filters.genre = "All";
-            state.filters.genre2 = "All";
-            state.filters.year = "All";
-            state.filters.rating = 0;
-            state.filters.selectedGenres = ["All"];
-        }
+        if (!preserveFilters) {
+            // Reset category and genre filters so Home button returns user to clean default home
+            state.activeCategory = "Main";
+            if (state.filters) {
+                state.filters.genre = "All";
+                state.filters.genre2 = "All";
+                state.filters.year = "All";
+                state.filters.rating = 0;
+                state.filters.selectedGenres = ["All"];
+            }
 
-        const filterGenre = document.getElementById("filter-genre");
-        if (filterGenre) filterGenre.value = "All";
-        const filterGenre2 = document.getElementById("filter-genre-2");
-        if (filterGenre2) filterGenre2.value = "All";
-        const filterYear = document.getElementById("filter-year");
-        if (filterYear) filterYear.value = "All";
-        const filterRating = document.getElementById("filter-rating");
-        if (filterRating) filterRating.value = "0";
+            const filterGenre = document.getElementById("filter-genre");
+            if (filterGenre) filterGenre.value = "All";
+            const filterGenre2 = document.getElementById("filter-genre-2");
+            if (filterGenre2) filterGenre2.value = "All";
+            const filterYear = document.getElementById("filter-year");
+            if (filterYear) filterYear.value = "All";
+            const filterRating = document.getElementById("filter-rating");
+            if (filterRating) filterRating.value = "0";
 
-        const searchInput = document.getElementById("global-search-input");
-        if (searchInput) {
-            searchInput.value = "";
+            const searchInput = document.getElementById("global-search-input");
+            if (searchInput) {
+                searchInput.value = "";
+            }
+            const clearBtn = document.getElementById("search-clear-btn");
+            if (clearBtn) clearBtn.style.display = "none";
+            state.searchQuery = "";
+            document.body.classList.remove("search-active");
+
+            state.visibleCount = 24;
         }
-        const clearBtn = document.getElementById("search-clear-btn");
-        if (clearBtn) clearBtn.style.display = "none";
-        state.searchQuery = "";
-        document.body.classList.remove("search-active");
 
         renderCategoriesBar();
         renderGenreChips();
-
-        state.visibleCount = 24;
         renderFeaturedGrid();
         renderEditorsChoice();
     } else if (targetScreenId === "watchlist") {
@@ -3009,8 +3042,18 @@ function navigateToScreen(targetScreenId) {
         renderLeaderboard();
     }
 
-    // Reset scroll positions
-    window.scrollTo(0, 0);
+    // Sync Telegram BackButton with current screen
+    const tgNav = typeof getActiveTelegramWebApp === "function" ? getActiveTelegramWebApp() : window.Telegram?.WebApp;
+    if (tgNav && tgNav.BackButton) {
+        try {
+            if (targetScreenId !== "home") tgNav.BackButton.show();
+            else tgNav.BackButton.hide();
+        } catch (_) { }
+    }
+
+    if (!preserveFilters) {
+        window.scrollTo(0, 0);
+    }
 }
 
 // Populate Categories Selector
@@ -4233,15 +4276,59 @@ let currentMediaDetailMovie = null;
 
 // Centralized App Back & Escape Handler (supports Telegram Native BackButton & In-App Back)
 function handleAppBack() {
-    // 0. Cinema Sub Hub modal open?
+    // 0a. Cinema Quality modal open?
+    const cinemaQualModal = document.getElementById("cinema-quality-modal");
+    if (cinemaQualModal && (cinemaQualModal.classList.contains("active") || (cinemaQualModal.style.display && cinemaQualModal.style.display !== "none"))) {
+        cinemaQualModal.classList.remove("active");
+        cinemaQualModal.style.display = "none";
+        return;
+    }
+    // 0b. Cinema Sub Hub modal open?
     const cinemaSubHub = document.getElementById("cinema-sub-hub-modal");
-    if (cinemaSubHub && cinemaSubHub.style.display !== "none") {
+    if (cinemaSubHub && cinemaSubHub.style.display && cinemaSubHub.style.display !== "none") {
         cinemaSubHub.style.display = "none";
         return;
     }
-    // 1. Cinema modal active?
+    // 0c. Premium Search overlay active?
+    const searchOverlay = document.getElementById("premium-search-overlay");
+    if (searchOverlay && searchOverlay.classList.contains("active")) {
+        if (typeof closePremiumSearch === "function") closePremiumSearch();
+        else {
+            searchOverlay.classList.remove("active");
+            document.body.classList.remove("search-active");
+            document.body.style.overflow = "";
+        }
+        return;
+    }
+    // 0d. Top-level drawers / utility modals active?
+    const activeModalIds = [
+        "rewards-drawer",
+        "connection-drawer",
+        "profile-drawer",
+        "manual-request-modal",
+        "download-modal",
+        "history-modal",
+        "notifications-modal",
+        "mining-guide-modal",
+        "telegram-sync-modal",
+        "trailer-modal"
+    ];
+    for (const mId of activeModalIds) {
+        const el = document.getElementById(mId);
+        if (el && (el.classList.contains("active") || el.style.display === "flex")) {
+            el.classList.remove("active");
+            if (el.style.display === "flex") el.style.display = "none";
+            return;
+        }
+    }
+    // 1. Cinema modal active? Exit fullscreen first if fullscreen, otherwise close cinema
     const cinemaModal = document.getElementById("cinema-modal");
     if (cinemaModal && cinemaModal.classList.contains("active")) {
+        const theater = document.querySelector(".cinema-theater-container");
+        if (theater && theater.classList.contains("is-fullscreen")) {
+            const fsBtn = document.getElementById("btn-cinema-fullscreen");
+            if (fsBtn) { fsBtn.click(); return; }
+        }
         closeCinemaModal();
         return;
     }
@@ -4253,13 +4340,13 @@ function handleAppBack() {
     }
     // 3. Subtitles picker open?
     const subsPickerModal = document.getElementById("media-subtitles-picker-modal");
-    if (subsPickerModal && subsPickerModal.style.display !== "none") {
+    if (subsPickerModal && subsPickerModal.style.display && subsPickerModal.style.display !== "none") {
         subsPickerModal.style.display = "none";
         return;
     }
     // 4. Download accordion open?
     const downloadAccordion = document.getElementById("media-download-accordion");
-    if (downloadAccordion && downloadAccordion.style.display !== "none") {
+    if (downloadAccordion && downloadAccordion.style.display && downloadAccordion.style.display !== "none") {
         downloadAccordion.style.display = "none";
         return;
     }
@@ -4279,7 +4366,7 @@ function handleAppBack() {
     // 7. Any other non-home screen? Return to home
     const homeScreen = document.getElementById("screen-home");
     if (homeScreen && !homeScreen.classList.contains("active")) {
-        navigateToScreen("home");
+        navigateToScreen("home", { preserveFilters: true });
         return;
     }
     // Fallback: If already at home with nothing open, hide Telegram BackButton
@@ -4345,7 +4432,7 @@ function initMediaDetailPage() {
     }
 }
 
-function closeMediaDetailPage() {
+function cleanupMediaDetailDOM() {
     if (typeof stopAllBackgroundTrailers === "function") {
         stopAllBackgroundTrailers();
     }
@@ -4397,14 +4484,12 @@ function closeMediaDetailPage() {
     }
 
     document.body.classList.remove("media-detail-active");
+}
 
-    const tgCloseDetail = getActiveTelegramWebApp();
-    if (tgCloseDetail && tgCloseDetail.BackButton) {
-        try { tgCloseDetail.BackButton.hide(); } catch (e) { }
-    }
-
+function closeMediaDetailPage() {
+    cleanupMediaDetailDOM();
     const prev = (state.previousScreen && state.previousScreen !== "media-detail") ? state.previousScreen : "home";
-    navigateToScreen(prev);
+    navigateToScreen(prev, { preserveFilters: true });
 }
 
 let currentHeroTrailerCleanup = null;
@@ -5499,20 +5584,27 @@ function openMediaDetailPage(movie) {
                 if (!optTitle) optTitle = `${movie.title} • S${firstEp.season}:E${firstEp.episode}`;
             }
         }
+        const isDirectStreamLink = (u) => u && typeof u === "string" && !u.includes("t.me/") && !u.includes("telegram.me/");
         // Prioritize 720p HD stream link by default for Movies
         if (!streamTarget && !isTVShow && movie.stream_links && Array.isArray(movie.stream_links)) {
-            const sl720 = movie.stream_links.find(s => s && (s.stream_url || s.url) && /720/i.test(s.quality || s.name || s.seasonOrPart || ''));
-            const sl = sl720 || movie.stream_links.find(s => s && (s.stream_url || s.url));
+            const sl720 = movie.stream_links.find(s => s && isDirectStreamLink(s.stream_url || s.url) && /720/i.test(s.quality || s.name || s.seasonOrPart || ''));
+            const sl = sl720 || movie.stream_links.find(s => s && isDirectStreamLink(s.stream_url || s.url));
             if (sl) streamTarget = sl.stream_url || sl.url;
         }
         if (!streamTarget && movie.links && Array.isArray(movie.links)) {
-            const l720 = movie.links.find(l => l && (l.stream_url || l.url) && /720/i.test(l.quality || l.name || l.title || ''));
-            const streamLink = l720 || movie.links.find(l => l && (l.stream_url || (l.url && (l.url.includes("watch=") || l.url.includes("dl/")))));
+            const getValidLinkStream = (l) => {
+                if (!l) return "";
+                if (isDirectStreamLink(l.stream_url)) return l.stream_url;
+                if (isDirectStreamLink(l.url) && (l.url.includes("watch=") || l.url.includes("/dl/") || l.url.includes("/stream/") || l.url.includes(".m3u8") || l.url.includes(".mp4"))) return l.url;
+                return "";
+            };
+            const l720 = movie.links.find(l => getValidLinkStream(l) && /720/i.test(l.quality || l.name || l.title || ''));
+            const streamLink = l720 || movie.links.find(l => Boolean(getValidLinkStream(l)));
             if (streamLink) {
-                streamTarget = streamLink.stream_url || streamLink.url;
+                streamTarget = getValidLinkStream(streamLink);
             }
         }
-        if (!streamTarget && movie.stream_url) {
+        if (!streamTarget && isDirectStreamLink(movie.stream_url)) {
             streamTarget = movie.stream_url;
         }
 
@@ -5528,15 +5620,15 @@ function openMediaDetailPage(movie) {
                         if (!optTitle) optTitle = `${movie.title} • S${firstLocalEp.season}:E${firstLocalEp.episode}`;
                     }
                 } else {
-                    streamTarget = localMatch.stream_url || "";
+                    streamTarget = isDirectStreamLink(localMatch.stream_url) ? localMatch.stream_url : "";
                     if (!streamTarget && localMatch.stream_links && Array.isArray(localMatch.stream_links)) {
-                        const sl = localMatch.stream_links.find(s => s && (s.stream_url || s.url));
+                        const sl = localMatch.stream_links.find(s => s && isDirectStreamLink(s.stream_url || s.url));
                         if (sl) streamTarget = sl.stream_url || sl.url;
                     }
                 }
                 if (!streamTarget && localMatch.links && Array.isArray(localMatch.links)) {
-                    const sl = localMatch.links.find(l => l && (l.stream_url || (l.url && (l.url.includes("watch=") || l.url.includes("dl/")))));
-                    if (sl) streamTarget = sl.stream_url || sl.url;
+                    const sl = localMatch.links.find(l => l && (isDirectStreamLink(l.stream_url) || (isDirectStreamLink(l.url) && (l.url.includes("watch=") || l.url.includes("/dl/")))));
+                    if (sl) streamTarget = isDirectStreamLink(sl.stream_url) ? sl.stream_url : sl.url;
                 }
                 if (streamTarget) {
                     movie.stream_url = streamTarget;
@@ -6719,6 +6811,26 @@ function renderMediaSeriesSection(movie, container, streamCallback) {
             } else {
                 existing.links.push(l);
                 if (!existing.streamUrl && sStream) existing.streamUrl = sStream;
+            }
+        });
+    }
+
+    if (Array.isArray(movie.stream_links) && movie.stream_links.length > 0) {
+        movie.stream_links.forEach((sl, idx) => {
+            if (!sl) return;
+            const pos = extractEpisodeSeasonNums(sl, idx);
+            const sNum = pos.season || 1;
+            const sUrl = sl.stream_url || sl.url || "";
+            const existing = detectedSeasons.find(s => s.seasonNumber === sNum);
+            if (!existing) {
+                detectedSeasons.push({
+                    seasonNumber: sNum,
+                    name: `Season ${sNum}`,
+                    streamUrl: sUrl,
+                    links: []
+                });
+            } else if (!existing.streamUrl && sUrl) {
+                existing.streamUrl = sUrl;
             }
         });
     }
@@ -8064,8 +8176,11 @@ function resolveDirectStreamUrl(targetUrl) {
         }
         return clean;
     }
-    // If it's a raw token ID (e.g. MzE6YjE3NTE5M2ZhNzI5OWYwNg)
-    return `${activeStreamingServerUrl}/dl/${encodeURIComponent(clean)}`;
+    // If it's a raw token ID (e.g. MzE6YjE3NTE5M2ZhNzI5OWYwNg or token?server=2)
+    const qIdx = clean.indexOf("?");
+    const rawTok = qIdx >= 0 ? clean.slice(0, qIdx) : clean;
+    const rawQs = qIdx >= 0 ? clean.slice(qIdx) : "";
+    return `${activeStreamingServerUrl}/dl/${encodeURIComponent(rawTok)}${rawQs}`;
 }
 
 // Helper to check if any Cinema Ad-Free / Watch Pass is currently active
@@ -8073,10 +8188,10 @@ function hasActiveCinemaPass() {
     const now = Date.now();
     const bankSec = parseInt(localStorage.getItem("filmhouse_stream_bank_sec") || "0", 10);
     const passUntil = parseInt(localStorage.getItem("filmhouse_watch_pass_until") || "0", 10);
-    const passSec = parseInt(localStorage.getItem("filmhouse_watch_pass_sec") || "0", 10);
     const adFreeUntil = parseInt(localStorage.getItem("ad_free_until") || "0", 10);
     const fastStreamUntil = parseInt(localStorage.getItem("cinema_fast_stream_until") || "0", 10);
-    return bankSec > 0 || passUntil > now || passSec > 60 || adFreeUntil > now || fastStreamUntil > now;
+    const sessionUnlockedUntil = parseInt(localStorage.getItem("cinema_stream_unlocked_until") || "0", 10);
+    return bankSec > 0 || passUntil > now || adFreeUntil > now || fastStreamUntil > now || sessionUnlockedUntil > now;
 }
 
 // Close In-App Cinema Modal & Reset State
@@ -8266,11 +8381,25 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
     let currentSeason = isTVShow ? { seasonNumber: 1, name: "Season 1" } : null;
     let currentEpisodeNum = 1;
 
+    if (isTVShow) {
+        const titleEpMatch = String(customTitle || "").match(/\bS(\d+)\s*:\s*E(\d+)\b/i);
+        if (titleEpMatch) {
+            const initS = parseInt(titleEpMatch[1], 10) || 1;
+            const initE = parseInt(titleEpMatch[2], 10) || 1;
+            currentSeason = { seasonNumber: initS, name: `Season ${initS}` };
+            currentEpisodeNum = initE;
+        } else if (customStreamUrl && Array.isArray(movie.stream_links)) {
+            const matchedSl = movie.stream_links.find(s => s && (s.stream_url === customStreamUrl || s.url === customStreamUrl));
+            if (matchedSl) {
+                const pos = extractEpisodeSeasonNums(matchedSl, 0);
+                currentSeason = { seasonNumber: pos.season || 1, name: `Season ${pos.season || 1}` };
+                currentEpisodeNum = pos.episode || 1;
+            }
+        }
+    }
+
     // Track active cinema movie for seamless return to movie detail page
     state.lastCinemaMovie = movie;
-
-    // Immediately register live streaming presence
-    startStreamingPresence(movie, customTitle || movie.title);
 
     // Helper to generate strict unique media keys ensuring subtitles & audio state NEVER leak across movies, seasons, or episodes
     function getScopedMediaSubtitleKey(m, sNum, epNum) {
@@ -8298,7 +8427,14 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
     const minimizeBtn = document.getElementById("btn-cinema-minimize");
     if (minimizeBtn && !minimizeBtn._bound) {
         minimizeBtn._bound = true;
-        minimizeBtn.addEventListener("click", closeCinemaModal);
+        minimizeBtn.addEventListener("click", () => {
+            const theater = document.querySelector(".cinema-theater-container");
+            if (theater && theater.classList.contains("is-fullscreen")) {
+                const fsBtn = document.getElementById("btn-cinema-fullscreen");
+                if (fsBtn) { fsBtn.click(); return; }
+            }
+            closeCinemaModal();
+        });
     }
 
     // Keyboard shortcuts to control playback and exit cinema modal on desktop (Space, Arrows, F, M, Esc)
@@ -8309,6 +8445,22 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             if (!cModal || !cModal.classList.contains("active")) return;
 
             if (e.key === "Escape") {
+                const qModal = document.getElementById("cinema-quality-modal");
+                if (qModal && (qModal.classList.contains("active") || (qModal.style.display && qModal.style.display !== "none"))) {
+                    qModal.classList.remove("active");
+                    qModal.style.display = "none";
+                    return;
+                }
+                const sHub = document.getElementById("cinema-sub-hub-modal");
+                if (sHub && sHub.style.display && sHub.style.display !== "none") {
+                    sHub.style.display = "none";
+                    return;
+                }
+                const theater = document.querySelector(".cinema-theater-container");
+                if (theater && theater.classList.contains("is-fullscreen")) {
+                    const fsBtn = document.getElementById("btn-cinema-fullscreen");
+                    if (fsBtn) { fsBtn.click(); return; }
+                }
                 closeCinemaModal();
                 return;
             }
@@ -8602,7 +8754,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         // Wire Captions Off button
         const offBtn = subTrackList.querySelector('.cinema-sub-track-item[data-sub-idx="-1"]');
         if (offBtn) {
-            offBtn.onclick = () => {
+            offBtn.onclick = (ev) => {
+                if (ev) ev.stopPropagation();
                 state.activeSubtitleUrl = null;
                 state.activeSubtitleLang = null;
                 state.activeSubtitleMovieId = null;
@@ -8619,7 +8772,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
         // Wire dynamic sub click
         subTrackList.querySelectorAll(".cinema-hub-dynamic-sub").forEach(btn => {
-            btn.onclick = () => {
+            btn.onclick = (ev) => {
+                if (ev) ev.stopPropagation();
                 const url = decodeURIComponent(btn.getAttribute("data-sub-url") || "");
                 const name = btn.getAttribute("data-sub-name") || "Captions";
                 executeWithCcUnlock(async () => {
@@ -8653,7 +8807,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                     subTrackList.querySelectorAll(".cinema-sub-track-item").forEach(item => {
                         item.classList.remove("active");
                         const chk = item.querySelector(".sub-check");
-                        if (chk && !item.classList.contains("cinema-hub-dynamic-sub")) chk.textContent = "";
+                        if (chk) chk.textContent = item.classList.contains("cinema-hub-dynamic-sub") ? "Load CC" : "";
                     });
                     btn.classList.add("active");
                     const myChk = btn.querySelector(".sub-check");
@@ -8998,7 +9152,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
     if (subTrackList) {
         subTrackList.onclick = (e) => {
             const btn = e.target.closest(".cinema-sub-track-item");
-            if (!btn) return;
+            if (!btn || btn.classList.contains("cinema-hub-dynamic-sub")) return;
             subTrackList.querySelectorAll(".cinema-sub-track-item").forEach(item => {
                 item.classList.remove("active");
                 const chk = item.querySelector(".sub-check");
@@ -9141,7 +9295,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         const playerBase = (typeof window !== "undefined" && window.location.hostname.includes("github.io"))
             ? "https://dans123456.github.io/filmhouse/player.html"
             : "./player.html";
-        const cacheBuster = `v=172_${Date.now()}`;
+        const cacheBuster = `v=180_${Date.now()}`;
         const _savedTheme = localStorage.getItem("filmhouse_theme_accent") || "gold";
         const themeParam = `&theme=${encodeURIComponent(_savedTheme)}`;
         const tried720Param = tried720Fallback ? "&tried720=1" : "";
@@ -9179,6 +9333,12 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
         iframe.addEventListener("load", () => {
             setTimeout(dismissLoader, 120);
+            try {
+                const theaterEl = document.querySelector(".cinema-theater-container");
+                if (theaterEl && theaterEl.classList.contains("is-fullscreen") && iframe.contentWindow) {
+                    iframe.contentWindow.postMessage({ action: "syncParentFullscreen", active: true }, "*");
+                }
+            } catch (_) { }
         });
         setTimeout(dismissLoader, 1500);
 
@@ -9425,6 +9585,43 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             return list;
         }
 
+        let activeMediaTitle = initialTitle;
+        let server1Target = streamTarget;
+        let server2Target = "";
+
+        function refreshServerTargets(baseUrl, nextTitle) {
+            if (nextTitle) activeMediaTitle = nextTitle;
+            server1Target = baseUrl || streamTarget;
+            server2Target = "";
+            if (movie.stream_links && Array.isArray(movie.stream_links)) {
+                const sNumCur = currentSeason ? currentSeason.seasonNumber : 1;
+                const altLink = movie.stream_links.find((s, idx) => {
+                    if (!s) return false;
+                    const cand = s.stream_url || s.url;
+                    if (!isStreamLinkValid(cand) || cand === server1Target) return false;
+                    if (isTVShow) {
+                        const pos = extractEpisodeSeasonNums(s, idx);
+                        return pos.season === sNumCur && pos.episode === currentEpisodeNum;
+                    }
+                    return true;
+                });
+                if (altLink) server2Target = altLink.stream_url || altLink.url;
+            }
+            if (!server2Target && !isTVShow && movie.links && Array.isArray(movie.links)) {
+                const altLink = movie.links.find(l => l && isStreamLinkValid(l.stream_url || l.url) && (l.stream_url || l.url) !== server1Target);
+                if (altLink) server2Target = altLink.stream_url || altLink.url;
+            }
+            if (!server2Target && server1Target) {
+                if (server1Target.includes("filmhouse-stream.duckdns.org") && activeStreamingServerUrl && !activeStreamingServerUrl.includes("filmhouse-stream.duckdns.org")) {
+                    server2Target = server1Target.replace(/https?:\/\/filmhouse-stream\.duckdns\.org/, activeStreamingServerUrl);
+                } else {
+                    const sep = server1Target.includes("?") ? "&" : "?";
+                    server2Target = `${server1Target}${sep}server=2&vip=1`;
+                }
+            }
+        }
+        refreshServerTargets(streamTarget, initialTitle);
+
         // Quality Switch Handler with Monetag Ad Gate for Non-Pass Users
         function selectQualityOption(qObj) {
             currentSelectedQualityUrl = qObj.url;
@@ -9433,17 +9630,18 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             if (qLabelEl) qLabelEl.textContent = currentSelectedQualityLabel;
 
             const hasPass = hasActiveCinemaPass();
+            refreshServerTargets(qObj.url, activeMediaTitle);
 
             if (hasPass) {
                 // Ad-free pass holder: switch instantly
-                setCinemaStream(qObj.url, initialTitle);
+                setCinemaStream(qObj.url, activeMediaTitle);
                 showToast(`⚡ Switched to ${qObj.label} (Ad-Free Pass Active)`, "success");
             } else {
                 // Non-pass user: trigger Monetag SmartLink visit & switch stream
                 showToast(`⚡ Switching to ${qObj.label}... (Ad Sponsor)`, "info");
                 triggerMonetagSmartLink();
                 setTimeout(() => {
-                    setCinemaStream(qObj.url, initialTitle);
+                    setCinemaStream(qObj.url, activeMediaTitle);
                 }, 400);
             }
             closeQualityModal();
@@ -9459,7 +9657,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                 if (isAuto) {
                     const qLabelEl = document.getElementById("cinema-quality-label");
                     if (qLabelEl) qLabelEl.textContent = q720.label.replace(/\s*\(.*\)/, "");
-                    setCinemaStream(q720.url, initialTitle, true);
+                    refreshServerTargets(q720.url, activeMediaTitle);
+                    setCinemaStream(q720.url, activeMediaTitle, true);
                 } else {
                     selectQualityOption(q720);
                     showToast("⚡ Stream Reloaded (720p HD)", "success");
@@ -9468,25 +9667,6 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         };
 
         // 1. Sleek Compact Streaming Server Strip (Only ~34px height)
-        const server1Target = streamTarget;
-        let server2Target = "";
-        if (movie.stream_links && Array.isArray(movie.stream_links)) {
-            const altLink = movie.stream_links.find(s => s && isStreamLinkValid(s.stream_url || s.url) && (s.stream_url || s.url) !== streamTarget);
-            if (altLink) server2Target = altLink.stream_url || altLink.url;
-        }
-        if (!server2Target && movie.links && Array.isArray(movie.links)) {
-            const altLink = movie.links.find(l => l && isStreamLinkValid(l.stream_url || l.url) && (l.stream_url || l.url) !== streamTarget);
-            if (altLink) server2Target = altLink.stream_url || altLink.url;
-        }
-        if (!server2Target && streamTarget) {
-            if (streamTarget.includes("filmhouse-stream.duckdns.org") && activeStreamingServerUrl && !activeStreamingServerUrl.includes("filmhouse-stream.duckdns.org")) {
-                server2Target = streamTarget.replace(/https?:\/\/filmhouse-stream\.duckdns\.org/, activeStreamingServerUrl);
-            } else {
-                const sep = streamTarget.includes("?") ? "&" : "?";
-                server2Target = `${streamTarget}${sep}server=2&vip=1`;
-            }
-        }
-
         const serverStrip = document.createElement("div");
         serverStrip.className = "cinema-server-compact-strip";
         serverStrip.innerHTML = `
@@ -9516,7 +9696,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                 s2Btn.classList.remove("active");
                 showToast("Switched to Server 1 (Default HD)", "info");
                 if (server1Target) {
-                    setCinemaStream(server1Target, initialTitle);
+                    setCinemaStream(server1Target, activeMediaTitle);
                 }
             });
 
@@ -9524,12 +9704,14 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                 s2Btn.classList.add("active");
                 s1Btn.classList.remove("active");
                 showToast("⚡ Connected to High-Speed Server 2 (VIP)", "success");
-                triggerMonetagSmartLink();
+                if (!hasActiveCinemaPass()) {
+                    triggerMonetagSmartLink();
+                }
                 const target = server2Target || server1Target;
                 if (target) {
                     const sep = target.includes("?") ? "&" : "?";
                     const finalTarget = (server2Target && server2Target !== server1Target) ? server2Target : `${target}${sep}server=2&vip=1&t=${Date.now()}`;
-                    setCinemaStream(finalTarget, initialTitle);
+                    setCinemaStream(finalTarget, activeMediaTitle);
                 }
             });
         }
@@ -9630,7 +9812,27 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             }
 
             // Fallback if no seasons detected in links
-            if (detectedSeasons.length === 0) {
+            if (Array.isArray(movie.stream_links) && movie.stream_links.length > 0) {
+        movie.stream_links.forEach((sl, idx) => {
+            if (!sl) return;
+            const pos = extractEpisodeSeasonNums(sl, idx);
+            const sNum = pos.season || 1;
+            const sUrl = sl.stream_url || sl.url || "";
+            const existing = detectedSeasons.find(s => s.seasonNumber === sNum);
+            if (!existing) {
+                detectedSeasons.push({
+                    seasonNumber: sNum,
+                    name: `Season ${sNum}`,
+                    streamUrl: sUrl,
+                    links: []
+                });
+            } else if (!existing.streamUrl && sUrl) {
+                existing.streamUrl = sUrl;
+            }
+        });
+    }
+
+    if (detectedSeasons.length === 0) {
                 detectedSeasons.push({
                     seasonNumber: 1,
                     name: "Season 1",
@@ -9714,6 +9916,10 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
                 const nextEp = currentCinemaEpisodes[nextIndex];
                 if (!nextEp) return;
+
+                const nextEpNumCheck = nextEp.episode_number || (nextIndex + 1);
+                const nextStatus = getEpisodeUploadStatus(movie, currentSeason ? currentSeason.seasonNumber : 1, nextEpNumCheck, nextEp.air_date);
+                if (!nextStatus || !nextStatus.isUploaded) return;
 
                 const epKey = `${currentSeason ? currentSeason.seasonNumber : 1}_${currentCinemaEpIndex}`;
                 if (autoplayTriggeredForEp === epKey || autoplayCancelledForEp === epKey) return;
@@ -9987,6 +10193,18 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                     epCard.appendChild(cardBody);
 
                     epCard.addEventListener("click", () => {
+                        if (!epStatus.isUploaded) {
+                            if (typeof triggerEpisodeRequestModal === "function") {
+                                triggerEpisodeRequestModal(movie, seasonObj.seasonNumber, epNum, ep.air_date, epStatus, () => {
+                                    badgeTag.className = "cinema-ep-badge requested";
+                                    badgeTag.textContent = "✓ Requested";
+                                });
+                            } else {
+                                showToast(`⚠️ Episode ${epNum} is not uploaded yet.`, "info");
+                            }
+                            return;
+                        }
+
                         episodesGrid.querySelectorAll(".cinema-episode-card").forEach(c => {
                             c.classList.remove("active");
                             const tag = c.querySelector(".cinema-ep-now-playing-tag");
@@ -10063,6 +10281,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                                                     currentSeason = seasonObj;
                                                     currentEpisodeNum = epNum;
                                                     const epDisplayTitle = `${baseTitle} • S${seasonObj.seasonNumber}:E${epNum}`;
+                                                    refreshServerTargets(cand, epDisplayTitle);
+                                                    if (s1Btn && s2Btn) { s1Btn.classList.add("active"); s2Btn.classList.remove("active"); }
                                                     setCinemaStream(cand, epDisplayTitle);
                                                     showToast(`Playing ${seasonObj.name}: Episode ${epNum}`, "info");
                                                     if (typeof triggerHaptic === "function") triggerHaptic("selection");
@@ -10088,6 +10308,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                         currentSeason = seasonObj;
                         currentEpisodeNum = epNum;
                         const epDisplayTitle = `${baseTitle} • S${seasonObj.seasonNumber}:E${epNum}`;
+                        refreshServerTargets(epTarget, epDisplayTitle);
+                        if (s1Btn && s2Btn) { s1Btn.classList.add("active"); s2Btn.classList.remove("active"); }
                         setCinemaStream(epTarget, epDisplayTitle);
                         showToast(`Playing ${seasonObj.name}: Episode ${epNum}`, "info");
                         if (typeof triggerHaptic === "function") triggerHaptic("selection");
@@ -10488,8 +10710,9 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             const fsBtnEl = document.getElementById("btn-cinema-fullscreen");
             const fsLabel = fsBtnEl ? (fsBtnEl.querySelector(".tool-label") || fsBtnEl.querySelector("span")) : null;
             if (!document.fullscreenElement) {
-                if (theater && !theater.classList.contains("theater-pseudo-landscape")) {
+                if (theater) {
                     theater.classList.remove("is-fullscreen");
+                    theater.classList.remove("theater-pseudo-landscape");
                     theater.classList.remove("controls-hidden");
                     if (cinemaModal) cinemaModal.classList.remove("has-fullscreen");
                     if (fsLabel) fsLabel.textContent = "Full";
@@ -10711,8 +10934,8 @@ function openDownloadModal(movie) {
             const tabsToCreate = [{ key: "all", label: "All", count: counts.all }];
             if (counts["720p"] > 0) tabsToCreate.push({ key: "720p", label: "720p", count: counts["720p"] });
             if (counts["1080p"] > 0) tabsToCreate.push({ key: "1080p", label: "1080p", count: counts["1080p"] });
-            if (counts["480p"] > 0) tabsToCreate.push({ key: "480p", label: "480p", count: counts["480p"] });
             if (counts["4k"] > 0) tabsToCreate.push({ key: "4k", label: "4K UHD", count: counts["4k"] });
+            if (counts["480p"] > 0) tabsToCreate.push({ key: "480p", label: "480p", count: counts["480p"] });
             if (counts["cam"] > 0) tabsToCreate.push({ key: "cam", label: "Cinema Cut", count: counts["cam"] });
 
             if (tabsToCreate.length > 2) {
@@ -10769,14 +10992,13 @@ function openDownloadModal(movie) {
             anchor.addEventListener("click", triggerDownloadAction);
 
             if (isTVShow) {
-                // --- TV SERIES: Season layout ---
                 const isObj = typeof link === 'object' && link !== null;
                 const rawS = isObj && (link.season || link.seasonOrPart) ? (link.season || link.seasonOrPart) : (idx + 1);
                 const sMatch = String(rawS).match(/\d+/);
                 const sNum = sMatch ? parseInt(sMatch[0], 10) : (idx + 1);
 
                 if (uploadedSeasonNums.has(sNum)) {
-                    return; // Skip duplicate link entries for the same season
+                    return;
                 }
                 uploadedSeasonNums.add(sNum);
 
@@ -10795,66 +11017,44 @@ function openDownloadModal(movie) {
                 label.textContent = seasonLabel;
                 const sublabel = document.createElement("span");
                 sublabel.className = "download-link-sublabel";
-
-                if (matchingRequest) {
-                    sublabel.textContent = "Unlock Season • Free Fulfillment (No Ads)";
-                } else {
-                    sublabel.textContent = "Complete Season (All Episodes)";
-                }
+                sublabel.textContent = matchingRequest ? "Unlock Season • Free Fulfillment (No Ads)" : "Complete Season (All Episodes)";
                 labelWrap.appendChild(label);
                 labelWrap.appendChild(sublabel);
                 anchor.appendChild(labelWrap);
             } else {
-                // --- MOVIE: Quality layout ---
                 const isObj = typeof link === 'object' && link !== null;
                 const qLabel = isObj && link.quality ? link.quality : (qualityLabels[idx] || `Link ${idx + 1}`);
                 const isCinemaCutLink = qLabel.toLowerCase().includes("cinema cut") || qLabel.toLowerCase().includes("hdcam") || qLabel.toLowerCase().includes("cam");
 
                 let qIcon = "📥";
                 let qCat = "all";
-                let resBadgeClass = "badge-res-720p";
-                let resBadgeText = "720p";
                 let estimatedSize = "~850 MB";
 
                 const lowerQ = qLabel.toLowerCase();
                 if (isCinemaCutLink) {
                     qIcon = "📽️";
                     qCat = "cam";
-                    resBadgeClass = "badge-res-cam";
-                    resBadgeText = "CAM";
                     estimatedSize = "~650 MB";
                 } else if (lowerQ.includes("1080")) {
                     qIcon = "🎥";
                     qCat = "1080p";
-                    resBadgeClass = "badge-res-1080p";
-                    resBadgeText = "1080p Full HD";
                     estimatedSize = "~1.85 GB";
                 } else if (lowerQ.includes("4k") || lowerQ.includes("2160")) {
                     qIcon = "✨";
                     qCat = "4k";
-                    resBadgeClass = "badge-res-4k";
-                    resBadgeText = "4K UHD";
                     estimatedSize = "~4.5 GB";
                 } else if (lowerQ.includes("480")) {
                     qIcon = "📱";
                     qCat = "480p";
-                    resBadgeClass = "badge-res-720p";
-                    resBadgeText = "480p SD";
-                    estimatedSize = "~420 MB";
+                    estimatedSize = "~480 MB";
                 } else if (lowerQ.includes("720")) {
-                    qIcon = "🎬";
+                    qIcon = "📥";
                     qCat = "720p";
-                    resBadgeClass = "badge-res-720p";
-                    resBadgeText = "720p HD";
-                    estimatedSize = "~850 MB";
                 } else {
                     qIcon = qualityIcons[idx] || "📥";
                 }
 
-                if (isObj && link.size) {
-                    estimatedSize = link.size;
-                }
-
+                if (isObj && link.size) estimatedSize = link.size;
                 anchor.dataset.qualityCategory = qCat;
 
                 const badge = document.createElement("span");
@@ -10894,17 +11094,14 @@ function openDownloadModal(movie) {
                 else if (qLabel.includes("4K")) qualityText = "Ultra HD Quality (4K)";
                 else if (qLabel.includes("480p")) qualityText = "Mobile Quality (480p)";
 
-                if (matchingRequest) {
-                    sublabel.textContent = isCinemaCutLink ? `⚠️ Cinema Cut • Free Fulfillment` : `${qualityText} • ${estimatedSize} • Free Fulfillment`;
-                } else {
-                    sublabel.textContent = isCinemaCutLink ? `⚠️ Cinema Cut • Watch Ad` : `${qualityText} • ${estimatedSize}`;
-                }
+                sublabel.textContent = matchingRequest
+                    ? (isCinemaCutLink ? `⚠️ Cinema Cut • Free Fulfillment` : `${qualityText} • ${estimatedSize} • Free Fulfillment`)
+                    : (isCinemaCutLink ? `⚠️ Cinema Cut • Watch Ad` : `${qualityText} • ${estimatedSize}`);
                 labelWrap.appendChild(label);
                 labelWrap.appendChild(sublabel);
                 anchor.appendChild(labelWrap);
             }
 
-            // Action buttons group (Stream + Download)
             const actionsGroup = document.createElement("div");
             actionsGroup.className = "download-link-actions-group";
 
@@ -10923,7 +11120,7 @@ function openDownloadModal(movie) {
                     streamTarget = (isObj && link.stream_url && !String(link.stream_url).includes("t.me")) ? link.stream_url : (movie.stream_url || "");
                 }
             } else {
-                streamTarget = (isObj && link.stream_url) ? link.stream_url : (movie.stream_url || "");
+                streamTarget = (isObj && link.stream_url && !String(link.stream_url).includes("t.me")) ? link.stream_url : (movie.stream_url || "");
             }
 
             if (streamTarget) {
@@ -10933,14 +11130,10 @@ function openDownloadModal(movie) {
                 streamBtn.innerHTML = `<span>▶️</span><span>${isTVShow ? 'Stream S' + (streamEpTitle ? streamEpTitle.split('• S')[1] : '1:E1') : 'Stream'}</span>`;
                 let _streamBtnThrottle = 0;
                 streamBtn.addEventListener("click", (e) => {
-                    if (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                    }
+                    if (e) { e.preventDefault(); e.stopPropagation(); }
                     const now = Date.now();
                     if (now - _streamBtnThrottle < 800) return;
                     _streamBtnThrottle = now;
-
                     modal.classList.remove("active");
                     openCinemaModal(movie, streamTarget, streamEpTitle || undefined);
                 });
@@ -11062,8 +11255,13 @@ function openDownloadModal(movie) {
                         });
 
                         reqActionBtn.addEventListener("click", (e) => {
-                            reqActionBtn.style.cssText = "background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 6px; cursor: default;";
-                            sublabel.textContent = "Pending Admin Fulfillment ⏳";
+                            e.stopPropagation();
+                            const submitted = logMovieRequestToFirestore(movie, reqQualityStr);
+                            if (submitted !== false) {
+                                reqActionBtn.textContent = "Requested ⏳";
+                                reqActionBtn.style.cssText = "background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 6px; cursor: default;";
+                                sublabel.textContent = "Pending Admin Fulfillment ⏳";
+                            }
                         });
                     }
 
@@ -11096,6 +11294,7 @@ function openDownloadModal(movie) {
 
             missingReleasedSeasons.forEach(sObj => {
                 const seasonNum = sObj.season_number;
+                const reqSeasonStr = `Season ${seasonNum}`;
                 const missingItem = document.createElement("div");
                 missingItem.className = "missing-season-item";
                 missingItem.style.cssText = "border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.02); display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 8px; margin-bottom: 6px;";
@@ -11117,6 +11316,13 @@ function openDownloadModal(movie) {
 
                 const sublabel = document.createElement("span");
                 sublabel.className = "download-link-sublabel";
+                sublabel.style.cssText = "font-size: 10px; color: rgba(255, 255, 255, 0.45);";
+                sublabel.textContent = `${sObj.episode_count || ""} Episodes Aired`.trim();
+
+                const reqActionBtn = document.createElement("button");
+                reqActionBtn.type = "button";
+                reqActionBtn.className = "btn-request-quality-action";
+
                 const isAlreadyReq = currentUserRequests && currentUserRequests.some(r => {
                     const matchesTitle = titlesMatch(r.title, movie.title);
                     const matchesSeason = (r.seasonOrPart && r.seasonOrPart.toLowerCase() === reqSeasonStr.toLowerCase()) ||
@@ -11144,13 +11350,18 @@ function openDownloadModal(movie) {
 
                     reqActionBtn.addEventListener("click", (e) => {
                         e.stopPropagation();
-                        logMovieRequestToFirestore(movie, `Season ${seasonNum}`);
-                        reqActionBtn.textContent = `Requested S${seasonNum} ⏳`;
-                        reqActionBtn.style.cssText = "background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 6px; cursor: default;";
-                        sublabel.textContent = "Pending Admin Fulfillment ⏳";
+                        const submitted = logMovieRequestToFirestore(movie, reqSeasonStr);
+                        if (submitted !== false) {
+                            reqActionBtn.textContent = `Requested S${seasonNum} ⏳`;
+                            reqActionBtn.style.cssText = "background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 6px; cursor: default;";
+                            sublabel.textContent = "Pending Admin Fulfillment ⏳";
+                        }
                     });
                 }
 
+                labelWrap.appendChild(label);
+                labelWrap.appendChild(sublabel);
+                missingItem.appendChild(labelWrap);
                 missingItem.appendChild(reqActionBtn);
                 wrapper.appendChild(missingItem);
             });
@@ -11221,27 +11432,6 @@ function openUniversalShareModal(options) {
 
     const titleEl = document.getElementById("share-modal-title");
     const descEl = document.getElementById("share-modal-desc");
-    const copyTextEl = document.getElementById("share-opt-copy-text");
-
-    if (titleEl) titleEl.textContent = currentSharePayload.title || "Share";
-    if (descEl) descEl.textContent = currentSharePayload.desc || "Share with friends!";
-    if (copyTextEl) {
-        copyTextEl.textContent = currentSharePayload.type === "movie" ? "Copy Movie Link 🔗" : "Copy Invite Link 🔗";
-    }
-
-    // Auto-clipboard copy as convenience so user can paste immediately anywhere
-    if (navigator.clipboard?.writeText && (currentSharePayload.text || currentSharePayload.url)) {
-        navigator.clipboard.writeText(currentSharePayload.text || currentSharePayload.url).catch(() => { });
-    }
-
-    if (typeof triggerHaptic === "function") triggerHaptic("selection");
-    shareModal.classList.add("active");
-}
-
-// Share Media integration (triggers Universal Share Sheet)
-function shareMovie(movie) {
-    if (!movie) return;
-    const targetId = movie.csv_id || movie.tmdb_id || movie.id;
     const copyTextEl = document.getElementById("share-opt-copy-text");
 
     if (titleEl) titleEl.textContent = currentSharePayload.title || "Share";
@@ -11359,12 +11549,11 @@ function checkAndTriggerStreamAd(movie, onReady) {
     const adFreeUntil = parseInt(localStorage.getItem("ad_free_until") || "0");
     const fastStreamUntil = parseInt(localStorage.getItem("cinema_fast_stream_until") || "0");
     const sessionUnlockedUntil = parseInt(localStorage.getItem("cinema_stream_unlocked_until") || "0");
-    const passSec = parseInt(localStorage.getItem("filmhouse_watch_pass_sec") || "0", 10);
     const bankSec = parseInt(localStorage.getItem("filmhouse_stream_bank_sec") || "0", 10);
     const passUntil = parseInt(localStorage.getItem("filmhouse_watch_pass_until") || "0", 10);
 
     // 1. If active VIP Ad-Free, Fast-Stream Pass, or active 4h Binge Session:
-    if (adFreeUntil > now || fastStreamUntil > now || sessionUnlockedUntil > now || passUntil > now || bankSec > 0 || passSec > 60) {
+    if (adFreeUntil > now || fastStreamUntil > now || sessionUnlockedUntil > now || passUntil > now || bankSec > 0) {
         if (typeof onReady === "function") onReady();
         return;
     }
@@ -11376,7 +11565,6 @@ function checkAndTriggerStreamAd(movie, onReady) {
         localStorage.setItem("cinema_stream_unlocked_until", String(expiryTs));
         localStorage.setItem("cinema_fast_stream_until", String(expiryTs));
         localStorage.setItem("filmhouse_watch_pass_until", String(expiryTs));
-        localStorage.setItem("filmhouse_watch_pass_sec", String(4 * 3600));
 
         if (state.user && state.user.dailyStats) {
             state.user.dailyStats.adWatchesCount = (state.user.dailyStats.adWatchesCount || 0) + 1;
@@ -12482,11 +12670,72 @@ function bindEvents() {
         });
     }
 
+    let _tierAdPending = null;
     function watchAdForTier(tier) {
         if (!tier) return;
-        triggerMonetagSmartLink();
-        showToast("👉 On iPhone: Tap \"Open\" to visit sponsor and claim your pass!", "info");
+        const btn = document.getElementById(tier.btnId);
+        // Self-heal on iPhone return tap if user already visited >= 2.5s ago
+        if (_tierAdPending && _tierAdPending.tierId === tier.id && (Date.now() - _tierAdPending.startTime >= 2500)) {
+            const doneTier = _tierAdPending.tier;
+            _tierAdPending.cleanup();
+            _tierAdPending = null;
+            completeVerifiedTierAd(doneTier);
+            return;
+        }
+        if (_tierAdPending) {
+            showToast("⏳ Please finish visiting the sponsor page first!", "info");
+            return;
+        }
 
+        const startTime = Date.now();
+        let leftApp = false;
+        let cancelTimer = null;
+
+        function cleanup() {
+            document.removeEventListener("visibilitychange", onVis);
+            window.removeEventListener("blur", onBlur);
+            window.removeEventListener("focus", onFocus);
+            window.removeEventListener("pageshow", onFocus);
+            if (cancelTimer) clearTimeout(cancelTimer);
+            if (btn) btn.disabled = false;
+        }
+        function onBlur() { leftApp = true; }
+        function onVis() {
+            if (document.hidden) leftApp = true;
+            else if (leftApp) onFocus();
+        }
+        function onFocus() {
+            if (!_tierAdPending) return;
+            const elapsed = Date.now() - startTime;
+            const doneTier = _tierAdPending.tier;
+            cleanup();
+            _tierAdPending = null;
+            if (elapsed >= 2500) {
+                completeVerifiedTierAd(doneTier);
+            } else {
+                showToast("⚠️ Sponsor closed too quickly. Please visit sponsor for 3 seconds!", "warning");
+            }
+        }
+
+        _tierAdPending = { tierId: tier.id, tier, startTime, cleanup };
+        if (btn) btn.disabled = true;
+        document.addEventListener("visibilitychange", onVis);
+        window.addEventListener("blur", onBlur);
+        window.addEventListener("focus", onFocus);
+        window.addEventListener("pageshow", onFocus);
+
+        cancelTimer = setTimeout(() => {
+            if (_tierAdPending && _tierAdPending.startTime === startTime) {
+                cleanup();
+                _tierAdPending = null;
+            }
+        }, 60000);
+
+        triggerMonetagSmartLink();
+        showToast("👉 Tap \"Open\" to visit sponsor for 3s and claim your pass!", "info");
+    }
+
+    function completeVerifiedTierAd(tier) {
         const watched = parseInt(localStorage.getItem(tier.adKey) || "0", 10) + 1;
         localStorage.setItem(tier.adKey, String(watched));
         updatePassTierBars();
@@ -14195,11 +14444,11 @@ function renderUserRequests(requests) {
             } else {
                 step = 1;
                 progressPct = 0;
-                actionBtn = `
+                actionBtn = r.docId ? `
                     <button class="btn btn-secondary btn-sm user-request-boost-btn" data-doc-id="${escapeHTML(r.docId)}" style="padding: 6px 12px; font-size: 11px; border-radius: 6px; font-weight: 600; flex-shrink: 0; border-color: rgba(255, 188, 0, 0.3); color: #ffbc00;">
                         Boost (1,000 pts)
                     </button>
-                `;
+                ` : `<span style="font-size: 10px; color: var(--text-muted);">Syncing…</span>`;
             }
 
             const stepperLineWidth = progressPct === 100 ? 'calc(100% - 48px)' : (progressPct === 50 ? 'calc(50% - 24px)' : '0px');
@@ -14287,7 +14536,7 @@ function renderUserRequests(requests) {
                     updateHomeFulfillmentBanner();
 
                     // Mark as claimed in Firestore in the background
-                    if (db) {
+                    if (db && r.docId) {
                         db.collection("requests").doc(r.docId).update({
                             claimed: true,
                             claimedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -14419,12 +14668,22 @@ function updateHomeFulfillmentBanner() {
     }
 }
 
+const boostInFlightDocIds = new Set();
+
 function boostRequestToPriority(docId) {
-    if (typeof firebase === "undefined" || !db) return;
+    if (typeof firebase === "undefined" || !db || !docId) return;
+    if (boostInFlightDocIds.has(docId)) return;
 
     if (state.user.points < 1000) {
         showToast("Not enough points! You need 1,000 points to boost requests.", "error");
         return;
+    }
+
+    boostInFlightDocIds.add(docId);
+    const activeBtn = document.querySelector(`.user-request-boost-btn[data-doc-id="${CSS && CSS.escape ? CSS.escape(docId) : docId}"]`);
+    if (activeBtn) {
+        activeBtn.disabled = true;
+        activeBtn.textContent = "Boosting…";
     }
 
     const boosterName = state.user.username ? `@${state.user.username.replace(/^@/, '')}` : (state.user.fullName || state.user.firstName || `User ${state.user.id || 'Guest'}`);
@@ -14440,6 +14699,7 @@ function boostRequestToPriority(docId) {
         claimed: false,
         claimedAt: firebase.firestore.FieldValue.delete()
     }).then(() => {
+        boostInFlightDocIds.delete(docId);
         deductPoints(1000);
         const ack = safeJsonParse(localStorage.getItem("acknowledged_fulfillments"), []);
         const newAck = ack.filter(id => id !== docId);
@@ -14454,6 +14714,11 @@ function boostRequestToPriority(docId) {
         renderUserRequests(currentUserRequests);
         showToast("Request boosted to High Priority! 🚀", "success");
     }).catch(err => {
+        boostInFlightDocIds.delete(docId);
+        if (activeBtn) {
+            activeBtn.disabled = false;
+            activeBtn.textContent = "Boost (1,000 pts)";
+        }
         console.error("Error boosting request:", err);
         showToast("Failed to boost request.", "error");
     });
@@ -14475,7 +14740,6 @@ function checkVipBadgeExpiry() {
             }
             updatePointsUI();
             updateUserGreeting();
-            syncUserToFirestore();
             showToast("Your VIP Custom Badge has expired! Earn more points to reclaim it. 🏆", "info");
         }
     }
@@ -14512,35 +14776,35 @@ function deductPoints(points, reason = "redeem", metadata = {}) {
 }
 
 function updateHeaderNotificationDot() {
-    if (typeof firebase === "undefined" || !db || !state.user.id) return;
+    const dot = document.getElementById("rewards-notification-dot");
+    if (!dot) return;
+    if (!Array.isArray(currentUserRequests) || currentUserRequests.length === 0) {
+        dot.style.display = "none";
+        return;
+    }
 
-    db.collection("requests")
-        .where("requestedById", "==", state.user.id)
-        .get()
-        .then(snapshot => {
-            const acknowledgedFulfillments = safeJsonParse(localStorage.getItem("acknowledged_fulfillments"), []);
-            let hasNew = false;
+    const acknowledgedFulfillments = safeJsonParse(localStorage.getItem("acknowledged_fulfillments"), []);
+    let hasNew = false;
 
-            snapshot.forEach(doc => {
-                const r = doc.data();
-                const docId = doc.id;
+    currentUserRequests.forEach(r => {
+        if (!r || r.claimed === true || r.status === "claimed") return;
+        const docId = r.docId || "";
+        if (docId && acknowledgedFulfillments.includes(docId)) return;
 
-                const matchingMovie = state.movies.find(m =>
-                    (m.title && titlesMatch(m.title, r.title)) ||
-                    (m.csv_id && r.csv_id && m.csv_id.toLowerCase() === r.csv_id.toLowerCase())
-                );
+        const matchingMovie = state.movies.find(m =>
+            (m.title && titlesMatch(m.title, r.title)) ||
+            (m.csv_id && r.csv_id && m.csv_id.toLowerCase() === r.csv_id.toLowerCase())
+        );
 
-                const isMatched = matchingMovie && isMovieSpecAvailableInCatalog(matchingMovie, r);
-                const isExplicit = r.status === "fulfilled" && r.downloadLink;
+        const isMatched = matchingMovie && isMovieSpecAvailableInCatalog(matchingMovie, r);
+        const isExplicit = r.status === "fulfilled" && (r.downloadLink || r.stream_url);
 
-                if ((isMatched || isExplicit) && !acknowledgedFulfillments.includes(docId)) {
-                    hasNew = true;
-                }
-            });
+        if (isMatched || isExplicit) {
+            hasNew = true;
+        }
+    });
 
-            const dot = document.getElementById("rewards-notification-dot");
-            if (dot) dot.style.display = hasNew ? "block" : "none";
-        }).catch(err => console.warn("Error checking header notifications:", err));
+    dot.style.display = hasNew ? "block" : "none";
 }
 
 const recentMovieRequestsLock = new Map();
@@ -14852,13 +15116,13 @@ function saveDailyStats() {
     profile.dailyStats = state.user.dailyStats;
     localStorage.setItem("filmhouse_user_profile", JSON.stringify(profile));
 
-    // Sync immediately to Firestore to prevent data resets
+    // Sync immediately to Firestore (single merge write to save daily Spark quota)
     if (typeof firebase !== "undefined" && db && state.user.id && state.user.id !== "000000000") {
         db.collection("users").doc(String(state.user.id)).set({
-            dailyStats: state.user.dailyStats
+            dailyStats: state.user.dailyStats,
+            lastSeen: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true }).catch(() => { });
     }
-    syncUserToFirestore();
 }
 
 function renderDailyMissions() {
@@ -15104,6 +15368,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         let initialScreen = "home";
         let boostRequestDocId = null;
         let targetDeepLinkMovieId = null;
+        let pendingReferralId = null;
         if (state.isTelegram && window.Telegram && window.Telegram.WebApp) {
             const initData = window.Telegram.WebApp.initDataUnsafe;
             if (initData && initData.start_param) {
@@ -15118,6 +15383,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                     }
                 } else if (param.startsWith("boost_")) {
                     boostRequestDocId = rawParam.substring(6);
+                } else if (param.startsWith("ref_")) {
+                    pendingReferralId = rawParam.substring(4).trim();
                 } else if (param.startsWith("movie_") || param.startsWith("open_") || param.startsWith("watch_") || param.startsWith("dl_")) {
                     targetDeepLinkMovieId = rawParam.replace(/^(movie_|open_|watch_|dl_)/i, "").trim();
                 }
@@ -15129,6 +15396,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         const querySyncId = urlParams.get("sync_id") || urlParams.get("tg_id");
         if (querySyncId && /^\d{5,15}$/.test(querySyncId.trim())) {
             await linkTelegramAccount(querySyncId.trim());
+        }
+        if (!pendingReferralId && queryStartApp && queryStartApp.toLowerCase().startsWith("ref_")) {
+            pendingReferralId = queryStartApp.substring(4).trim();
+        }
+        if (pendingReferralId && /^\d{5,15}$/.test(pendingReferralId) && state.user.id && state.user.id !== "000000000" && String(state.user.id) !== pendingReferralId && !localStorage.getItem("fh_referral_recorded")) {
+            localStorage.setItem("fh_referral_recorded", pendingReferralId);
+            if (typeof firebase !== "undefined" && db) {
+                const myRef = db.collection("users").doc(String(state.user.id));
+                myRef.get().then(mySnap => {
+                    if (!mySnap.exists || !mySnap.data()?.referredBy) {
+                        myRef.set({ referredBy: pendingReferralId }, { merge: true }).catch(() => { });
+                        db.collection("users").doc(pendingReferralId).set({
+                            points: firebase.firestore.FieldValue.increment(50),
+                            referralsCount: firebase.firestore.FieldValue.increment(1)
+                        }, { merge: true }).catch(() => { });
+                    }
+                }).catch(() => { });
+            }
         }
         if (!targetDeepLinkMovieId) {
             if (queryMovie) {
@@ -15367,7 +15652,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     localStorage.setItem("cinema_fast_stream_until", String(passUntil));
                     localStorage.setItem("ad_free_until", String(passUntil));
                     localStorage.setItem("filmhouse_watch_pass_until", String(passUntil));
-                    localStorage.setItem("filmhouse_watch_pass_sec", String(4 * 3600));
+                    updatePointsUI();
                     showToast("⚡ 4-Hour Cinema Fast-Stream Pass activated! Enjoy ad-free streaming & instant buffering.", "success");
                 } else if (rewardId === "ad-free") {
                     if (state.user.points < 1500) {
@@ -15619,7 +15904,6 @@ function showConnectionDrawer(targetLink, blockId, skipAd = false) {
     };
 
     const openLink = () => {
-        syncUserToFirestore();
         awardPoints(10, "download");
 
         // Guidance toast reminding them to click "Start" in the bot
@@ -16135,7 +16419,6 @@ function claimStreakReward(dayNum, rewardAmount, sourceElement) {
 
     awardPoints(rewardAmount, "visit");
     saveProfileToLocalStorage();
-    syncUserToFirestore();
     if (typeof firebase !== "undefined" && db && state.user.id && state.user.id !== "000000000") {
         db.collection("users").doc(String(state.user.id)).set({
             checkInStreak: state.user.checkInStreak,
@@ -16212,7 +16495,7 @@ function loadMiningTaskAd() {
     rewardTitle.style.cssText = "font-size: 9px; font-weight: 700; color: rgba(255, 255, 255, 0.35); letter-spacing: 1px;";
 
     const rewardValue = document.createElement("span");
-    rewardValue.textContent = "+50 Points 🪙";
+    rewardValue.textContent = "+80 Points 🪙";
     rewardValue.style.cssText = "font-size: 13px; font-weight: 700; color: #ffbc00;";
     rewardEl.replaceChildren(rewardTitle, rewardValue);
 

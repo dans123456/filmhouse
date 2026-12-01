@@ -7,10 +7,10 @@ service cloud.firestore {
       allow read, write: if true;
     }
     
-    // Settings: Client-side access for app configurations
+    // Settings: Restrict sensitive server/token documents from public client access
     match /settings/{setting} {
-      // Restrict internal system documents from public client access
-      allow read, write: if setting != 'backup' && setting != 'new_episodes_notified';
+      allow read: if setting in ['tmdb', 'admins', 'admin_picks', 'bot_status', 'active_streamers', 'stream_metrics', 'admin_stats', 'catalog_sync', 'welcome'];
+      allow write: if setting in ['active_streamers', 'stream_metrics', 'admin_picks', 'admin_stats', 'catalog_sync', 'welcome'];
     }
     
     // Users: Read and write allowed for user profiles and points
@@ -62,9 +62,10 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
-    // System: Dynamic platform configurations (e.g. streaming_config)
+    // System: Read-only on client (bot/server updates streaming_config & ingest_config via Admin SDK)
     match /system/{docId} {
-      allow read, write: if true;
+      allow read: if docId == 'streaming_config';
+      allow write: if false;
     }
     
     // Release Reminders & Movie Likes

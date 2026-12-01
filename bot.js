@@ -161,8 +161,15 @@ function titlesMatch(titleA, titleB) {
 
     // Strict Sequel Number Guard FIRST: never cross-match Part 1 with Part 2 / II / 3 / etc.
     const extractSequelTag = (s) => {
-        const wordNums = { two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
-        const m = s.match(/(?:^|\s)(?:part\s+|vol(?:ume)?\s+|chapter\s+)?([2-9]|1[0-9]|ii|iii|iv|v|vi|vii|viii|ix|two|three|four|five|six|seven|eight|nine|ten)(?:\s|$)/i);
+        const wordNums = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
+        // Explicit Part / Vol / Chapter anywhere (including Part 1)
+        const partM = s.match(/\b(?:part|vol(?:ume)?|chapter)\s+([1-9]|1[0-9]|i{1,3}|iv|vi{0,3}|ix|x|one|two|three|four|five|six|seven|eight|nine|ten)\b/i);
+        if (partM) {
+            const tok = partM[1].toLowerCase();
+            return wordNums[tok] || romanToNum(tok) || tok;
+        }
+        // Trailing or mid-title sequel number (never match a leading number at index 0 like "6 Underground" or "4 Kings")
+        const m = s.match(/\s+([2-9]|1[0-9]|ii|iii|iv|v|vi|vii|viii|ix|two|three|four|five|six|seven|eight|nine|ten)(?=\s|$)/i);
         if (!m) return "";
         const tok = m[1].toLowerCase();
         return wordNums[tok] || romanToNum(tok) || tok;
@@ -373,7 +380,17 @@ function syncStreamingServerConfig() {
         ];
         for (const p of candidates) {
             if (fs.existsSync(p)) {
-                const content = fs.readFileSync(p, "utf8");
+                const fd = fs.openSync(p, "r");
+                let content = "";
+                try {
+                    const size = fs.fstatSync(fd).size;
+                    const readBytes = Math.min(size, 65536);
+                    const buf = Buffer.alloc(readBytes);
+                    fs.readSync(fd, buf, 0, readBytes, Math.max(0, size - readBytes));
+                    content = buf.toString("utf8");
+                } finally {
+                    fs.closeSync(fd);
+                }
                 const matches = content.match(/https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com/g);
                 if (matches && matches.length > 0) {
                     const latestUrl = matches[matches.length - 1];
@@ -403,7 +420,7 @@ function performServerGitUpdate(onProgress) {
     return new Promise((resolve) => {
         const projectDir = path.resolve(__dirname);
         // Preserve runtime data/ and custom_aliases.json across git pull/reset while discarding dirty movies_metadata.json
-        const pullCmd = "BAK_DIR=/tmp/fh_update_bak_$$; mkdir -p \"$BAK_DIR\"; [ -d data ] && cp -a data \"$BAK_DIR/\" 2>/dev/null || true; [ -f custom_aliases.json ] && cp -a custom_aliases.json \"$BAK_DIR/\" 2>/dev/null || true; git checkout -- MOVIE/Data/movies_metadata.json 2>/dev/null || true; git stash -u 2>/dev/null || true; git config pull.rebase false 2>/dev/null || true; (git pull --no-rebase origin main || (git fetch origin main && git reset --hard origin/main)); PULL_RC=$?; [ -d \"$BAK_DIR/data\" ] && mkdir -p data && cp -a \"$BAK_DIR/data/.\" data/ 2>/dev/null || true; [ -f \"$BAK_DIR/custom_aliases.json\" ] && cp -a \"$BAK_DIR/custom_aliases.json\" ./custom_aliases.json 2>/dev/null || true; rm -rf \"$BAK_DIR\" 2>/dev/null || true; exit $PULL_RC";
+        const pullCmd = "BAK_DIR=/tmp/fh_update_bak_$$; mkdir -p \"$BAK_DIR\"; [ -d data ] && cp -a data \"$BAK_DIR/\" 2>/dev/null || true; [ -f custom_aliases.json ] && cp -a custom_aliases.json \"$BAK_DIR/\" 2>/dev/null || true; [ -f MOVIE/Data/movies_metadata.json ] && cp -a MOVIE/Data/movies_metadata.json \"$BAK_DIR/movies_metadata.json\" 2>/dev/null || true; git stash -u 2>/dev/null || true; git config pull.rebase false 2>/dev/null || true; (git pull --no-rebase origin main || (git fetch origin main && git reset --hard origin/main)); PULL_RC=$?; [ -d \"$BAK_DIR/data\" ] && mkdir -p data && cp -a \"$BAK_DIR/data/.\" data/ 2>/dev/null || true; [ -f \"$BAK_DIR/custom_aliases.json\" ] && cp -a \"$BAK_DIR/custom_aliases.json\" ./custom_aliases.json 2>/dev/null || true; [ -f \"$BAK_DIR/movies_metadata.json\" ] && cp -a \"$BAK_DIR/movies_metadata.json\" ./MOVIE/Data/movies_metadata.json 2>/dev/null || true; rm -rf \"$BAK_DIR\" 2>/dev/null || true; exit $PULL_RC";
         exec(pullCmd, { cwd: projectDir, timeout: 25000 }, (pullErr, pullOut, pullErrOut) => {
             if (pullErr) {
                 console.error("[ServerUpdater] git pull failed:", pullErr);
@@ -429,9 +446,9 @@ function performServerGitUpdate(onProgress) {
                     });
                 }
 
-                // Schedule PM2 reload to ensure the active memory process is running the latest code
+                // Schedule PM2 restart (not reload) because Telegram polling cannot overlap 2 instances without 409 Conflict
                 setTimeout(() => {
-                    exec("pm2 reload filmhouse-bot || pm2 restart filmhouse-bot || pm2 reload all || pm2 restart all", { cwd: projectDir, timeout: 15000 }, (pm2Err, pm2Out) => {
+                    exec("pm2 restart filmhouse-bot || pm2 restart all", { cwd: projectDir, timeout: 15000 }, (pm2Err, pm2Out) => {
                         if (pm2Err) {
                             console.warn("[ServerUpdater] PM2 reload notice:", pm2Err.message);
                         } else {
@@ -466,11 +483,12 @@ function performServerGitUpdate(onProgress) {
 
 // HTML escaping helper for clean Telegram formatting
 function escapeHtml(str) {
-    if (!str) return "";
+    if (str === null || str === undefined) return "";
     return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 }
 
 const TMDB_API_KEY = process.env.TMDB_API_KEY || "d638f7775bfa1b8d456dfd028ccbef19";
@@ -836,21 +854,19 @@ async function syncCatalogFromGitHub() {
         console.log("[GitHubSync] Skipping background sync while scan/publish is active.");
         return { success: false, skipped: true };
     }
+    isCatalogSyncBusy = true;
     try {
         const rawUrl = "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/Data/movies_metadata.json?t=" + Date.now();
         console.log("[GitHubSync] Checking GitHub for catalog updates...");
         const data = await fetchJsonFromUrl(rawUrl);
         if (Array.isArray(data) && data.length > 0) {
-            if (isCatalogSyncBusy) {
-                return { success: false, skipped: true };
-            }
             const currentCount = cachedMoviesMetadata ? cachedMoviesMetadata.length : 0;
             const localMetaPath = path.resolve(__dirname, "./MOVIE/Data/movies_metadata.json");
             
             const dir = path.dirname(localMetaPath);
             if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
-            // Preserve locally indexed stream links, download links, and newly ingested items so GitHub sync never clobbers them
+            // Preserve locally indexed stream links, download links, and newly ingested items via element-wise union merge
             if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
                 const streamMap = new Map();
                 const remoteIds = new Set(data.map(m => String(m.csv_id || m.id || "").toLowerCase().trim()).filter(Boolean));
@@ -865,7 +881,7 @@ async function syncCatalogFromGitHub() {
                             links: m.links
                         });
                     }
-                    if (id && !remoteIds.has(id) && (m.stream_url || (Array.isArray(m.stream_links) && m.stream_links.length > 0))) {
+                    if (id && !remoteIds.has(id) && (m.stream_url || (Array.isArray(m.stream_links) && m.stream_links.length > 0) || m.downloadLink || (Array.isArray(m.links) && m.links.length > 0))) {
                         const cleanLocal = { ...m };
                         delete cleanLocal._docId;
                         delete cleanLocal._ref;
@@ -878,12 +894,31 @@ async function syncCatalogFromGitHub() {
                         const existing = streamMap.get(id);
                         if (existing) {
                             if (!m.stream_url && existing.stream_url) m.stream_url = existing.stream_url;
-                            if ((!m.stream_links || m.stream_links.length === 0) && existing.stream_links) {
-                                m.stream_links = existing.stream_links;
+                            if (Array.isArray(existing.stream_links) && existing.stream_links.length > 0) {
+                                if (!Array.isArray(m.stream_links)) m.stream_links = [];
+                                existing.stream_links.forEach(sl => {
+                                    if (!sl) return;
+                                    const slUrl = sl.stream_url || sl.url || "";
+                                    const slKey = `${sl.season || 1}_${sl.episode || sl.episodeNum || ""}_${sl.quality || ""}_${slUrl}`;
+                                    if (!m.stream_links.some(r => `${r.season || 1}_${r.episode || r.episodeNum || ""}_${r.quality || ""}_${r.stream_url || r.url || ""}` === slKey)) {
+                                        m.stream_links.push(sl);
+                                    }
+                                });
                             }
                             if (!m.downloadLink && existing.downloadLink) m.downloadLink = existing.downloadLink;
-                            if ((!m.links || m.links.length === 0) && existing.links) {
-                                m.links = existing.links;
+                            if (Array.isArray(existing.links) && existing.links.length > 0) {
+                                if (!Array.isArray(m.links)) m.links = [];
+                                existing.links.forEach(dl => {
+                                    if (!dl) return;
+                                    const dlUrl = typeof dl === "object" ? (dl.url || dl.stream_url || "") : String(dl);
+                                    const dlKey = `${dlUrl}|${(dl && dl.quality) || ""}|${(dl && dl.season) || ""}`;
+                                    if (!m.links.some(r => {
+                                        const rUrl = typeof r === "object" && r ? (r.url || r.stream_url || "") : String(r || "");
+                                        return `${rUrl}|${(r && r.quality) || ""}|${(r && r.season) || ""}` === dlKey;
+                                    })) {
+                                        m.links.push(dl);
+                                    }
+                                });
                             }
                         }
                     });
@@ -1001,12 +1036,12 @@ function setupBot(bot, adminBot) {
         if (messageId) {
             const originalReply = ctx.reply;
             ctx.reply = function (text, extra) {
-                return originalReply.call(ctx, text, Object.assign({ reply_to_message_id: messageId }, extra || {}));
+                return originalReply.call(ctx, text, Object.assign({ reply_to_message_id: messageId, allow_sending_without_reply: true }, extra || {}));
             };
 
             const originalReplyWithPhoto = ctx.replyWithPhoto;
             ctx.replyWithPhoto = function (photo, extra) {
-                return originalReplyWithPhoto.call(ctx, photo, Object.assign({ reply_to_message_id: messageId }, extra || {}));
+                return originalReplyWithPhoto.call(ctx, photo, Object.assign({ reply_to_message_id: messageId, allow_sending_without_reply: true }, extra || {}));
             };
         }
         return next();
@@ -1041,11 +1076,11 @@ function setupBot(bot, adminBot) {
     }, 10 * 60 * 1000);
 
     bot.use(async (ctx, next) => {
-        if (!ctx.from || !ctx.message) return next();
+        if (!ctx.from || (!ctx.message && !ctx.callbackQuery)) return next();
         const userId = String(ctx.from.id);
-        const isMaster = cachedMasters.includes(userId);
+        const isStaff = cachedMasters.includes(userId) || cachedAdmins.includes(userId);
         
-        if (!isMaster) {
+        if (!isStaff) {
             const now = Date.now();
             let record = userRateLimits.get(userId);
             if (!record) {
@@ -1172,18 +1207,31 @@ function setupBot(bot, adminBot) {
         }
     }
 
-    // Helper: Call Admin Telegram Bot strictly on the dedicated admin bot instance
+    // Helper: Call Admin Telegram Bot with automatic fallback to main bot, 429 retry, and plain-text entity fallback
     callAdminTelegramWithRetry = async function(methodName, ...args) {
-        if (!adminBot) {
-            console.warn(`[AdminBot] Dedicated adminBot not configured, skipping admin notification.`);
-            return null;
+        const target = adminBot || bot;
+        if (!target) return null;
+        for (let attempt = 0; attempt <= 2; attempt++) {
+            try {
+                return await target.telegram[methodName](...args);
+            } catch (err) {
+                const retryAfter = err?.response?.parameters?.retry_after;
+                if (retryAfter && attempt < 2) {
+                    await new Promise(r => setTimeout(r, (retryAfter + 1) * 1000));
+                    continue;
+                }
+                if (err.message && /can't parse entities/i.test(err.message) && args[2] && args[2].parse_mode) {
+                    const plainOpts = { ...args[2] };
+                    delete plainOpts.parse_mode;
+                    try {
+                        return await target.telegram[methodName](args[0], args[1], plainOpts);
+                    } catch (_) {}
+                }
+                console.warn(`[AdminBot] Call ${methodName} error:`, err.message);
+                return null;
+            }
         }
-        try {
-            return await adminBot.telegram[methodName](...args);
-        } catch (err) {
-            console.warn(`[AdminBot] Call ${methodName} error:`, err.message);
-            return null;
-        }
+        return null;
     };
 
     // Global in-memory set to prevent duplicate channel broadcasts within session
@@ -1668,8 +1716,18 @@ function setupBot(bot, adminBot) {
                 // Single link evaluation
                 let singleLink = "";
                 if (ctx.message.document || ctx.message.video) {
-                    const fileObj = ctx.message.document || ctx.message.video;
-                    singleLink = `https://t.me/Filmhouseappbot?start=${fileObj.file_id}`;
+                    const vaultChannel = dynamicIngestChannelId || process.env.INGEST_CHANNEL_ID || "-1004272961286";
+                    try {
+                        const copied = await ctx.telegram.copyMessage(vaultChannel, ctx.chat.id, ctx.message.message_id);
+                        const fileKey = `file_${copied.message_id}`;
+                        await db.collection("settings").doc("file_vault").set({
+                            [fileKey]: { chatId: String(vaultChannel), messageId: copied.message_id, createdAt: Date.now() }
+                        }, { merge: true });
+                        singleLink = `https://t.me/Filmhouseappbot?start=${fileKey}`;
+                    } catch (copyErr) {
+                        console.warn("[FulfillReply] Could not copy file to Vault channel:", copyErr.message);
+                        singleLink = "";
+                    }
                 } else {
                     const match = rawContent.match(/https?:\/\/[^\s]+/i);
                     singleLink = match ? match[0].trim() : "";
@@ -1915,7 +1973,9 @@ function setupBot(bot, adminBot) {
                     }
                 }
                 try {
-                    fs.writeFileSync(localMetaPathGlobal, JSON.stringify(cachedMoviesMetadata, null, 2), "utf8");
+                    const tmpMeta = `${localMetaPathGlobal}.${process.pid}.${Date.now()}.tmp`;
+                    fs.writeFileSync(tmpMeta, JSON.stringify(cachedMoviesMetadata, null, 2), "utf8");
+                    fs.renameSync(tmpMeta, localMetaPathGlobal);
                 } catch (e) {}
             }
 
@@ -2037,10 +2097,10 @@ function setupBot(bot, adminBot) {
         const multiEpMatch = s.match(/\bS(\d{1,2})[\s\.\-_]*E(\d{1,3})[\s\.\-_]*(?:-|to|e|E)[\s\.\-_]*(?:[eE])?(\d{1,3})\b/i) || s.match(/\b(\d{1,2})x(\d{1,3})[\s\.\-_]*(?:-|to)[\s\.\-_]*(\d{1,3})\b/i);
         const sEpMatch = s.match(/\bS(\d{1,2})\s*E(\d{1,3})\b/i) || s.match(/\b(\d{1,2})x(\d{1,3})\b/i);
         const epOnlyMatch = s.match(/\b(?:Episode|Ep|E)\s*(\d{1,3})\b/i);
-        const sMatch = s.match(/\b(?:Season|S)\s*(\d{1,2})\b/i);
+        const sMatch = s.match(/\b(?:Season\s*(\d{1,2})|S(\d{1,2}))\b/i);
         const compMatch = s.match(/\b(complete|complete\s*series|all\s*seasons)\b/i);
-        const tMatch = s.match(/\b[tT](\d{1,2})[\s\.\-_]*(?:episodio|capitulo|episode|ep|e)?[\s\.\-_]*(\d{1,3})\b/i) || s.match(/\b[tT]emporada[\s\.\-_]*(\d{1,2})[\s\.\-_]*(?:episodio|capitulo|episode|ep|e)?[\s\.\-_]*(\d{1,3})\b/i);
-        const animeDashMatch = s.match(/[\s\.\-_]+-[\s\.\-_]+(\d{1,3})(?:[\s\.\-_]|\b)/i);
+        const tMatch = s.match(/\b[tT](\d{1,2})[\s\.\-_]*(?:episodio|capitulo|episode|ep|e)[\s\.\-_]*(\d{1,3})\b/i) || s.match(/\b[tT]emporada[\s\.\-_]*(\d{1,2})[\s\.\-_]*(?:episodio|capitulo|episode|ep|e)?[\s\.\-_]*(\d{1,3})\b/i);
+        const animeDashMatch = (!/\b(19\d\d|20\d\d)\b/.test(s) || /^\[/.test(s)) ? s.match(/[\s\.\-_]+-[\s\.\-_]+(\d{1,3})(?:[\s\.\-_]|\b)/i) : null;
 
         if (multiEpMatch) {
             isSeries = true;
@@ -2059,11 +2119,11 @@ function setupBot(bot, adminBot) {
         } else if (epOnlyMatch) {
             isSeries = true;
             episodeNum = parseInt(epOnlyMatch[1], 10);
-            seasonNum = sMatch ? parseInt(sMatch[1], 10) : 1;
+            seasonNum = sMatch ? parseInt(sMatch[1] || sMatch[2], 10) : 1;
             seasonOrPart = 'S' + String(seasonNum).padStart(2, '0') + 'E' + String(episodeNum).padStart(2, '0');
         } else if (sMatch) {
             isSeries = true;
-            seasonNum = parseInt(sMatch[1], 10);
+            seasonNum = parseInt(sMatch[1] || sMatch[2], 10);
             seasonOrPart = 'Season ' + seasonNum;
         } else if (compMatch) {
             isSeries = true;
@@ -2103,20 +2163,27 @@ function setupBot(bot, adminBot) {
         }
 
         let year = null;
-        const yearMatch = s.match(/\b(19\d\d|20\d\d)\b/);
-        if (yearMatch) {
-            year = yearMatch[1];
+        const allYearMatches = [...s.matchAll(/\b(19\d\d|20\d\d)\b/g)].filter(m => m.index > 0);
+        if (allYearMatches.length > 0) {
+            year = allYearMatches[allYearMatches.length - 1][1];
+        } else {
+            const leadingYearMatch = s.match(/^(19\d\d|20\d\d)\b/);
+            if (leadingYearMatch && s.length < 15) year = leadingYearMatch[1];
         }
 
         s = s.replace(/\[[^\]]*\]/g, ' ').replace(/\{[^\}]*\}/g, ' ');
 
-        const cutoffRegex = /\b(19\d\d|20\d\d|s\d{1,2}e\d{1,3}|\d{1,2}x\d{1,3}|t\d{1,2}[\s\.\-_]*(?:episodio|capitulo|ep)?[\s\.\-_]*\d{1,3}|episodio\s*\d{1,3}|season\s*\d{1,2}|s\d{1,2}|e\d{1,3}|ep\d{1,3}|episode\s*\d{1,3}|complete|2160p|4k|1080p|720p|480p|bd1080p|bd720p|uhd|webrip|web-dl|bluray|bdrip|brrip|camrip|cam|x264|x265|hevc|h264|h265|aac|dts|ddp5\.1)\b/i;
-        const cutIdx = s.search(cutoffRegex);
+        const cutoffRegex = /\b(s\d{1,2}e\d{1,3}|\d{1,2}x\d{1,3}|t\d{1,2}[\s\.\-_]*(?:episodio|capitulo|ep)[\s\.\-_]*\d{1,3}|episodio\s*\d{1,3}|season\s*\d{1,2}|s\d{1,2}|e\d{1,3}|ep\d{1,3}|episode\s*\d{1,3}|complete|2160p|4k|1080p|720p|480p|bd1080p|bd720p|uhd|webrip|web-dl|bluray|bdrip|brrip|camrip|cam|x264|x265|hevc|h264|h265|aac|dts|ddp5\.1)\b/i;
+        let cutIdx = s.search(cutoffRegex);
+        if (allYearMatches.length > 0) {
+            const lastYearIdx = allYearMatches[allYearMatches.length - 1].index;
+            if (cutIdx === -1 || lastYearIdx < cutIdx) cutIdx = lastYearIdx;
+        }
         let titlePart = cutIdx !== -1 ? s.substring(0, cutIdx) : s;
         titlePart = titlePart.replace(/[()\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
 
         if (partMatch && titlePart) {
-            titlePart = titlePart.replace(/\b(part\s*\d+|pt\s*\d+|cd\s*\d+)\b/i, '').replace(/\s+/g, ' ').trim();
+            titlePart = titlePart.replace(/\b(cd\s*\d+)\b/i, '').replace(/\s+/g, ' ').trim();
         }
 
         // Strip leftover ripper, audio, and platform tags
@@ -2471,7 +2538,6 @@ function setupBot(bot, adminBot) {
     const recentIngestKeys = new Map();
     async function handleAdminMediaForward(ctx, isFromChannel = false) {
         try {
-            if (isFromChannel) return true;
             const msg = ctx.channelPost || ctx.message;
             if (!msg) return false;
 
@@ -2768,119 +2834,142 @@ function setupBot(bot, adminBot) {
                 };
             }
 
-            // Save to Firestore
-            await ctx.reply("💾 <b>Publishing streaming link to FilmHouse Catalogue...</b>", { parse_mode: "HTML" });
+            // Save to Firestore (strictly segregate stream_links vs download links)
+            const skipCatalogWrite = (action === "post" && session.savedToCatalog === true);
+            if (!skipCatalogWrite) {
+                await ctx.reply("💾 <b>Publishing streaming link to FilmHouse Catalogue...</b>", { parse_mode: "HTML" });
 
-            const docSnap = await movieRef.get();
-            if (docSnap.exists) {
-                const existing = docSnap.data() || {};
-                const currentLinks = Array.isArray(existing.links) ? existing.links : [];
+                const docSnap = await movieRef.get();
+                const isTgDownload = typeof fileDeepLink === "string" && fileDeepLink.includes("t.me/");
+                if (docSnap.exists) {
+                    const existing = docSnap.data() || {};
+                    const currentLinks = Array.isArray(existing.links) ? [...existing.links] : [];
+                    const currentStreams = Array.isArray(existing.stream_links) ? [...existing.stream_links] : [];
 
-                // Find and update or append
-                let matchIdx = -1;
-                if (parsed.isSeries && parsed.episodeNum) {
-                    matchIdx = currentLinks.findIndex(l => 
-                        (l.season == (parsed.seasonNum || 1)) && 
-                        (l.episode == parsed.episodeNum || l.episodeNum == parsed.episodeNum) &&
-                        (String(l.quality || '').toUpperCase() === String(parsed.quality || '720P').toUpperCase())
-                    );
-                } else {
-                    matchIdx = currentLinks.findIndex(l => 
-                        (l.quality || '').toUpperCase() === (parsed.quality || '1080P').toUpperCase() &&
-                        (l.season || '') === (parsed.seasonOrPart || '')
-                    );
-                }
-
-                if (matchIdx >= 0) {
-                    currentLinks[matchIdx] = newLinkEntry;
-                } else {
-                    currentLinks.push(newLinkEntry);
-                }
-
-                await movieRef.set({
-                    links: currentLinks,
-                    stream_url: existing.stream_url || streamUrl,
-                    downloadLink: existing.downloadLink || fileDeepLink,
-                    updatedAt: new Date().toISOString()
-                }, { merge: true });
-            } else {
-                await movieRef.set({
-                    csv_id: docKey,
-                    tmdb_id: tmdb.tmdb_id,
-                    title: tmdb.title,
-                    year: tmdb.year,
-                    type: tmdb.type,
-                    overview: tmdb.overview,
-                    genres: tmdb.genres,
-                    rating: tmdb.rating,
-                    poster: tmdb.poster,
-                    backdrop: tmdb.backdrop,
-                    stream_url: streamUrl,
-                    downloadLink: fileDeepLink,
-                    links: [newLinkEntry],
-                    createdAt: new Date().toISOString(),
-                    updatedAt: new Date().toISOString()
-                });
-            }
-
-            // Update in-memory metadata cache for instant client availability
-            if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
-                const idx = cachedMoviesMetadata.findIndex(m => m.csv_id === docKey || String(m.tmdb_id) === String(tmdb.tmdb_id));
-                const catalogEntry = {
-                    csv_id: docKey,
-                    tmdb_id: tmdb.tmdb_id,
-                    title: tmdb.title,
-                    year: tmdb.year,
-                    type: tmdb.type,
-                    overview: tmdb.overview,
-                    genres: tmdb.genres,
-                    rating: tmdb.rating,
-                    poster: tmdb.poster,
-                    backdrop: tmdb.backdrop,
-                    stream_url: streamUrl,
-                    downloadLink: fileDeepLink,
-                    links: [newLinkEntry]
-                };
-                if (idx >= 0) {
-                    const existingLinks = Array.isArray(cachedMoviesMetadata[idx].links) ? cachedMoviesMetadata[idx].links : [];
-                    const filteredLinks = existingLinks.filter(l => {
-                        if (!l || typeof l !== "object") return true;
-                        if (parsed.isSeries && parsed.episodeNum) {
-                            return !((l.season == (parsed.seasonNum || 1)) &&
-                                (l.episode == parsed.episodeNum || l.episodeNum == parsed.episodeNum) &&
-                                String(l.quality || "").toUpperCase() === String(parsed.quality || "720P").toUpperCase());
-                        }
-                        return !(String(l.quality || "").toUpperCase() === String(parsed.quality || "1080P").toUpperCase() &&
-                            String(l.season || "") === String(parsed.seasonOrPart || ""));
-                    });
-                    const mergedLinks = [...filteredLinks, newLinkEntry];
-                    cachedMoviesMetadata[idx] = { ...cachedMoviesMetadata[idx], ...catalogEntry, links: mergedLinks };
-                } else {
-                    cachedMoviesMetadata.unshift(catalogEntry);
-                }
-            }
-
-            // Credit admin work share stats
-            try {
-                if (adminId) {
-                    const adminKey = adminId.replace(/[^a-zA-Z0-9_]/g, "_");
-                    const statsRef = db.collection("settings").doc("admin_stats");
-                    const statsDoc = await statsRef.get();
-                    const currentStats = statsDoc.exists ? statsDoc.data() : {};
-                    const adm = currentStats[adminKey] || { id: adminId, name: adminName, fulfillments: 0, publications: 0, titles: [] };
-                    adm.name = adminName;
-                    adm.titles = adm.titles || [];
-                    if (!adm.titles.some(t => t.title && t.title.toLowerCase() === cleanTitle.toLowerCase())) {
-                        adm.titles.unshift({ type: "publication", title: cleanTitle, date: new Date().toISOString() });
+                    let sMatchIdx = -1;
+                    if (parsed.isSeries && parsed.episodeNum) {
+                        sMatchIdx = currentStreams.findIndex(s =>
+                            (s.season == (parsed.seasonNum || 1)) &&
+                            (s.episode == parsed.episodeNum || s.episodeNum == parsed.episodeNum) &&
+                            (String(s.quality || '').toUpperCase() === String(parsed.quality || '720P').toUpperCase())
+                        );
+                    } else {
+                        sMatchIdx = currentStreams.findIndex(s =>
+                            (s.quality || '').toUpperCase() === (parsed.quality || '1080P').toUpperCase() &&
+                            (s.season || '') === (parsed.seasonOrPart || '')
+                        );
                     }
-                    if (adm.titles.length > 30) adm.titles = adm.titles.slice(0, 30);
-                    adm.publications = (adm.publications || 0) + 1;
-                    adm.lastActiveAt = Date.now();
-                    currentStats[adminKey] = adm;
-                    await statsRef.set(currentStats, { merge: true });
+                    if (sMatchIdx >= 0) currentStreams[sMatchIdx] = newLinkEntry;
+                    else currentStreams.push(newLinkEntry);
+
+                    if (isTgDownload) {
+                        const dlEntry = parsed.isSeries
+                            ? { url: fileDeepLink, season: parsed.seasonOrPart || `Season ${parsed.seasonNum || 1}` }
+                            : { url: fileDeepLink, quality: parsed.quality || "1080P" };
+                        const dIdx = currentLinks.findIndex(l => l && (l.url === fileDeepLink || (parsed.isSeries ? l.season === dlEntry.season : l.quality === dlEntry.quality)));
+                        if (dIdx >= 0) currentLinks[dIdx] = { ...currentLinks[dIdx], ...dlEntry };
+                        else currentLinks.push(dlEntry);
+                    }
+
+                    await movieRef.set({
+                        links: currentLinks,
+                        stream_links: currentStreams,
+                        stream_url: existing.stream_url || streamUrl,
+                        downloadLink: existing.downloadLink || (isTgDownload ? fileDeepLink : ""),
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                } else {
+                    const initLinks = isTgDownload
+                        ? [parsed.isSeries ? { url: fileDeepLink, season: parsed.seasonOrPart || `Season ${parsed.seasonNum || 1}` } : { url: fileDeepLink, quality: parsed.quality || "1080P" }]
+                        : [];
+                    await movieRef.set({
+                        csv_id: docKey,
+                        tmdb_id: tmdb.tmdb_id,
+                        title: tmdb.title,
+                        year: tmdb.year,
+                        type: tmdb.type,
+                        overview: tmdb.overview,
+                        genres: tmdb.genres,
+                        rating: tmdb.rating,
+                        poster: tmdb.poster,
+                        backdrop: tmdb.backdrop,
+                        stream_url: streamUrl,
+                        stream_links: [newLinkEntry],
+                        downloadLink: isTgDownload ? fileDeepLink : "",
+                        links: initLinks,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    });
                 }
-            } catch (statErr) {
-                console.warn("[Media Forward Showcase] Admin stats update warning:", statErr.message);
+
+                // Update in-memory metadata cache for instant client availability
+                if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
+                    const idx = cachedMoviesMetadata.findIndex(m => m.csv_id === docKey || String(m.tmdb_id) === String(tmdb.tmdb_id));
+                    const initLinks = isTgDownload
+                        ? [parsed.isSeries ? { url: fileDeepLink, season: parsed.seasonOrPart || `Season ${parsed.seasonNum || 1}` } : { url: fileDeepLink, quality: parsed.quality || "1080P" }]
+                        : [];
+                    const catalogEntry = {
+                        csv_id: docKey,
+                        tmdb_id: tmdb.tmdb_id,
+                        title: tmdb.title,
+                        year: tmdb.year,
+                        type: tmdb.type,
+                        overview: tmdb.overview,
+                        genres: tmdb.genres,
+                        rating: tmdb.rating,
+                        poster: tmdb.poster,
+                        backdrop: tmdb.backdrop,
+                        stream_url: streamUrl,
+                        stream_links: [newLinkEntry],
+                        downloadLink: isTgDownload ? fileDeepLink : "",
+                        links: initLinks
+                    };
+                    if (idx >= 0) {
+                        const existingStreams = Array.isArray(cachedMoviesMetadata[idx].stream_links) ? cachedMoviesMetadata[idx].stream_links : [];
+                        const filteredStreams = existingStreams.filter(s => {
+                            if (!s || typeof s !== "object") return true;
+                            if (parsed.isSeries && parsed.episodeNum) {
+                                return !((s.season == (parsed.seasonNum || 1)) &&
+                                    (s.episode == parsed.episodeNum || s.episodeNum == parsed.episodeNum) &&
+                                    String(s.quality || "").toUpperCase() === String(parsed.quality || "720P").toUpperCase());
+                            }
+                            return !(String(s.quality || "").toUpperCase() === String(parsed.quality || "1080P").toUpperCase() &&
+                                String(s.season || "") === String(parsed.seasonOrPart || ""));
+                        });
+                        cachedMoviesMetadata[idx] = {
+                            ...cachedMoviesMetadata[idx],
+                            stream_url: cachedMoviesMetadata[idx].stream_url || streamUrl,
+                            stream_links: [...filteredStreams, newLinkEntry]
+                        };
+                    } else {
+                        cachedMoviesMetadata.unshift(catalogEntry);
+                    }
+                }
+
+                // Credit admin work share stats
+                try {
+                    if (adminId) {
+                        const adminKey = adminId.replace(/[^a-zA-Z0-9_]/g, "_");
+                        const statsRef = db.collection("settings").doc("admin_stats");
+                        const statsDoc = await statsRef.get();
+                        const currentStats = statsDoc.exists ? statsDoc.data() : {};
+                        const adm = currentStats[adminKey] || { id: adminId, name: adminName, fulfillments: 0, publications: 0, titles: [] };
+                        adm.name = adminName;
+                        adm.titles = adm.titles || [];
+                        if (!adm.titles.some(t => t.title && t.title.toLowerCase() === cleanTitle.toLowerCase())) {
+                            adm.titles.unshift({ type: "publication", title: cleanTitle, date: new Date().toISOString() });
+                        }
+                        if (adm.titles.length > 30) adm.titles = adm.titles.slice(0, 30);
+                        adm.publications = (adm.publications || 0) + 1;
+                        adm.lastActiveAt = Date.now();
+                        await statsRef.set({ [adminKey]: adm }, { merge: true });
+                    }
+                } catch (statErr) {
+                    console.warn("[Media Forward Showcase] Admin stats update warning:", statErr.message);
+                }
+
+                session.savedToCatalog = true;
+                savePendingShowcases();
             }
 
             // If action is "post", also broadcast to Updates Channel and then clean up session
@@ -2943,13 +3032,15 @@ function setupBot(bot, adminBot) {
     // ==========================================
     // SHARED PENDING REQUESTS HELPERS (Used by both Public Bot & Admin Bot)
     // ==========================================
+    let isPendingCacheHydrated = false;
     const getPendingRequestsList = async () => {
-        if (cachedPendingRequests.length > 0) return cachedPendingRequests;
+        if (isPendingCacheHydrated) return cachedPendingRequests;
         try {
-            const fetchPromise = db.collection("requests").get();
+            const fetchPromise = db.collection("requests").where("status", "in", ["pending", "priority"]).get();
             const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 2500));
             const snap = await Promise.race([fetchPromise, timeoutPromise]);
             if (snap && snap.docs) {
+                isPendingCacheHydrated = true;
                 cachedPendingRequests = snap.docs
                     .map(doc => ({ id: doc.id, ...doc.data() }))
                     .filter(r => {
@@ -3253,7 +3344,17 @@ function setupBot(bot, adminBot) {
             }
 
             try {
-                const raw = fs.readFileSync(filePath, "utf8");
+                const fd = fs.openSync(filePath, "r");
+                let raw = "";
+                try {
+                    const size = fs.fstatSync(fd).size;
+                    const readBytes = Math.min(size, 65536);
+                    const buf = Buffer.alloc(readBytes);
+                    fs.readSync(fd, buf, 0, readBytes, Math.max(0, size - readBytes));
+                    raw = buf.toString("utf8");
+                } finally {
+                    fs.closeSync(fd);
+                }
                 const lines = raw.trim().split("\n").filter(l => l.trim().length > 0);
                 const recent = lines.slice(-25).join("\n");
                 return recent.length > 3500 ? recent.slice(-3500) : recent;
@@ -3629,7 +3730,7 @@ function setupBot(bot, adminBot) {
                     setBy: senderId,
                     updatedAt: new Date().toISOString()
                 }, { merge: true });
-                return ctx.reply(`✅ <b>Ingest Vault Configured!</b>\n\nChannel ID <code>${targetChatId}</code> is now your automated Ingest Channel. Whenever files are posted or dropped here, FilmHouse will automatically index, extract stream links, match TMDB, and send you confirmation cards!`, { parse_mode: "HTML" });
+                return ctx.reply(`✅ <b>Ingest Vault Configured!</b>\n\nChannel ID <code>${escapeHtml(targetChatId)}</code> is now your automated Ingest Channel. Whenever files are posted or dropped here, FilmHouse will automatically index, extract stream links, match TMDB, and send you confirmation cards!`, { parse_mode: "HTML" });
             } catch (err) {
                 return ctx.reply(`❌ Error configuring ingest channel: ${err.message}`);
             }
@@ -3699,9 +3800,15 @@ function setupBot(bot, adminBot) {
             }
             
             const expiry = Date.now() + (15 * 60 * 1000); // 15-minute token
-            const rawToken = `${adminId}:${expiry}`;
+            const nonce = require("crypto").randomBytes(12).toString("hex");
+            if (db) {
+                await db.collection("settings").doc("admin_tokens").set({
+                    [nonce]: { adminId, expiresAt: expiry }
+                }, { merge: true }).catch(() => {});
+            }
+            const rawToken = `${adminId}:${expiry}:${nonce}`;
             const tokenBase64 = Buffer.from(rawToken).toString('base64');
-            const loginUrl = `https://dans123456.github.io/filmhouse/admin.html?auth_token=${tokenBase64}&tg_id=${adminId}`;
+            const loginUrl = `https://dans123456.github.io/filmhouse/admin.html?auth_token=${encodeURIComponent(tokenBase64)}`;
             
             return ctx.reply(
                 `🔐 <b>One-Click Admin Login Link</b>\n\n` +
@@ -3922,7 +4029,6 @@ function setupBot(bot, adminBot) {
                 const owner = "dans123456";
                 const repo = "filmhouse";
                 const filePath = "MOVIE/Data/movies_metadata.json";
-                const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
 
                 const fetchModule = await import('node-fetch').catch(() => null);
                 const fetchFn = (typeof fetch === 'function') ? fetch : (fetchModule ? fetchModule.default : null);
@@ -3930,61 +4036,80 @@ function setupBot(bot, adminBot) {
                     return { success: false, error: "Fetch API not available" };
                 }
 
-                // 1. Fetch current file SHA
-                const getRes = await fetchFn(`${apiUrl}?t=${Date.now()}`, {
-                    headers: {
-                        "Authorization": `token ${token}`,
-                        "Accept": "application/vnd.github.v3+json",
-                        "User-Agent": "FilmHouse-Bot"
-                    }
-                });
+                const ghHeaders = {
+                    "Authorization": `token ${token}`,
+                    "Accept": "application/vnd.github.v3+json",
+                    "Content-Type": "application/json",
+                    "User-Agent": "FilmHouse-Bot"
+                };
 
-                if (!getRes.ok) {
-                    const errBody = await getRes.text().catch(() => "");
-                    console.warn(`[GitHubPublish] Failed to fetch current SHA (${getRes.status}):`, errBody);
-                    return { success: false, error: `SHA fetch failed HTTP ${getRes.status}` };
-                }
-
-                const fileData = await getRes.json();
-                const currentSha = fileData.sha;
-
-                // 2. Prepare clean JSON payload
                 const cleanPayload = cachedMoviesMetadata.map(m => {
                     const copy = { ...m };
                     delete copy._docId;
                     delete copy._ref;
                     return copy;
                 });
-
                 const jsonString = JSON.stringify(cleanPayload, null, 2);
                 const base64Content = Buffer.from(jsonString, 'utf-8').toString('base64');
 
-                // 3. PUT update to GitHub
-                const putRes = await fetchFn(apiUrl, {
-                    method: "PUT",
-                    headers: {
-                        "Authorization": `token ${token}`,
-                        "Accept": "application/vnd.github.v3+json",
-                        "Content-Type": "application/json",
-                        "User-Agent": "FilmHouse-Bot"
-                    },
-                    body: JSON.stringify({
-                        message: reason,
-                        content: base64Content,
-                        sha: currentSha,
-                        branch: "main"
-                    })
-                });
+                // Use GitHub Git Data API (supports blobs up to 100 MB, avoiding Contents API 1 MB limit)
+                try {
+                    const refRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main?t=${Date.now()}`, { headers: ghHeaders });
+                    if (!refRes.ok) throw new Error(`git/ref HTTP ${refRes.status}`);
+                    const refData = await refRes.json();
+                    const headSha = refData.object.sha;
 
-                if (!putRes.ok) {
-                    const putErr = await putRes.text().catch(() => "");
-                    console.warn(`[GitHubPublish] Commit failed (${putRes.status}):`, putErr);
-                    return { success: false, error: `Commit failed HTTP ${putRes.status}` };
+                    const commitRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/commits/${headSha}`, { headers: ghHeaders });
+                    if (!commitRes.ok) throw new Error(`git/commits HTTP ${commitRes.status}`);
+                    const commitData = await commitRes.json();
+                    const baseTreeSha = commitData.tree.sha;
+
+                    const blobRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
+                        method: "POST",
+                        headers: ghHeaders,
+                        body: JSON.stringify({ content: base64Content, encoding: "base64" })
+                    });
+                    if (!blobRes.ok) throw new Error(`git/blobs HTTP ${blobRes.status}`);
+                    const blobData = await blobRes.json();
+
+                    const treeRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/trees`, {
+                        method: "POST",
+                        headers: ghHeaders,
+                        body: JSON.stringify({
+                            base_tree: baseTreeSha,
+                            tree: [{ path: filePath, mode: "100644", type: "blob", sha: blobData.sha }]
+                        })
+                    });
+                    if (!treeRes.ok) throw new Error(`git/trees HTTP ${treeRes.status}`);
+                    const treeData = await treeRes.json();
+
+                    const newCommitRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
+                        method: "POST",
+                        headers: ghHeaders,
+                        body: JSON.stringify({
+                            message: reason,
+                            tree: treeData.sha,
+                            parents: [headSha]
+                        })
+                    });
+                    if (!newCommitRes.ok) throw new Error(`git/commits create HTTP ${newCommitRes.status}`);
+                    const newCommitData = await newCommitRes.json();
+
+                    const patchRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`, {
+                        method: "PATCH",
+                        headers: ghHeaders,
+                        body: JSON.stringify({ sha: newCommitData.sha })
+                    });
+                    if (!patchRes.ok) throw new Error(`git/refs PATCH HTTP ${patchRes.status}`);
+
+                    console.log(`[GitHubPublish] Successfully published updated metadata via Git Data API! (Commit: ${newCommitData.sha.substring(0, 7)})`);
+                    return { success: true, commitSha: newCommitData.sha };
+                } catch (gitApiErr) {
+                    console.warn(`[GitHubPublish] Git Data API failed (${gitApiErr.message}), falling back to local git push...`);
+                    const localRes = await tryLocalGitPush(reason);
+                    if (localRes && localRes.success) return localRes;
+                    return { success: false, error: gitApiErr.message };
                 }
-
-                const putResult = await putRes.json();
-                console.log(`[GitHubPublish] Successfully published updated metadata to GitHub main! (Commit: ${putResult.commit?.sha?.substring(0, 7) || 'ok'})`);
-                return { success: true, commitSha: putResult.commit?.sha };
             } catch (err) {
                 console.error("[GitHubPublish] Unexpected error:", err.message);
                 return { success: false, error: err.message };
@@ -4479,7 +4604,18 @@ function setupBot(bot, adminBot) {
 
                     if (!isTelegramLink) {
                         if (streamSlotIdx >= 0) {
-                            currentStreamLinks[streamSlotIdx] = { ...currentStreamLinks[streamSlotIdx], ...newLinkEntry };
+                            const qRank = (q) => {
+                                const s = String(q || "").toUpperCase();
+                                if (s.includes("2160") || s.includes("4K")) return 4;
+                                if (s.includes("1080")) return 3;
+                                if (s.includes("720")) return 2;
+                                if (s.includes("480") || s.includes("360")) return 1;
+                                return 0;
+                            };
+                            const existingQ = currentStreamLinks[streamSlotIdx]?.quality;
+                            if (qRank(newLinkEntry.quality) >= qRank(existingQ)) {
+                                currentStreamLinks[streamSlotIdx] = { ...currentStreamLinks[streamSlotIdx], ...newLinkEntry };
+                            }
                         } else {
                             currentStreamLinks.push(newLinkEntry);
                         }
@@ -4560,7 +4696,9 @@ function setupBot(bot, adminBot) {
                         delete copy._ref;
                         return copy;
                     });
-                    fs.writeFileSync(localMetaPathGlobal, JSON.stringify(cleanToFlush, null, 2), 'utf8');
+                    const tmpMeta = `${localMetaPathGlobal}.${process.pid}.${Date.now()}.tmp`;
+                    fs.writeFileSync(tmpMeta, JSON.stringify(cleanToFlush, null, 2), 'utf8');
+                    fs.renameSync(tmpMeta, localMetaPathGlobal);
                     console.log(`[ScanLibrary] Flushed ${cleanToFlush.length} movies with stream links to disk.`);
                 }
             } catch (diskErr) {
@@ -5642,7 +5780,7 @@ function setupBot(bot, adminBot) {
                     data.subHollywood = true;
                     data.subRecs = true;
                     data.contactPreference = "telegram";
-                    await userRef.set(data);
+                    await userRef.set(data, { merge: true });
                 } else {
                     await userRef.set(data, { merge: true });
                 }
@@ -5657,11 +5795,9 @@ function setupBot(bot, adminBot) {
                             const referrerData = referrerDoc.data();
                             const currentPoints = referrerData.points || 0;
                             const newPoints = currentPoints + 5;
-                            const breakdown = referrerData.pointsBreakdown || { downloads: 0, visits: 0, shares: 0, watched: 0 };
-                            breakdown.shares = (breakdown.shares || 0) + 1;
                             await referrerRef.update({
                                 points: admin.firestore.FieldValue.increment(5),
-                                pointsBreakdown: breakdown
+                                "pointsBreakdown.shares": admin.firestore.FieldValue.increment(1)
                             });
                             // Audit ledger entry
                             await referrerRef.collection("loyalty_ledger").add({
@@ -5686,6 +5822,20 @@ function setupBot(bot, adminBot) {
         })();
 
 
+        if (payload && payload.startsWith("file_")) {
+            const fileKey = payload.substring(5).trim();
+            try {
+                const fileDoc = await db.collection("settings").doc("file_vault").get();
+                const entry = fileDoc.exists ? fileDoc.data()?.[fileKey] : null;
+                if (entry && entry.chatId && entry.messageId) {
+                    return await ctx.telegram.copyMessage(ctx.chat.id, entry.chatId, entry.messageId);
+                }
+            } catch (fErr) {
+                console.warn("Error delivering vault file:", fErr.message);
+            }
+            return await ctx.reply("⚠️ <b>This file link has expired or could not be found.</b> Please search inside the Film House App!", { parse_mode: "HTML" });
+        }
+
         if (payload && payload.startsWith("claim_")) {
             const docId = payload.substring(6);
             try {
@@ -5693,25 +5843,27 @@ function setupBot(bot, adminBot) {
                 const doc = await docRef.get();
                 if (doc.exists) {
                     const reqData = doc.data();
+                    const dlLink = reqData.downloadLink || reqData.stream_url || reqData.streamUrl || "";
 
-                    // If already claimed, don't send the duplicate message
+                    // If already claimed, still re-send link if present instead of dead-ending
                     if (reqData.claimed === true || reqData.status === "claimed") {
-                        console.log(`Request ${docId} is already claimed. Skipping duplicate bot message.`);
+                        if (dlLink) {
+                            const yearSuffix = reqData.year ? ` (${escapeHtml(reqData.year)})` : "";
+                            return await ctx.reply(
+                                `🍿 <b>Your Requested Movie is Ready!</b> 🍿\n\n` +
+                                `Here is your link for <b>${escapeHtml(reqData.title || "Movie")}</b>${yearSuffix}:`,
+                                {
+                                    parse_mode: "HTML",
+                                    reply_markup: { inline_keyboard: [[{ text: "Download / Watch Now 🎬", url: dlLink }]] }
+                                }
+                            );
+                        }
                         return;
                     }
 
-                    // Mark as claimed in Firestore
-                    await docRef.update({
-                        claimed: true,
-                        claimedAt: admin.firestore.FieldValue.serverTimestamp(),
-                        status: "claimed"
-                    });
-
-                    // Send the download link directly to the user
-                    const dlLink = reqData.downloadLink;
                     if (dlLink) {
                         const yearSuffix = reqData.year ? ` (${escapeHtml(reqData.year)})` : "";
-                        return await ctx.reply(
+                        await ctx.reply(
                             `🍿 <b>Your Requested Movie is Ready!</b> 🍿\n\n` +
                             `Your request for <b>${escapeHtml(reqData.title || "Movie")}</b>${yearSuffix} has been claimed on your account.\n\n` +
                             `Tap the button below to download or watch now! 🎬`,
@@ -5726,6 +5878,12 @@ function setupBot(bot, adminBot) {
                                 }
                             }
                         );
+                        await docRef.update({
+                            claimed: true,
+                            claimedAt: admin.firestore.FieldValue.serverTimestamp(),
+                            status: "claimed"
+                        }).catch(() => {});
+                        return;
                     }
                 }
             } catch (err) {
@@ -5738,66 +5896,81 @@ function setupBot(bot, adminBot) {
             const docId = payload.substring(6);
             try {
                 const docRef = db.collection("requests").doc(docId);
-                const doc = await docRef.get();
-                if (doc.exists) {
+                const userRef = db.collection("users").doc(userId);
+                let result = null;
+                await db.runTransaction(async (tx) => {
+                    const [doc, userDoc] = await Promise.all([tx.get(docRef), tx.get(userRef)]);
+                    if (!doc.exists) { result = { status: "missing" }; return; }
                     const reqData = doc.data();
-                    const safeReqTitle = escapeHtml(reqData.title || "Movie");
-                    if (reqData.status === "priority" || reqData.boosted === true) {
-                        await ctx.reply(`ℹ️ <b>Your request for "${safeReqTitle}" is already boosted to High Priority!</b> 🚀`, { parse_mode: "HTML" }).catch(() => {});
-                    } else {
-                        // Check user points balance in Firestore
-                        const userRef = db.collection("users").doc(userId);
-                        const userDoc = await userRef.get();
-                        const userPoints = userDoc.exists ? (userDoc.data().points || 0) : 0;
-                        if (userPoints < 1000) {
-                            await ctx.reply(
-                                `⚠️ <b>Not enough Loyalty Points!</b>\n\n` +
-                                `You currently have <b>${userPoints.toLocaleString()}</b> points. Boosting your request for <b>${safeReqTitle}</b> to High Priority requires <b>1,000</b> points.\n\n` +
-                                `Launch the app to mine points and complete daily tasks! 🪙`,
-                                {
-                                    parse_mode: "HTML",
-                                    reply_markup: {
-                                        inline_keyboard: [
-                                            [{ text: "Mine Points 🪙", url: "https://t.me/Filmhouseappbot/filmhouseapp?startapp=mining" }],
-                                            [{ text: "Open App 🍿", url: "https://t.me/Filmhouseappbot/filmhouseapp" }]
-                                        ]
-                                    }
-                                }
-                            ).catch(() => {});
-                        } else {
-                            // Mark as priority in requests collection first, then deduct 1,000 points
-                            await docRef.update({
-                                status: "priority",
-                                boosted: true,
-                                boostedAt: admin.firestore.FieldValue.serverTimestamp(),
-                                boostedBy: username ? `@${username}` : fullName,
-                                boostedById: userId,
-                                notifiedPriority: false
-                            });
-                            await userRef.update({
-                                points: admin.firestore.FieldValue.increment(-1000)
-                            });
-                            // Audit ledger entry
-                            await userRef.collection("loyalty_ledger").add({
-                                amount: -1000,
-                                type: "spend",
-                                reason: "request_boost",
-                                balanceAfter: Math.max(0, userPoints - 1000),
-                                timestamp: admin.firestore.FieldValue.serverTimestamp(),
-                                metadata: { requestId: docId, movieTitle: reqData.title }
-                            }).catch(() => {});
-                            await ctx.reply(
-                                `🚀 <b>Request Successfully Boosted to High Priority!</b> 🚀\n\n` +
-                                `<b>Title:</b> ${safeReqTitle}\n` +
-                                `<b>Points Deducted:</b> 1,000 pts (Remaining: ${(userPoints - 1000).toLocaleString()})\n\n` +
-                                `⚡ Our admin team has received an urgent notification in their DMs and will fulfill your request promptly! 🍿`,
-                                { parse_mode: "HTML" }
-                            ).catch(() => {});
-                        }
+                    if (reqData.status === "fulfilled" || reqData.status === "claimed" || reqData.downloadLink) {
+                        result = { status: "fulfilled", title: reqData.title };
+                        return;
                     }
+                    if (reqData.status === "priority" || reqData.boosted === true) {
+                        result = { status: "already_priority", title: reqData.title };
+                        return;
+                    }
+                    const userPoints = userDoc.exists ? (userDoc.data().points || 0) : 0;
+                    if (userPoints < 1000) {
+                        result = { status: "low_points", title: reqData.title, points: userPoints };
+                        return;
+                    }
+                    tx.update(docRef, {
+                        status: "priority",
+                        boosted: true,
+                        boostedAt: admin.firestore.FieldValue.serverTimestamp(),
+                        boostedBy: username ? `@${username}` : fullName,
+                        boostedById: userId,
+                        notifiedPriority: false
+                    });
+                    tx.update(userRef, {
+                        points: admin.firestore.FieldValue.increment(-1000)
+                    });
+                    result = { status: "boosted", title: reqData.title, remaining: userPoints - 1000 };
+                });
+
+                const safeReqTitle = escapeHtml((result && result.title) || "Movie");
+                if (!result || result.status === "missing") {
+                    await ctx.reply("⚠️ <b>Request not found.</b> It may have been deleted.", { parse_mode: "HTML" }).catch(() => {});
+                } else if (result.status === "fulfilled") {
+                    await ctx.reply(`✅ <b>Good news! "${safeReqTitle}" has already been fulfilled!</b> Check the Film House App or your DMs.`, { parse_mode: "HTML" }).catch(() => {});
+                } else if (result.status === "already_priority") {
+                    await ctx.reply(`ℹ️ <b>Your request for "${safeReqTitle}" is already boosted to High Priority!</b> 🚀`, { parse_mode: "HTML" }).catch(() => {});
+                } else if (result.status === "low_points") {
+                    await ctx.reply(
+                        `⚠️ <b>Not enough Loyalty Points!</b>\n\n` +
+                        `You currently have <b>${result.points.toLocaleString()}</b> points. Boosting your request for <b>${safeReqTitle}</b> to High Priority requires <b>1,000</b> points.\n\n` +
+                        `Launch the app to mine points and complete daily tasks! 🪙`,
+                        {
+                            parse_mode: "HTML",
+                            reply_markup: {
+                                inline_keyboard: [
+                                    [{ text: "Mine Points 🪙", url: "https://t.me/Filmhouseappbot/filmhouseapp?startapp=mining" }],
+                                    [{ text: "Open App 🍿", url: "https://t.me/Filmhouseappbot/filmhouseapp" }]
+                                ]
+                            }
+                        }
+                    ).catch(() => {});
+                } else if (result.status === "boosted") {
+                    await userRef.collection("loyalty_ledger").add({
+                        amount: -1000,
+                        type: "spend",
+                        reason: "request_boost",
+                        balanceAfter: Math.max(0, result.remaining),
+                        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+                        metadata: { requestId: docId, movieTitle: result.title }
+                    }).catch(() => {});
+                    await ctx.reply(
+                        `🚀 <b>Request Successfully Boosted to High Priority!</b> 🚀\n\n` +
+                        `<b>Title:</b> ${safeReqTitle}\n` +
+                        `<b>Points Deducted:</b> 1,000 pts (Remaining: ${result.remaining.toLocaleString()})\n\n` +
+                        `⚡ Our admin team has received an urgent notification in their DMs and will fulfill your request promptly! 🍿`,
+                        { parse_mode: "HTML" }
+                    ).catch(() => {});
                 }
             } catch (err) {
                 console.error("Error processing boost start payload:", err);
+                await ctx.reply("⚠️ <b>Could not boost request right now.</b> Please try again in a moment.", { parse_mode: "HTML" }).catch(() => {});
             }
             return;
         }
@@ -5808,15 +5981,15 @@ function setupBot(bot, adminBot) {
             try {
                 let movieData = null;
 
-                // 1. Fast in-memory cache from pre-loaded movies_metadata.json (instant <1ms response)
+                // 1. Fast in-memory cache (exact csv_id pass first, then tmdb_id fallback so shared TMDB IDs never hijack exact matches)
                 if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
                     const idLower = movieId.toLowerCase();
                     const numericId = parseInt(idLower.split("-")[0]);
-                    movieData = cachedMoviesMetadata.find(m => 
-                        (m.csv_id && String(m.csv_id).toLowerCase() === idLower) ||
-                        (String(m.tmdb_id) === String(movieId)) ||
-                        (!isNaN(numericId) && m.tmdb_id && parseInt(m.tmdb_id) === numericId)
-                    );
+                    movieData = cachedMoviesMetadata.find(m => m.csv_id && String(m.csv_id).toLowerCase() === idLower)
+                        || cachedMoviesMetadata.find(m =>
+                            (String(m.tmdb_id) === String(movieId)) ||
+                            (!isNaN(numericId) && m.tmdb_id && parseInt(m.tmdb_id, 10) === numericId)
+                        );
                 }
 
                 // 2. Safe fallback to Firestore movies collection if not found locally
@@ -5922,7 +6095,7 @@ function setupBot(bot, adminBot) {
                         overviewLine = `\n💬 <i>${escapeHtml(overviewText)}</i>\n`;
                     }
 
-                    const deepAppUrl = `https://dans123456.github.io/filmhouse/index.html?startapp=movie_${movieData.csv_id || movieData.tmdb_id || movieId}`;
+                    const deepAppUrl = `https://dans123456.github.io/filmhouse/index.html?startapp=movie_${encodeURIComponent(movieData.csv_id || movieData.tmdb_id || movieId)}`;
 
                     const cardCaption = 
                         `🎬 <b>${escapeHtml(cleanTitle)}</b>${escapeHtml(yearText)}\n` +
@@ -6529,7 +6702,7 @@ function setupBot(bot, adminBot) {
                     if (isFromAdminBot) {
                         const msgBody = replyTo.text || replyTo.caption || textParam || "";
                         if (msgBody) {
-                            await callTelegramWithRetry('sendMessage', u.id, msgBody, { parse_mode: "HTML" });
+                            await callTelegramWithRetry('sendMessage', u.id, escapeHtml(msgBody), { parse_mode: "HTML" });
                         } else {
                             throw new Error("Media reply broadcast must be sent directly in the Public Bot (@Filmhouseappbot) chat.");
                         }
@@ -6537,7 +6710,7 @@ function setupBot(bot, adminBot) {
                         await callTelegramWithRetry('copyMessage', u.id, ctx.chat.id, replyTo.message_id);
                     }
                 } else {
-                    await callTelegramWithRetry('sendMessage', u.id, textParam, { parse_mode: "Markdown" });
+                    await callTelegramWithRetry('sendMessage', u.id, escapeHtml(textParam), { parse_mode: "HTML" });
                 }
                 successCount++;
             } catch (err) {
@@ -6827,7 +7000,7 @@ function setupBot(bot, adminBot) {
                 setBy: senderId,
                 updatedAt: new Date().toISOString()
             }, { merge: true });
-            return ctx.reply(`✅ <b>Ingest Vault Configured!</b>\n\nChannel ID <code>${targetChatId}</code> is now your automated Ingest Channel. Whenever files are posted or dropped here, FilmHouse will automatically index, extract stream links, match TMDB, and send you confirmation cards!`, { parse_mode: "HTML" });
+            return ctx.reply(`✅ <b>Ingest Vault Configured!</b>\n\nChannel ID <code>${escapeHtml(targetChatId)}</code> is now your automated Ingest Channel. Whenever files are posted or dropped here, FilmHouse will automatically index, extract stream links, match TMDB, and send you confirmation cards!`, { parse_mode: "HTML" });
         } catch (err) {
             return ctx.reply(`❌ Error configuring ingest channel: ${err.message}`);
         }
@@ -7097,9 +7270,12 @@ function setupBot(bot, adminBot) {
             if (data === "settings_menu") {
                 await ctx.answerCbQuery();
                 try {
-                    const userDoc = await db.collection("users").doc(userId).get();
-                    if (userDoc.exists) {
-                        const u = userDoc.data();
+                    let u = localStore.getUser(userId);
+                    if (!u) {
+                        const userDoc = await db.collection("users").doc(userId).get();
+                        u = userDoc.exists ? userDoc.data() : null;
+                    }
+                    if (u) {
                         const points = u.points || 0;
                         const badge = u.badge || "No Active Badge";
                         
@@ -7198,7 +7374,8 @@ async function checkAndRunWeeklyBackup(botToUse, force = false, targetChatId = n
                     "csv_id", "tmdb_id", "imdb_id", "title", "type", 
                     "categories", "genres", "overview", "poster", 
                     "backdrop", "rating", "release_date", "language", 
-                    "cast", "director", "trailer", "runtime", "links"
+                    "cast", "director", "trailer", "runtime", "links",
+                    "stream_url", "stream_links"
                 ];
                 
                 let csvRows = [fields.join(",")];
@@ -7368,7 +7545,17 @@ async function init() {
             }
             if (req.method === 'POST') {
                 let body = '';
-                req.on('data', chunk => { body += chunk; });
+                let bodyBytes = 0;
+                req.on('data', chunk => {
+                    bodyBytes += chunk.length;
+                    if (bodyBytes > 65536) {
+                        res.writeHead(413, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+                        res.end(JSON.stringify({ error: 'Payload too large' }));
+                        req.destroy();
+                        return;
+                    }
+                    body += chunk;
+                });
                 req.on('end', () => {
                     try {
                         const payload = JSON.parse(body || '{}');
@@ -7595,8 +7782,8 @@ async function init() {
             console.warn("[CATALOG SYNC] Could not attach listener:", syncListenErr.message);
         }
 
-        // Real-time listener for admin triggered manual reminders
-        db.collection("admin_reminders").onSnapshot((snapshot) => {
+        // Real-time listener for admin triggered manual reminders (bounded to latest 20 to conserve Spark quota)
+        db.collection("admin_reminders").orderBy("timestamp", "desc").limit(20).onSnapshot((snapshot) => {
             snapshot.docChanges().forEach(async (change) => {
                 if (change.type === "added") {
                     const data = change.doc.data();
@@ -7622,38 +7809,30 @@ async function init() {
                         if (userId === "all_idle") {
                             console.log("Triggering bulk mine reminder to all idle users...");
                             try {
-                                const usersSnapshot = await db.collection("users").get();
+                                const allSubs = localStore.getActiveSubscribers();
                                 let count = 0;
-                                for (const userDoc of usersSnapshot.docs) {
-                                    const userData = userDoc.data();
+                                for (const userData of allSubs) {
                                     if (userData.blockedBot === true) continue;
-                                    
                                     const farmingStartedAt = userData.farmingStartedAt || 0;
-                                    const uid = userDoc.id;
-                                    
-                                    const sessionDuration = 8 * 60 * 60 * 1000; // 8 hours
+                                    const uid = String(userData.id);
+                                    const sessionDuration = 8 * 60 * 60 * 1000;
                                     const isIdle = (farmingStartedAt === 0) || (Date.now() - farmingStartedAt > sessionDuration);
-                                    
                                     if (isIdle) {
                                         try {
                                             await callTelegramWithRetry('sendMessage', uid, text, {
                                                 parse_mode: "HTML",
                                                 reply_markup: {
-                                                    inline_keyboard: [
-                                                        [
-                                                            {
-                                                                text: "⛏️ Mine Loyalty Points & Stream Now",
-                                                                url: "https://t.me/Filmhouseappbot/filmhouseapp?startapp=mining"
-                                                            }
-                                                        ]
-                                                    ]
+                                                    inline_keyboard: [[{
+                                                        text: "⛏️ Mine Loyalty Points & Stream Now",
+                                                        url: "https://t.me/Filmhouseappbot/filmhouseapp?startapp=mining"
+                                                    }]]
                                                 }
                                             });
                                             count++;
-                                            // Sleep 50ms to respect Telegram limits
                                             await new Promise(resolve => setTimeout(resolve, 50));
                                         } catch (e) {
                                             if (e.message && (e.message.includes("blocked") || e.message.includes("chat not found") || e.message.includes("deactivated"))) {
+                                                localStore.setBlocked(uid, true);
                                                 await db.collection("users").doc(uid).set({ blockedBot: true }, { merge: true }).catch(() => {});
                                             }
                                             console.warn(`Failed to send bulk reminder to user ${uid}:`, e.message);
@@ -7692,9 +7871,9 @@ async function init() {
             });
         }, (err) => console.error("Admin reminders listener error:", err));
 
-        // Real-time listener for secure admin broadcast & channel post queue
+        // Real-time listener for secure admin broadcast & channel post queue (only pending tasks to conserve Spark quota)
         const processedBroadcastTasks = new Set();
-        db.collection("admin_broadcast_queue").onSnapshot((snapshot) => {
+        db.collection("admin_broadcast_queue").where("status", "==", "pending").onSnapshot((snapshot) => {
             snapshot.docChanges().forEach(async (change) => {
                 if (change.type === "added") {
                     const docId = change.doc.id;
@@ -8302,8 +8481,8 @@ async function init() {
             }
         }, (err) => console.warn("Fallback broadcast queue listener warning:", err.message));
 
-        // Real-time listener for feedbacks additions (sends direct Telegram message to admins)
-        db.collection("feedbacks").onSnapshot((snapshot) => {
+        // Real-time listener for feedbacks additions (bounded to latest 20 to conserve Spark quota)
+        db.collection("feedbacks").orderBy("timestamp", "desc").limit(20).onSnapshot((snapshot) => {
             snapshot.docChanges().forEach(async (change) => {
                 if (change.type === "added") {
                     const data = change.doc.data();
@@ -8341,8 +8520,8 @@ async function init() {
             });
         }, (err) => console.error("Feedbacks listener error:", err));
 
-        // Real-time listener for requests additions and status changes (boosted, claimed, fulfilled)
-        db.collection("requests").onSnapshot((snapshot) => {
+        // Real-time listener for requests additions and status changes (bounded to latest 150 to conserve Spark quota)
+        db.collection("requests").orderBy("requestedAt", "desc").limit(150).onSnapshot((snapshot) => {
             try {
                 cachedPendingRequests = snapshot.docs
                     .map(doc => ({ id: doc.id, ...doc.data() }))
@@ -8378,7 +8557,10 @@ async function init() {
 
                 const yearSuffix = year ? ` (${year})` : "";
 
-                if (change.type === "added") {
+                const isUnnotifiedFulfillOnBoot = (change.type === "added" && data.status === "fulfilled" && data.notifiedFulfilled !== true && !notifiedFulfillDocIds.has(docId));
+                const isUnnotifiedBoostOnBoot = (change.type === "added" && (data.status === "priority" || data.boosted === true) && data.notifiedPriority !== true);
+
+                if (change.type === "added" && !isUnnotifiedFulfillOnBoot && !isUnnotifiedBoostOnBoot) {
                     if (data.notifiedAdmin === true || notifiedRequestDocIds.has(docId)) {
                         return; // Already processed and notified
                     }
@@ -8532,7 +8714,8 @@ async function init() {
 
                     // Mark as notified in Firestore immediately to prevent repeated alerts on restarts/reconnects
                     await db.collection("requests").doc(docId).update({ notifiedAdmin: true }).catch(() => {});
-                } else if (change.type === "modified") {
+                }
+                if (change.type === "modified" || isUnnotifiedFulfillOnBoot || isUnnotifiedBoostOnBoot) {
                     const isBoosted = (data.status === "priority" || data.boosted === true);
                     if (isBoosted && data.notifiedPriority !== true) {
                         // Mark as notified in Firestore immediately to prevent duplicate alerts
@@ -8963,12 +9146,15 @@ async function init() {
                             }
                         );
                         await db.collection("users").doc(userId).update({
-                            farmingReminded: true
+                            farmingReminded: true,
+                            farmingStartedAt: 0,
+                            farmingClaimable: true
                         }).catch(() => {});
                         console.log(`Farming completion notification sent to user ${userId}`);
                     } catch (notifyErr) {
                         await db.collection("users").doc(userId).update({
-                            farmingReminded: true
+                            farmingReminded: true,
+                            farmingStartedAt: 0
                         }).catch(() => {});
                         console.warn(`Could not send farming reminder to ${userId}:`, notifyErr.message);
                     }
