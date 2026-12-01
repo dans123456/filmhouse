@@ -217,18 +217,19 @@
     "director": "",
     "trailer": "G5u8oySXNTk",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzk6YmMwZjQzMGE0NTI1ZDQwYQ",
+    "stream_url": "MTY2Nzk6YmMwZjQzMGE0NTI1ZDQwYQ",
     "stream_links": [
       {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzk6YmMwZjQzMGE0NTI1ZDQwYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzk6YmMwZjQzMGE0NTI1ZDQwYQ"
+        "quality": "720p",
+        "stream_url": "MTY2Nzk6YmMwZjQzMGE0NTI1ZDQwYQ",
+        "url": "MTY2Nzk6YmMwZjQzMGE0NTI1ZDQwYQ"
       }
     ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADVBcAArZleERibTBObrUJaRYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTY2Nzk6YmMwZjQzMGE0NTI1ZDQwYQ"
       }
     ]
   },
