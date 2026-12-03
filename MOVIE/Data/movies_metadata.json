@@ -1,5 +1,42 @@
 [
   {
+    "csv_id": "378221-rufus",
+    "tmdb_id": 378221,
+    "imdb_id": "",
+    "title": "Rufus",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Kids Shows and Movies (Nickelodeon and Disney)",
+      "Teen/High-School",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "TV Movie",
+      "Family",
+      "Comedy",
+      "Fantasy"
+    ],
+    "overview": "Manny has moved to a new school, and it's not easy to fit in. After wishing he had more friends, Manny finds a mysterious collar and puts it on Rufus, the family dog. Suddenly, Rufus turns into a boy! Manny's not sure what to do, so he enrolls Rufus in school. When the other students notice Rufus's silly dog antics -- chasing squirrels, eating without utensils, asking for belly rubs, and catching a soccer ball with his mouth -- he immediately becomes the most popular kid around. Manny is jealous of his new best friend but eventually learns that a dog's loyalty to his owner always comes first.",
+    "poster": "https://image.tmdb.org/t/p/w500/hrkulam0zPHsvt6oC6worZP1SdI.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vR1vbpiwfw5ssMTrYP4H4mDL1CG.jpg",
+    "rating": 6.5,
+    "release_date": "2016-01-18",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "008Mh9aJubs",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADkwcAAvvlkUTyeawYD0WhAhYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "567966-bixler-high-private-eye",
     "tmdb_id": 567966,
     "imdb_id": "",
