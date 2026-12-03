@@ -442,8 +442,14 @@
     "director": "",
     "trailer": "YpMOuaQf6po",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzg6Njk0YmEyZWI0MWI0NTA5Nw",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzg6Njk0YmEyZWI0MWI0NTA5Nw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzg6Njk0YmEyZWI0MWI0NTA5Nw"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADYRcAArZleEQwtph6nw0m8BYE",
@@ -16640,7 +16646,7 @@
       }
     ],
     "status": "Completed",
-    "is_ongoing": true,
+    "is_ongoing": false,
     "last_uploaded_episode": 10,
     "current_season": 1,
     "total_episodes": 10,
@@ -115149,11 +115155,11 @@
     ],
     "stream_url": "https://filmhouse-stream.duckdns.org/dl/NzE3MDphYmZmNmQwMmM3MThiNWY2",
     "current_season": 6,
-    "last_uploaded_episode": 6,
+    "last_uploaded_episode": 7,
     "status": "Ongoing",
     "is_ongoing": true,
     "total_episodes": 9,
-    "next_air_date": "2026-12-02"
+    "next_air_date": "2026-12-09"
   },
   {
     "csv_id": "1007359-dinner-at-my-place",
@@ -233740,40 +233746,6 @@
         "quality": "1080P",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTY1MjQ6MjdmOWNjZDFhMTVkOTAxMA",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY1MjQ6MjdmOWNjZDFhMTVkOTAxMA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "183410-7-days-in-heaven",
-    "tmdb_id": 183410,
-    "imdb_id": "",
-    "title": "7 Days in Heaven",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Family",
-      "Drama"
-    ],
-    "overview": "\"Seven Days in Heaven\" covers the 7 days of the Taoist morning ritual after the death of Lin Guo Yuan (Po Tai). The movie examines the effects of his death on his children, nephew, and sister-in-law ...",
-    "poster": "https://image.tmdb.org/t/p/w1280/ppenquDx3OgMslJSQ9QORP718tj.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/569YnTbGfYn8ctPeIWVRILZWtM4.jpg",
-    "rating": 6.9,
-    "release_date": "2010-08-27",
-    "language": "zh",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzg6Njk0YmEyZWI0MWI0NTA5Nw",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzg6Njk0YmEyZWI0MWI0NTA5Nw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2Nzg6Njk0YmEyZWI0MWI0NTA5Nw"
       }
     ],
     "links": []
