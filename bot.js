@@ -1632,6 +1632,9 @@ function setupBot(bot, adminBot) {
         }
     };
 
+    let tryLocalGitPush = null;
+    let publishMetadataToGitHub = null;
+
     // Engine: Admin Reply-to-Fulfill Handler
     // Enables any admin to fulfill movie/stream requests by simply replying to the alert message with a URL or video file
     async function handleAdminReplyToFulfill(ctx) {
@@ -2034,9 +2037,11 @@ function setupBot(bot, adminBot) {
                     fs.renameSync(tmpMeta, localMetaPathGlobal);
                 } catch (e) {}
 
-                publishMetadataToGitHub(`Fulfill request: ${reqTitle}`).catch(e => {
-                    console.warn(`[Fulfill] GitHub publish error for ${reqTitle}:`, e.message);
-                });
+                if (typeof publishMetadataToGitHub === "function") {
+                    publishMetadataToGitHub(`Fulfill request: ${reqTitle}`).catch(e => {
+                        console.warn(`[Fulfill] GitHub publish error for ${reqTitle}:`, e.message);
+                    });
+                }
             }
 
             // 6. Post-Fulfillment Alerts
@@ -4020,7 +4025,7 @@ function setupBot(bot, adminBot) {
             ).catch(() => {});
         });
 
-        async function tryLocalGitPush(reason = "Auto-update movies_metadata.json from bot") {
+        tryLocalGitPush = async function(reason = "Auto-update movies_metadata.json from bot") {
             return new Promise((resolve) => {
                 const { exec } = require('child_process');
                 const projectDir = path.resolve(__dirname);
@@ -4038,7 +4043,7 @@ function setupBot(bot, adminBot) {
         }
 
         // Auto-publish movies_metadata.json to GitHub repository via GitHub REST API
-        async function publishMetadataToGitHub(reason = "Auto-sync stream links from Library Scan", explicitToken = null) {
+        publishMetadataToGitHub = async function(reason = "Auto-sync stream links from Library Scan", explicitToken = null) {
             if (!cachedMoviesMetadata || !Array.isArray(cachedMoviesMetadata) || cachedMoviesMetadata.length === 0) {
                 console.warn("[GitHubPublish] No cached metadata to publish.");
                 return { success: false, error: "Empty metadata" };
@@ -8444,7 +8449,9 @@ async function init() {
                                         fs.writeFileSync(tmpMeta, JSON.stringify(cachedMoviesMetadata, null, 2), "utf8");
                                         fs.renameSync(tmpMeta, localMetaPathGlobal);
                                     } catch (e) {}
-                                    publishMetadataToGitHub(`Mark completed: ${localSeries.title || csvId}`).catch(() => {});
+                                    if (typeof publishMetadataToGitHub === "function") {
+                                        publishMetadataToGitHub(`Mark completed: ${localSeries.title || csvId}`).catch(() => {});
+                                    }
                                 }
                             }
 
