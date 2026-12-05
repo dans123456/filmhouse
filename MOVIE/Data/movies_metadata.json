@@ -1,5 +1,46 @@
 [
   {
+    "csv_id": "84773-the-lord-of-the-rings-the-rings-of-power",
+    "tmdb_id": 84773,
+    "imdb_id": "",
+    "title": "The Lord of the Rings: The Rings of Power",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "overview": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+    "poster": "https://image.tmdb.org/t/p/w500/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uVOcz7JBOuZxsx9IYpx6Ah174LX.jpg",
+    "rating": 7.2,
+    "release_date": "2022-09-01",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "x8UAUAuKNcU",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADUBkAApxQoUT-91cMn7lrzhYE",
+        "season": "Season 1"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADURkAApxQoUT4RcUosKvIJhYE",
+        "season": "Season 2"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADUhkAApxQoUR7gOkBPYYwfBYE",
+        "season": "Season 3"
+      }
+    ]
+  },
+  {
     "csv_id": "312557-minerva-academy",
     "tmdb_id": 312557,
     "imdb_id": "",
