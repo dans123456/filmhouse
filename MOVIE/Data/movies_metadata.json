@@ -1,5 +1,39 @@
 [
   {
+    "csv_id": "312557-minerva-academy",
+    "tmdb_id": 312557,
+    "imdb_id": "",
+    "title": "Minerva Academy",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Teen/High-School",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "overview": "At Minerva Military High School, teens navigate discipline, rivalry and family pressure as a young cadet searches for answers about his missing friend.",
+    "poster": "https://image.tmdb.org/t/p/w500/mVXUJjlOSiYMpApFoPyWTnqBhUm.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/4LbceO1PH5nTAPd3E9aoqKnkOh.jpg",
+    "rating": 7.7,
+    "release_date": "2026-09-22",
+    "language": "it",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADfAwAApxQoUSexK6H7w0iyBYE",
+        "season": "Season 1"
+      }
+    ]
+  },
+  {
     "csv_id": "23566-barbie-and-the-three-musketeers",
     "tmdb_id": 23566,
     "imdb_id": "",
