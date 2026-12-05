@@ -23,90 +23,67 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczMzg6ZDYyYjE0MzllMThkYzc0OA",
+    "stream_url": "MTczMzg6ZDYyYjE0MzllMThkYzc0OA",
     "stream_links": [
       {
-        "season": 1,
-        "seasonOrPart": "S01E01",
         "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczMzg6ZDYyYjE0MzllMThkYzc0OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczMzg6ZDYyYjE0MzllMThkYzc0OA"
+        "season": 1,
+        "stream_url": "MTczMzg6ZDYyYjE0MzllMThkYzc0OA",
+        "url": "MTczMzg6ZDYyYjE0MzllMThkYzc0OA"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E02",
         "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczMzk6Y2E0OWY4YmIwZTY0MmFmOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczMzk6Y2E0OWY4YmIwZTY0MmFmOQ"
+        "season": 1,
+        "stream_url": "MTczMzk6Y2E0OWY4YmIwZTY0MmFmOQ",
+        "url": "MTczMzk6Y2E0OWY4YmIwZTY0MmFmOQ"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E03",
         "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczNDA6YjMzNTIyMGU5YjI0MTNkZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczNDA6YjMzNTIyMGU5YjI0MTNkZQ"
+        "season": 1,
+        "stream_url": "MTczNDA6YjMzNTIyMGU5YjI0MTNkZQ",
+        "url": "MTczNDA6YjMzNTIyMGU5YjI0MTNkZQ"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E04",
         "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczNDE6Y2YwMmEzZTYyYTRmNDQ0OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczNDE6Y2YwMmEzZTYyYTRmNDQ0OQ"
+        "season": 1,
+        "stream_url": "MTczNDE6Y2YwMmEzZTYyYTRmNDQ0OQ",
+        "url": "MTczNDE6Y2YwMmEzZTYyYTRmNDQ0OQ"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E05",
         "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczNDI6YThjOTllMjRhNDE3ZmYyNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczNDI6YThjOTllMjRhNDE3ZmYyNg"
+        "season": 1,
+        "stream_url": "MTczNDI6YThjOTllMjRhNDE3ZmYyNg",
+        "url": "MTczNDI6YThjOTllMjRhNDE3ZmYyNg"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E06",
         "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczNDM6MTkxMmMzNzk4OGU1ZGIzNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczNDM6MTkxMmMzNzk4OGU1ZGIzNg"
+        "season": 1,
+        "stream_url": "MTczNDM6MTkxMmMzNzk4OGU1ZGIzNg",
+        "url": "MTczNDM6MTkxMmMzNzk4OGU1ZGIzNg"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E07",
         "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczNDQ6YTAyYzBiM2FjZDFkYjY0ZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczNDQ6YTAyYzBiM2FjZDFkYjY0ZA"
+        "season": 1,
+        "stream_url": "MTczNDQ6YTAyYzBiM2FjZDFkYjY0ZA",
+        "url": "MTczNDQ6YTAyYzBiM2FjZDFkYjY0ZA"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E08",
         "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczNDU6YWE0MWFiN2FiMGEyZmQ1Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczNDU6YWE0MWFiN2FiMGEyZmQ1Ng"
+        "season": 1,
+        "stream_url": "MTczNDU6YWE0MWFiN2FiMGEyZmQ1Ng",
+        "url": "MTczNDU6YWE0MWFiN2FiMGEyZmQ1Ng"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADqxoAApxQoURsyPKeDDPyCxYE",
+        "season": "Season 1",
+        "stream_url": "MTczMzg6ZDYyYjE0MzllMThkYzc0OA"
+      }
+    ],
+    "is_ongoing": false,
+    "current_season": 1,
+    "last_uploaded_episode": 8
   },
   {
     "csv_id": "84773-the-lord-of-the-rings-the-rings-of-power",
