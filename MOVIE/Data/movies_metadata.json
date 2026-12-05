@@ -1,5 +1,61 @@
 [
   {
+    "csv_id": "1435-the-good-wife",
+    "tmdb_id": 1435,
+    "imdb_id": "",
+    "title": "The Good Wife",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "overview": "Alicia Florrick boldly assumes full responsibility for her family and re-enters the workforce after her husband's very public sex and political corruption scandal lands him in jail.",
+    "poster": "https://image.tmdb.org/t/p/w500/lasNCd45fpPLirlA7QxkuopWro.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uinrziSwEmS6s8VvGBad5sed7bF.jpg",
+    "rating": 7.6,
+    "release_date": "2009-09-22",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "bybDgWgp-Vo",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADPAoAApxQqURUtWcs3f15VBYE",
+        "season": "Season 1"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADPQoAApxQqUQtU4fJlHW_zhYE",
+        "season": "Season 2"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADPgoAApxQqUQXz098RK5weBYE",
+        "season": "Season 3"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADPwoAApxQqUR9gA18f6JK8BYE",
+        "season": "Season 4"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADQQoAApxQqUTJDhteD8irLxYE",
+        "season": "Season 5"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADQgoAApxQqURyNGDfLOm-lRYE",
+        "season": "Season 6"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADRAoAApxQqUTi2Jfp9TktfRYE",
+        "season": "Season 7"
+      }
+    ]
+  },
+  {
     "csv_id": "312557-minerva-academy",
     "tmdb_id": 312557,
     "imdb_id": "",
@@ -216608,6 +216664,106 @@
         "name": "Episode 1",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "1080P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzg6ZDgxYTBhMmY0YTY1MGJmMA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzg6ZDgxYTBhMmY0YTY1MGJmMA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "1080P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzc6NmMxMWMxMzE5MDc4YTcwNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzc6NmMxMWMxMzE5MDc4YTcwNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "1080P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzY6YTAwYmZiZWFhZjk3YTNlYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzY6YTAwYmZiZWFhZjk3YTNlYw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "1080P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzU6MGUzMGI5MzNlYjI5MTM4Mw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzU6MGUzMGI5MzNlYjI5MTM4Mw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "1080P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzQ6YTYzNzMzOGY5YTNmOTI1Yg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzQ6YTYzNzMzOGY5YTNmOTI1Yg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "1080P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzM6NzAwOTdjN2VlZjZmZjNiNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzM6NzAwOTdjN2VlZjZmZjNiNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzI6MzVjNmEwOTI1NTE1ODJiOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzI6MzVjNmEwOTI1NTE1ODJiOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "1080P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzE6ZjQ0MTM4YTFiYmJiY2FjOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzE6ZjQ0MTM4YTFiYmJiY2FjOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzA6MzdiNWE5ZDA0OGUyMjZiYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzA6MzdiNWE5ZDA0OGUyMjZiYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjk6MGM0OWVmN2IyY2VjNjBiYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjk6MGM0OWVmN2IyY2VjNjBiYg"
       }
     ]
   },
@@ -243598,546 +243754,6 @@
         "quality": "720P",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTczODE6MDdmYmNhN2NkZmJlOWJiZA",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczODE6MDdmYmNhN2NkZmJlOWJiZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzg6ZDgxYTBhMmY0YTY1MGJmMA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E11",
-        "episode": 11,
-        "episodeNum": 11,
-        "quality": "1080P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzg6ZDgxYTBhMmY0YTY1MGJmMA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzg6ZDgxYTBhMmY0YTY1MGJmMA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzc6NmMxMWMxMzE5MDc4YTcwNQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E10",
-        "episode": 10,
-        "episodeNum": 10,
-        "quality": "1080P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzc6NmMxMWMxMzE5MDc4YTcwNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mzc6NmMxMWMxMzE5MDc4YTcwNQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzY6YTAwYmZiZWFhZjk3YTNlYw",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "1080P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzY6YTAwYmZiZWFhZjk3YTNlYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzY6YTAwYmZiZWFhZjk3YTNlYw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzU6MGUzMGI5MzNlYjI5MTM4Mw",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "1080P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzU6MGUzMGI5MzNlYjI5MTM4Mw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzU6MGUzMGI5MzNlYjI5MTM4Mw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzQ6YTYzNzMzOGY5YTNmOTI1Yg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "1080P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzQ6YTYzNzMzOGY5YTNmOTI1Yg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzQ6YTYzNzMzOGY5YTNmOTI1Yg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzM6NzAwOTdjN2VlZjZmZjNiNQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "1080P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzM6NzAwOTdjN2VlZjZmZjNiNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzM6NzAwOTdjN2VlZjZmZjNiNQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzI6MzVjNmEwOTI1NTE1ODJiOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "1080P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzI6MzVjNmEwOTI1NTE1ODJiOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzI6MzVjNmEwOTI1NTE1ODJiOQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzE6ZjQ0MTM4YTFiYmJiY2FjOQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "1080P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzE6ZjQ0MTM4YTFiYmJiY2FjOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzE6ZjQ0MTM4YTFiYmJiY2FjOQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzA6MzdiNWE5ZDA0OGUyMjZiYg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "1080P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzA6MzdiNWE5ZDA0OGUyMjZiYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3MzA6MzdiNWE5ZDA0OGUyMjZiYg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjk6MGM0OWVmN2IyY2VjNjBiYg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "1080P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjk6MGM0OWVmN2IyY2VjNjBiYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjk6MGM0OWVmN2IyY2VjNjBiYg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "43146-x-men",
-    "tmdb_id": 43146,
-    "imdb_id": "",
-    "title": "X-Men",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Animation",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "X-Men, still grieving over the death of Phoenix (Jean Grey), are investigating a case of a missing mutant girl in Northern Japan. This leads them to a mysterious virus that turns mutants into monsters. U-Men and the Inner Circle want it.",
-    "poster": "https://image.tmdb.org/t/p/w1280/j4MRuaMIpbq8jpXt864R9ebzzuS.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/q0jeVdA1KL4Lp6kalYNfObKfxGW.jpg",
-    "rating": 7.3,
-    "release_date": "2011-04-01",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQ3Mjg6NGE3NzYxMDIyMGEwZDNhZA"
       }
     ],
     "links": []
