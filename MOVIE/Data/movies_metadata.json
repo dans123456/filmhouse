@@ -3428,6 +3428,11 @@
         "quality": "720P",
         "stream_url": "MTc1Njk6NTQzY2U4YTRlMzE3Yjg3Yg",
         "url": "MTc1Njk6NTQzY2U4YTRlMzE3Yjg3Yg"
+      },
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc1Njk6NTQzY2U4YTRlMzE3Yjg3Yg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1Njk6NTQzY2U4YTRlMzE3Yjg3Yg"
       }
     ],
     "links": [
@@ -3440,6 +3445,10 @@
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQAD-RcAApxQqUThQt7LYLt8ohYE",
         "quality": "1080p",
         "stream_url": ""
+      },
+      {
+        "url": "https://t.me/FilmHouseHDcams_bot?start=BQADAQADNgoAAkwOeUe2zVuDDhj9rBYE",
+        "quality": "Cinema Cut / HDCam"
       }
     ],
     "is_ongoing": false
