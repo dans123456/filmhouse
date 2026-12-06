@@ -23747,8 +23747,58 @@
     "director": "",
     "trailer": "ga0iTWXCGa0",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/NDk3OjZlMzc1YTdjMjU1NjZlMmY",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzM6NTdlZTUxMDY2MDdiZTlmYw",
     "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzM6NTdlZTUxMDY2MDdiZTlmYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzM6NTdlZTUxMDY2MDdiZTlmYw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzQ6NzA2NDFjNjBlNjVhMzYyNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzQ6NzA2NDFjNjBlNjVhMzYyNA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzU6ZGExY2U4NDQzOTkyMjkzMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzU6ZGExY2U4NDQzOTkyMjkzMw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzY6NzhkYmIwZDhkNWM0Y2Y0Mw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1NzY6NzhkYmIwZDhkNWM0Y2Y0Mw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc1Nzc6YmU5ZDYwYjZmOTgwNTQzNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1Nzc6YmU5ZDYwYjZmOTgwNTQzNA"
+      },
       {
         "season": 4,
         "seasonOrPart": "S04E01",
