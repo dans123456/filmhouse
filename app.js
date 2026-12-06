@@ -9501,17 +9501,17 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
         if (audioTrackList) {
             audioTrackList.innerHTML = `
-                <button type="button" class="cinema-sub-track-item active" data-audio-idx="0">
+                <button type="button" class="cinema-sub-track-item active" data-audio-idx="1">
                     <div class="track-item-left">
                         <svg><use href="#icon-speaker"></use></svg>
-                        <span class="track-name">Original Audio (${detectedLang})</span>
+                        <span class="track-name">English Audio (Default)</span>
                     </div>
                     <span class="sub-check">✓</span>
                 </button>
-                <button type="button" class="cinema-sub-track-item" data-audio-idx="1">
+                <button type="button" class="cinema-sub-track-item" data-audio-idx="0">
                     <div class="track-item-left">
                         <svg><use href="#icon-speaker"></use></svg>
-                        <span class="track-name">English Audio (Dub)</span>
+                        <span class="track-name">Original Audio (${detectedLang})</span>
                     </div>
                     <span class="sub-check"></span>
                 </button>
@@ -10475,7 +10475,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                             logAppEvent("watched", mId, mTitle);
                         }
                     }
-                    if (e.data.duration > 30 && (e.data.duration - e.data.currentTime) <= 10) {
+                    if (e.data.duration > 120 && (e.data.duration - e.data.currentTime) <= 10) {
                         if (typeof window.triggerNextEpisodeAutoplay === "function") {
                             window.triggerNextEpisodeAutoplay();
                         }
