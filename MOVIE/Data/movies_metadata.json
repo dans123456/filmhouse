@@ -5035,14 +5035,22 @@
     "director": "",
     "trailer": "5ckqV_uf8E0",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "MTA0ODA6Mjk3M2U3ZGQxZjYwNDg2Mw",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTA0ODA6Mjk3M2U3ZGQxZjYwNDg2Mw",
+        "url": "MTA0ODA6Mjk3M2U3ZGQxZjYwNDg2Mw"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADuxoAApxQoUSPJJCKtGZuXBYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTA0ODA6Mjk3M2U3ZGQxZjYwNDg2Mw"
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "312557-minerva-academy",
@@ -6499,12 +6507,19 @@
     "director": "",
     "trailer": "KOdLb9lkdwI",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "MTA2Mjg6NTY1ZGVmZjQwZmI1OWZiNg",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTA2Mjg6NTY1ZGVmZjQwZmI1OWZiNg",
+        "url": "MTA2Mjg6NTY1ZGVmZjQwZmI1OWZiNg"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADyRIAAnOZYETW-Leb97yB4BYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTA2Mjg6NTY1ZGVmZjQwZmI1OWZiNg"
       }
     ]
   },
@@ -23110,10 +23125,17 @@
     "stream_links": [],
     "links": [
       {
-        "url": "https://t.me/FilmHouseHDcams_bot?start=BQADAQADNgoAAkwOeUe2zVuDDhj9rBYE",
-        "quality": "Cinema Cut / HDCam"
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQAD-RcAApxQqUThQt7LYLt8ohYE",
+        "quality": "720p",
+        "stream_url": ""
+      },
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQAD-RcAApxQqUThQt7LYLt8ohYE",
+        "quality": "1080p",
+        "stream_url": ""
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "949536-kill-code",
