@@ -250150,15 +250150,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTI6YWI4ODg1Zjg5NWNjNGUxYQ",
+    "stream_url": "MTczOTI6YWI4ODg1Zjg5NWNjNGUxYQ",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTI6YWI4ODg1Zjg5NWNjNGUxYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTI6YWI4ODg1Zjg5NWNjNGUxYQ"
+        "stream_url": "MTczOTI6YWI4ODg1Zjg5NWNjNGUxYQ",
+        "url": "MTczOTI6YWI4ODg1Zjg5NWNjNGUxYQ"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADDhQAApxQqUSZZCUXbZ4umBYE",
+        "quality": "720p",
+        "stream_url": "MTczOTI6YWI4ODg1Zjg5NWNjNGUxYQ"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1480665-the-hunchback-soul-of-paris",
@@ -250183,15 +250190,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTM6NDc5ZjYwZDk0N2QxZDM5Mw",
+    "stream_url": "MTczOTM6NDc5ZjYwZDk0N2QxZDM5Mw",
     "stream_links": [
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTM6NDc5ZjYwZDk0N2QxZDM5Mw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTM6NDc5ZjYwZDk0N2QxZDM5Mw"
+        "stream_url": "MTczOTM6NDc5ZjYwZDk0N2QxZDM5Mw",
+        "url": "MTczOTM6NDc5ZjYwZDk0N2QxZDM5Mw"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADChQAApxQqUS-FGLT8EFXKRYE",
+        "quality": "720p",
+        "stream_url": "MTczOTM6NDc5ZjYwZDk0N2QxZDM5Mw"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1846860-the-christmas-bowl",
