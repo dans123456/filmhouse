@@ -4073,10 +4073,9 @@ function setupBot(bot, adminBot) {
             }
         });
 
-        // Channel post automated listener for Ingest Vault
+        // Channel post automated listener for Ingest Vault (disabled — use /scanlibrary or /autoingest instead)
         adminBot.on('channel_post', async (ctx, next) => {
-            const handled = await handleAdminMediaForward(ctx, true);
-            if (!handled && typeof next === 'function') return next();
+            if (typeof next === 'function') return next();
         });
 
         // 1-Click Vault Setup Action from Channel Member Add
@@ -7369,10 +7368,9 @@ function setupBot(bot, adminBot) {
         return next();
     });
 
-    // Channel post automated listener for main bot Ingest Vault
+    // Channel post automated listener for main bot Ingest Vault (disabled — use /scanlibrary or /autoingest instead)
     bot.on('channel_post', async (ctx, next) => {
-        const handled = await handleAdminMediaForward(ctx, true);
-        if (!handled && typeof next === 'function') return next();
+        if (typeof next === 'function') return next();
     });
 
     // 1-Click Vault Setup Action from Channel Member Add
