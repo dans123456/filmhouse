@@ -154384,73 +154384,64 @@
     "trailer": "H5CCF39hIVw",
     "runtime": "",
     "links": [
-      "https://t.me/filmHouseFile1bot?start=BQADAQAD3RgAAp4PiEarfdg3CKJmeBYE"
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD3RgAAp4PiEarfdg3CKJmeBYE",
+        "season": "Season 1",
+        "stream_url": "ODY4Mzo5MWZmOTI1YjY2YWVhZDYx"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADWwoAApxQqUSCwzWNKjBztxYE",
+        "season": "Season 2",
+        "stream_url": "ODY4NDpmZjAxMmEyOTgxNmY4YmE4"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADXQoAApxQqUS4n18aBfzbsRYE",
+        "season": "Season 3",
+        "stream_url": "ODY4NTo5NDg1OGNhYTZiM2Y1MGEw"
+      }
     ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/ODY4Mzo5MWZmOTI1YjY2YWVhZDYx",
+    "stream_url": "ODY4Mzo5MWZmOTI1YjY2YWVhZDYx",
     "stream_links": [
       {
-        "season": 1,
-        "seasonOrPart": "S01E01",
         "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/ODY4Mzo5MWZmOTI1YjY2YWVhZDYx",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/ODY4Mzo5MWZmOTI1YjY2YWVhZDYx"
+        "season": 1,
+        "stream_url": "ODY4Mzo5MWZmOTI1YjY2YWVhZDYx",
+        "url": "ODY4Mzo5MWZmOTI1YjY2YWVhZDYx"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E02",
         "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/ODY4NDpmZjAxMmEyOTgxNmY4YmE4",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/ODY4NDpmZjAxMmEyOTgxNmY4YmE4"
+        "season": 1,
+        "stream_url": "ODY4NDpmZjAxMmEyOTgxNmY4YmE4",
+        "url": "ODY4NDpmZjAxMmEyOTgxNmY4YmE4"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E03",
         "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/ODY4NTo5NDg1OGNhYTZiM2Y1MGEw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/ODY4NTo5NDg1OGNhYTZiM2Y1MGEw"
+        "season": 1,
+        "stream_url": "ODY4NTo5NDg1OGNhYTZiM2Y1MGEw",
+        "url": "ODY4NTo5NDg1OGNhYTZiM2Y1MGEw"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E04",
         "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/ODY4NjpjZjA0MWQ5NmM0NDc1OTU3",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/ODY4NjpjZjA0MWQ5NmM0NDc1OTU3"
+        "season": 1,
+        "stream_url": "ODY4NjpjZjA0MWQ5NmM0NDc1OTU3",
+        "url": "ODY4NjpjZjA0MWQ5NmM0NDc1OTU3"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E05",
         "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/ODY4NzpiODJmNWZiZWI2YzAyZDMz",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/ODY4NzpiODJmNWZiZWI2YzAyZDMz"
+        "season": 1,
+        "stream_url": "ODY4NzpiODJmNWZiZWI2YzAyZDMz",
+        "url": "ODY4NzpiODJmNWZiZWI2YzAyZDMz"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E06",
         "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/ODY4ODpkNDZmYmUxNmRhNWQxOTkw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/ODY4ODpkNDZmYmUxNmRhNWQxOTkw"
+        "season": 1,
+        "stream_url": "ODY4ODpkNDZmYmUxNmRhNWQxOTkw",
+        "url": "ODY4ODpkNDZmYmUxNmRhNWQxOTkw"
       }
     ],
     "current_season": 1,
-    "last_uploaded_episode": 6
+    "last_uploaded_episode": 6,
+    "is_ongoing": false
   },
   {
     "csv_id": "202208-the-artful-dodger",
