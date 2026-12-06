@@ -4984,11 +4984,11 @@ function renderAddMovieLinks() {
                 
                 ${!isSeries ? `
                 <select class="add-movie-link-quality-select" data-index="${idx}" style="padding: 8px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 4px; color: #fff; font-size: 12px; width: 95px; cursor: pointer;">
-                    <option value="480p" ${qualityVal === '480p' ? 'selected' : ''}>480p</option>
-                    <option value="720p" ${qualityVal === '720p' ? 'selected' : ''}>720p</option>
-                    <option value="1080p" ${qualityVal === '1080p' ? 'selected' : ''}>1080p</option>
-                    <option value="2160p (4K)" ${qualityVal === '2160p (4K)' || qualityVal === '4K UHD' ? 'selected' : ''}>2160p (4K)</option>
-                    <option value="Cinema Cut / HDCam" ${qualityVal === 'Cinema Cut / HDCam' || qualityVal === 'Cinema Cut' || qualityVal === 'HDCam' ? 'selected' : ''}>Cinema Cut / HDCam</option>
+                    <option value="480p" ${String(qualityVal || '').toLowerCase() === '480p' ? 'selected' : ''}>480p</option>
+                    <option value="720p" ${String(qualityVal || '').toLowerCase() === '720p' ? 'selected' : ''}>720p</option>
+                    <option value="1080p" ${String(qualityVal || '').toLowerCase() === '1080p' ? 'selected' : ''}>1080p</option>
+                    <option value="2160p (4K)" ${String(qualityVal || '').toLowerCase().includes('2160') || String(qualityVal || '').toLowerCase().includes('4k') ? 'selected' : ''}>2160p (4K)</option>
+                    <option value="Cinema Cut / HDCam" ${String(qualityVal || '').toLowerCase().includes('cinema') || String(qualityVal || '').toLowerCase().includes('cam') ? 'selected' : ''}>Cinema Cut / HDCam</option>
                 </select>
                 ` : ''}
 

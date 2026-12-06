@@ -5364,7 +5364,7 @@ function openMediaDetailPage(movie) {
         const lc = c.toLowerCase();
         return lc === "hollywood/british series" || lc === "anime series" || lc === "asian drama" || lc === "korean drama";
     });
-    const hasSeasonLinks = movie.links && Array.isArray(movie.links) && movie.links.some(l => l && (l.season || l.episode));
+    const hasSeasonLinks = explicitType !== "movie" && movie.links && Array.isArray(movie.links) && movie.links.some(l => l && (l.season || l.episode));
 
     // An item is a TV series only if explicitly marked as Series/TV/Show, or has season links,
     // or has a dedicated series category while NOT explicitly marked as Movie.

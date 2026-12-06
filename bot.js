@@ -1945,9 +1945,12 @@ function setupBot(bot, adminBot) {
                 }
 
                 // Extract optional inline quality tag if typed like "1080p https://..."
-                let detectedQuality = "1080P";
+                let detectedQuality = "";
                 const qInline = rawContent.match(/\b(480p|720p|1080p|2160p|4k|HD|CAM)\b/i);
-                if (qInline) detectedQuality = qInline[1].toUpperCase();
+                if (qInline) {
+                    const qRaw = qInline[1].toLowerCase();
+                    detectedQuality = (qRaw === "4k" || qRaw === "2160p") ? "2160p (4K)" : (qRaw === "hd" ? "720p" : (qRaw === "cam" ? "Cinema Cut / HDCam" : qRaw));
+                }
 
                 parsedQualities.push({
                     quality: detectedQuality,
@@ -1971,6 +1974,18 @@ function setupBot(bot, adminBot) {
 
             const isSeries = (reqData.type || "").toLowerCase() === "series" || (reqData.type || "").toLowerCase() === "tv";
             const reqSeason = (reqData.seasonOrPart || "").trim();
+
+            // If admin didn't type an inline quality, inherit the requested quality (e.g. "720p Quality" -> "720p")
+            if (parsedQualities.length === 1 && !parsedQualities[0].quality) {
+                const reqHint = `${reqSeason} ${reqData.title || ""}`;
+                const qFromReq = reqHint.match(/\b(480p|720p|1080p|2160p|4k|HD|CAM)\b/i);
+                if (qFromReq) {
+                    const qRaw = qFromReq[1].toLowerCase();
+                    parsedQualities[0].quality = (qRaw === "4k" || qRaw === "2160p") ? "2160p (4K)" : (qRaw === "hd" ? "720p" : (qRaw === "cam" ? "Cinema Cut / HDCam" : qRaw));
+                } else {
+                    parsedQualities[0].quality = "720p";
+                }
+            }
 
             // Series validation rule:
             // If the user requested a specific season (e.g., "Season 1"), proceed.
@@ -2273,15 +2288,15 @@ function setupBot(bot, adminBot) {
                 } else {
                     localTarget.downloadLink = primaryLink;
                     localTarget.links = Array.isArray(localTarget.links) ? localTarget.links : [];
-                    const seasonLabel = isSeries ? (reqSeason || "Season 1") : (reqSeason || "");
+                    const seasonLabel = isSeries ? (reqSeason || "Season 1") : "";
                     for (const pq of parsedQualities) {
                         const entry = isSeries
                             ? { url: pq.url, season: seasonLabel, ...(pq.quality ? { quality: pq.quality } : {}) }
-                            : { url: pq.url, quality: pq.quality || "720p", ...(seasonLabel ? { season: seasonLabel } : {}) };
+                            : { url: pq.url, quality: pq.quality || "720p" };
                         const idx = localTarget.links.findIndex(l => {
                             if (!l || typeof l === "string") return false;
                             if (isSeries) return String(l.season || "").toLowerCase().trim() === String(seasonLabel).toLowerCase().trim();
-                            return String(l.quality || "").toUpperCase() === String(entry.quality).toUpperCase() && (!seasonLabel || l.season === seasonLabel);
+                            return String(l.quality || "").toLowerCase() === String(entry.quality).toLowerCase();
                         });
                         if (idx >= 0) localTarget.links[idx] = entry;
                         else localTarget.links.push(entry);
