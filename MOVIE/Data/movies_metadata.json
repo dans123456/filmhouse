@@ -249776,25 +249776,32 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw",
+    "stream_url": "MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw"
+        "stream_url": "MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw",
+        "url": "MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw"
       },
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczODk6NDI0Yzg1YTdjMDhhYTY5ZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczODk6NDI0Yzg1YTdjMDhhYTY5ZQ"
+        "stream_url": "MTczODk6NDI0Yzg1YTdjMDhhYTY5ZQ",
+        "url": "MTczODk6NDI0Yzg1YTdjMDhhYTY5ZQ"
       }
     ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADohoAApxQoUSpoRFKPPb5sRYE",
-        "quality": "1080p"
+        "quality": "1080p",
+        "stream_url": "MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADdhMAApxQqUTEp3To654DXBYE",
+        "quality": "720p",
+        "stream_url": "MTczOTA6ZDAxMGQ4M2U1MzM4OGRhYw"
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1402181-scene",
@@ -250209,15 +250216,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTQ6N2FiNGRlYWZiMGI2N2U3Mg",
+    "stream_url": "MTczOTQ6N2FiNGRlYWZiMGI2N2U3Mg",
     "stream_links": [
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTQ6N2FiNGRlYWZiMGI2N2U3Mg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTQ6N2FiNGRlYWZiMGI2N2U3Mg"
+        "stream_url": "MTczOTQ6N2FiNGRlYWZiMGI2N2U3Mg",
+        "url": "MTczOTQ6N2FiNGRlYWZiMGI2N2U3Mg"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD9RMAApxQqURXsLzIgmMJyxYE",
+        "quality": "720p",
+        "stream_url": "MTczOTQ6N2FiNGRlYWZiMGI2N2U3Mg"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1773318-the-christmas-eve-feast",
@@ -250244,15 +250258,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTU6MzZmMWNhMjJmMmVmYzg3YQ",
+    "stream_url": "MTczOTU6MzZmMWNhMjJmMmVmYzg3YQ",
     "stream_links": [
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTU6MzZmMWNhMjJmMmVmYzg3YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTU6MzZmMWNhMjJmMmVmYzg3YQ"
+        "stream_url": "MTczOTU6MzZmMWNhMjJmMmVmYzg3YQ",
+        "url": "MTczOTU6MzZmMWNhMjJmMmVmYzg3YQ"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD6xMAApxQqUTaK5Oi2Uv82BYE",
+        "quality": "720p",
+        "stream_url": "MTczOTU6MzZmMWNhMjJmMmVmYzg3YQ"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1337187-the-designer",
@@ -250278,15 +250299,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTY6ZDY0MjViZGQ5Mzc0YmJkNg",
+    "stream_url": "MTczOTY6ZDY0MjViZGQ5Mzc0YmJkNg",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTY6ZDY0MjViZGQ5Mzc0YmJkNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTY6ZDY0MjViZGQ5Mzc0YmJkNg"
+        "stream_url": "MTczOTY6ZDY0MjViZGQ5Mzc0YmJkNg",
+        "url": "MTczOTY6ZDY0MjViZGQ5Mzc0YmJkNg"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD3hMAApxQqURurSCQdLYZgRYE",
+        "quality": "720p",
+        "stream_url": "MTczOTY6ZDY0MjViZGQ5Mzc0YmJkNg"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1379537-the-gallerist",
@@ -250312,15 +250340,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTc6NmZkNDU4ZjNlZGE2YWE4Mw",
+    "stream_url": "MTczOTc6NmZkNDU4ZjNlZGE2YWE4Mw",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTc6NmZkNDU4ZjNlZGE2YWE4Mw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTc6NmZkNDU4ZjNlZGE2YWE4Mw"
+        "stream_url": "MTczOTc6NmZkNDU4ZjNlZGE2YWE4Mw",
+        "url": "MTczOTc6NmZkNDU4ZjNlZGE2YWE4Mw"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD3BMAApxQqUT4Jrb-V4DvohYE",
+        "quality": "720p",
+        "stream_url": "MTczOTc6NmZkNDU4ZjNlZGE2YWE4Mw"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1137888-the-man-with-the-bag",
@@ -250348,15 +250383,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTg6MDcxZWVlMDRlZGUzN2ViOQ",
+    "stream_url": "MTczOTg6MDcxZWVlMDRlZGUzN2ViOQ",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTg6MDcxZWVlMDRlZGUzN2ViOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTg6MDcxZWVlMDRlZGUzN2ViOQ"
+        "stream_url": "MTczOTg6MDcxZWVlMDRlZGUzN2ViOQ",
+        "url": "MTczOTg6MDcxZWVlMDRlZGUzN2ViOQ"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD2xMAApxQqUR-N7RL40e5_xYE",
+        "quality": "720p",
+        "stream_url": "MTczOTg6MDcxZWVlMDRlZGUzN2ViOQ"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1773316-the-most-wonderful-secret",
@@ -250383,15 +250425,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTk6ZmVlOThiMDVlMjE0OTc5MQ",
+    "stream_url": "MTczOTk6ZmVlOThiMDVlMjE0OTc5MQ",
     "stream_links": [
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTczOTk6ZmVlOThiMDVlMjE0OTc5MQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTczOTk6ZmVlOThiMDVlMjE0OTc5MQ"
+        "stream_url": "MTczOTk6ZmVlOThiMDVlMjE0OTc5MQ",
+        "url": "MTczOTk6ZmVlOThiMDVlMjE0OTc5MQ"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD0xMAApxQqUSAGd6fHad17RYE",
+        "quality": "720p",
+        "stream_url": "MTczOTk6ZmVlOThiMDVlMjE0OTc5MQ"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1689948-the-fight-before-christmas",
@@ -250417,15 +250466,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc0MDA6MTFkYmE0Njc0MmMzNWNmYQ",
+    "stream_url": "MTc0MDA6MTFkYmE0Njc0MmMzNWNmYQ",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTc0MDA6MTFkYmE0Njc0MmMzNWNmYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc0MDA6MTFkYmE0Njc0MmMzNWNmYQ"
+        "stream_url": "MTc0MDA6MTFkYmE0Njc0MmMzNWNmYQ",
+        "url": "MTc0MDA6MTFkYmE0Njc0MmMzNWNmYQ"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD0BMAApxQqUQEqcIaML6i9xYE",
+        "quality": "720p",
+        "stream_url": "MTc0MDA6MTFkYmE0Njc0MmMzNWNmYQ"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "1255833-whalefall",
@@ -250450,14 +250506,21 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc0MDE6Y2RiNzAzZjI0NDgwYjlhZg",
+    "stream_url": "MTc0MDE6Y2RiNzAzZjI0NDgwYjlhZg",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTc0MDE6Y2RiNzAzZjI0NDgwYjlhZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc0MDE6Y2RiNzAzZjI0NDgwYjlhZg"
+        "stream_url": "MTc0MDE6Y2RiNzAzZjI0NDgwYjlhZg",
+        "url": "MTc0MDE6Y2RiNzAzZjI0NDgwYjlhZg"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADyxMAApxQqUR2UO3yBlNkJRYE",
+        "quality": "720p",
+        "stream_url": "MTc0MDE6Y2RiNzAzZjI0NDgwYjlhZg"
+      }
+    ],
+    "is_ongoing": false
   }
 ]
