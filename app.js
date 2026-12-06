@@ -8586,8 +8586,10 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             if (tabAudio) tabAudio.classList.remove("active");
             if (paneSubs) paneSubs.style.display = "flex";
             if (paneAudio) paneAudio.style.display = "none";
-            // Immediately trigger OpenSubtitles fetch if not already loaded
-            if (!loadedHubSubtitles || loadedHubSubtitles.length === 0) {
+            // Prioritize built-in file subtitles; only auto-fetch OpenSubtitles backup when file has no embedded subs
+            if (detectedEmbeddedSubs && detectedEmbeddedSubs.length > 0) {
+                renderHubSubtitlesList();
+            } else if (!loadedHubSubtitles || loadedHubSubtitles.length === 0) {
                 if (subTrackList) {
                     subTrackList.innerHTML = `
                         <div style="text-align: center; padding: 22px 10px; color: #94a3b8; font-size: 11.5px;">
@@ -8597,6 +8599,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                     `;
                 }
                 loadOpenSubtitlesForHub();
+            } else {
+                renderHubSubtitlesList();
             }
         }
     }
@@ -8608,7 +8612,9 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         tabSubs.onclick = () => switchHubTab("subs");
     }
 
-    // Multi-Language Subtitles (60+ Languages via OpenSubtitles)
+    // Embedded Subtitles (Primary) + Multi-Language OpenSubtitles (Automatic Backup)
+    let detectedEmbeddedSubs = [];
+    let activeEmbeddedSubId = null;
     let loadedHubSubtitles = [];
     let loadedHubSubtitlesKey = "";
     let activeHubSubFilter = "all";
@@ -8710,65 +8716,167 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             });
         }
 
+        const anySubActive = Boolean(activeEmbeddedSubId || state.activeSubtitleUrl);
+
         // Keep standard Captions Off button at top
         let html = `
-            <button type="button" class="cinema-sub-track-item active" data-sub-idx="-1">
+            <button type="button" class="cinema-sub-track-item ${!anySubActive ? 'active' : ''}" data-sub-idx="-1">
                 <div class="track-item-left">
                     <svg><use href="#icon-subtitles"></use></svg>
                     <span class="track-name">Captions Off</span>
                 </div>
-                <span class="sub-check">✓</span>
+                <span class="sub-check">${!anySubActive ? '✓' : ''}</span>
             </button>
         `;
 
-        filtered.slice(0, 40).forEach(sub => {
-            const rawLang = (sub.lang || "en").toLowerCase();
-            const flag = SUB_FLAGS[rawLang] || SUB_FLAGS[rawLang.slice(0, 2)] || "🌐";
-            const name = getCleanLangName(rawLang) || rawLang.toUpperCase();
-            const release = sub.movieReleaseName || sub.subtitleFileName || "Standard Release";
-            html += `
-                <button type="button" class="cinema-sub-track-item cinema-hub-dynamic-sub" data-sub-url="${encodeURIComponent(sub.url)}" data-sub-name="${escapeHTML(name)}">
-                    <div class="track-item-left">
-                        <span style="font-size:16px;">${flag}</span>
-                        <div style="display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;text-align:left;">
-                            <span class="track-name" style="font-weight:700;">${escapeHTML(name)} Subtitles</span>
-                            <span style="font-size:10px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;">${escapeHTML(release)}</span>
-                        </div>
-                    </div>
-                    <span class="sub-check" style="font-size:11px;font-weight:800;color:#ffbc00;">Load CC</span>
-                </button>
-            `;
+        // 1. Primary: Built-in Embedded Subtitles from the Video File
+        const matchingEmbedded = (Array.isArray(detectedEmbeddedSubs) ? detectedEmbeddedSubs : []).filter(emb => {
+            if (!emb) return false;
+            const rawLang = String(emb.lang || "en").toLowerCase();
+            if (activeHubSubFilter && activeHubSubFilter !== "all") {
+                const filterOk = rawLang === activeHubSubFilter || rawLang.startsWith(activeHubSubFilter.slice(0, 2)) || (activeHubSubFilter === "en" && (rawLang === "eng" || rawLang === "en"));
+                if (!filterOk) return false;
+            }
+            if (searchVal) {
+                const lbl = String(emb.label || "").toLowerCase();
+                const cleanN = (getCleanLangName(rawLang) || "").toLowerCase();
+                if (!lbl.includes(searchVal) && !cleanN.includes(searchVal) && !rawLang.includes(searchVal)) return false;
+            }
+            return true;
         });
 
-        if (filtered.length === 0) {
+        if (matchingEmbedded.length > 0) {
             html += `
-                <div style="text-align:center;padding:18px 10px;color:#94a3b8;font-size:12px;">
-                    <p style="margin:0 0 6px 0;font-weight:700;color:#fff;">ℹ️ No ${activeHubSubFilter && activeHubSubFilter !== 'all' ? escapeHTML(activeHubSubFilter.toUpperCase()) : ''} subtitles found for this title.</p>
-                    <p style="margin:0;font-size:11px;">You can upload your own <b>.srt</b> or <b>.vtt</b> file below.</p>
+                <div style="font-size:10.5px;font-weight:800;color:#10b981;text-transform:uppercase;letter-spacing:0.6px;padding:8px 6px 4px;display:flex;align-items:center;gap:6px;">
+                    <span>🎬 Built-in Subtitles (From Stream File)</span>
                 </div>
             `;
+            matchingEmbedded.forEach(emb => {
+                const rawLang = String(emb.lang || "en").toLowerCase();
+                const flag = SUB_FLAGS[rawLang] || SUB_FLAGS[rawLang.slice(0, 2)] || "🎬";
+                const cleanName = emb.label || getCleanLangName(rawLang) || rawLang.toUpperCase();
+                const isSelected = Boolean(emb.active || activeEmbeddedSubId === emb.id);
+                html += `
+                    <button type="button" class="cinema-sub-track-item cinema-hub-embedded-sub ${isSelected ? 'active' : ''}" data-emb-id="${escapeHTML(emb.id)}" data-emb-idx="${emb.index}" data-emb-name="${escapeHTML(cleanName)}" style="border-color:${isSelected ? '#10b981' : 'rgba(16,185,129,0.28)'};">
+                        <div class="track-item-left">
+                            <span style="font-size:16px;">${flag}</span>
+                            <div style="display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;text-align:left;">
+                                <span class="track-name" style="font-weight:700;">${escapeHTML(cleanName)}</span>
+                                <span style="font-size:10px;color:#6ee7b7;">Embedded Track • Perfect Sync</span>
+                            </div>
+                        </div>
+                        <span class="sub-check" style="font-size:11px;font-weight:800;color:${isSelected ? '#10b981' : '#ffbc00'};">${isSelected ? '✓ Active' : 'Use CC'}</span>
+                    </button>
+                `;
+            });
+        }
+
+        // 2. Secondary Backup: OpenSubtitles (only auto-loaded when no embedded subs exist, or on-demand via button)
+        const hasAnyEmbedded = Array.isArray(detectedEmbeddedSubs) && detectedEmbeddedSubs.length > 0;
+        if (hasAnyEmbedded && (!loadedHubSubtitles || loadedHubSubtitles.length === 0) && !searchVal) {
+            html += `
+                <div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <span style="font-size:11px;color:#94a3b8;">Need another language?</span>
+                    <button type="button" id="btn-hub-load-opensubs-backup" style="background:rgba(255,188,0,0.14);color:#ffbc00;border:1px solid rgba(255,188,0,0.38);border-radius:7px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">
+                        🔎 Load OpenSubtitles
+                    </button>
+                </div>
+            `;
+        } else {
+            if (hasAnyEmbedded && filtered.length > 0) {
+                html += `<div style="font-size:10.5px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;padding:10px 6px 4px;">🌐 OpenSubtitles Backup</div>`;
+            }
+            filtered.slice(0, 40).forEach(sub => {
+                const rawLang = (sub.lang || "en").toLowerCase();
+                const flag = SUB_FLAGS[rawLang] || SUB_FLAGS[rawLang.slice(0, 2)] || "🌐";
+                const name = getCleanLangName(rawLang) || rawLang.toUpperCase();
+                const release = sub.movieReleaseName || sub.subtitleFileName || "Standard Release";
+                const isDynamicSelected = Boolean(!activeEmbeddedSubId && state.activeSubtitleUrl && state.activeSubtitleUrl === sub.url);
+                html += `
+                    <button type="button" class="cinema-sub-track-item cinema-hub-dynamic-sub ${isDynamicSelected ? 'active' : ''}" data-sub-url="${encodeURIComponent(sub.url)}" data-sub-name="${escapeHTML(name)}">
+                        <div class="track-item-left">
+                            <span style="font-size:16px;">${flag}</span>
+                            <div style="display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;text-align:left;">
+                                <span class="track-name" style="font-weight:700;">${escapeHTML(name)} Subtitles</span>
+                                <span style="font-size:10px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;">${escapeHTML(release)}</span>
+                            </div>
+                        </div>
+                        <span class="sub-check" style="font-size:11px;font-weight:800;color:#ffbc00;">${isDynamicSelected ? '✓ Active' : 'Load CC'}</span>
+                    </button>
+                `;
+            });
+
+            if (filtered.length === 0 && matchingEmbedded.length === 0) {
+                html += `
+                    <div style="text-align:center;padding:18px 10px;color:#94a3b8;font-size:12px;">
+                        <p style="margin:0 0 6px 0;font-weight:700;color:#fff;">ℹ️ No ${activeHubSubFilter && activeHubSubFilter !== 'all' ? escapeHTML(activeHubSubFilter.toUpperCase()) : ''} subtitles found for this title.</p>
+                        <p style="margin:0;font-size:11px;">You can upload your own <b>.srt</b> or <b>.vtt</b> file below.</p>
+                    </div>
+                `;
+            }
         }
 
         subTrackList.innerHTML = html;
+
+        // Wire OpenSubtitles on-demand backup button
+        const backupBtn = subTrackList.querySelector("#btn-hub-load-opensubs-backup");
+        if (backupBtn) {
+            backupBtn.onclick = (ev) => {
+                if (ev) ev.stopPropagation();
+                backupBtn.textContent = "Searching...";
+                backupBtn.disabled = true;
+                loadOpenSubtitlesForHub();
+            };
+        }
 
         // Wire Captions Off button
         const offBtn = subTrackList.querySelector('.cinema-sub-track-item[data-sub-idx="-1"]');
         if (offBtn) {
             offBtn.onclick = (ev) => {
                 if (ev) ev.stopPropagation();
+                activeEmbeddedSubId = null;
                 state.activeSubtitleUrl = null;
                 state.activeSubtitleLang = null;
                 state.activeSubtitleMovieId = null;
                 const frame = container.querySelector("iframe");
                 if (frame && frame.contentWindow) {
+                    frame.contentWindow.postMessage({ action: "selectSubtitleTrack", index: -1 }, "*");
                     frame.contentWindow.postMessage({ action: "removeSubtitle" }, "*");
                     frame.contentWindow.postMessage({ action: "toggleSubtitles", enable: false }, "*");
                 }
-                updateCcButtonVisual(false, "CC Off");
+                const offLabel = (detectedEmbeddedSubs && detectedEmbeddedSubs.length > 0) ? `CC (${detectedEmbeddedSubs.length})` : "CC Off";
+                updateCcButtonVisual(false, offLabel);
                 showToast("Subtitles turned off", "info");
                 closeSubHub();
             };
         }
+
+        // Wire Built-in Embedded Subtitle buttons
+        subTrackList.querySelectorAll(".cinema-hub-embedded-sub").forEach(btn => {
+            btn.onclick = (ev) => {
+                if (ev) ev.stopPropagation();
+                const embId = btn.getAttribute("data-emb-id") || "";
+                const embIdx = parseInt(btn.getAttribute("data-emb-idx") || "0", 10);
+                const embName = btn.getAttribute("data-emb-name") || "Built-in";
+                executeWithCcUnlock(() => {
+                    activeEmbeddedSubId = embId;
+                    state.activeSubtitleUrl = null;
+                    state.activeSubtitleLang = embName;
+                    const frame = container.querySelector("iframe");
+                    if (frame && frame.contentWindow) {
+                        frame.contentWindow.postMessage({
+                            action: "selectEmbeddedSubtitle",
+                            embeddedId: embId,
+                            index: embIdx
+                        }, "*");
+                    }
+                    const cleanName = embName.length > 8 ? embName.slice(0, 7) + "…" : embName;
+                    updateCcButtonVisual(true, cleanName);
+                    showToast(`🎬 Built-in Subtitles: ${embName}`, "success");
+                    closeSubHub();
+                });
+            };
+        });
 
         // Wire dynamic sub click
         subTrackList.querySelectorAll(".cinema-hub-dynamic-sub").forEach(btn => {
@@ -8847,7 +8955,11 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
     const openSubHub = (defaultTab = "audio") => {
         switchHubTab(defaultTab);
         if (defaultTab === "subs") {
-            loadOpenSubtitlesForHub();
+            if (detectedEmbeddedSubs && detectedEmbeddedSubs.length > 0) {
+                renderHubSubtitlesList();
+            } else {
+                loadOpenSubtitlesForHub();
+            }
         }
         if (subModal) subModal.style.display = "flex";
     };
@@ -9052,52 +9164,21 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
     window.updateCinemaDetectedTracks = function (data) {
         if (!data) return;
 
-        // NEVER wipe out subTrackList if OpenSubtitles list (loadedHubSubtitles) is already loaded!
-        if (loadedHubSubtitles && loadedHubSubtitles.length > 0) {
-            if (data.subtitlesActive || (data.subtitles && data.subtitles.some(s => s.mode === "showing"))) {
+        // 1. Capture Built-in Embedded Subtitles from Stream File (never overwritten by OpenSubtitles!)
+        if (Array.isArray(data.subtitles)) {
+            detectedEmbeddedSubs = data.subtitles;
+            const activeEmb = detectedEmbeddedSubs.find(s => s && (s.active || s.mode === "showing"));
+            if (activeEmb) {
+                activeEmbeddedSubId = activeEmb.id;
+                updateCcButtonVisual(true, activeEmb.label || data.activeSubtitleLabel || "On");
+            } else if (data.subtitlesActive) {
                 updateCcButtonVisual(true, data.activeSubtitleLabel || "On");
+            } else if (!state.activeSubtitleUrl) {
+                const badgeText = detectedEmbeddedSubs.length > 0 ? `CC (${detectedEmbeddedSubs.length})` : "CC Off";
+                updateCcButtonVisual(false, badgeText);
             }
-        } else if (data.subtitles && Array.isArray(data.subtitles) && subTrackList) {
-            subTrackList.replaceChildren();
-
-            // Default 'Off' Track
-            const offBtn = document.createElement("button");
-            offBtn.type = "button";
-            offBtn.className = "cinema-sub-track-item" + (!data.subtitles.some(s => s.mode === "showing") ? " active" : "");
-            offBtn.setAttribute("data-sub-idx", "-1");
-            offBtn.innerHTML = `
-                <div class="track-item-left">
-                    <svg><use href="#icon-subtitles"></use></svg>
-                    <span class="track-name">Captions Off</span>
-                </div>
-                <span class="sub-check">${!data.subtitles.some(s => s.mode === "showing") ? "✓" : ""}</span>
-            `;
-            subTrackList.appendChild(offBtn);
-
-            data.subtitles.forEach((s) => {
-                const sBtn = document.createElement("button");
-                sBtn.type = "button";
-                const isShowing = (s.mode === "showing");
-                sBtn.className = "cinema-sub-track-item" + (isShowing ? " active" : "");
-                sBtn.setAttribute("data-sub-idx", s.index);
-                const sLabel = s.label || (s.language ? s.language.toUpperCase() : `Subtitles ${s.index + 1}`);
-                sBtn.innerHTML = `
-                    <div class="track-item-left">
-                        <svg><use href="#icon-subtitles"></use></svg>
-                        <span class="track-name">${escapeHTML(sLabel)}</span>
-                    </div>
-                    <span class="sub-check">${isShowing ? "✓" : ""}</span>
-                `;
-                subTrackList.appendChild(sBtn);
-                if (isShowing && subQuickLabel) {
-                    subQuickLabel.textContent = `CC: ${sLabel}`;
-                }
-            });
-
-            if (data.subtitlesActive || data.subtitles.some(s => s.mode === "showing")) {
-                updateCcButtonVisual(true, data.activeSubtitleLabel || "On");
-            } else {
-                updateCcButtonVisual(false, "CC Off");
+            if (subTrackList) {
+                renderHubSubtitlesList();
             }
         }
 
@@ -9142,7 +9223,9 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                 audioTrackList.appendChild(aBtn);
                 if (a.enabled && audioQuickLabel) {
                     const shortName = cleanName.length > 8 ? cleanName.slice(0, 7) + '…' : cleanName;
-                    audioQuickLabel.textContent = `🔊 ${shortName}`;
+                    audioQuickLabel.textContent = receivedAudios.length > 1
+                        ? `🎧 ${shortName} (${receivedAudios.length})`
+                        : `🔊 ${shortName}`;
                 }
             });
         }
@@ -10375,6 +10458,22 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                         window.triggerNextEpisodeAutoplay();
                     }
                 } else if (e.data.action === "videoTimeUpdate") {
+                    if (state.lastCinemaMovie && e.data.currentTime > 2) {
+                        const activeMovie = state.lastCinemaMovie;
+                        const mId = String(activeMovie.csv_id || activeMovie.id || activeMovie.tmdb_id || activeMovie.title || "");
+                        const mTitle = String(activeMovie.title || mId);
+                        const epTrackKey = `${mId}|${window._currentActiveEpKey || "movie"}`;
+                        if (!window._loggedStreamSessions) window._loggedStreamSessions = new Set();
+                        if (!window._loggedWatchedSessions) window._loggedWatchedSessions = new Set();
+                        if (mId && !window._loggedStreamSessions.has(epTrackKey)) {
+                            window._loggedStreamSessions.add(epTrackKey);
+                            logAppEvent("stream", mId, mTitle);
+                        }
+                        if (mId && !window._loggedWatchedSessions.has(epTrackKey) && (e.data.currentTime >= 60 || (e.data.duration > 20 && e.data.currentTime >= e.data.duration * 0.25))) {
+                            window._loggedWatchedSessions.add(epTrackKey);
+                            logAppEvent("watched", mId, mTitle);
+                        }
+                    }
                     if (e.data.duration > 30 && (e.data.duration - e.data.currentTime) <= 10) {
                         if (typeof window.triggerNextEpisodeAutoplay === "function") {
                             window.triggerNextEpisodeAutoplay();

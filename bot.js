@@ -848,6 +848,242 @@ try {
 
 let isCatalogSyncBusy = false;
 
+function resolveBotGitHubToken(explicitToken = null) {
+    let token = explicitToken || ACTIVE_GITHUB_TOKEN || process.env.GITHUB_TOKEN || "";
+    if (!token && fs.existsSync(GITHUB_TOKEN_FILE)) {
+        try {
+            token = fs.readFileSync(GITHUB_TOKEN_FILE, "utf8").trim();
+            if (token) ACTIVE_GITHUB_TOKEN = token;
+        } catch (_) {}
+    }
+    if (!token) {
+        try {
+            const { execSync } = require("child_process");
+            const remoteUrl = execSync("git config --get remote.origin.url", { cwd: path.resolve(__dirname), encoding: "utf8" }).trim();
+            const tokenMatch = remoteUrl.match(/https:\/\/([^:@]+)@github\.com/i) || remoteUrl.match(/https:\/\/([^:]+):([^@]+)@github\.com/i);
+            if (tokenMatch) {
+                token = (tokenMatch[2] || tokenMatch[1] || "").trim();
+                if (token) ACTIVE_GITHUB_TOKEN = token;
+            }
+        } catch (_) {}
+    }
+    return token;
+}
+
+function httpsJsonRequest(url, headers = {}) {
+    return new Promise((resolve, reject) => {
+        const https = require("https");
+        https.get(url, { headers: { "User-Agent": "FilmHouse-Bot-AutoSync", ...headers } }, (res) => {
+            if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+                return httpsJsonRequest(res.headers.location, headers).then(resolve).catch(reject);
+            }
+            let body = "";
+            res.setEncoding("utf8");
+            res.on("data", chunk => body += chunk);
+            res.on("end", () => {
+                if (res.statusCode < 200 || res.statusCode >= 300) {
+                    return reject(new Error(`HTTP ${res.statusCode}: ${body.slice(0, 140)}`));
+                }
+                try {
+                    resolve(JSON.parse(body));
+                } catch (e) {
+                    reject(e);
+                }
+            });
+        }).on("error", reject);
+    });
+}
+
+// Fetch live uncached movies_metadata.json directly from GitHub Git Data API (immune to 5-min raw.githubusercontent.com CDN lag & 1MB limit)
+async function fetchLiveGitHubCatalogViaApi(explicitToken = null) {
+    const token = resolveBotGitHubToken(explicitToken);
+    if (!token) return null;
+    const owner = "dans123456";
+    const repo = "filmhouse";
+    const targetPath = "MOVIE/Data/movies_metadata.json";
+    const headers = {
+        "Authorization": `token ${token}`,
+        "Accept": "application/vnd.github.v3+json"
+    };
+    const refData = await httpsJsonRequest(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main?t=${Date.now()}`, headers);
+    const headSha = refData?.object?.sha;
+    if (!headSha) throw new Error("Missing HEAD sha from GitHub ref");
+
+    const commitData = await httpsJsonRequest(`https://api.github.com/repos/${owner}/${repo}/git/commits/${headSha}`, headers);
+    const baseTreeSha = commitData?.tree?.sha;
+    if (!baseTreeSha) throw new Error("Missing baseTreeSha from GitHub commit");
+
+    // Navigate MOVIE -> Data -> movies_metadata.json via non-recursive trees (lightweight & fast)
+    const rootTree = await httpsJsonRequest(`https://api.github.com/repos/${owner}/${repo}/git/trees/${baseTreeSha}`, headers);
+    const movieDir = (rootTree?.tree || []).find(t => t.path === "MOVIE" && t.type === "tree");
+    if (!movieDir) throw new Error("MOVIE directory not found in Git tree");
+
+    const dataDirTree = await httpsJsonRequest(`https://api.github.com/repos/${owner}/${repo}/git/trees/${movieDir.sha}`, headers);
+    const subDataDir = (dataDirTree?.tree || []).find(t => t.path === "Data" && t.type === "tree");
+    if (!subDataDir) throw new Error("MOVIE/Data directory not found in Git tree");
+
+    const filesTree = await httpsJsonRequest(`https://api.github.com/repos/${owner}/${repo}/git/trees/${subDataDir.sha}`, headers);
+    const metaNode = (filesTree?.tree || []).find(t => t.path === "movies_metadata.json" && t.type === "blob");
+    if (!metaNode || !metaNode.sha) throw new Error("movies_metadata.json blob not found in Git tree");
+
+    const blobData = await httpsJsonRequest(`https://api.github.com/repos/${owner}/${repo}/git/blobs/${metaNode.sha}`, headers);
+    const decoded = Buffer.from(String(blobData.content || "").replace(/\s+/g, ""), "base64").toString("utf8");
+    const movies = JSON.parse(decoded);
+    if (!Array.isArray(movies)) throw new Error("Decoded movies_metadata.json is not an array");
+    return { movies, headSha, baseTreeSha, blobSha: metaNode.sha, targetPath };
+}
+
+// Element-wise non-destructive union merge between remote GitHub catalog (authoritative order/edits) and local bot catalog
+function mergeCatalogListsNonDestructive(remoteList, localList) {
+    const safeRemote = Array.isArray(remoteList) ? remoteList : [];
+    const safeLocal = Array.isArray(localList) ? localList : [];
+    if (safeRemote.length === 0) return safeLocal.map(m => ({ ...m }));
+
+    const normTypeKey = (t) => {
+        const s = String(t || "").toLowerCase().trim();
+        return (s === "series" || s === "tv") ? "series" : "movie";
+    };
+    const getCsvKey = (m) => String(m?.csv_id || m?.id || "").toLowerCase().trim();
+    const getTmdbKey = (m) => m?.tmdb_id ? `${String(m.tmdb_id).trim()}|${normTypeKey(m.type)}` : "";
+
+    const mergeDownloadLinks = (primaryArr, secondaryArr) => {
+        const out = [];
+        const seen = new Set();
+        for (const src of [primaryArr, secondaryArr]) {
+            if (!Array.isArray(src)) continue;
+            for (const dl of src) {
+                if (!dl) continue;
+                const url = typeof dl === "object" ? String(dl.url || "").trim() : String(dl).trim();
+                if (!url) continue;
+                const key = `${url.toLowerCase()}|${String(dl.season || "").toLowerCase().trim()}|${String(dl.quality || "").toUpperCase().trim()}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    out.push(typeof dl === "object" ? { ...dl } : { url, quality: "720p" });
+                }
+            }
+        }
+        return out;
+    };
+
+    const mergeStreamLinks = (primaryArr, secondaryArr) => {
+        const out = [];
+        const seen = new Set();
+        for (const src of [primaryArr, secondaryArr]) {
+            if (!Array.isArray(src)) continue;
+            for (const sl of src) {
+                if (!sl || typeof sl !== "object") continue;
+                const url = String(sl.stream_url || sl.url || "").trim();
+                if (!url) continue;
+                const key = `${sl.season || 1}_${sl.episode || sl.episodeNum || ""}_${String(sl.quality || "").toUpperCase()}_${url}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    out.push({ ...sl });
+                }
+            }
+        }
+        if (out.length > 1 && out.some(x => x.episode || x.episodeNum)) {
+            out.sort((a, b) => {
+                const sA = parseInt(a.season, 10) || 1;
+                const sB = parseInt(b.season, 10) || 1;
+                if (sA !== sB) return sA - sB;
+                const eA = parseInt(a.episode || a.episodeNum, 10) || 0;
+                const eB = parseInt(b.episode || b.episodeNum, 10) || 0;
+                return eA - eB;
+            });
+        }
+        return out;
+    };
+
+    // Deduplicate remoteList itself first while preserving order
+    const result = [];
+    const byCsv = new Map();
+    const byTmdb = new Map();
+
+    for (const r of safeRemote) {
+        if (!r) continue;
+        const cKey = getCsvKey(r);
+        const tKey = getTmdbKey(r);
+        const existing = (cKey && byCsv.get(cKey)) || (tKey && byTmdb.get(tKey)) || null;
+        if (!existing) {
+            const clone = { ...r };
+            delete clone._docId;
+            delete clone._ref;
+            delete clone._bubbleToTop;
+            clone.links = mergeDownloadLinks(r.links, []);
+            clone.stream_links = mergeStreamLinks(r.stream_links, []);
+            result.push(clone);
+            if (cKey) byCsv.set(cKey, clone);
+            if (tKey) byTmdb.set(tKey, clone);
+        } else {
+            existing.links = mergeDownloadLinks(existing.links, r.links);
+            existing.stream_links = mergeStreamLinks(existing.stream_links, r.stream_links);
+            if (!existing.downloadLink && r.downloadLink) existing.downloadLink = r.downloadLink;
+            if (!existing.stream_url && r.stream_url) existing.stream_url = r.stream_url;
+        }
+    }
+
+    const bubbledToTop = [];
+    const localOnlyNew = [];
+
+    for (const loc of safeLocal) {
+        if (!loc) continue;
+        const cKey = getCsvKey(loc);
+        const tKey = getTmdbKey(loc);
+        const hasAnyMedia = Boolean(
+            loc.stream_url ||
+            (Array.isArray(loc.stream_links) && loc.stream_links.length > 0) ||
+            loc.downloadLink ||
+            (Array.isArray(loc.links) && loc.links.some(l => l && (l.url || typeof l === "string")))
+        );
+        const target = (cKey && byCsv.get(cKey)) || (tKey && byTmdb.get(tKey)) || null;
+        if (target) {
+            target.links = mergeDownloadLinks(target.links, loc.links);
+            target.stream_links = mergeStreamLinks(target.stream_links, loc.stream_links);
+            if (!target.downloadLink && loc.downloadLink) target.downloadLink = loc.downloadLink;
+            if (!target.stream_url && loc.stream_url) target.stream_url = loc.stream_url;
+            if (Array.isArray(target.stream_links) && target.stream_links.length > 0) {
+                const ep1Url = target.stream_links[0].stream_url || target.stream_links[0].url || "";
+                if (ep1Url && !ep1Url.includes("t.me/")) target.stream_url = ep1Url;
+            }
+            if (!Array.isArray(target.categories) || target.categories.length === 0) {
+                if (Array.isArray(loc.categories) && loc.categories.length > 0) target.categories = loc.categories;
+            }
+            if (!Array.isArray(target.genres) || target.genres.length === 0) {
+                if (Array.isArray(loc.genres) && loc.genres.length > 0) target.genres = loc.genres;
+            }
+            if (!target.poster && loc.poster) target.poster = loc.poster;
+            if (!target.backdrop && loc.backdrop) target.backdrop = loc.backdrop;
+            if (!target.release_date && loc.release_date) target.release_date = loc.release_date;
+            if (loc.status && !target.status) target.status = loc.status;
+            if (typeof loc.is_ongoing === "boolean" && typeof target.is_ongoing !== "boolean") target.is_ongoing = loc.is_ongoing;
+
+            if (loc._bubbleToTop) {
+                bubbledToTop.push(target);
+            }
+        } else if ((cKey || tKey) && hasAnyMedia) {
+            const cleanNew = { ...loc };
+            delete cleanNew._docId;
+            delete cleanNew._ref;
+            delete cleanNew._bubbleToTop;
+            cleanNew.links = mergeDownloadLinks(loc.links, []);
+            cleanNew.stream_links = mergeStreamLinks(loc.stream_links, []);
+            localOnlyNew.push(cleanNew);
+            if (cKey) byCsv.set(cKey, cleanNew);
+            if (tKey) byTmdb.set(tKey, cleanNew);
+        }
+    }
+
+    let finalOrdered = result;
+    if (bubbledToTop.length > 0) {
+        const bubbleSet = new Set(bubbledToTop);
+        finalOrdered = [...bubbledToTop, ...result.filter(item => !bubbleSet.has(item))];
+    }
+    if (localOnlyNew.length > 0) {
+        finalOrdered = [...localOnlyNew, ...finalOrdered];
+    }
+    return finalOrdered;
+}
+
 // Automatically sync movies_metadata.json from GitHub to Ubuntu disk and update in-memory cache
 async function syncCatalogFromGitHub() {
     if (isCatalogSyncBusy) {
@@ -856,88 +1092,38 @@ async function syncCatalogFromGitHub() {
     }
     isCatalogSyncBusy = true;
     try {
-        const rawUrl = "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/Data/movies_metadata.json?t=" + Date.now();
         console.log("[GitHubSync] Checking GitHub for catalog updates...");
-        const data = await fetchJsonFromUrl(rawUrl);
+        let data = null;
+        try {
+            const apiRes = await fetchLiveGitHubCatalogViaApi();
+            if (apiRes && Array.isArray(apiRes.movies) && apiRes.movies.length > 0) {
+                data = apiRes.movies;
+            }
+        } catch (apiSyncErr) {
+            console.warn("[GitHubSync] Direct GitHub API read fallback to raw CDN:", apiSyncErr.message);
+        }
+
+        if (!data) {
+            const rawUrl = "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/Data/movies_metadata.json?t=" + Date.now();
+            data = await fetchJsonFromUrl(rawUrl);
+        }
+
         if (Array.isArray(data) && data.length > 0) {
             const currentCount = cachedMoviesMetadata ? cachedMoviesMetadata.length : 0;
             const localMetaPath = path.resolve(__dirname, "./MOVIE/Data/movies_metadata.json");
-            
             const dir = path.dirname(localMetaPath);
             if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
-            // Preserve locally indexed stream links, download links, and newly ingested items via element-wise union merge
-            if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
-                const streamMap = new Map();
-                const remoteIds = new Set(data.map(m => String(m.csv_id || m.id || "").toLowerCase().trim()).filter(Boolean));
-                const localOnlyItems = [];
-                cachedMoviesMetadata.forEach(m => {
-                    const id = String(m.csv_id || m.id || "").toLowerCase().trim();
-                    if (id && (m.stream_url || (Array.isArray(m.stream_links) && m.stream_links.length > 0) || m.downloadLink || (Array.isArray(m.links) && m.links.length > 0))) {
-                        streamMap.set(id, {
-                            stream_url: m.stream_url,
-                            stream_links: m.stream_links,
-                            downloadLink: m.downloadLink,
-                            links: m.links
-                        });
-                    }
-                    if (id && !remoteIds.has(id) && (m.stream_url || (Array.isArray(m.stream_links) && m.stream_links.length > 0) || m.downloadLink || (Array.isArray(m.links) && m.links.length > 0))) {
-                        const cleanLocal = { ...m };
-                        delete cleanLocal._docId;
-                        delete cleanLocal._ref;
-                        localOnlyItems.push(cleanLocal);
-                    }
-                });
-                if (streamMap.size > 0) {
-                    data.forEach(m => {
-                        const id = String(m.csv_id || m.id || "").toLowerCase().trim();
-                        const existing = streamMap.get(id);
-                        if (existing) {
-                            if (!m.stream_url && existing.stream_url) m.stream_url = existing.stream_url;
-                            if (Array.isArray(existing.stream_links) && existing.stream_links.length > 0) {
-                                if (!Array.isArray(m.stream_links)) m.stream_links = [];
-                                existing.stream_links.forEach(sl => {
-                                    if (!sl) return;
-                                    const slUrl = sl.stream_url || sl.url || "";
-                                    const slKey = `${sl.season || 1}_${sl.episode || sl.episodeNum || ""}_${sl.quality || ""}_${slUrl}`;
-                                    if (!m.stream_links.some(r => `${r.season || 1}_${r.episode || r.episodeNum || ""}_${r.quality || ""}_${r.stream_url || r.url || ""}` === slKey)) {
-                                        m.stream_links.push(sl);
-                                    }
-                                });
-                            }
-                            if (!m.downloadLink && existing.downloadLink) m.downloadLink = existing.downloadLink;
-                            if (Array.isArray(existing.links) && existing.links.length > 0) {
-                                if (!Array.isArray(m.links)) m.links = [];
-                                existing.links.forEach(dl => {
-                                    if (!dl) return;
-                                    const dlUrl = typeof dl === "object" ? (dl.url || dl.stream_url || "") : String(dl);
-                                    const dlKey = `${dlUrl}|${(dl && dl.quality) || ""}|${(dl && dl.season) || ""}`;
-                                    if (!m.links.some(r => {
-                                        const rUrl = typeof r === "object" && r ? (r.url || r.stream_url || "") : String(r || "");
-                                        return `${rUrl}|${(r && r.quality) || ""}|${(r && r.season) || ""}` === dlKey;
-                                    })) {
-                                        m.links.push(dl);
-                                    }
-                                });
-                            }
-                        }
-                    });
-                }
-                if (localOnlyItems.length > 0) {
-                    data.unshift(...localOnlyItems);
-                }
-            }
+            const merged = mergeCatalogListsNonDestructive(data, cachedMoviesMetadata);
 
             const tmpMetaPath = `${localMetaPath}.${process.pid}.${Date.now()}.tmp`;
-            fs.writeFileSync(tmpMetaPath, JSON.stringify(data, null, 2), "utf8");
+            fs.writeFileSync(tmpMetaPath, JSON.stringify(merged, null, 2), "utf8");
             fs.renameSync(tmpMetaPath, localMetaPath);
-            cachedMoviesMetadata = data;
-            console.log(`[GitHubSync] Successfully synchronized ${data.length} movies from GitHub main to Ubuntu disk! (Previous in-memory: ${currentCount})`);
+            cachedMoviesMetadata = merged;
+            console.log(`[GitHubSync] Successfully synchronized ${merged.length} movies from GitHub main to Ubuntu disk! (Previous in-memory: ${currentCount})`);
 
             // Catalog sync quietly updates local cache and disk.
-            // Automatic bulk spamming of library items to the channel is completely disabled.
-            // Admins can manually announce specific titles using /post or the Admin Panel broadcast tool.
-            for (const m of data) {
+            for (const m of merged) {
                 const idKey = String(m.csv_id || "").toLowerCase().trim();
                 const titleKey = String(m.title || "").toLowerCase().trim();
                 if (idKey) broadcastedCatalogIds.add(idKey);
@@ -954,20 +1140,22 @@ async function syncCatalogFromGitHub() {
                 }
             }
             try {
-                const dir = path.dirname(BROADCASTED_CATALOG_FILE);
-                if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+                const dirBc = path.dirname(BROADCASTED_CATALOG_FILE);
+                if (!fs.existsSync(dirBc)) fs.mkdirSync(dirBc, { recursive: true });
                 const tmpBcPath = `${BROADCASTED_CATALOG_FILE}.${process.pid}.${Date.now()}.tmp`;
                 fs.writeFileSync(tmpBcPath, JSON.stringify(Array.from(broadcastedCatalogIds)), "utf8");
                 fs.renameSync(tmpBcPath, BROADCASTED_CATALOG_FILE);
             } catch (_) {}
 
-            return { success: true, count: data.length, updated: data.length !== currentCount };
+            return { success: true, count: merged.length, updated: merged.length !== currentCount };
         }
+        return { success: false, error: "Empty or invalid catalog data received" };
     } catch (err) {
         console.warn("[GitHubSync] Sync failed or timed out:", err.message);
         return { success: false, error: err.message };
+    } finally {
+        isCatalogSyncBusy = false;
     }
-    return { success: false, error: "Empty or invalid catalog data received" };
 }
 
 // Run initial catalog sync 5 seconds after startup, then poll every 5 minutes (instant updates still arrive via Firestore settings/catalog_sync)
@@ -1983,62 +2171,146 @@ function setupBot(bot, adminBot) {
                 throw transErr;
             }
 
-            // Sync with local in-memory catalog cache, local disk, and GitHub Pages (zero Firestore cost)
+            // Sync with local in-memory catalog cache, local disk, and GitHub Pages (zero Firestore cost, zero data loss)
             if (cachedMoviesMetadata && Array.isArray(cachedMoviesMetadata)) {
-                let localTarget = cachedMoviesMetadata.find(m => m.csv_id === movieDocKey);
-                if (!localTarget) {
-                    let tmdbEnrich = null;
-                    if (!existingMovie || !existingMovie.poster) {
-                        try {
-                            tmdbEnrich = await fetchTmdbMetadata(reqTitle, reqData.year || "", isSeries);
-                        } catch (e) {}
+                const normDocKey = String(movieDocKey || "").toLowerCase().trim();
+                let localTarget = cachedMoviesMetadata.find(m => {
+                    if (!m) return false;
+                    if (String(m.csv_id || "").toLowerCase().trim() === normDocKey) return true;
+                    if (reqTmdbId && m.tmdb_id && String(m.tmdb_id).trim() === reqTmdbId) {
+                        const mIsSeries = ["series", "tv"].includes(String(m.type || "").toLowerCase());
+                        return mIsSeries === Boolean(isSeries);
                     }
+                    return false;
+                });
+
+                let tmdbEnrich = null;
+                if (!localTarget || !localTarget.poster || !Array.isArray(localTarget.categories) || localTarget.categories.length === 0) {
+                    try {
+                        tmdbEnrich = await fetchTmdbMetadata(reqTitle, reqData.year || "", isSeries);
+                    } catch (e) {}
+                }
+
+                const resolvedType = isSeries ? "Series" : "Movie";
+                const buildDefaultCategories = (tEnrich) => {
+                    const cats = ["Main"];
+                    const isAfrican = (tEnrich?.origin_country && ["NG", "GH", "ZA", "KE"].some(c => tEnrich.origin_country.includes(c))) ||
+                        ["yo", "ig", "ha", "tw", "ak"].includes(tEnrich?.original_language) ||
+                        (tEnrich?.overview && /(nollywood|ghana|nigeria|african)/i.test(tEnrich.overview));
+                    if (isAfrican) cats.push("African");
+                    else if (isSeries) cats.push("Hollywood/British Series");
+                    else if (Array.isArray(tEnrich?.genres) && tEnrich.genres.includes("Animation")) cats.push("Animated Movies");
+                    else cats.push("Hollywood/British Movies");
+                    return cats;
+                };
+
+                if (!localTarget) {
+                    const resolvedYear = (existingMovie && existingMovie.year) || reqData.year || (tmdbEnrich && tmdbEnrich.year) || "";
                     localTarget = {
                         csv_id: movieDocKey,
                         tmdb_id: (existingMovie && existingMovie.tmdb_id) || reqData.tmdb_id || (tmdbEnrich && tmdbEnrich.tmdb_id) || "",
+                        imdb_id: (existingMovie && existingMovie.imdb_id) || "",
                         title: (existingMovie && existingMovie.title) || (tmdbEnrich && tmdbEnrich.title) || reqTitle,
-                        year: (existingMovie && existingMovie.year) || reqData.year || (tmdbEnrich && tmdbEnrich.year) || "",
-                        type: isSeries ? "Series" : "Movie",
-                        genre: (existingMovie && existingMovie.genre) || (tmdbEnrich && tmdbEnrich.genre) || "",
-                        rating: (existingMovie && existingMovie.rating) || (tmdbEnrich && tmdbEnrich.rating) || "",
-                        poster: (existingMovie && existingMovie.poster) || reqData.poster || (tmdbEnrich && tmdbEnrich.poster) || "",
-                        backdrop: (existingMovie && existingMovie.backdrop) || (tmdbEnrich && tmdbEnrich.backdrop) || "",
-                        overview: (existingMovie && existingMovie.overview) || (tmdbEnrich && tmdbEnrich.overview) || "",
+                        year: resolvedYear,
+                        release_date: (existingMovie && existingMovie.release_date) || (tmdbEnrich && tmdbEnrich.release_date) || (resolvedYear ? `${resolvedYear}-01-01` : ""),
+                        type: resolvedType,
+                        categories: (existingMovie && Array.isArray(existingMovie.categories) && existingMovie.categories.length > 0)
+                            ? existingMovie.categories
+                            : buildDefaultCategories(tmdbEnrich),
+                        genres: (existingMovie && Array.isArray(existingMovie.genres) && existingMovie.genres.length > 0)
+                            ? existingMovie.genres
+                            : (Array.isArray(tmdbEnrich?.genres) ? tmdbEnrich.genres : []),
+                        rating: (existingMovie && existingMovie.rating) || (tmdbEnrich && tmdbEnrich.rating) || 0,
+                        poster: (existingMovie && existingMovie.poster) || reqData.poster || (tmdbEnrich && tmdbEnrich.poster) || "img/FilmHouse3_nobg.png",
+                        backdrop: (existingMovie && existingMovie.backdrop) || (tmdbEnrich && tmdbEnrich.backdrop) || "img/FilmHouse.png",
+                        overview: (existingMovie && existingMovie.overview) || (tmdbEnrich && tmdbEnrich.overview) || "No synopsis available.",
+                        language: (existingMovie && existingMovie.language) || tmdbEnrich?.original_language || "en",
+                        cast: [],
+                        director: "",
+                        trailer: "",
+                        runtime: "",
                         links: [],
                         stream_links: []
                     };
                     cachedMoviesMetadata.unshift(localTarget);
+                } else {
+                    if (!Array.isArray(localTarget.categories) || localTarget.categories.length === 0) {
+                        localTarget.categories = buildDefaultCategories(tmdbEnrich);
+                    } else if (!localTarget.categories.includes("Main")) {
+                        localTarget.categories.unshift("Main");
+                    }
+                    if (!Array.isArray(localTarget.genres) && tmdbEnrich?.genres) {
+                        localTarget.genres = tmdbEnrich.genres;
+                    }
+                    if (!localTarget.poster && (reqData.poster || tmdbEnrich?.poster)) {
+                        localTarget.poster = reqData.poster || tmdbEnrich.poster;
+                    }
+                    if (!localTarget.release_date && (tmdbEnrich?.release_date || localTarget.year)) {
+                        localTarget.release_date = tmdbEnrich?.release_date || `${localTarget.year}-01-01`;
+                    }
+                    // Move newly fulfilled card to top of catalog so admin & users immediately see it
+                    const curIdx = cachedMoviesMetadata.indexOf(localTarget);
+                    if (curIdx > 0) {
+                        cachedMoviesMetadata.splice(curIdx, 1);
+                        cachedMoviesMetadata.unshift(localTarget);
+                    }
                 }
 
                 if (isStreamReq) {
                     localTarget.stream_url = primaryLink;
                     localTarget.stream_links = Array.isArray(localTarget.stream_links) ? localTarget.stream_links : [];
                     for (const pq of parsedQualities) {
-                        const sEntry = { url: pq.url, quality: pq.quality || "HD", ...(reqSeason ? { season: reqSeason } : {}) };
-                        const sIdx = localTarget.stream_links.findIndex(l => l && l.quality === sEntry.quality && (!reqSeason || l.season === reqSeason));
+                        const sEntry = {
+                            url: pq.url,
+                            stream_url: pq.url,
+                            quality: pq.quality || "HD",
+                            ...(reqSeason ? { season: reqSeason } : {})
+                        };
+                        const sIdx = localTarget.stream_links.findIndex(l => l && String(l.quality || "").toUpperCase() === String(sEntry.quality).toUpperCase() && (!reqSeason || l.season === reqSeason));
                         if (sIdx >= 0) localTarget.stream_links[sIdx] = sEntry;
                         else localTarget.stream_links.push(sEntry);
                     }
                 } else {
                     localTarget.downloadLink = primaryLink;
-                    localTarget.links = localTarget.links || [];
+                    localTarget.links = Array.isArray(localTarget.links) ? localTarget.links : [];
+                    const seasonLabel = isSeries ? (reqSeason || "Season 1") : (reqSeason || "");
                     for (const pq of parsedQualities) {
-                        const entry = { url: pq.url, quality: pq.quality, ...(reqSeason ? { season: reqSeason } : {}) };
-                        const idx = localTarget.links.findIndex(l => l && l.quality === pq.quality && (!reqSeason || l.season === reqSeason));
+                        const entry = isSeries
+                            ? { url: pq.url, season: seasonLabel, ...(pq.quality ? { quality: pq.quality } : {}) }
+                            : { url: pq.url, quality: pq.quality || "720p", ...(seasonLabel ? { season: seasonLabel } : {}) };
+                        const idx = localTarget.links.findIndex(l => {
+                            if (!l || typeof l === "string") return false;
+                            if (isSeries) return String(l.season || "").toLowerCase().trim() === String(seasonLabel).toLowerCase().trim();
+                            return String(l.quality || "").toUpperCase() === String(entry.quality).toUpperCase() && (!seasonLabel || l.season === seasonLabel);
+                        });
                         if (idx >= 0) localTarget.links[idx] = entry;
                         else localTarget.links.push(entry);
                     }
                 }
                 localTarget.last_updated = new Date().toISOString();
+                localTarget._bubbleToTop = true;
 
                 try {
+                    const cleanToSave = cachedMoviesMetadata.map(m => {
+                        const c = { ...m };
+                        delete c._docId;
+                        delete c._ref;
+                        return c;
+                    });
                     const tmpMeta = `${localMetaPathGlobal}.${process.pid}.${Date.now()}.tmp`;
-                    fs.writeFileSync(tmpMeta, JSON.stringify(cachedMoviesMetadata, null, 2), "utf8");
+                    fs.writeFileSync(tmpMeta, JSON.stringify(cleanToSave, null, 2), "utf8");
                     fs.renameSync(tmpMeta, localMetaPathGlobal);
                 } catch (e) {}
 
                 if (typeof publishMetadataToGitHub === "function") {
-                    publishMetadataToGitHub(`Fulfill request: ${reqTitle}`).catch(e => {
+                    publishMetadataToGitHub(`Fulfill request: ${reqTitle}`).then(pubRes => {
+                        if (pubRes && pubRes.success && db) {
+                            db.collection("settings").doc("catalog_sync").set({
+                                lastPublishedAt: Date.now(),
+                                publishedBy: adminUsername || "bot"
+                            }, { merge: true }).catch(() => {});
+                        }
+                    }).catch(e => {
                         console.warn(`[Fulfill] GitHub publish error for ${reqTitle}:`, e.message);
                     });
                 }
@@ -4108,67 +4380,121 @@ function setupBot(bot, adminBot) {
                     "User-Agent": "FilmHouse-Bot"
                 };
 
-                const cleanPayload = cachedMoviesMetadata.map(m => {
-                    const copy = { ...m };
-                    delete copy._docId;
-                    delete copy._ref;
-                    return copy;
-                });
-                const jsonString = JSON.stringify(cleanPayload, null, 2);
-                const base64Content = Buffer.from(jsonString, 'utf-8').toString('base64');
-
-                // Use GitHub Git Data API (supports blobs up to 100 MB, avoiding Contents API 1 MB limit)
+                // Use GitHub Git Data API with atomic pre-publish union merge & 3x SHA-conflict retry (never overwrites Admin download links!)
                 try {
-                    const refRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main?t=${Date.now()}`, { headers: ghHeaders });
-                    if (!refRes.ok) throw new Error(`git/ref HTTP ${refRes.status}`);
-                    const refData = await refRes.json();
-                    const headSha = refData.object.sha;
+                    let lastAttemptErr = null;
+                    for (let attempt = 1; attempt <= 3; attempt++) {
+                        try {
+                            let headSha = null;
+                            let baseTreeSha = null;
 
-                    const commitRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/commits/${headSha}`, { headers: ghHeaders });
-                    if (!commitRes.ok) throw new Error(`git/commits HTTP ${commitRes.status}`);
-                    const commitData = await commitRes.json();
-                    const baseTreeSha = commitData.tree.sha;
+                            try {
+                                const liveRemote = await fetchLiveGitHubCatalogViaApi(token);
+                                if (liveRemote && Array.isArray(liveRemote.movies) && liveRemote.movies.length > 0) {
+                                    headSha = liveRemote.headSha;
+                                    baseTreeSha = liveRemote.baseTreeSha;
+                                    cachedMoviesMetadata = mergeCatalogListsNonDestructive(liveRemote.movies, cachedMoviesMetadata);
+                                    if (localMetaPathGlobal) {
+                                        try {
+                                            const tmpSync = `${localMetaPathGlobal}.${process.pid}.${Date.now()}.tmp`;
+                                            fs.writeFileSync(tmpSync, JSON.stringify(cachedMoviesMetadata, null, 2), "utf8");
+                                            fs.renameSync(tmpSync, localMetaPathGlobal);
+                                        } catch (_) {}
+                                    }
+                                }
+                            } catch (preMergeErr) {
+                                console.warn(`[GitHubPublish] Pre-publish live blob merge warning (attempt ${attempt}):`, preMergeErr.message);
+                            }
 
-                    const blobRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
-                        method: "POST",
-                        headers: ghHeaders,
-                        body: JSON.stringify({ content: base64Content, encoding: "base64" })
-                    });
-                    if (!blobRes.ok) throw new Error(`git/blobs HTTP ${blobRes.status}`);
-                    const blobData = await blobRes.json();
+                            if (!headSha || !baseTreeSha) {
+                                const refRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main?t=${Date.now()}`, { headers: ghHeaders });
+                                if (!refRes.ok) throw new Error(`git/ref HTTP ${refRes.status}`);
+                                const refData = await refRes.json();
+                                headSha = refData.object.sha;
 
-                    const treeRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/trees`, {
-                        method: "POST",
-                        headers: ghHeaders,
-                        body: JSON.stringify({
-                            base_tree: baseTreeSha,
-                            tree: [{ path: filePath, mode: "100644", type: "blob", sha: blobData.sha }]
-                        })
-                    });
-                    if (!treeRes.ok) throw new Error(`git/trees HTTP ${treeRes.status}`);
-                    const treeData = await treeRes.json();
+                                const commitRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/commits/${headSha}`, { headers: ghHeaders });
+                                if (!commitRes.ok) throw new Error(`git/commits HTTP ${commitRes.status}`);
+                                const commitData = await commitRes.json();
+                                baseTreeSha = commitData.tree.sha;
+                            }
 
-                    const newCommitRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
-                        method: "POST",
-                        headers: ghHeaders,
-                        body: JSON.stringify({
-                            message: reason,
-                            tree: treeData.sha,
-                            parents: [headSha]
-                        })
-                    });
-                    if (!newCommitRes.ok) throw new Error(`git/commits create HTTP ${newCommitRes.status}`);
-                    const newCommitData = await newCommitRes.json();
+                            const cleanPayload = cachedMoviesMetadata.map(m => {
+                                const copy = { ...m };
+                                delete copy._docId;
+                                delete copy._ref;
+                                delete copy._bubbleToTop;
+                                return copy;
+                            });
+                            const jsonString = JSON.stringify(cleanPayload, null, 2);
+                            const base64Content = Buffer.from(jsonString, "utf-8").toString("base64");
 
-                    const patchRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`, {
-                        method: "PATCH",
-                        headers: ghHeaders,
-                        body: JSON.stringify({ sha: newCommitData.sha })
-                    });
-                    if (!patchRes.ok) throw new Error(`git/refs PATCH HTTP ${patchRes.status}`);
+                            const blobRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
+                                method: "POST",
+                                headers: ghHeaders,
+                                body: JSON.stringify({ content: base64Content, encoding: "base64" })
+                            });
+                            if (!blobRes.ok) throw new Error(`git/blobs HTTP ${blobRes.status}`);
+                            const blobData = await blobRes.json();
 
-                    console.log(`[GitHubPublish] Successfully published updated metadata via Git Data API! (Commit: ${newCommitData.sha.substring(0, 7)})`);
-                    return { success: true, commitSha: newCommitData.sha };
+                            const treeRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/trees`, {
+                                method: "POST",
+                                headers: ghHeaders,
+                                body: JSON.stringify({
+                                    base_tree: baseTreeSha,
+                                    tree: [{ path: filePath, mode: "100644", type: "blob", sha: blobData.sha }]
+                                })
+                            });
+                            if (!treeRes.ok) throw new Error(`git/trees HTTP ${treeRes.status}`);
+                            const treeData = await treeRes.json();
+
+                            const newCommitRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
+                                method: "POST",
+                                headers: ghHeaders,
+                                body: JSON.stringify({
+                                    message: reason,
+                                    tree: treeData.sha,
+                                    parents: [headSha]
+                                })
+                            });
+                            if (!newCommitRes.ok) throw new Error(`git/commits create HTTP ${newCommitRes.status}`);
+                            const newCommitData = await newCommitRes.json();
+
+                            const patchRes = await fetchFn(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`, {
+                                method: "PATCH",
+                                headers: ghHeaders,
+                                body: JSON.stringify({ sha: newCommitData.sha })
+                            });
+                            if (!patchRes.ok) {
+                                if ((patchRes.status === 409 || patchRes.status === 422) && attempt < 3) {
+                                    console.warn(`[GitHubPublish] Concurrent commit detected on main (HTTP ${patchRes.status}), retrying union-merge (${attempt}/3)...`);
+                                    await new Promise(r => setTimeout(r, 400 * attempt));
+                                    continue;
+                                }
+                                throw new Error(`git/refs PATCH HTTP ${patchRes.status}`);
+                            }
+
+                            // Clear _bubbleToTop flags once successfully published
+                            cachedMoviesMetadata.forEach(m => { if (m && m._bubbleToTop) delete m._bubbleToTop; });
+
+                            if (db) {
+                                db.collection("settings").doc("catalog_sync").set({
+                                    lastPublishedAt: Date.now(),
+                                    publishedBy: "bot"
+                                }, { merge: true }).catch(() => {});
+                            }
+
+                            console.log(`[GitHubPublish] Successfully union-merged & published metadata via Git Data API! (Commit: ${newCommitData.sha.substring(0, 7)})`);
+                            return { success: true, commitSha: newCommitData.sha };
+                        } catch (attemptErr) {
+                            lastAttemptErr = attemptErr;
+                            if (attempt < 3 && /409|422|fast.?forward/i.test(attemptErr.message)) {
+                                await new Promise(r => setTimeout(r, 400 * attempt));
+                                continue;
+                            }
+                            throw attemptErr;
+                        }
+                    }
+                    throw lastAttemptErr || new Error("GitHub publish failed after retries");
                 } catch (gitApiErr) {
                     console.warn(`[GitHubPublish] Git Data API failed (${gitApiErr.message}), falling back to local git push...`);
                     const localRes = await tryLocalGitPush(reason);
@@ -4388,7 +4714,21 @@ function setupBot(bot, adminBot) {
                                     } else if (live.stream_url) {
                                         m.stream_url = live.stream_url;
                                     }
-                                    if (Array.isArray(live.links) && live.links.length > 0) m.links = live.links;
+                                    if (Array.isArray(live.links) && live.links.length > 0) {
+                                        if (!Array.isArray(m.links)) m.links = [];
+                                        live.links.forEach(dl => {
+                                            if (!dl) return;
+                                            const dlUrl = typeof dl === 'object' ? (dl.url || '') : String(dl);
+                                            if (!dlUrl) return;
+                                            const dlKey = `${dlUrl.toLowerCase()}|${String(dl.season || '').toLowerCase()}|${String(dl.quality || '').toUpperCase()}`;
+                                            const existsDl = m.links.some(cur => {
+                                                if (!cur) return false;
+                                                const curUrl = typeof cur === 'object' ? (cur.url || '') : String(cur);
+                                                return `${curUrl.toLowerCase()}|${String(cur.season || '').toLowerCase()}|${String(cur.quality || '').toUpperCase()}` === dlKey;
+                                            });
+                                            if (!existsDl) m.links.push(dl);
+                                        });
+                                    }
                                 }
                             });
                         }
@@ -4518,56 +4858,76 @@ function setupBot(bot, adminBot) {
                             if (tmdbData && tmdbData.tmdb_id) {
                                 const slug = (tmdbData.title || parsed.cleanTitle).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
                                 const newCsvId = `${tmdbData.tmdb_id}-${slug}`;
-
-                                const isAfrican = (tmdbData.origin_country && (tmdbData.origin_country.includes('NG') || tmdbData.origin_country.includes('GH') || tmdbData.origin_country.includes('ZA') || tmdbData.origin_country.includes('KE'))) ||
-                                    ['yo', 'ig', 'ha', 'tw', 'ak'].includes(tmdbData.original_language) ||
-                                    (tmdbData.overview && /(nollywood|ghana|nigeria|african)/i.test(tmdbData.overview));
-
-                                const categories = ['Main'];
-                                if (isAfrican) {
-                                    categories.push('African');
-                                } else if (parsed.isSeries || tmdbData.type === 'Series') {
-                                    categories.push('Hollywood/British Series');
-                                } else if (tmdbData.genres && tmdbData.genres.includes('Animation')) {
-                                    categories.push('Animated Movies');
-                                } else {
-                                    categories.push('Hollywood/British Movies');
-                                }
-
-                                const newDocRef = (typeof db !== 'undefined' && db && typeof db.collection === 'function')
-                                    ? db.collection('movies').doc(newCsvId)
-                                    : null;
-
-                                const newCard = {
-                                    csv_id: newCsvId,
-                                    tmdb_id: tmdbData.tmdb_id,
-                                    imdb_id: "",
-                                    title: tmdbData.title || parsed.cleanTitle,
-                                    type: (parsed.isSeries || tmdbData.type === 'Series') ? "Series" : "Movie",
-                                    categories: categories,
-                                    genres: tmdbData.genres || [],
-                                    overview: tmdbData.overview || "No overview available.",
-                                    poster: tmdbData.poster || "",
-                                    backdrop: tmdbData.backdrop || "",
-                                    rating: tmdbData.rating || 0,
-                                    release_date: tmdbData.release_date || (tmdbData.year ? `${tmdbData.year}-01-01` : ""),
-                                    language: tmdbData.original_language || "en",
-                                    cast: [],
-                                    director: "",
-                                    trailer: "",
-                                    runtime: "",
-                                    stream_url: streamUrl,
-                                    stream_links: [],
-                                    links: [],
-                                    _docId: newCsvId,
-                                    _ref: newDocRef
-                                };
+                                const targetIsSeries = Boolean(parsed.isSeries || tmdbData.type === 'Series');
 
                                 if (!Array.isArray(cachedMoviesMetadata)) cachedMoviesMetadata = [];
-                                cachedMoviesMetadata.push(newCard);
-                                catalogMatch = newCard;
-                                autoIngested++;
-                                console.log(`[Auto-Ingest] Created new card "${newCard.title}" (${newCard.csv_id})`);
+
+                                // Re-check existing catalog by exact csv_id OR tmdb_id + type BEFORE creating a new card (protects existing download links!)
+                                const existingByTmdb = cachedMoviesMetadata.find(m => {
+                                    if (!m) return false;
+                                    if (String(m.csv_id || '').toLowerCase().trim() === newCsvId.toLowerCase()) return true;
+                                    if (m.tmdb_id && String(m.tmdb_id).trim() === String(tmdbData.tmdb_id).trim()) {
+                                        const mIsSeries = ['series', 'tv'].includes(String(m.type || '').toLowerCase());
+                                        return mIsSeries === targetIsSeries;
+                                    }
+                                    return false;
+                                });
+
+                                if (existingByTmdb) {
+                                    catalogMatch = existingByTmdb;
+                                    console.log(`[Auto-Ingest] Matched existing TMDB card "${existingByTmdb.title}" (${existingByTmdb.csv_id}) — preserving ${(existingByTmdb.links || []).length} download link(s).`);
+                                } else {
+                                    const isAfrican = (tmdbData.origin_country && (tmdbData.origin_country.includes('NG') || tmdbData.origin_country.includes('GH') || tmdbData.origin_country.includes('ZA') || tmdbData.origin_country.includes('KE'))) ||
+                                        ['yo', 'ig', 'ha', 'tw', 'ak'].includes(tmdbData.original_language) ||
+                                        (tmdbData.overview && /(nollywood|ghana|nigeria|african)/i.test(tmdbData.overview));
+
+                                    const categories = ['Main'];
+                                    if (isAfrican) {
+                                        categories.push('African');
+                                    } else if (targetIsSeries) {
+                                        categories.push('Hollywood/British Series');
+                                    } else if (tmdbData.genres && tmdbData.genres.includes('Animation')) {
+                                        categories.push('Animated Movies');
+                                    } else {
+                                        categories.push('Hollywood/British Movies');
+                                    }
+
+                                    const newDocRef = (typeof db !== 'undefined' && db && typeof db.collection === 'function')
+                                        ? db.collection('movies').doc(newCsvId)
+                                        : null;
+
+                                    const newCard = {
+                                        csv_id: newCsvId,
+                                        tmdb_id: tmdbData.tmdb_id,
+                                        imdb_id: "",
+                                        title: tmdbData.title || parsed.cleanTitle,
+                                        type: targetIsSeries ? "Series" : "Movie",
+                                        categories: categories,
+                                        genres: tmdbData.genres || [],
+                                        overview: tmdbData.overview || "No overview available.",
+                                        poster: tmdbData.poster || "",
+                                        backdrop: tmdbData.backdrop || "",
+                                        rating: tmdbData.rating || 0,
+                                        release_date: tmdbData.release_date || (tmdbData.year ? `${tmdbData.year}-01-01` : ""),
+                                        language: tmdbData.original_language || "en",
+                                        cast: [],
+                                        director: "",
+                                        trailer: "",
+                                        runtime: "",
+                                        stream_url: streamUrl,
+                                        stream_links: [],
+                                        links: [],
+                                        _docId: newCsvId,
+                                        _ref: newDocRef,
+                                        _bubbleToTop: true
+                                    };
+
+                                    // Unshift to index 0 so newly auto-ingested titles ALWAYS appear at the very top of the catalog!
+                                    cachedMoviesMetadata.unshift(newCard);
+                                    catalogMatch = newCard;
+                                    autoIngested++;
+                                    console.log(`[Auto-Ingest] Created new card at top of catalog: "${newCard.title}" (${newCard.csv_id})`);
+                                }
                             }
                         } catch (tmdbErr) {
                             console.warn('[Auto-Ingest Error]:', tmdbErr.message);
@@ -4703,10 +5063,22 @@ function setupBot(bot, adminBot) {
                     ? (currentStreamLinks[0].stream_url || currentStreamLinks[0].url)
                     : (streamUrl || catalogMatch.stream_url);
 
+                const hadNoStreamBefore = !catalogMatch.stream_url && (!Array.isArray(catalogMatch.stream_links) || catalogMatch.stream_links.length === 0);
+
                 // Update catalogMatch in memory immediately
                 catalogMatch.links = currentLinks;
                 catalogMatch.stream_links = currentStreamLinks;
                 catalogMatch.stream_url = primaryStreamUrl;
+
+                // Bubble newly stream-enabled or auto-ingested titles to the top of the catalog while keeping all download links intact
+                if ((hadNoStreamBefore || isAutoIngest) && Array.isArray(cachedMoviesMetadata)) {
+                    catalogMatch._bubbleToTop = true;
+                    const existingIdx = cachedMoviesMetadata.indexOf(catalogMatch);
+                    if (existingIdx > 0) {
+                        cachedMoviesMetadata.splice(existingIdx, 1);
+                        cachedMoviesMetadata.unshift(catalogMatch);
+                    }
+                }
 
                 // Queue batch update (merge full card properties so newly ingested titles are saved with full metadata)
                 const batchPayload = {
@@ -4718,6 +5090,7 @@ function setupBot(bot, adminBot) {
                 };
                 delete batchPayload._docId;
                 delete batchPayload._ref;
+                delete batchPayload._bubbleToTop;
 
                 pendingBatches.set(movieRef.path, {
                     ref: movieRef,

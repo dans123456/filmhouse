@@ -2912,11 +2912,28 @@ async function loadCatalog() {
                 }
                 if (!mergedMap.has(key)) {
                     const clone = { ...item };
+                    if (Array.isArray(item.links)) clone.links = [...item.links];
                     if (Array.isArray(item.stream_links)) clone.stream_links = [...item.stream_links];
                     mergedMap.set(key, clone);
                     mergedList.push(clone);
                 } else {
                     const target = mergedMap.get(key);
+                    if (Array.isArray(item.links) && item.links.length > 0) {
+                        if (!Array.isArray(target.links)) target.links = [];
+                        item.links.forEach(dl => {
+                            if (!dl) return;
+                            const dlUrl = typeof dl === "object" ? String(dl.url || "").trim() : String(dl).trim();
+                            if (!dlUrl) return;
+                            const dKey = `${dlUrl.toLowerCase()}|${String(dl.season || "").toLowerCase().trim()}|${String(dl.quality || "").toUpperCase().trim()}`;
+                            const exists = target.links.some(t => {
+                                if (!t) return false;
+                                const tUrl = typeof t === "object" ? String(t.url || "").trim() : String(t).trim();
+                                return `${tUrl.toLowerCase()}|${String(t.season || "").toLowerCase().trim()}|${String(t.quality || "").toUpperCase().trim()}` === dKey;
+                            });
+                            if (!exists) target.links.push(dl);
+                        });
+                    }
+                    if (!target.downloadLink && item.downloadLink) target.downloadLink = item.downloadLink;
                     if (Array.isArray(item.stream_links) && item.stream_links.length > 0) {
                         if (!Array.isArray(target.stream_links)) target.stream_links = [];
                         item.stream_links.forEach(sl => {
@@ -9007,89 +9024,133 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// Platform Activity Rankings Aggregator
+// Platform Activity Rankings Aggregator (Zero Composite Index Needed + In-Memory Timeframe Cache)
+let _rankingsSnapshotCache = {
+    duration: null,
+    fetchedAt: 0,
+    docs: []
+};
+
+function renderActivityRankingsFromDocs(docs, cutoffDate, metric, listContainer, loader) {
+    const counts = {};
+    const unitMap = {
+        stream: ["stream", "streams"],
+        download: ["download", "downloads"],
+        search: ["search", "searches"],
+        watchlist: ["save", "saves"],
+        watched: ["view", "views"],
+        view: ["view", "views"]
+    };
+    const [singularUnit, pluralUnit] = unitMap[metric] || ["count", "counts"];
+
+    docs.forEach(data => {
+        if (!data) return;
+        const ts = data.timestamp ? (typeof data.timestamp.toDate === "function" ? data.timestamp.toDate() : new Date(data.timestamp)) : null;
+        if (!ts || isNaN(ts.getTime()) || ts < cutoffDate) return;
+
+        const evType = String(data.type || "").toLowerCase();
+        const matchesMetric = (metric === "watched" || metric === "view")
+            ? (evType === "watched" || evType === "view")
+            : (evType === metric);
+        if (!matchesMetric) return;
+
+        const title = String(data.movieTitle || data.movieId || "").trim();
+        if (!title || title === "Unknown") return;
+        counts[title] = (counts[title] || 0) + 1;
+    });
+
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    listContainer.replaceChildren();
+
+    if (sorted.length === 0) {
+        listContainer.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 11px; padding: 12px 0;">No ${escapeHTML(pluralUnit)} recorded for this period yet</div>`;
+        if (loader) loader.style.display = "none";
+        return;
+    }
+
+    const medals = ["🥇", "🥈", "🥉"];
+
+    sorted.forEach(([title, count], idx) => {
+        const row = document.createElement("div");
+        row.style.cssText = "display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04); border-radius: 6px; padding: 8px 12px; font-size: 11px; transition: background 0.2s ease; margin-bottom: 4px;";
+
+        const rankText = idx < 3 ? medals[idx] : `#${idx + 1}`;
+
+        row.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 78%;">
+                <span style="font-weight: 800; color: ${idx === 0 ? '#ffbc00' : 'var(--text-secondary)'}; width: 22px; flex-shrink: 0; text-align: center;">${rankText}</span>
+                <span style="color: #fff; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">${escapeHTML(title)}</span>
+            </div>
+            <span style="color: var(--primary-color); font-weight: 700; flex-shrink: 0; margin-left: 10px;">${count.toLocaleString()} ${count === 1 ? singularUnit : pluralUnit}</span>
+        `;
+
+        row.addEventListener("mouseenter", () => {
+            row.style.background = "rgba(255, 188, 0, 0.03)";
+            row.style.borderColor = "rgba(255, 188, 0, 0.15)";
+        });
+        row.addEventListener("mouseleave", () => {
+            row.style.background = "rgba(255,255,255,0.015)";
+            row.style.borderColor = "rgba(255,255,255,0.04)";
+        });
+
+        listContainer.appendChild(row);
+    });
+
+    if (loader) loader.style.display = "none";
+}
+
 function loadActivityRankings(duration, metric) {
     const listContainer = document.getElementById("analytics-rankings-list");
     const loader = document.getElementById("rankings-loader");
     if (!listContainer) return;
-    
+
     if (loader) loader.style.display = "inline";
-    
+
     if (typeof firebase === "undefined" || !db) {
         listContainer.innerHTML = `<div style="text-align: center; color: #ff3b30; font-size: 11px; padding: 12px 0;">Database connection offline</div>`;
         if (loader) loader.style.display = "none";
         return;
     }
-    
+
     const now = new Date();
-    let cutoffDate;
-    if (duration === "2days") {
-        cutoffDate = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000);
+    let cutoffMs = 7 * 24 * 60 * 60 * 1000;
+    if (duration === "24h") {
+        cutoffMs = 24 * 60 * 60 * 1000;
+    } else if (duration === "2days") {
+        cutoffMs = 2 * 24 * 60 * 60 * 1000;
     } else if (duration === "week") {
-        cutoffDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        cutoffMs = 7 * 24 * 60 * 60 * 1000;
     } else if (duration === "month") {
-        cutoffDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        cutoffMs = 30 * 24 * 60 * 60 * 1000;
     } else if (duration === "year") {
-        cutoffDate = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+        cutoffMs = 365 * 24 * 60 * 60 * 1000;
     }
-    
-    // Query bounded recent logs to protect Firebase Spark daily read quota
+    const cutoffDate = new Date(now.getTime() - cutoffMs);
+
+    // Serve from 60s in-memory cache when switching metrics on the same timeframe (0 extra Firestore reads!)
+    if (_rankingsSnapshotCache.duration === duration && (Date.now() - _rankingsSnapshotCache.fetchedAt < 60000) && _rankingsSnapshotCache.docs.length > 0) {
+        renderActivityRankingsFromDocs(_rankingsSnapshotCache.docs, cutoffDate, metric, listContainer, loader);
+        return;
+    }
+
+    const maxDocs = duration === "year" ? 3000 : (duration === "month" ? 2500 : 1800);
+    const cutoffTs = firebase.firestore.Timestamp.fromDate(cutoffDate);
+
+    // Single-field query on 'timestamp' ONLY — uses Firestore's automatic built-in index (NO composite index required!)
     db.collection("activity_logs")
-        .where("type", "==", metric)
+        .where("timestamp", ">=", cutoffTs)
         .orderBy("timestamp", "desc")
-        .limit(1500)
+        .limit(maxDocs)
         .get()
         .then(snapshot => {
-            const counts = {};
-            snapshot.forEach(doc => {
-                const data = doc.data();
-                // Safe handling of serverTimestamp/toDate
-                const ts = data.timestamp ? (typeof data.timestamp.toDate === "function" ? data.timestamp.toDate() : new Date(data.timestamp)) : null;
-                if (!ts || ts < cutoffDate) return;
-                
-                const title = data.movieTitle || data.movieId || "Unknown";
-                counts[title] = (counts[title] || 0) + 1;
-            });
-            
-            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10);
-            
-            listContainer.replaceChildren();
-            
-            if (sorted.length === 0) {
-                listContainer.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 11px; padding: 12px 0;">No activity recorded for this period</div>`;
-                if (loader) loader.style.display = "none";
-                return;
-            }
-            
-            const medals = ["🥇", "🥈", "🥉"];
-            
-            sorted.forEach(([title, count], idx) => {
-                const row = document.createElement("div");
-                row.style.cssText = "display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04); border-radius: 6px; padding: 8px 12px; font-size: 11px; transition: background 0.2s ease; margin-bottom: 4px;";
-                
-                const rankText = idx < 3 ? medals[idx] : `#${idx + 1}`;
-                
-                row.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 80%;">
-                        <span style="font-weight: 800; color: ${idx === 0 ? '#ffbc00' : 'var(--text-secondary)'}; width: 22px; flex-shrink: 0; text-align: center;">${rankText}</span>
-                        <span style="color: #fff; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">${escapeHTML(title)}</span>
-                    </div>
-                    <span style="color: var(--primary-color); font-weight: 700; flex-shrink: 0; margin-left: 10px;">${count} count${count === 1 ? "" : "s"}</span>
-                `;
-                
-                row.addEventListener("mouseenter", () => {
-                    row.style.background = "rgba(255, 188, 0, 0.03)";
-                    row.style.borderColor = "rgba(255, 188, 0, 0.15)";
-                });
-                row.addEventListener("mouseleave", () => {
-                    row.style.background = "rgba(255,255,255,0.015)";
-                    row.style.borderColor = "rgba(255,255,255,0.04)";
-                });
-                
-                listContainer.appendChild(row);
-            });
-            
-            if (loader) loader.style.display = "none";
+            const docs = [];
+            snapshot.forEach(doc => docs.push(doc.data()));
+            _rankingsSnapshotCache = {
+                duration,
+                fetchedAt: Date.now(),
+                docs
+            };
+            renderActivityRankingsFromDocs(docs, cutoffDate, metric, listContainer, loader);
         })
         .catch(err => {
             console.error("Error loading activity rankings:", err);

@@ -1030,17 +1030,19 @@
                             <span id="rankings-loader" style="font-size: 9px; color: var(--primary-color); display: none; text-transform: none; font-weight: 600;">(Syncing...)</span>
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center;">
-                            <select id="ranking-duration-select" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 6px; outline: none; cursor: pointer; font-family: var(--font-primary);">
+                            <select id="ranking-duration-select" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: #fff; font-size: 11px; padding: 5px 10px; border-radius: 6px; outline: none; cursor: pointer; font-family: var(--font-primary);">
+                                <option value="24h">Last 24 Hours</option>
                                 <option value="2days">Last 2 Days</option>
                                 <option value="week" selected>Last Week</option>
                                 <option value="month">Last Month</option>
                                 <option value="year">Last Year</option>
                             </select>
-                            <select id="ranking-metric-select" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 6px; outline: none; cursor: pointer; font-family: var(--font-primary);">
+                            <select id="ranking-metric-select" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: #fff; font-size: 11px; padding: 5px 10px; border-radius: 6px; outline: none; cursor: pointer; font-family: var(--font-primary);">
+                                <option value="stream" selected>Most Streamed ▶️</option>
+                                <option value="download">Most Downloaded 📥</option>
                                 <option value="search">Most Searched 🔍</option>
-                                <option value="download" selected>Most Downloaded 📥</option>
                                 <option value="watchlist">Most on Watchlist ⭐️</option>
-                                <option value="view">Most Watched 🎬</option>
+                                <option value="watched">Most Watched 🎬</option>
                             </select>
                         </div>
                     </div>
@@ -1795,6 +1797,6 @@
     </div>
 
     <script src="seriesSchema.js?v=4"></script>
-    <script src="admin.js?v=130"></script>
+    <script src="admin.js?v=131"></script>
 </body>
 </html>

@@ -1644,7 +1644,7 @@
             if (window._currentHls) {
               window._currentHls.destroy();
             }
-            const hls = new Hls({ enableWorker: true, lowLatencyMode: true });
+            const hls = new Hls({ enableWorker: true, lowLatencyMode: true, renderTextTracksNatively: true });
             window._currentHls = hls;
             let recoveredMediaErr = false;
             hls.loadSource(finalStreamUrl);
@@ -1660,12 +1660,24 @@
                   hls.audioTrack = (!isNaN(preferredAudio) && hls.audioTracks[preferredAudio]) ? preferredAudio : 0;
                 } catch (_) { }
               }
+              if (hls.subtitleTracks && hls.subtitleTracks.length > 0 && !window._subtitlesExplicitlyActive) {
+                try {
+                  hls.subtitleDisplay = false;
+                  hls.subtitleTrack = -1;
+                } catch (_) { }
+              }
               if (typeof detectAndBroadcastTracks === 'function') detectAndBroadcastTracks();
             });
             hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () {
               if (typeof detectAndBroadcastTracks === 'function') detectAndBroadcastTracks();
             });
             hls.on(Hls.Events.AUDIO_TRACK_SWITCHED, function () {
+              if (typeof detectAndBroadcastTracks === 'function') detectAndBroadcastTracks();
+            });
+            hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, function () {
+              if (typeof detectAndBroadcastTracks === 'function') detectAndBroadcastTracks();
+            });
+            hls.on(Hls.Events.SUBTITLE_TRACK_SWITCH, function () {
               if (typeof detectAndBroadcastTracks === 'function') detectAndBroadcastTracks();
             });
             hls.on(Hls.Events.ERROR, function (evt, data) {
@@ -2015,21 +2027,45 @@
     function updateSubtitleDisplay() {
       const customSubEl = document.getElementById('customSubtitleText');
       if (!customSubEl) return;
-      if (!activeCues || activeCues.length === 0 || window._subtitlesDisabled) {
+      if (window._subtitlesDisabled) {
         customSubEl.style.display = 'none';
         return;
       }
-      // Subtitle timing math:
-      // Positive offset = Delay subtitles (cue appears later in video time)
-      // Negative offset = Advance subtitles (cue appears earlier in video time)
-      const subFileTime = (videoEl ? videoEl.currentTime : 0) - currentSubOffset;
-      const matchingCues = activeCues.filter(c => subFileTime >= c.start && subFileTime <= c.end && c.text);
-      if (matchingCues.length > 0) {
-        customSubEl.textContent = matchingCues.map(c => c.text).join('\n');
-        customSubEl.style.display = 'inline-block';
-      } else {
-        customSubEl.style.display = 'none';
+      if (activeCues && activeCues.length > 0) {
+        // Subtitle timing math:
+        // Positive offset = Delay subtitles (cue appears later in video time)
+        // Negative offset = Advance subtitles (cue appears earlier in video time)
+        const subFileTime = (videoEl ? videoEl.currentTime : 0) - currentSubOffset;
+        const matchingCues = activeCues.filter(c => subFileTime >= c.start && subFileTime <= c.end && c.text);
+        if (matchingCues.length > 0) {
+          customSubEl.textContent = matchingCues.map(c => c.text).join('\n');
+          customSubEl.style.display = 'inline-block';
+        } else {
+          customSubEl.style.display = 'none';
+        }
+        return;
       }
+
+      // Mirror active embedded TextTrack cues into customSubtitleOverlay for crisp sizing & offset support
+      if (window._subtitlesExplicitlyActive && videoEl && videoEl.textTracks && videoEl.textTracks.length > 0) {
+        let embeddedTexts = [];
+        for (let i = 0; i < videoEl.textTracks.length; i++) {
+          const tt = videoEl.textTracks[i];
+          if ((tt.mode === 'hidden' || tt.mode === 'showing') && window._activeNativeTextTrackIndex === i && tt.activeCues && tt.activeCues.length > 0) {
+            for (let j = 0; j < tt.activeCues.length; j++) {
+              const rawCueTxt = String(tt.activeCues[j].text || '').replace(/<[^>]+>/g, '').trim();
+              if (rawCueTxt) embeddedTexts.push(rawCueTxt);
+            }
+          }
+        }
+        if (embeddedTexts.length > 0) {
+          document.body.classList.add('custom-subs-active');
+          customSubEl.textContent = embeddedTexts.join('\n');
+          customSubEl.style.display = 'inline-block';
+          return;
+        }
+      }
+      customSubEl.style.display = 'none';
     }
 
     if (videoEl) {
@@ -2271,10 +2307,151 @@
       });
     }
 
+    async function activateEmbeddedSubtitleTrack(emb) {
+      if (!emb) return;
+      activeCues = [];
+      window._subtitlesDisabled = false;
+      window._subtitlesExplicitlyActive = true;
+      window._activeEmbeddedSubId = emb.id;
+
+      // Remove any previously injected dynamic OpenSubtitles track
+      if (videoEl) {
+        videoEl.querySelectorAll('track.dynamic-sub').forEach(t => t.remove());
+      }
+
+      if (emb.source === 'probe' && emb.url) {
+        await attachSubtitleTrack(emb.url, emb.label || 'Built-in Subtitles', false);
+        window._activeEmbeddedSubId = emb.id;
+        detectAndBroadcastTracks();
+        return;
+      }
+
+      if (emb.source === 'hls' && window._currentHls) {
+        try {
+          window._currentHls.subtitleDisplay = true;
+          window._currentHls.subtitleTrack = emb.hlsIndex;
+        } catch (_) { }
+        setTimeout(() => {
+          if (videoEl && videoEl.textTracks) {
+            for (let i = 0; i < videoEl.textTracks.length; i++) {
+              const tt = videoEl.textTracks[i];
+              const matchesLang = emb.lang && tt.language && tt.language.toLowerCase().startsWith(emb.lang.toLowerCase().slice(0, 2));
+              if (matchesLang || i === emb.hlsIndex || videoEl.textTracks.length === 1) {
+                window._activeNativeTextTrackIndex = i;
+                tt.mode = videoEl.webkitDisplayingFullscreen ? 'showing' : 'hidden';
+                tt.oncuechange = updateSubtitleDisplay;
+              } else {
+                tt.mode = 'disabled';
+              }
+            }
+          }
+          document.body.classList.add('custom-subs-active');
+          updateSubtitleDisplay();
+          detectAndBroadcastTracks();
+        }, 180);
+      } else if (videoEl && videoEl.textTracks) {
+        for (let i = 0; i < videoEl.textTracks.length; i++) {
+          if (i === emb.nativeIndex) {
+            window._activeNativeTextTrackIndex = i;
+            videoEl.textTracks[i].mode = videoEl.webkitDisplayingFullscreen ? 'showing' : 'hidden';
+            videoEl.textTracks[i].oncuechange = updateSubtitleDisplay;
+            applyOffsetToTextTracks();
+          } else {
+            videoEl.textTracks[i].mode = 'disabled';
+          }
+        }
+        document.body.classList.add('custom-subs-active');
+        updateSubtitleDisplay();
+      }
+
+      const activeLabel = document.getElementById('activeSubLabel');
+      if (activeLabel) activeLabel.textContent = emb.label || 'Active';
+      showSubToast(`${emb.label || 'Built-in Subtitles'} Active`, '🟢');
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            action: 'subtitleStateChanged',
+            enabled: true,
+            label: emb.label || 'On',
+            embeddedId: emb.id
+          }, '*');
+        }
+      } catch (_) { }
+      detectAndBroadcastTracks();
+    }
+
     function renderSubtitlesList() {
       const subListContainer = document.getElementById('subtitlesList');
       const searchVal = (document.getElementById('subSearchInput')?.value || '').toLowerCase().trim();
       if (!subListContainer) return;
+
+      const embeddedTracks = Array.isArray(window._cachedEmbeddedSubTracks) ? window._cachedEmbeddedSubTracks : [];
+      let embeddedHtml = '';
+
+      if (embeddedTracks.length > 0) {
+        const filteredEmb = searchVal
+          ? embeddedTracks.filter(t => String(t.label || '').toLowerCase().includes(searchVal) || String(t.lang || '').toLowerCase().includes(searchVal))
+          : embeddedTracks;
+
+        if (filteredEmb.length > 0) {
+          embeddedHtml += `
+            <div style="font-size:10.5px;font-weight:800;color:#10b981;text-transform:uppercase;letter-spacing:0.6px;margin:2px 0 6px;display:flex;align-items:center;gap:6px;">
+              <span>🎬 Built-in Subtitles (From Stream File)</span>
+            </div>
+          `;
+          embeddedHtml += filteredEmb.map((emb, eIdx) => {
+            const code = String(emb.lang || 'en').toLowerCase();
+            const meta = SUB_LANG_MAP[code] || SUB_LANG_MAP[code.slice(0, 2)] || { flag: '🎬', name: emb.label || code.toUpperCase() };
+            const isSelected = Boolean(window._subtitlesExplicitlyActive && (emb.active || window._activeEmbeddedSubId === emb.id));
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:${isSelected ? 'rgba(16,185,129,0.14)' : 'rgba(255,255,255,0.06)'};border:1px solid ${isSelected ? '#10b981' : 'rgba(16,185,129,0.32)'};border-radius:8px;gap:10px;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:10px;overflow:hidden;flex:1;">
+                  <span style="font-size:18px;">${meta.flag}</span>
+                  <div style="overflow:hidden;">
+                    <div style="font-size:12px;font-weight:700;color:#fff;">${escapeHtml(emb.label || meta.name)}</div>
+                    <div style="font-size:10px;color:#6ee7b7;">Embedded Track • Perfect Sync</div>
+                  </div>
+                </div>
+                <button class="btn-load-embedded-sub" data-emb-idx="${eIdx}" style="background:${isSelected ? '#10b981' : '#ffbc00'};color:#000;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;" type="button">
+                  ${isSelected ? '✓ Active' : 'Use Track'}
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // If embedded subtitles exist and user hasn't requested OpenSubtitles backup yet, keep OpenSubtitles neatly tucked as a 1-tap backup!
+      if (embeddedTracks.length > 0 && loadedSubtitlesList.length === 0 && !searchVal) {
+        subListContainer.innerHTML = embeddedHtml + `
+          <div style="margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="font-size:11px;color:#94a3b8;">Need another language?</span>
+            <button id="btnLoadOpenSubsBackup" type="button" style="background:rgba(255,188,0,0.15);color:#ffbc00;border:1px solid rgba(255,188,0,0.4);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">
+              🔎 Search OpenSubtitles
+            </button>
+          </div>
+        `;
+        subListContainer.querySelectorAll('.btn-load-embedded-sub').forEach(btn => {
+          btn.onclick = async () => {
+            const idx = parseInt(btn.getAttribute('data-emb-idx'), 10);
+            const emb = embeddedTracks[idx];
+            if (emb) {
+              await activateEmbeddedSubtitleTrack(emb);
+              const modal = document.getElementById('subtitlesModal');
+              if (modal) modal.style.display = 'none';
+            }
+          };
+        });
+        const backupBtn = document.getElementById('btnLoadOpenSubsBackup');
+        if (backupBtn) {
+          backupBtn.onclick = () => {
+            backupBtn.textContent = 'Searching...';
+            backupBtn.disabled = true;
+            fetchMovieSubtitles();
+          };
+        }
+        return;
+      }
 
       let filtered = loadedSubtitlesList;
 
@@ -2295,36 +2472,59 @@
         });
       }
 
+      let openSubsHtml = '';
       if (filtered.length === 0) {
-        subListContainer.innerHTML = `
-            <div style="text-align:center;padding:24px 10px;color:#94a3b8;font-size:12px;">
-              No subtitles found matching "${escapeHtml(searchVal || activeSubLangFilter)}".
-            </div>
-          `;
-        return;
-      }
-
-      subListContainer.innerHTML = filtered.map((sub, idx) => {
-        const l = (sub.lang || 'en').toLowerCase();
-        const meta = SUB_LANG_MAP[l] || { flag: "🌐", name: l.toUpperCase() };
-        const releaseText = sub.movieReleaseName || sub.subtitleFileName || "Standard Release";
-        return `
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;gap:10px;">
-              <div style="display:flex;align-items:center;gap:10px;overflow:hidden;flex:1;">
-                <span style="font-size:18px;">${meta.flag}</span>
-                <div style="overflow:hidden;">
-                  <div style="font-size:12px;font-weight:700;color:#fff;">${escapeHtml(meta.name)}</div>
-                  <div style="font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px;">
-                    ${escapeHtml(releaseText)}
+        if (!embeddedHtml) {
+          subListContainer.innerHTML = `
+              <div style="text-align:center;padding:24px 10px;color:#94a3b8;font-size:12px;">
+                No subtitles found matching "${escapeHtml(searchVal || activeSubLangFilter)}".
+              </div>
+            `;
+          return;
+        }
+      } else {
+        if (embeddedHtml) {
+          openSubsHtml += `<div style="font-size:10.5px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin:10px 0 6px;">🌐 OpenSubtitles Backup</div>`;
+        }
+        openSubsHtml += filtered.map((sub, idx) => {
+          const l = (sub.lang || 'en').toLowerCase();
+          const meta = SUB_LANG_MAP[l] || { flag: "🌐", name: l.toUpperCase() };
+          const releaseText = sub.movieReleaseName || sub.subtitleFileName || "Standard Release";
+          return `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;gap:10px;margin-bottom:5px;">
+                <div style="display:flex;align-items:center;gap:10px;overflow:hidden;flex:1;">
+                  <span style="font-size:18px;">${meta.flag}</span>
+                  <div style="overflow:hidden;">
+                    <div style="font-size:12px;font-weight:700;color:#fff;">${escapeHtml(meta.name)}</div>
+                    <div style="font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px;">
+                      ${escapeHtml(releaseText)}
+                    </div>
                   </div>
                 </div>
+                <button class="btn-load-sub" data-idx="${idx}" style="background:#ffbc00;color:#000;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;" type="button">
+                  Load CC
+                </button>
               </div>
-              <button class="btn-load-sub" data-idx="${idx}" style="background:#ffbc00;color:#000;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;" type="button">
-                Load CC
-              </button>
-            </div>
-          `;
-      }).join('');
+            `;
+        }).join('');
+      }
+
+      subListContainer.innerHTML = embeddedHtml + openSubsHtml;
+
+      subListContainer.querySelectorAll('.btn-load-embedded-sub').forEach(btn => {
+        btn.onclick = async () => {
+          const eIdx = parseInt(btn.getAttribute('data-emb-idx'), 10);
+          const filteredEmb = searchVal
+            ? embeddedTracks.filter(t => String(t.label || '').toLowerCase().includes(searchVal) || String(t.lang || '').toLowerCase().includes(searchVal))
+            : embeddedTracks;
+          const emb = filteredEmb[eIdx];
+          if (emb) {
+            await activateEmbeddedSubtitleTrack(emb);
+            const modal = document.getElementById('subtitlesModal');
+            if (modal) modal.style.display = 'none';
+          }
+        };
+      });
 
       subListContainer.querySelectorAll('.btn-load-sub').forEach(btn => {
         btn.onclick = async () => {
@@ -2339,6 +2539,8 @@
           const meta = SUB_LANG_MAP[l] || { flag: "🌐", name: l.toUpperCase() };
           const label = `${meta.flag} ${meta.name.split(' ')[0]}`;
 
+          window._activeEmbeddedSubId = null;
+          window._activeNativeTextTrackIndex = -1;
           await attachSubtitleTrack(sub.url, label, false);
 
           const modal = document.getElementById('subtitlesModal');
@@ -2383,7 +2585,10 @@
         if (paneAudio) paneAudio.style.display = 'none';
         if (paneSubs) paneSubs.style.display = 'flex';
         if (offBtn) offBtn.style.display = 'inline-block';
-        if (loadedSubtitlesList.length === 0 && typeof fetchMovieSubtitles === 'function') {
+        const hasEmbeddedSubs = Array.isArray(window._cachedEmbeddedSubTracks) && window._cachedEmbeddedSubTracks.length > 0;
+        if (hasEmbeddedSubs) {
+          renderSubtitlesList();
+        } else if (loadedSubtitlesList.length === 0 && typeof fetchMovieSubtitles === 'function') {
           fetchMovieSubtitles();
         }
       }
@@ -2454,9 +2659,6 @@
       if (!modalSubs) return;
       modalSubs.style.display = 'flex';
       switchInPlayerTab(defaultTab);
-      if (defaultTab === 'subs' && loadedSubtitlesList.length === 0) {
-        fetchMovieSubtitles();
-      }
     }
 
     if (openSubBtn1) openSubBtn1.onclick = () => openSubtitlesModalView();
@@ -3424,45 +3626,123 @@
         }
       }
       const subTracks = [];
+      const seenSubKeys = new Set();
       let anyShowing = false;
       let showingLabel = '';
 
+      // 1. HLS manifest embedded subtitle tracks (MKV/MP4 WebVTT streams)
+      if (window._currentHls && Array.isArray(window._currentHls.subtitleTracks) && window._currentHls.subtitleTracks.length > 0) {
+        const curHlsSub = window._currentHls.subtitleTrack;
+        window._currentHls.subtitleTracks.forEach((st, idx) => {
+          const lang = st.lang || 'en';
+          const label = st.name || st.lang || `Subtitle ${idx + 1}`;
+          const id = `hls_${idx}`;
+          const isActive = Boolean(window._subtitlesExplicitlyActive && (curHlsSub === idx || window._activeEmbeddedSubId === id));
+          if (isActive) {
+            anyShowing = true;
+            showingLabel = label;
+          }
+          seenSubKeys.add(`${String(lang).toLowerCase().slice(0, 2)}|${String(label).toLowerCase()}`);
+          subTracks.push({
+            id,
+            index: subTracks.length,
+            hlsIndex: idx,
+            source: 'hls',
+            label,
+            lang,
+            kind: 'subtitles',
+            active: isActive,
+            mode: isActive ? 'showing' : 'disabled'
+          });
+        });
+      }
+
+      // 2. Native HTML5 <video> embedded textTracks (excluding dynamically attached OpenSubtitles <track class="dynamic-sub">)
+      const dynamicDomTracks = Array.from(videoEl.querySelectorAll('track.dynamic-sub')).map(el => el.track).filter(Boolean);
       if (videoEl.textTracks) {
         for (let i = 0; i < videoEl.textTracks.length; i++) {
           const t = videoEl.textTracks[i];
-          const isShowing = (t.mode === 'showing');
+          if (!t || dynamicDomTracks.includes(t)) continue;
+          const lang = t.language || 'en';
+          const label = t.label || t.language || `Track ${i + 1}`;
+          const dedupeKey = `${String(lang).toLowerCase().slice(0, 2)}|${String(label).toLowerCase()}`;
+          if (seenSubKeys.has(dedupeKey)) continue;
+          seenSubKeys.add(dedupeKey);
+
+          const id = `native_${i}`;
+          const isShowing = Boolean(window._subtitlesExplicitlyActive && (t.mode === 'showing' || t.mode === 'hidden' || window._activeEmbeddedSubId === id || window._activeNativeTextTrackIndex === i));
           if (isShowing) {
             anyShowing = true;
-            showingLabel = t.label || t.language || 'ON';
+            showingLabel = label;
           }
           subTracks.push({
-            index: i,
-            label: t.label || t.language || `Track ${i + 1}`,
-            lang: t.language || 'en',
+            id,
+            index: subTracks.length,
+            nativeIndex: i,
+            source: 'native',
+            label,
+            lang,
             kind: t.kind || 'subtitles',
-            mode: t.mode
+            active: isShowing,
+            mode: isShowing ? 'showing' : 'disabled'
           });
         }
       }
+
+      // 3. Stream server /api/probe embedded subtitle tracks (fallback if native/HLS didn't expose them directly)
+      if (subTracks.length === 0 && Array.isArray(window._probedSubtitleTracks) && window._probedSubtitleTracks.length > 0) {
+        window._probedSubtitleTracks.forEach((pt, idx) => {
+          if (!pt) return;
+          const lang = pt.language || pt.lang || 'en';
+          const label = pt.title || pt.name || pt.label || lang.toUpperCase() || `Subtitle ${idx + 1}`;
+          const rawUrl = pt.url || pt.vtt_url || pt.sub_url || (window._probedStreamOrigin && window._probedStreamToken ? `${window._probedStreamOrigin}/api/subtitle/${encodeURIComponent(window._probedStreamToken)}/${pt.index ?? idx}` : '');
+          const resolvedUrl = rawUrl && rawUrl.startsWith('/') && window._probedStreamOrigin ? `${window._probedStreamOrigin}${rawUrl}` : rawUrl;
+          const id = `probe_${idx}`;
+          const isActive = Boolean(window._subtitlesExplicitlyActive && window._activeEmbeddedSubId === id);
+          if (isActive) {
+            anyShowing = true;
+            showingLabel = label;
+          }
+          subTracks.push({
+            id,
+            index: subTracks.length,
+            probeIndex: idx,
+            source: 'probe',
+            url: resolvedUrl,
+            label,
+            lang,
+            kind: 'subtitles',
+            active: isActive,
+            mode: isActive ? 'showing' : 'disabled'
+          });
+        });
+      }
+
+      window._cachedEmbeddedSubTracks = subTracks;
 
       const audioTracks = [];
       if (window._currentHls && window._currentHls.audioTracks && window._currentHls.audioTracks.length > 0) {
         const curIdx = window._currentHls.audioTrack;
         window._currentHls.audioTracks.forEach((at, idx) => {
+          const probedMeta = Array.isArray(window._probedAudioTracks) ? window._probedAudioTracks[idx] : null;
+          const lang = at.lang || probedMeta?.language || probedMeta?.lang || '';
+          const rawName = at.name || probedMeta?.title || probedMeta?.label || lang || `Audio ${idx + 1}`;
           audioTracks.push({
             index: idx,
-            label: at.name || at.lang || `Audio ${idx + 1}`,
-            lang: at.lang || '',
+            label: rawName,
+            lang: lang,
             enabled: (idx === curIdx)
           });
         });
       } else if (videoEl.audioTracks && videoEl.audioTracks.length > 0) {
         for (let i = 0; i < videoEl.audioTracks.length; i++) {
           const a = videoEl.audioTracks[i];
+          const probedMeta = Array.isArray(window._probedAudioTracks) ? window._probedAudioTracks[i] : null;
+          const lang = a.language || probedMeta?.language || probedMeta?.lang || '';
           audioTracks.push({
             index: i,
-            label: a.label || a.language || `Audio ${i + 1}`,
-            lang: a.language || '',
+            label: a.label || probedMeta?.title || lang || `Audio ${i + 1}`,
+            lang: lang,
             enabled: a.enabled
           });
         }
@@ -3496,9 +3776,10 @@
           window.parent.postMessage({
             action: 'videoTracksDetected',
             subtitles: subTracks,
+            hasEmbeddedSubtitles: subTracks.length > 0,
             audios: audioTracks,
             audioTracks: audioTracks,
-            subtitlesActive: anyShowing,
+            subtitlesActive: anyShowing || Boolean(activeCues && activeCues.length > 0 && window._subtitlesExplicitlyActive),
             activeSubtitleLabel: showingLabel
           }, '*');
         }
@@ -3982,45 +4263,79 @@
                 }, '*');
               }
             } catch (_) { }
-          } else if (ev.data.action === 'selectSubtitleTrack') {
+          } else if (ev.data.action === 'selectSubtitleTrack' || ev.data.action === 'selectEmbeddedSubtitle') {
             const targetIndex = parseInt(ev.data.index, 10); // -1 to turn off
-            const isEnabled = (targetIndex !== -1 && !isNaN(targetIndex));
-            window._subtitlesExplicitlyActive = isEnabled;
-            window._subtitlesDisabled = !isEnabled;
+            const embId = ev.data.embeddedId || null;
+            const isEnabled = (embId !== null) || (targetIndex !== -1 && !isNaN(targetIndex));
+
+            if (!isEnabled) {
+              activeCues = [];
+              window._subtitlesExplicitlyActive = false;
+              window._subtitlesDisabled = true;
+              window._activeEmbeddedSubId = null;
+              window._activeNativeTextTrackIndex = -1;
+              if (window._currentHls) {
+                try {
+                  window._currentHls.subtitleDisplay = false;
+                  window._currentHls.subtitleTrack = -1;
+                } catch (_) { }
+              }
+              if (videoEl && videoEl.textTracks) {
+                for (let i = 0; i < videoEl.textTracks.length; i++) {
+                  videoEl.textTracks[i].mode = 'disabled';
+                }
+              }
+              if (videoEl) {
+                videoEl.querySelectorAll('track').forEach(t => { if (t.track) t.track.mode = 'disabled'; });
+              }
+              document.body.classList.remove('custom-subs-active');
+              const customSubEl = document.getElementById('customSubtitleText');
+              if (customSubEl) customSubEl.style.display = 'none';
+              if (window.plyrInstance) {
+                try { window.plyrInstance.toggleCaptions(false); } catch (_) { }
+              }
+              try {
+                if (window.parent && window.parent !== window) {
+                  window.parent.postMessage({ action: 'subtitleStateChanged', enabled: false, label: 'Off' }, '*');
+                }
+              } catch (_) { }
+              detectAndBroadcastTracks();
+              return;
+            }
+
+            const embList = Array.isArray(window._cachedEmbeddedSubTracks) ? window._cachedEmbeddedSubTracks : [];
+            const matchedEmb = embId
+              ? embList.find(e => e.id === embId)
+              : (embList[targetIndex] || null);
+
+            if (matchedEmb) {
+              activateEmbeddedSubtitleTrack(matchedEmb);
+              return;
+            }
+
+            window._subtitlesExplicitlyActive = true;
+            window._subtitlesDisabled = false;
             let activeLabel = '';
             if (videoEl.textTracks) {
               for (let i = 0; i < videoEl.textTracks.length; i++) {
-                if (isEnabled && i === targetIndex) {
-                  videoEl.textTracks[i].mode = 'showing';
+                if (i === targetIndex) {
+                  window._activeNativeTextTrackIndex = i;
+                  videoEl.textTracks[i].mode = videoEl.webkitDisplayingFullscreen ? 'showing' : 'hidden';
+                  videoEl.textTracks[i].oncuechange = updateSubtitleDisplay;
                   activeLabel = videoEl.textTracks[i].label || videoEl.textTracks[i].language || 'ON';
                 } else {
                   videoEl.textTracks[i].mode = 'disabled';
                 }
               }
             }
-            const selectedNativeTrack = isEnabled && videoEl.textTracks ? videoEl.textTracks[targetIndex] : null;
-            const isDynamicTrack = selectedNativeTrack && activeCues && activeCues.length > 0 && targetIndex === videoEl.textTracks.length - 1;
-            if (isDynamicTrack) {
-              document.body.classList.add('custom-subs-active');
-              updateSubtitleDisplay();
-            } else {
-              document.body.classList.remove('custom-subs-active');
-              const customSubEl = document.getElementById('customSubtitleText');
-              if (customSubEl) customSubEl.style.display = 'none';
-            }
-            if (!isEnabled) {
-              const tracks = videoEl.querySelectorAll('track');
-              tracks.forEach(t => { if (t.track) t.track.mode = 'disabled'; });
-            }
-            if (window.plyrInstance) {
-              try { window.plyrInstance.toggleCaptions(isEnabled); } catch (_) { }
-            }
+            document.body.classList.add('custom-subs-active');
+            updateSubtitleDisplay();
             try {
               if (window.parent && window.parent !== window) {
                 window.parent.postMessage({
                   action: 'subtitleStateChanged',
-                  enabled: isEnabled,
-                  label: activeLabel || (isEnabled ? 'On' : 'Off')
+                  enabled: true,
+                  label: activeLabel || 'On'
                 }, '*');
               }
             } catch (_) { }
@@ -4028,11 +4343,9 @@
             const targetIndex = parseInt(ev.data.index, 10);
             window._selectedAudioTrackIndex = targetIndex;
             let switchedClientSide = false;
-            if (window._currentHls && typeof window._currentHls.audioTrack !== 'undefined') {
+            if (window._currentHls && typeof window._currentHls.audioTrack !== 'undefined' && window._currentHls.audioTracks && window._currentHls.audioTracks.length > 1) {
               window._currentHls.audioTrack = targetIndex;
-              if (window._currentHls.audioTracks && window._currentHls.audioTracks.length > 1) {
-                switchedClientSide = true;
-              }
+              switchedClientSide = true;
             }
             if (!switchedClientSide && videoEl && videoEl.audioTracks && videoEl.audioTracks.length > 1) {
               for (let i = 0; i < videoEl.audioTracks.length; i++) {
@@ -4040,23 +4353,23 @@
               }
               switchedClientSide = true;
             }
-            // Reload with ?audio=N when switching server-side audio (including back to Track 0)
+            // Reload with ?audio=N on direct stream endpoint when switching server-side audio (e.g. non-HLS or iOS Safari)
             if (!switchedClientSide && targetIndex >= 0 && !isNaN(targetIndex) && ev.data.reloadWithTrack) {
               try {
                 const curTime = (videoEl && videoEl.currentTime > 0) ? Math.floor(videoEl.currentTime) : 0;
                 const wasPlaying = (videoEl && !videoEl.paused);
-                let newUrl = finalStreamUrl || (videoEl ? videoEl.src : '');
-                if (newUrl) {
-                  const uObj = new URL(newUrl, window.location.href);
+                let baseAudioUrl = directStreamFallbackUrl || finalStreamUrl || (videoEl ? videoEl.src : '');
+                if (baseAudioUrl) {
+                  const uObj = new URL(baseAudioUrl, window.location.href);
                   const prevAudio = uObj.searchParams.get('audio');
-                  if (prevAudio === String(targetIndex) || (!prevAudio && targetIndex === 0)) {
+                  if (prevAudio === String(targetIndex) || (!prevAudio && targetIndex === 0 && !finalStreamUrl.includes('.m3u8'))) {
                     detectAndBroadcastTracks();
                     return;
                   }
                   uObj.searchParams.delete('ss');
                   uObj.searchParams.delete('t');
                   uObj.searchParams.set('audio', String(targetIndex));
-                  newUrl = uObj.toString();
+                  const newUrl = uObj.toString();
                   finalStreamUrl = newUrl;
 
                   if (loaderEl) {
@@ -4469,12 +4782,20 @@
                 .then(data => {
                   if (timer) clearTimeout(timer);
                   if (!data || !data.ok) return;
+                  window._probedStreamOrigin = u.origin;
+                  window._probedStreamToken = token;
+                  const probedSubs = Array.isArray(data.subtitle_tracks) ? data.subtitle_tracks : (Array.isArray(data.subtitles) ? data.subtitles : []);
+                  if (probedSubs.length > 0) {
+                    window._probedSubtitleTracks = probedSubs;
+                  }
                   if (Array.isArray(data.audio_tracks) && data.audio_tracks.length > 0) {
                     window._probedAudioTracks = data.audio_tracks;
-                    if (typeof detectAndBroadcastTracks === 'function') detectAndBroadcastTracks();
+                  }
+                  if ((probedSubs.length > 0 || (Array.isArray(data.audio_tracks) && data.audio_tracks.length > 0)) && typeof detectAndBroadcastTracks === 'function') {
+                    detectAndBroadcastTracks();
                   }
                   if (!data.hls_path) return;
-                  const shouldUseHls = !!(data.needs_hls || (Array.isArray(data.audio_tracks) && data.audio_tracks.length > 1) || audioParam);
+                  const shouldUseHls = !!(data.needs_hls || (Array.isArray(data.audio_tracks) && data.audio_tracks.length > 1) || probedSubs.length > 0 || audioParam);
                   if (!shouldUseHls) return;
 
                   const hlsUrl = `${u.origin}${data.hls_path}`;
