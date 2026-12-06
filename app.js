@@ -9184,7 +9184,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
         // 2. Inbuilt Audio Tracks from Video Stream
         const receivedAudios = data.audioTracks || data.audios;
-        if (receivedAudios && Array.isArray(receivedAudios) && audioTrackList && receivedAudios.length > 0) {
+        const isSingleFallback = Array.isArray(receivedAudios) && receivedAudios.length === 1 && receivedAudios[0] && receivedAudios[0].isFallback;
+        if (receivedAudios && Array.isArray(receivedAudios) && audioTrackList && receivedAudios.length > 0 && !(isSingleFallback && audioTrackList.children.length > 1)) {
             audioTrackList.replaceChildren();
 
             const dualAudioBadge = document.getElementById("cinema-dual-audio-badge");

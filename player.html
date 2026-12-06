@@ -1664,11 +1664,20 @@
               if (loaderEl) loaderEl.style.opacity = '0';
               setTimeout(() => { if (loaderEl) loaderEl.style.display = 'none'; }, 400);
               if (hls.audioTracks && hls.audioTracks.length > 0) {
-                const preferredAudio = (typeof window._selectedAudioTrackIndex === 'number')
+                let preferredAudio = (typeof window._selectedAudioTrackIndex === 'number')
                   ? window._selectedAudioTrackIndex
-                  : (audioParam !== '' ? parseInt(audioParam, 10) : 0);
+                  : (audioParam !== '' ? parseInt(audioParam, 10) : -1);
+                if (isNaN(preferredAudio) || preferredAudio < 0) {
+                  const engIdx = hls.audioTracks.findIndex(at => {
+                    const l = String(at.lang || '').toLowerCase();
+                    const n = String(at.name || '').toLowerCase();
+                    return l === 'en' || l === 'eng' || n.includes('english');
+                  });
+                  preferredAudio = engIdx >= 0 ? engIdx : 0;
+                }
+                window._selectedAudioTrackIndex = (!isNaN(preferredAudio) && hls.audioTracks[preferredAudio]) ? preferredAudio : 0;
                 try {
-                  hls.audioTrack = (!isNaN(preferredAudio) && hls.audioTracks[preferredAudio]) ? preferredAudio : 0;
+                  hls.audioTrack = window._selectedAudioTrackIndex;
                 } catch (_) { }
               }
               if (hls.subtitleTracks && hls.subtitleTracks.length > 0 && !window._subtitlesExplicitlyActive) {
@@ -3777,7 +3786,8 @@
           index: 0,
           label: "Audio 1 (Original / Default)",
           lang: "orig",
-          enabled: true
+          enabled: true,
+          isFallback: true
         });
       }
       window._cachedAudioTracks = audioTracks;
