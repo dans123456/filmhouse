@@ -194,6 +194,68 @@
         .search-container input::placeholder {
             color: var(--text-muted);
         }
+        /* Optional Filter & Sort Chip Bars (Catalog & User Profiles) */
+        .admin-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .admin-filter-chips {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .admin-filter-chips::-webkit-scrollbar {
+            display: none;
+        }
+        .admin-filter-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-secondary);
+            border-radius: 14px;
+            padding: 5px 11px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: var(--font-primary);
+        }
+        .admin-filter-chip:hover {
+            border-color: rgba(255, 188, 0, 0.45);
+            color: #fff;
+        }
+        .admin-filter-chip.active {
+            background: rgba(255, 188, 0, 0.16);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        .admin-filter-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .admin-filter-select {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            font-size: 11px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+            font-family: var(--font-primary);
+        }
         .fulfill-link-url-input,
         .fulfill-stream-url-input,
         #fulfill-request-modal input[type="text"],
@@ -890,6 +952,34 @@
         <div class="search-container">
             <input type="text" id="catalog-search-input" placeholder="Search catalog by title, type, or ID...">
         </div>
+
+        <div class="admin-filter-bar" id="catalog-filter-bar">
+            <div class="admin-filter-chips" id="catalog-filter-chips">
+                <button type="button" class="admin-filter-chip active" data-cat-filter="all" onclick="setCatalogFilter('all')">All</button>
+                <button type="button" class="admin-filter-chip" data-cat-filter="no_download" onclick="setCatalogFilter('no_download')">⚠️ No Download</button>
+                <button type="button" class="admin-filter-chip" data-cat-filter="no_stream" onclick="setCatalogFilter('no_stream')">📵 No Stream</button>
+                <button type="button" class="admin-filter-chip" data-cat-filter="missing_both" onclick="setCatalogFilter('missing_both')">🧩 Missing Both</button>
+                <button type="button" class="admin-filter-chip" data-cat-filter="series" onclick="setCatalogFilter('series')">📺 TV Series</button>
+                <button type="button" class="admin-filter-chip" data-cat-filter="movie" onclick="setCatalogFilter('movie')">🎬 Movies</button>
+                <button type="button" class="admin-filter-chip" data-cat-filter="cam" onclick="setCatalogFilter('cam')">📽️ Cinema Cut</button>
+            </div>
+            <div class="admin-filter-controls">
+                <select id="catalog-quality-select" class="admin-filter-select" onchange="setCatalogQuality(this.value)">
+                    <option value="all" selected>All Qualities</option>
+                    <option value="4k">4K / 2160p</option>
+                    <option value="1080p">1080p</option>
+                    <option value="720p">720p</option>
+                    <option value="480p">480p</option>
+                    <option value="cam">CAM / Cinema Cut</option>
+                </select>
+                <select id="catalog-sort-select" class="admin-filter-select" onchange="setCatalogSort(this.value)">
+                    <option value="default" selected>Default (Newest)</option>
+                    <option value="rating">⭐ Highest Rated</option>
+                    <option value="year">📅 Release Year</option>
+                    <option value="title">🔤 Title (A–Z)</option>
+                </select>
+            </div>
+        </div>
         
         <div class="table-container" id="catalog-list">
             <div style="padding: 32px; text-align: center; color: var(--text-secondary);">Loading catalog items...</div>
@@ -1184,6 +1274,28 @@
             <button class="btn btn-primary" id="btn-remind-all-idle" style="background: rgba(255, 188, 0, 0.1); color: #ffbc00; border: 1px solid rgba(255, 188, 0, 0.25); padding: 8px 14px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; height: 36px; transition: all 0.2s;">
                 <span>Remind All Idle 🪙</span>
             </button>
+        </div>
+
+        <div class="admin-filter-bar" id="users-filter-bar">
+            <div class="admin-filter-chips" id="users-filter-chips">
+                <button type="button" class="admin-filter-chip active" data-user-filter="all" onclick="setUserFilter('all')">All</button>
+                <button type="button" class="admin-filter-chip" data-user-filter="active" onclick="setUserFilter('active')">🟢 Active (7d)</button>
+                <button type="button" class="admin-filter-chip" data-user-filter="idle" onclick="setUserFilter('idle')">💤 Idle</button>
+                <button type="button" class="admin-filter-chip" data-user-filter="streamers" onclick="setUserFilter('streamers')">🎬 Streamers</button>
+                <button type="button" class="admin-filter-chip" data-user-filter="downloaders" onclick="setUserFilter('downloaders')">📥 Downloaders</button>
+                <button type="button" class="admin-filter-chip" data-user-filter="requesters" onclick="setUserFilter('requesters')">💬 Requesters</button>
+                <button type="button" class="admin-filter-chip" data-user-filter="vip" onclick="setUserFilter('vip')">👑 1k+ Pts</button>
+            </div>
+            <div class="admin-filter-controls">
+                <select id="user-sort-select" class="admin-filter-select" onchange="setUserSort(this.value)">
+                    <option value="default" selected>Default Order</option>
+                    <option value="last_active">🕒 Last Active</option>
+                    <option value="points">🪙 Points (High→Low)</option>
+                    <option value="streamed">🎬 Most Streamed</option>
+                    <option value="downloaded">📥 Most Downloaded</option>
+                    <option value="requested">💬 Most Requested</option>
+                </select>
+            </div>
         </div>
         
         <div class="table-container" id="users-list">
@@ -1797,6 +1909,6 @@
     </div>
 
     <script src="seriesSchema.js?v=4"></script>
-    <script src="admin.js?v=131"></script>
+    <script src="admin.js?v=132"></script>
 </body>
 </html>

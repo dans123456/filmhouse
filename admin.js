@@ -1060,19 +1060,109 @@ function updateStatsCounters() {
 }
 
 // Render Users List with Filter Capability
+let activeUserFilter = "all";
+let activeUserSort = "default";
+
+window.setUserFilter = function(filter) {
+    activeUserFilter = filter || "all";
+    document.querySelectorAll("#users-filter-chips .admin-filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-user-filter") === activeUserFilter);
+    });
+    renderUsersList();
+};
+
+window.setUserSort = function(sortVal) {
+    activeUserSort = sortVal || "default";
+    renderUsersList();
+};
+
+function getUserTimestampMs(val) {
+    if (!val) return 0;
+    if (typeof val === "number") return val;
+    if (typeof val.toMillis === "function") return val.toMillis();
+    if (val.seconds) return val.seconds * 1000;
+    const parsed = new Date(val).getTime();
+    return isNaN(parsed) ? 0 : parsed;
+}
+
+function getUserMetricCounts(u) {
+    const bd = u.pointsBreakdown || {};
+    const lastActiveMs = Math.max(
+        getUserTimestampMs(u.lastActive),
+        getUserTimestampMs(u.lastLogin),
+        getUserTimestampMs(u.updatedAt),
+        getUserTimestampMs(u.farmingStartedAt)
+    );
+    const downloads = Number(bd.downloads || u.downloadsCount || 0);
+    const streamed = Number(bd.watched || u.streamsCount || u.watchCount || (u.watchPassUntil && u.watchPassUntil > 0 ? 1 : 0));
+    const requested = Number(u.requestsCount || u.totalRequests || 0);
+    const points = Number(u.points || 0);
+    return { lastActiveMs, downloads, streamed, requested, points };
+}
+
 function renderUsersList() {
     const listContainer = document.getElementById("users-list");
     if (!listContainer) return;
 
     listContainer.replaceChildren();
 
+    const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+    const counts = { all: allUsers.length, active: 0, idle: 0, streamers: 0, downloaders: 0, requesters: 0, vip: 0 };
+    allUsers.forEach(u => {
+        const m = getUserMetricCounts(u);
+        if (m.lastActiveMs >= sevenDaysAgo) counts.active++;
+        else counts.idle++;
+        if (m.streamed > 0) counts.streamers++;
+        if (m.downloads > 0) counts.downloaders++;
+        if (m.requested > 0) counts.requesters++;
+        if (m.points >= 1000) counts.vip++;
+    });
+
+    const chipLabels = {
+        all: `All (${counts.all})`,
+        active: `🟢 Active (${counts.active})`,
+        idle: `💤 Idle (${counts.idle})`,
+        streamers: `🎬 Streamers (${counts.streamers})`,
+        downloaders: `📥 Downloaders (${counts.downloaders})`,
+        requesters: `💬 Requesters (${counts.requesters})`,
+        vip: `👑 1k+ Pts (${counts.vip})`
+    };
+    document.querySelectorAll("#users-filter-chips .admin-filter-chip").forEach(btn => {
+        const key = btn.getAttribute("data-user-filter");
+        if (chipLabels[key]) btn.textContent = chipLabels[key];
+    });
+
     const searchQuery = (document.getElementById("user-search-input")?.value || "").toLowerCase().trim();
     const filtered = allUsers.filter(u => {
         const name = (u.fullName || "").toLowerCase();
         const username = (u.username || "").toLowerCase();
         const id = (u.id || "").toLowerCase();
-        return name.includes(searchQuery) || username.includes(searchQuery) || id.includes(searchQuery);
+        if (searchQuery && !name.includes(searchQuery) && !username.includes(searchQuery) && !id.includes(searchQuery)) {
+            return false;
+        }
+        if (activeUserFilter === "all") return true;
+        const m = getUserMetricCounts(u);
+        if (activeUserFilter === "active") return m.lastActiveMs >= sevenDaysAgo;
+        if (activeUserFilter === "idle") return m.lastActiveMs < sevenDaysAgo;
+        if (activeUserFilter === "streamers") return m.streamed > 0;
+        if (activeUserFilter === "downloaders") return m.downloads > 0;
+        if (activeUserFilter === "requesters") return m.requested > 0;
+        if (activeUserFilter === "vip") return m.points >= 1000;
+        return true;
     });
+
+    if (activeUserSort !== "default") {
+        filtered.sort((a, b) => {
+            const ma = getUserMetricCounts(a);
+            const mb = getUserMetricCounts(b);
+            if (activeUserSort === "last_active") return mb.lastActiveMs - ma.lastActiveMs;
+            if (activeUserSort === "points") return mb.points - ma.points;
+            if (activeUserSort === "streamed") return mb.streamed - ma.streamed;
+            if (activeUserSort === "downloaded") return mb.downloads - ma.downloads;
+            if (activeUserSort === "requested") return mb.requested - ma.requested;
+            return 0;
+        });
+    }
 
     if (filtered.length === 0) {
         listContainer.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--text-secondary);">No matching users found.</div>`;
@@ -4368,29 +4458,124 @@ function showMovieDetails(movie) {
     }
 }
 
+let activeCatalogFilter = "all";
+let activeCatalogQuality = "all";
+let activeCatalogSort = "default";
+
+window.setCatalogFilter = function(filter) {
+    activeCatalogFilter = filter || "all";
+    document.querySelectorAll("#catalog-filter-chips .admin-filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat-filter") === activeCatalogFilter);
+    });
+    renderCatalogList();
+};
+
+window.setCatalogQuality = function(q) {
+    activeCatalogQuality = q || "all";
+    renderCatalogList();
+};
+
+window.setCatalogSort = function(s) {
+    activeCatalogSort = s || "default";
+    renderCatalogList();
+};
+
+function getCatalogItemFlags(m) {
+    const hasDownload = Boolean(
+        m.downloadLink ||
+        (Array.isArray(m.links) && m.links.some(l => l && (typeof l === "string" ? l.trim() : String(l.url || "").trim())))
+    );
+    const hasStream = Boolean(
+        m.stream_url ||
+        (Array.isArray(m.stream_links) && m.stream_links.some(s => s && (s.stream_url || s.url))) ||
+        (Array.isArray(m.links) && m.links.some(l => l && typeof l === "object" && l.stream_url))
+    );
+    const t = String(m.type || "").toLowerCase();
+    const isSeries = t === "series" || t === "tv";
+    const qualityStrings = [];
+    if (Array.isArray(m.links)) m.links.forEach(l => { if (l && typeof l === "object" && l.quality) qualityStrings.push(String(l.quality).toLowerCase()); });
+    if (Array.isArray(m.stream_links)) m.stream_links.forEach(s => { if (s && typeof s === "object" && s.quality) qualityStrings.push(String(s.quality).toLowerCase()); });
+    const qJoined = qualityStrings.join(" ");
+    const isCam = qJoined.includes("cinema cut") || qJoined.includes("hdcam") || qJoined.includes("cam");
+    return { hasDownload, hasStream, isSeries, qJoined, isCam };
+}
+
 function renderCatalogList() {
     const listContainer = document.getElementById("catalog-list");
     if (!listContainer) return;
 
     listContainer.replaceChildren();
 
+    const catCounts = { all: allCatalogMovies.length, no_download: 0, no_stream: 0, missing_both: 0, series: 0, movie: 0, cam: 0 };
+    allCatalogMovies.forEach(m => {
+        const f = getCatalogItemFlags(m);
+        if (!f.hasDownload) catCounts.no_download++;
+        if (!f.hasStream) catCounts.no_stream++;
+        if (!f.hasDownload && !f.hasStream) catCounts.missing_both++;
+        if (f.isSeries) catCounts.series++;
+        else catCounts.movie++;
+        if (f.isCam) catCounts.cam++;
+    });
+
+    const catChipLabels = {
+        all: `All (${catCounts.all})`,
+        no_download: `⚠️ No Download (${catCounts.no_download})`,
+        no_stream: `📵 No Stream (${catCounts.no_stream})`,
+        missing_both: `🧩 Missing Both (${catCounts.missing_both})`,
+        series: `📺 TV Series (${catCounts.series})`,
+        movie: `🎬 Movies (${catCounts.movie})`,
+        cam: `📽️ Cinema Cut (${catCounts.cam})`
+    };
+    document.querySelectorAll("#catalog-filter-chips .admin-filter-chip").forEach(btn => {
+        const key = btn.getAttribute("data-cat-filter");
+        if (catChipLabels[key]) btn.textContent = catChipLabels[key];
+    });
+
     const searchQuery = (document.getElementById("catalog-search-input")?.value || "").toLowerCase().trim();
     const cleanCatQ = normalizeTitleForComparison(searchQuery);
     const colCatQ = getCollapsedTitle(searchQuery);
     const qTokens = searchQuery.split(/\s+/).filter(Boolean);
     const filtered = allCatalogMovies.filter(m => {
-        if (!searchQuery) return true;
-        const title = (m.title || "").toLowerCase();
-        const id = (m.csv_id || "").toLowerCase();
-        const type = (m.type || "").toLowerCase();
-        if (title.includes(searchQuery) || id.includes(searchQuery) || type.includes(searchQuery)) return true;
-        const normTitle = normalizeTitleForComparison(title);
-        const colTitle = getCollapsedTitle(title);
-        if (colCatQ && colTitle && colTitle.includes(colCatQ)) return true;
-        if (cleanCatQ && normTitle && normTitle.includes(cleanCatQ)) return true;
-        if (qTokens.length > 1 && qTokens.every(tok => title.includes(tok) || normTitle.includes(tok) || id.includes(tok))) return true;
-        return false;
+        if (searchQuery) {
+            const title = (m.title || "").toLowerCase();
+            const id = (m.csv_id || "").toLowerCase();
+            const type = (m.type || "").toLowerCase();
+            const normTitle = normalizeTitleForComparison(title);
+            const colTitle = getCollapsedTitle(title);
+            const matchesSearch = title.includes(searchQuery) || id.includes(searchQuery) || type.includes(searchQuery) ||
+                (colCatQ && colTitle && colTitle.includes(colCatQ)) ||
+                (cleanCatQ && normTitle && normTitle.includes(cleanCatQ)) ||
+                (qTokens.length > 1 && qTokens.every(tok => title.includes(tok) || normTitle.includes(tok) || id.includes(tok)));
+            if (!matchesSearch) return false;
+        }
+        const f = getCatalogItemFlags(m);
+        if (activeCatalogFilter === "no_download" && f.hasDownload) return false;
+        if (activeCatalogFilter === "no_stream" && f.hasStream) return false;
+        if (activeCatalogFilter === "missing_both" && (f.hasDownload || f.hasStream)) return false;
+        if (activeCatalogFilter === "series" && !f.isSeries) return false;
+        if (activeCatalogFilter === "movie" && f.isSeries) return false;
+        if (activeCatalogFilter === "cam" && !f.isCam) return false;
+
+        if (activeCatalogQuality !== "all") {
+            if (activeCatalogQuality === "4k" && !f.qJoined.includes("4k") && !f.qJoined.includes("2160")) return false;
+            else if (activeCatalogQuality === "cam" && !f.isCam) return false;
+            else if (activeCatalogQuality !== "4k" && activeCatalogQuality !== "cam" && !f.qJoined.includes(activeCatalogQuality)) return false;
+        }
+        return true;
     });
+
+    if (activeCatalogSort !== "default") {
+        filtered.sort((a, b) => {
+            if (activeCatalogSort === "rating") return (parseFloat(b.rating || 0) - parseFloat(a.rating || 0));
+            if (activeCatalogSort === "year") {
+                const ya = parseInt(String(a.year || a.release_date || "0").slice(0, 4), 10) || 0;
+                const yb = parseInt(String(b.year || b.release_date || "0").slice(0, 4), 10) || 0;
+                return yb - ya;
+            }
+            if (activeCatalogSort === "title") return String(a.title || "").localeCompare(String(b.title || ""));
+            return 0;
+        });
+    }
 
     if (filtered.length === 0) {
         listContainer.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--text-secondary);">No matching movies in catalog.</div>`;
