@@ -58,7 +58,7 @@ class LocalUserStore {
             await fs.promises.rename(tempPath, this.filePath);
         } catch (err) {
             console.error("[LocalUserStore] Error writing users asynchronously:", err.message);
-            try { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); } catch (_) {}
+            try { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); } catch (_) { }
         } finally {
             this._isWritingAsync = false;
             if (this._needsAnotherAsyncWrite) {
@@ -76,7 +76,7 @@ class LocalUserStore {
             fs.renameSync(tempPath, this.filePath);
         } catch (err) {
             console.error("[LocalUserStore] Error writing users to disk:", err.message);
-            try { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); } catch (_) {}
+            try { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); } catch (_) { }
         }
     }
 
@@ -165,7 +165,7 @@ class LocalUserStore {
             const metaPath = path.join(path.dirname(this.filePath), "users_sync_meta.json");
             let lastSyncMs = 0;
             if (this.users.size > 0 && fs.existsSync(metaPath)) {
-                try { lastSyncMs = parseInt(JSON.parse(fs.readFileSync(metaPath, "utf8")).lastSyncMs || "0", 10) || 0; } catch (_) {}
+                try { lastSyncMs = parseInt(JSON.parse(fs.readFileSync(metaPath, "utf8")).lastSyncMs || "0", 10) || 0; } catch (_) { }
             }
             let snapshot;
             if (this.users.size > 0 && lastSyncMs > 0) {
@@ -175,7 +175,7 @@ class LocalUserStore {
                 console.log("[LocalUserStore] Initial background sync from Firestore users collection...");
                 snapshot = await db.collection("users").get();
             }
-            try { fs.writeFileSync(metaPath, JSON.stringify({ lastSyncMs: Date.now() }), "utf8"); } catch (_) {}
+            try { fs.writeFileSync(metaPath, JSON.stringify({ lastSyncMs: Date.now() }), "utf8"); } catch (_) { }
             let addedCount = 0;
             const parseTs = (val) => {
                 if (!val) return Date.now();

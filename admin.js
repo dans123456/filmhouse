@@ -14,19 +14,19 @@ const safeStorage = (() => {
     return {
         getItem(key) {
             if (available) {
-                try { return window.localStorage.getItem(key); } catch (e) {}
+                try { return window.localStorage.getItem(key); } catch (e) { }
             }
             return inMemoryStorage.hasOwnProperty(key) ? inMemoryStorage[key] : null;
         },
         setItem(key, value) {
             if (available) {
-                try { window.localStorage.setItem(key, value); return; } catch (e) {}
+                try { window.localStorage.setItem(key, value); return; } catch (e) { }
             }
             inMemoryStorage[key] = String(value);
         },
         removeItem(key) {
             if (available) {
-                try { window.localStorage.removeItem(key); return; } catch (e) {}
+                try { window.localStorage.removeItem(key); return; } catch (e) { }
             }
             delete inMemoryStorage[key];
         }
@@ -236,7 +236,7 @@ function togglePanel(contentId, chevronId) {
     const content = document.getElementById(contentId);
     const chevron = document.getElementById(chevronId);
     if (!content) return;
-    
+
     if (content.style.display === "none") {
         content.style.display = "block";
         if (chevron) chevron.style.transform = "rotate(180deg)";
@@ -262,7 +262,7 @@ const firebaseConfig = {
 function escapeHTML(str) {
     if (str === null || str === undefined) return "";
     if (typeof str !== "string") str = String(str);
-    return str.replace(/[&<>"']/g, function(match) {
+    return str.replace(/[&<>"']/g, function (match) {
         const escapeMap = {
             '&': '&amp;',
             '<': '&lt;',
@@ -303,7 +303,7 @@ function cleanStreamInput(input) {
             if (pathMatch && pathMatch[1]) {
                 return pathMatch[1].trim();
             }
-        } catch (e) {}
+        } catch (e) { }
     }
     // Check for 24-character hex ID (standard in TGStream / MongoDB)
     const hexMatch = s.match(/\b([a-f0-9]{24})\b/i);
@@ -457,7 +457,7 @@ function parseBulkStreams(rawText, isSeries) {
 
 function extractMovieStreams(targetMovie) {
     if (!targetMovie) return [];
-    
+
     const isSeries = (targetMovie.type || '').toLowerCase() === 'series' || (targetMovie.type || '').toLowerCase() === 'tv';
     if (Array.isArray(targetMovie.stream_links)) {
         if (targetMovie.stream_links.length > 0) {
@@ -498,7 +498,7 @@ function extractMovieStreams(targetMovie) {
             return [];
         }
     }
-    
+
     // Check links array for stream_urls
     const extracted = [];
     if (Array.isArray(targetMovie.links)) {
@@ -524,7 +524,7 @@ function extractMovieStreams(targetMovie) {
         }
         return extracted;
     }
-    
+
     // Fallback to targetMovie.stream_url
     const single = cleanStreamInput(targetMovie.stream_url || '');
     if (single) {
@@ -607,7 +607,7 @@ function loadUsersFromCache() {
                 return parsed.users;
             }
         }
-    } catch (e) {}
+    } catch (e) { }
     return null;
 }
 
@@ -617,10 +617,10 @@ function saveUsersToCache(users) {
             timestamp: Date.now(),
             users: users
         }));
-    } catch (e) {}
+    } catch (e) { }
 }
 
-window.forceRefreshUsers = function(e) {
+window.forceRefreshUsers = function (e) {
     if (e && e.stopPropagation) e.stopPropagation();
     const refreshBtn = document.getElementById("btn-refresh-users");
     if (refreshBtn) {
@@ -690,7 +690,7 @@ function initUsersSync(force = false) {
                     renderUsersList();
                 }
             }
-        } catch (e) {}
+        } catch (e) { }
     });
 }
 
@@ -910,7 +910,7 @@ function updateStatsCounters() {
     // Total registered users
     const totalUsersEl = document.getElementById("stat-users");
     if (totalUsersEl) totalUsersEl.textContent = allUsers.length;
-    
+
     const usersBadgeEl = document.getElementById("users-count-badge");
     if (usersBadgeEl) usersBadgeEl.textContent = `${allUsers.length} Registered`;
 
@@ -952,7 +952,7 @@ function updateStatsCounters() {
                     categoryCounts[cleanCat] = (categoryCounts[cleanCat] || 0) + 1;
                 });
             });
-            
+
             categoriesList.innerHTML = "";
             const labelMap = {
                 "Main": "Main Featured Library 🌟",
@@ -1007,14 +1007,14 @@ function updateStatsCounters() {
     if (featureContainer && featuresList) {
         if (allUsers.length > 0) {
             featureContainer.style.display = "block";
-            
+
             let featureUsage = {
                 "🚪 App Visits & Logins": 0,
                 "🎬 Movie Plays & Streams": 0,
                 "📥 Link Downloads": 0,
                 "🔗 Referral Shares": 0
             };
-            
+
             allUsers.forEach(u => {
                 const bd = u.pointsBreakdown || {};
                 featureUsage["🚪 App Visits & Logins"] += parseInt(bd.visits || 0);
@@ -1022,9 +1022,9 @@ function updateStatsCounters() {
                 featureUsage["📥 Link Downloads"] += parseInt(bd.downloads || 0);
                 featureUsage["🔗 Referral Shares"] += parseInt(bd.shares || 0);
             });
-            
+
             const sortedFeatures = Object.entries(featureUsage).sort((a, b) => b[1] - a[1]);
-            
+
             featuresList.innerHTML = "";
             sortedFeatures.forEach(([featureName, count]) => {
                 const box = document.createElement("div");
@@ -1054,7 +1054,7 @@ function updateStatsCounters() {
             : (u.lastSeen.seconds ? u.lastSeen.seconds * 1000 : new Date(u.lastSeen).getTime());
         return lastSeenMs > 0 && (now - lastSeenMs) <= oneDayMs;
     }).length;
-    
+
     const activeTodayEl = document.getElementById("stat-active-today");
     if (activeTodayEl) activeTodayEl.textContent = activeToday;
 }
@@ -1104,7 +1104,7 @@ function renderUsersList() {
 
         const joinedDateStr = formatJoinedDate(u.joinedDate);
         const bd = u.pointsBreakdown || { downloads: 0, visits: 0, shares: 0, watched: 0 };
-        
+
         // Compute real-time mining status
         const farmingStartedAt = u.farmingStartedAt || 0;
         let miningStatusStr = "Idle 😴";
@@ -1121,7 +1121,7 @@ function renderUsersList() {
                 statusColor = "#ffbc00"; // Gold
             }
         }
-        
+
         row.innerHTML = `
             <div class="user-summary" style="display: flex; align-items: center; justify-content: space-between; width: 100%; cursor: pointer; user-select: none;">
                 <div style="display: flex; align-items: center; gap: 12px;">
@@ -1192,19 +1192,19 @@ function triggerMineReminder(userId, fullName) {
         alert("Firebase is not loaded!");
         return;
     }
-    
+
     db.collection("admin_reminders").add({
         userId: String(userId),
         type: "mine",
         timestamp: firebase.firestore.FieldValue.serverTimestamp()
     })
-    .then(() => {
-        alert(`Reminder notification queued for user "${fullName || 'Guest'}" (ID: ${userId})! The Telegram bot will deliver it instantly.`);
-    })
-    .catch(err => {
-        console.error("Error creating mine reminder doc:", err);
-        alert("Error queuing reminder: " + err.message);
-    });
+        .then(() => {
+            alert(`Reminder notification queued for user "${fullName || 'Guest'}" (ID: ${userId})! The Telegram bot will deliver it instantly.`);
+        })
+        .catch(err => {
+            console.error("Error creating mine reminder doc:", err);
+            alert("Error queuing reminder: " + err.message);
+        });
 }
 
 // Delete User from Firestore Database
@@ -1232,7 +1232,7 @@ function deleteUserFromFirestore(userId) {
 function parseRequestDate(val) {
     if (!val) return null;
     if (typeof val.toDate === 'function') {
-        try { return val.toDate(); } catch(e) {}
+        try { return val.toDate(); } catch (e) { }
     }
     if (val && typeof val.seconds === 'number') {
         return new Date(val.seconds * 1000);
@@ -1249,19 +1249,19 @@ function formatRequestDateTime(date, includeYear = true) {
     if (!date) return "";
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    
+
     const dayName = days[date.getDay()];
     const monthName = months[date.getMonth()];
     const dayNum = date.getDate();
     const year = date.getFullYear();
-    
+
     let hours = date.getHours();
     const minutes = String(date.getMinutes()).padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
     hours = hours % 12;
     hours = hours ? hours : 12;
     const hoursStr = String(hours).padStart(2, '0');
-    
+
     const timeStr = `${hoursStr}:${minutes} ${ampm}`;
     const yearStr = includeYear ? `, ${year}` : '';
     return `${dayName}, ${monthName} ${dayNum}${yearStr} • ${timeStr}`;
@@ -1273,12 +1273,12 @@ function getRelativeTimeAgo(date) {
     const now = Date.now();
     const diffMs = now - date.getTime();
     if (diffMs < 0) return "Just now";
-    
+
     const diffSecs = Math.floor(diffMs / 1000);
     const diffMins = Math.floor(diffSecs / 60);
     const diffHours = Math.floor(diffMins / 60);
     const diffDays = Math.floor(diffHours / 24);
-    
+
     if (diffSecs < 60) return "Just now";
     if (diffMins < 60) return `${diffMins}m ago`;
     if (diffHours < 24) return `${diffHours}h ago`;
@@ -1312,24 +1312,24 @@ function renderRequestsList() {
             : (r.type || "Movie");
 
         // Key strictly separates distinct media releases, remakes, seasons, AND Stream vs Download requests
-        const key = tmdbPart 
-            ? `${cleanTitle}_tmdb_${tmdbPart}_${specPart}_${reqModeKey}` 
+        const key = tmdbPart
+            ? `${cleanTitle}_tmdb_${tmdbPart}_${specPart}_${reqModeKey}`
             : (yearPart ? `${cleanTitle}_year_${yearPart}_${specPart}_${reqModeKey}` : `${cleanTitle}_${specPart}_${reqModeKey}`);
 
         const reqDate = parseRequestDate(r.requestedAt || r._localTime || r.createdAt || r.timestamp);
         const reqTime = reqDate ? reqDate.getTime() : 0;
 
         if (!counts[key]) {
-            counts[key] = { 
-                title: rawTitle, 
-                type: resolvedMediaType, 
+            counts[key] = {
+                title: rawTitle,
+                type: resolvedMediaType,
                 category: r.category || "",
                 year: yearPart,
                 tmdb_id: r.tmdb_id || null,
                 csv_id: r.csv_id || null,
                 seasonOrPart: r.seasonOrPart || "",
-                count: 0, 
-                isPriority: false, 
+                count: 0,
+                isPriority: false,
                 isStreamRequest: isDocStreamReq,
                 requestType: reqModeKey,
                 isFulfilled: true,
@@ -1375,12 +1375,12 @@ function renderRequestsList() {
         }
         counts[key].count++;
         counts[key].docIds.push(r.docId);
-        
+
         const reqUser = r.requestedById || "unknown";
         if (!counts[key].requesters.includes(reqUser)) {
             counts[key].requesters.push(reqUser);
         }
-        
+
         counts[key].requesterDetails.push({
             userId: r.requestedById || "unknown",
             username: r.requestedBy || r.user || "guest",
@@ -1394,11 +1394,11 @@ function renderRequestsList() {
             requestedAtFormatted: reqDate ? formatRequestDateTime(reqDate) : "Unknown date",
             relativeTime: reqDate ? getRelativeTimeAgo(reqDate) : ""
         });
-        
+
         if (r.status === "priority" || r.boosted === true || r.isPriority === true) {
             counts[key].isPriority = true;
         }
-        
+
         // Track active claim lock
         if (r.adminClaimId) {
             const claimTime = r.adminClaimTime && typeof r.adminClaimTime.toDate === 'function' ? r.adminClaimTime.toDate() : null;
@@ -1408,7 +1408,7 @@ function renderRequestsList() {
                 counts[key].adminClaimName = r.adminClaimName;
             }
         }
-        
+
         // A request doc is fulfilled ONLY if it has an explicit fulfilled/claimed status, a download link, or verified exact match in catalog
         const isDocFulfilled = isRequestFulfilled(r);
         if (!isDocFulfilled) {
@@ -1430,7 +1430,7 @@ function renderRequestsList() {
         if (cleanReqQ && norm && norm.includes(cleanReqQ)) return true;
         return false;
     });
-    
+
     // Apply tab filter
     const fulfilledCount = filteredRequests.filter(r => r.isFulfilled).length;
     switch (requestFilterTab) {
@@ -1448,7 +1448,7 @@ function renderRequestsList() {
             break;
         // "all" = no filter
     }
-    
+
     // Sorting logic based on sort selector dropdown (Default: Newest First with High Priority pinned at top)
     const sortSelect = document.getElementById("requests-sort-select");
     const sortMode = sortSelect ? sortSelect.value : "newest";
@@ -1485,7 +1485,7 @@ function renderRequestsList() {
 
     const badgeEl = document.getElementById("requests-count-badge");
     if (badgeEl) badgeEl.textContent = `${filteredRequests.length} Titles`;
-    
+
     // Show/hide clear fulfilled button
     const clearBtn = document.getElementById("btn-clear-fulfilled");
     if (clearBtn) {
@@ -1493,7 +1493,7 @@ function renderRequestsList() {
     }
 
     if (filteredRequests.length === 0) {
-        const emptyMsg = requestFilterTab === "actionable" 
+        const emptyMsg = requestFilterTab === "actionable"
             ? "All requests are fulfilled! Switch to the \"Fulfilled\" or \"All\" tab to view them."
             : "No matching requests in this filter.";
         listContainer.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--text-secondary);">${emptyMsg}</div>`;
@@ -1506,7 +1506,7 @@ function renderRequestsList() {
         row.style.cssText = "display: flex; flex-direction: column; padding: 12px 16px; border-bottom: 1px solid var(--border-color); gap: 8px;";
 
         const currentAdminId = getCurrentAdminIdentity().id;
-        
+
         let badgeMarkup = "";
         let isLockedByOther = false;
         let claimBadgeMarkup = "";
@@ -1563,7 +1563,7 @@ function renderRequestsList() {
         } else {
             const fulfillerLabel = req.fulfilledBy ? `Fulfilled by ${escapeHTML(req.fulfilledBy)} ✅` : `Resolved ✅`;
             const linkBtn = (!req.isStreamRequest && req.downloadLink)
-                ? `<a href="${escapeHTML(req.downloadLink)}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; color: var(--primary-color); text-decoration: none; border: 1px solid rgba(255,188,0,0.3); padding: 3px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; background: rgba(255,188,0,0.05);">📥 Link</a>` 
+                ? `<a href="${escapeHTML(req.downloadLink)}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; color: var(--primary-color); text-decoration: none; border: 1px solid rgba(255,188,0,0.3); padding: 3px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; background: rgba(255,188,0,0.05);">📥 Link</a>`
                 : (req.isStreamRequest && req.stream_url
                     ? `<span style="font-size: 11px; color: #c084fc; border: 1px solid rgba(168,85,247,0.35); padding: 3px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; background: rgba(168,85,247,0.1);">▶️ Stream Live</span>`
                     : "");
@@ -1608,7 +1608,7 @@ function renderRequestsList() {
                 } else {
                     statusBadge = `<span style="color: #ffbc00; font-weight: bold; background: rgba(255, 188, 0, 0.1); padding: 1px 6px; border-radius: 4px;">🟠 Pending</span>`;
                 }
-                
+
                 const timeTag = detail.requestedAtFormatted ? `
                     <div style="font-size: 10px; color: var(--text-muted); margin-top: 3px; display: flex; align-items: center; gap: 4px;">
                         <span>📅</span>
@@ -1730,8 +1730,8 @@ function renderRequestsList() {
                 if (targetPane) {
                     const isHidden = targetPane.style.display === "none";
                     targetPane.style.display = isHidden ? "block" : "none";
-                    toggleLink.textContent = isHidden 
-                        ? `Hide Requesters (${req.count}) 📂` 
+                    toggleLink.textContent = isHidden
+                        ? `Hide Requesters (${req.count}) 📂`
                         : `Show Requesters (${req.count}) 📁`;
                 }
             });
@@ -1746,13 +1746,13 @@ function deleteMovieTitleRequests(title, docIds) {
     if (!confirm(`Are you sure you want to delete all requests for "${title}"? This will permanently remove ${docIds.length} request document(s) from the database.`)) {
         return;
     }
-    
+
     // Chunk document IDs in sizes of 500 to stay within Firestore limits
     const chunks = [];
     for (let i = 0; i < docIds.length; i += 500) {
         chunks.push(docIds.slice(i, i + 500));
     }
-    
+
     const promises = chunks.map(chunk => {
         const batch = db.batch();
         chunk.forEach(id => {
@@ -1760,7 +1760,7 @@ function deleteMovieTitleRequests(title, docIds) {
         });
         return batch.commit();
     });
-    
+
     Promise.all(promises).then(() => {
         showToast(`Successfully deleted ${docIds.length} request(s) for "${title}"!`, "success");
         allRequests = allRequests.filter(r => !docIds.includes(r.docId));
@@ -1773,7 +1773,7 @@ function deleteMovieTitleRequests(title, docIds) {
 
 function fulfillMovieTitleRequests(title, docIds, reqMeta = null) {
     if (typeof firebase === "undefined" || !db) return;
-    
+
     const targetDocIds = Array.isArray(docIds) && docIds.length > 0 ? docIds : [];
     if (targetDocIds.length === 0) return;
 
@@ -1827,22 +1827,22 @@ function fulfillMovieTitleRequests(title, docIds, reqMeta = null) {
         const proceedToModal = () => {
             const modal = document.getElementById("fulfill-request-modal");
             const titleEl = document.getElementById("fulfill-modal-title");
-            
+
             if (!modal || !titleEl) return;
-            
+
             const yearStr = reqMeta && reqMeta.year ? String(reqMeta.year).trim() : "";
             currentFulfillTitle = title;
             currentFulfillDocIds = targetDocIds;
-            
+
             const isStreamModalReq = Boolean(reqMeta && isStreamRequestDoc(reqMeta));
             titleEl.textContent = `Fulfill ${isStreamModalReq ? "Stream" : "Download"} Request: "${title}${yearStr && !title.includes(yearStr) ? ` (${yearStr})` : ''}"`;
-            
+
             const existingMovie = findCatalogMovieForRequest(reqMeta, title, yearStr);
 
             const matchedReq = (reqMeta && reqMeta.title) ? reqMeta : (allRequests.find(r => targetDocIds.includes(r.docId)) || allRequests.find(r => (r.title || "").toLowerCase().trim() === (title || "").toLowerCase().trim()));
             currentFulfillReq = matchedReq;
             const isSeries = isRequestSeries(matchedReq, existingMovie);
-            
+
             let reqSpec = matchedReq ? (matchedReq.seasonOrPart || "") : "";
             if (!reqSpec && title) {
                 const seMatch = title.match(/\((s\d+[:\s\-]*e\d+|season\s*\d+[^)]*)\)/i);
@@ -1874,9 +1874,9 @@ function fulfillMovieTitleRequests(title, docIds, reqMeta = null) {
 
 async function releaseClaimLock(title, docIds = []) {
     if (typeof firebase === "undefined" || !db) return;
-    
+
     const currentAdminId = getCurrentAdminIdentity().id;
-    
+
     if (Array.isArray(docIds) && docIds.length > 0) {
         try {
             for (let i = 0; i < docIds.length; i += 450) {
@@ -1922,7 +1922,7 @@ async function releaseClaimLock(title, docIds = []) {
 // Helper utility for debouncing search input events
 function createAdminDebounce(fn, delay = 200) {
     let timer = null;
-    return function(...args) {
+    return function (...args) {
         clearTimeout(timer);
         timer = setTimeout(() => fn.apply(this, args), delay);
     };
@@ -1970,17 +1970,17 @@ if (requestsSortSelect) {
 // Batch-delete all fulfilled requests from Firestore (chunked to <= 450 ops per batch)
 async function clearFulfilledRequests() {
     if (typeof firebase === "undefined" || !db) return;
-    
+
     const fulfilledDocs = allRequests.filter(r => isRequestFulfilled(r));
     if (fulfilledDocs.length === 0) {
         showToast("No fulfilled requests to clear.", "info");
         return;
     }
-    
+
     if (!confirm(`Delete ${fulfilledDocs.length} fulfilled request document(s) from Firestore? This cannot be undone.`)) {
         return;
     }
-    
+
     try {
         for (let i = 0; i < fulfilledDocs.length; i += 450) {
             const batch = db.batch();
@@ -2111,9 +2111,9 @@ async function verifyAdminAccess() {
     }
 
     // Context & Bypass checks
-    const isLocal = window.location.hostname === "localhost" || 
-                    window.location.hostname === "127.0.0.1" || 
-                    window.location.protocol === "file:";
+    const isLocal = window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.protocol === "file:";
 
     const urlParams = new URLSearchParams(window.location.search);
     const queryTgId = urlParams.get("tg_id") || urlParams.get("admin_id");
@@ -2174,8 +2174,8 @@ async function verifyAdminAccess() {
     const idBox = document.getElementById("your-tg-id-box");
     if (idBox) {
         const currentName = sessionStorage.getItem("admin_auth_name");
-        idBox.textContent = currentTgId 
-            ? `Your Telegram ID: ${currentTgId}${currentName ? ` (${currentName})` : ''}` 
+        idBox.textContent = currentTgId
+            ? `Your Telegram ID: ${currentTgId}${currentName ? ` (${currentName})` : ''}`
             : "Not running inside Telegram WebApp";
     }
 
@@ -2356,7 +2356,7 @@ if (saveAdminsBtn) {
         const slaveInput = document.getElementById("admin-slave-tg-ids");
         if (db) {
             const defaultAdmins = ["1329840839", "1175336733"];
-            
+
             let masterIds = [];
             if (masterInput) {
                 masterIds = masterInput.value.trim().split(",")
@@ -2431,7 +2431,7 @@ if (saveTelegramWebhookBtn) {
             // Save locally first for instant access
             localStorage.setItem("filmhouse_telegram_webhook_url", url);
             telegramWebhookUrl = url;
-            
+
             if (db) {
                 try {
                     await db.collection("settings").doc("telegram").set({
@@ -2459,7 +2459,7 @@ if (saveTelegramPingsBtn) {
             const urlsStr = pingsInput.value.trim();
             // Save locally first for instant access
             localStorage.setItem("filmhouse_telegram_ping_urls", urlsStr);
-            
+
             if (db) {
                 try {
                     await db.collection("settings").doc("telegram").set({
@@ -2531,11 +2531,11 @@ if (typeof db !== "undefined" && db) {
                 if (serverBotStatusText) {
                     const isUpToDate = !!task.alreadyUpToDate;
                     const header = isUpToDate ? "✅ <b>Repository Already Up to Date</b>" : "🎉 <b>Server Updated Successfully!</b>";
-                    const subtitle = isUpToDate 
-                        ? "Ubuntu server is running the latest build with 0 syntax errors." 
+                    const subtitle = isUpToDate
+                        ? "Ubuntu server is running the latest build with 0 syntax errors."
                         : "Latest code pulled and PM2 zero-downtime reload initiated.";
-                    const outputSnippet = task.output 
-                        ? `<pre style="font-family: monospace; font-size: 10px; background: rgba(0,0,0,0.4); padding: 6px 8px; border-radius: 4px; margin: 6px 0 0 0; overflow-x: auto; max-height: 80px; white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere; box-sizing: border-box; max-width: 100%; color: #a0aec0;">${formatSafeHtml(task.output.trim().slice(0, 300))}</pre>` 
+                    const outputSnippet = task.output
+                        ? `<pre style="font-family: monospace; font-size: 10px; background: rgba(0,0,0,0.4); padding: 6px 8px; border-radius: 4px; margin: 6px 0 0 0; overflow-x: auto; max-height: 80px; white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere; box-sizing: border-box; max-width: 100%; color: #a0aec0;">${formatSafeHtml(task.output.trim().slice(0, 300))}</pre>`
                         : "";
                     serverBotStatusText.innerHTML = `${header}<br><span style="font-size: 10px; color: var(--text-secondary);">${subtitle}</span>${outputSnippet}`;
                     serverBotStatusText.style.color = "#28a745";
@@ -2566,7 +2566,7 @@ if (serverBotUpdateBtn) {
             showToast("Firestore database connection required to trigger server update.", "warning");
             return;
         }
-        
+
         const confirmUpdate = confirm("Are you sure you want to pull the latest code from GitHub into your Ubuntu server bot?\n\nThis will safely verify JavaScript syntax and reload PM2 with zero downtime.");
         if (!confirmUpdate) return;
 
@@ -2630,7 +2630,7 @@ if (saveWelcomeMessageBtn) {
         const appUrlInput = document.getElementById("telegram-welcome-app-url");
         const chanTextInput = document.getElementById("telegram-welcome-channel-text");
         const chanUrlInput = document.getElementById("telegram-welcome-channel-url");
-        
+
         if (welcomeImgInput && welcomeTextInput && appTextInput && appUrlInput && chanTextInput && chanUrlInput) {
             const photoUrl = welcomeImgInput.value.trim();
             const text = welcomeTextInput.value.trim();
@@ -2638,12 +2638,12 @@ if (saveWelcomeMessageBtn) {
             const appButtonUrl = appUrlInput.value.trim();
             const channelButtonText = chanTextInput.value.trim();
             const channelButtonUrl = chanUrlInput.value.trim();
-            
+
             if (db) {
                 try {
                     saveWelcomeMessageBtn.disabled = true;
                     saveWelcomeMessageBtn.textContent = "Saving... ⏳";
-                    
+
                     await db.collection("settings").doc("welcome").set({
                         photoUrl: photoUrl,
                         text: text,
@@ -2654,7 +2654,7 @@ if (saveWelcomeMessageBtn) {
                         fileId: null, // Clear cached fileId so bot fetches the new URL
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     }, { merge: true });
-                    
+
                     showToast("Welcome Message configuration saved successfully! 📢", "success");
                 } catch (e) {
                     console.error("Error saving welcome config to Firestore:", e);
@@ -2730,12 +2730,12 @@ if (testConnBtn) {
     testConnBtn.addEventListener("click", async () => {
         const tokenInput = document.getElementById("github-token");
         const token = tokenInput ? tokenInput.value.trim() : "";
-        
+
         testConnBtn.disabled = true;
         testConnBtn.textContent = "Testing... ⏳";
-        
+
         let logMsg = "--- GitHub API Diagnostics ---\n";
-        
+
         try {
             // Stage 1: Public Connection & DNS test
             logMsg += "Stage 1: Testing public DNS & API routing... ";
@@ -2744,13 +2744,13 @@ if (testConnBtn) {
                 headers: { "Accept": "application/vnd.github.v3+json" }
             });
             const latency1 = Date.now() - start1;
-            
+
             if (publicRes.ok) {
                 logMsg += `SUCCESS (Latency: ${latency1}ms)\n`;
             } else {
                 logMsg += `FAILED (HTTP Status: ${publicRes.status} ${publicRes.statusText})\n`;
             }
-            
+
             // Stage 2: Token verification & repository write permissions
             if (token) {
                 logMsg += "Stage 2: Testing Token Authorization... ";
@@ -2762,7 +2762,7 @@ if (testConnBtn) {
                     }
                 });
                 const latency2 = Date.now() - start2;
-                
+
                 if (authRes.ok) {
                     const repoData = await authRes.json();
                     const pushAccess = repoData.permissions ? repoData.permissions.push : false;
@@ -2779,7 +2779,7 @@ if (testConnBtn) {
             } else {
                 logMsg += "Stage 2: SKIPPED (No token entered to test)\n";
             }
-            
+
             alert(logMsg);
         } catch (e) {
             logMsg += `FAILED\nError Details: ${e.message}\n\n`;
@@ -2805,7 +2805,7 @@ if (saveTmdbKeyBtn) {
             // Save locally first for instant access
             localStorage.setItem("filmhouse_tmdb_key", key);
             TMDB_API_KEY = key;
-            
+
             if (db) {
                 try {
                     await db.collection("settings").doc("tmdb").set({
@@ -2865,16 +2865,16 @@ async function loadCatalog() {
         // Purge dangerous legacy full-catalog snapshot drafts so stale browser memory can NEVER overwrite live GitHub streams
         try {
             localStorage.removeItem("filmhouse_unpublished_catalog");
-        } catch (_) {}
+        } catch (_) { }
 
         const token = (document.getElementById("github-token")?.value.trim()) || githubToken;
         let responseData = null;
-        
+
         if (token) {
             const owner = "dans123456";
             const repo = "filmhouse";
             const pathJSON = "MOVIE/Data/movies_metadata.json";
-            
+
             try {
                 const fetched = await fetchRemoteGitHubJsonWithSha(owner, repo, pathJSON, token);
                 if (fetched && fetched.sha) lastKnownJsonSha = fetched.sha;
@@ -2883,7 +2883,7 @@ async function loadCatalog() {
                 console.warn("Failed to load catalog from GitHub API, falling back to local file:", err);
             }
         }
-        
+
         if (!responseData) {
             const response = await fetch("./MOVIE/Data/movies_metadata.json?t=" + Date.now(), {
                 headers: {
@@ -2898,7 +2898,7 @@ async function loadCatalog() {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
         }
-        
+
         // Merge duplicate csv_id/tmdb_id series rows so all scanned episode stream_links appear together
         if (Array.isArray(responseData)) {
             const mergedMap = new Map();
@@ -3056,7 +3056,7 @@ function renderDetailsStreamsReadOnlyHTML(streams, movie, isSeries) {
         const label = isSeries ? `${seasonPrefix}Episode ${epNum}` : (s.quality || `Link ${idx + 1}`);
         const tokenVal = s.stream_url || s.url || '';
         const playUrl = `https://dans123456.github.io/filmhouse/player.html?watch=${encodeURIComponent(tokenVal)}&title=${encodeURIComponent(movie.title)}${isSeries ? `&ep=${epNum}` : ''}`;
-        
+
         return `
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; gap: 8px;">
                 <div style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;">
@@ -3080,7 +3080,7 @@ function renderDetailsStreamsReadOnlyHTML(streams, movie, isSeries) {
 function showMovieDetails(movie) {
     const detailsBody = document.getElementById("details-modal-body");
     if (!detailsBody || !movieDetailsModal) return;
-    
+
     const isSeries = (movie.type || "").toLowerCase() === 'series' || (movie.type || "").toLowerCase() === 'tv';
     const badgeColor = isSeries ? 'var(--primary-color)' : '#00bcd4';
     const posterUrl = getPosterUrl(movie.poster);
@@ -3092,7 +3092,7 @@ function showMovieDetails(movie) {
         return q.includes("cinema cut") || q.includes("hdcam") || q.includes("cam");
     });
     const cinemaCutBadge = hasCinemaCut ? `<span style="font-size: 10px; background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 87, 34, 0.2)); border: 1px solid rgba(255, 152, 0, 0.4); color: #ff9800; padding: 2px 8px; border-radius: 4px; margin-left: 8px; font-weight: 800;">📽️ Cinema Cut</span>` : "";
-    
+
     detailsBody.innerHTML = `
         <!-- Read-Only Title Info View -->
         <div id="details-title-info-view" style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;">
@@ -3191,35 +3191,35 @@ function showMovieDetails(movie) {
                 </div>
                 <div id="edit-movie-categories-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; background: rgba(0,0,0,0.15); border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; max-height: 110px; overflow-y: auto; box-sizing: border-box;">
                     ${[
-                        { key: "Main", label: "Main (Home)" },
-                        { key: "Hollywood/British Movies", label: "Hollywood Movies" },
-                        { key: "Hollywood/British Series", label: "Hollywood Series" },
-                        { key: "Bollywood", label: "Bollywood" },
-                        { key: "Asian Drama", label: "Asian Drama" },
-                        { key: "Asian Movies", label: "Asian Movies" },
-                        { key: "African", label: "African" },
-                        { key: "Anime Series", label: "Anime Series" },
-                        { key: "Anime Movies", label: "Anime Movies" },
-                        { key: "Comic", label: "Comic" },
-                        { key: "Animated Movies", label: "Animated" },
-                        { key: "Kids Shows and Movies (Nickelodeon and Disney)", label: "Kids" },
-                        { key: "Classic Movies", label: "Classics" },
-                        { key: "Erotic Movies", label: "Erotic" },
-                        { key: "Teen/High-School", label: "Teen / High-School" },
-                        { key: "Christian Movies", label: "Christian" }
-                    ].map(cat => {
-                        const isChecked = (movie.categories && (
-                            movie.categories.includes(cat.key) ||
-                            (cat.key === "Asian Drama" && movie.categories.includes("Korean Drama")) ||
-                            (cat.key === "Asian Movies" && movie.categories.includes("Korean Movies")) ||
-                            (cat.key === "Anime Series" && movie.categories.includes("Anime"))
-                        )) ? 'checked' : '';
-                        return `
+            { key: "Main", label: "Main (Home)" },
+            { key: "Hollywood/British Movies", label: "Hollywood Movies" },
+            { key: "Hollywood/British Series", label: "Hollywood Series" },
+            { key: "Bollywood", label: "Bollywood" },
+            { key: "Asian Drama", label: "Asian Drama" },
+            { key: "Asian Movies", label: "Asian Movies" },
+            { key: "African", label: "African" },
+            { key: "Anime Series", label: "Anime Series" },
+            { key: "Anime Movies", label: "Anime Movies" },
+            { key: "Comic", label: "Comic" },
+            { key: "Animated Movies", label: "Animated" },
+            { key: "Kids Shows and Movies (Nickelodeon and Disney)", label: "Kids" },
+            { key: "Classic Movies", label: "Classics" },
+            { key: "Erotic Movies", label: "Erotic" },
+            { key: "Teen/High-School", label: "Teen / High-School" },
+            { key: "Christian Movies", label: "Christian" }
+        ].map(cat => {
+            const isChecked = (movie.categories && (
+                movie.categories.includes(cat.key) ||
+                (cat.key === "Asian Drama" && movie.categories.includes("Korean Drama")) ||
+                (cat.key === "Asian Movies" && movie.categories.includes("Korean Movies")) ||
+                (cat.key === "Anime Series" && movie.categories.includes("Anime"))
+            )) ? 'checked' : '';
+            return `
                             <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; color: #fff;">
                                 <input type="checkbox" class="edit-cat-checkbox" value="${cat.key}" ${isChecked}> ${cat.label}
                             </label>
                         `;
-                    }).join('')}
+        }).join('')}
                 </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 4px; width: 100%;">
@@ -3244,15 +3244,15 @@ function showMovieDetails(movie) {
             <!-- Read-Only View -->
             <div id="links-view-container" style="max-height: 150px; overflow-y: auto; background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: 6px; padding: 10px;">
                 ${linksList.length ? linksList.map((link, idx) => {
-                    const linkUrl = typeof link === 'object' && link !== null ? link.url : link;
-                    const linkQuality = typeof link === 'object' && link !== null && link.quality ? link.quality : "720p";
-                    return `
+            const linkUrl = typeof link === 'object' && link !== null ? link.url : link;
+            const linkQuality = typeof link === 'object' && link !== null && link.quality ? link.quality : "720p";
+            return `
                         <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
                             <span style="font-size: 12px; color: var(--text-secondary); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 82%;" title="${escapeHTML(linkUrl)}">Link ${idx + 1} (${escapeHTML(linkQuality)}): ${escapeHTML(linkUrl)}</span>
                             <a href="${escapeHTML(linkUrl)}" target="_blank" style="font-size: 12px; color: var(--primary-color); text-decoration: none; font-weight: 600; padding: 2px 8px; background: rgba(255, 188, 0, 0.05); border: 1px solid rgba(255, 188, 0, 0.2); border-radius: 4px;">Test 🔗</a>
                         </div>
                     `;
-                }).join('') : '<p style="margin: 0; font-size: 12px; color: var(--text-muted); text-align: center; padding: 10px;">No links added</p>'}
+        }).join('') : '<p style="margin: 0; font-size: 12px; color: var(--text-muted); text-align: center; padding: 10px;">No links added</p>'}
             </div>
 
             <!-- Editor View (Hidden by default) -->
@@ -3328,10 +3328,10 @@ function showMovieDetails(movie) {
                         <option value="">Complete Series (All Seasons)</option>
                         ${movie.last_uploaded_episode ? `<option value="Episode ${movie.last_uploaded_episode}" selected>Episode ${movie.last_uploaded_episode} (Latest Uploaded)</option>` : ''}
                         ${Array.from({ length: Math.max(movie.last_uploaded_episode || 0, (movie.stream_links || []).length) }, (_, i) => {
-                            const ep = i + 1;
-                            if (ep === movie.last_uploaded_episode) return '';
-                            return `<option value="Episode ${ep}">Episode ${ep}</option>`;
-                        }).join('')}
+            const ep = i + 1;
+            if (ep === movie.last_uploaded_episode) return '';
+            return `<option value="Episode ${ep}">Episode ${ep}</option>`;
+        }).join('')}
                         <option value="Season 1">Season 1</option>
                         <option value="Season 2">Season 2</option>
                         <option value="Season 3">Season 3</option>
@@ -3375,16 +3375,16 @@ function showMovieDetails(movie) {
             </button>
         </div>
     `;
-    
+
     // Links Editor logic binding
     const editToggle = document.getElementById("btn-edit-links-toggle");
     const viewContainer = document.getElementById("links-view-container");
     const editContainer = document.getElementById("links-edit-container");
     const inputsWrapper = document.getElementById("links-inputs-wrapper");
-    
+
     let currentLinks = [...linksList];
-    let currentEditStreams = currentStreams.length > 0 
-        ? JSON.parse(JSON.stringify(currentStreams)) 
+    let currentEditStreams = currentStreams.length > 0
+        ? JSON.parse(JSON.stringify(currentStreams))
         : [isSeries ? { episode: 1, season: 1, stream_url: "" } : { quality: "720p", stream_url: "" }];
 
     // Auto-extract TMDB ID and Type on pasting in Edit modal
@@ -3433,13 +3433,13 @@ function showMovieDetails(movie) {
             const urlVal = typeof link === 'object' && link !== null ? link.url : link;
             const qualityVal = typeof link === 'object' && link !== null && link.quality ? link.quality : "720p";
             const seasonLabel = (typeof link === 'object' && link !== null && link.season) ? link.season : `Season ${idx + 1}`;
-            
+
             const wrapper = document.createElement("div");
             wrapper.style.display = "flex";
             wrapper.style.gap = "8px";
             wrapper.style.alignItems = "center";
             wrapper.style.marginBottom = "8px";
-            
+
             const labelSpan = document.createElement("span");
             labelSpan.style.cssText = isSeriesMovie ? "font-size: 11px; color: #ffbc00; font-weight: 700; width: 120px; flex-shrink: 0;" : "font-size: 11px; color: var(--text-secondary); font-weight: 700; width: 45px; flex-shrink: 0;";
             labelSpan.textContent = isSeriesMovie ? `Link ${idx + 1} (${seasonLabel}):` : `Link ${idx + 1}:`;
@@ -3477,7 +3477,7 @@ function showMovieDetails(movie) {
                 select.style.fontSize = "11px";
                 select.style.width = "95px";
                 select.style.cursor = "pointer";
-                
+
                 const options = ["480p", "720p", "1080p", "2160p (4K)", "Cinema Cut / HDCam"];
                 options.forEach(opt => {
                     const o = document.createElement("option");
@@ -3486,7 +3486,7 @@ function showMovieDetails(movie) {
                     if (opt === qualityVal || (opt === "Cinema Cut / HDCam" && (qualityVal === "Cinema Cut" || qualityVal === "HDCam"))) o.selected = true;
                     select.appendChild(o);
                 });
-                
+
                 select.addEventListener("change", (e) => {
                     if (typeof currentLinks[idx] !== 'object' || currentLinks[idx] === null) {
                         currentLinks[idx] = { url: "", quality: e.target.value };
@@ -3496,7 +3496,7 @@ function showMovieDetails(movie) {
                 });
                 wrapper.appendChild(select);
             }
-            
+
             const removeBtn = document.createElement("button");
             removeBtn.className = "btn btn-secondary";
             removeBtn.style.padding = "6px 10px";
@@ -3509,7 +3509,7 @@ function showMovieDetails(movie) {
                 currentLinks.splice(idx, 1);
                 renderLinkInputs();
             });
-            
+
             wrapper.appendChild(removeBtn);
             inputsWrapper.appendChild(wrapper);
         });
@@ -3540,20 +3540,20 @@ function showMovieDetails(movie) {
                 const idx = parseInt(btn.getAttribute("data-index"), 10);
                 const movieIndex = allCatalogMovies.findIndex(m => m.csv_id === movie.csv_id);
                 if (movieIndex === -1 || isNaN(idx)) return;
-                
+
                 const targetMovie = allCatalogMovies[movieIndex];
                 let streams = extractMovieStreams(targetMovie);
                 if (!streams[idx]) return;
-                
+
                 const epNum = streams[idx].episode || (idx + 1);
                 const removedLabel = isSeries ? `Episode ${epNum}` : (streams[idx].quality || `Stream ${idx + 1}`);
                 if (!confirm(`Are you sure you want to delete the streaming link for "${removedLabel}"?`)) return;
-                
+
                 streams.splice(idx, 1);
 
                 targetMovie.stream_links = streams;
                 targetMovie.stream_url = streams.length > 0 ? (streams[0].stream_url || streams[0].url || "") : "";
-                
+
                 // Keep links in sync if structured
                 if (Array.isArray(targetMovie.links)) {
                     targetMovie.links.forEach((l, lIdx) => {
@@ -3566,7 +3566,7 @@ function showMovieDetails(movie) {
                         }
                     });
                 }
-                
+
                 currentStreams = streams;
                 currentEditStreams = streams.length > 0
                     ? JSON.parse(JSON.stringify(streams))
@@ -3577,7 +3577,7 @@ function showMovieDetails(movie) {
                 }
                 renderCatalogList();
                 updatePublishButtonState();
-                
+
                 // Re-render the view list
                 const viewList = document.getElementById("details-streams-view-list");
                 if (viewList) {
@@ -3593,10 +3593,10 @@ function showMovieDetails(movie) {
                         statusBadge.style.cssText = "font-size: 10px; color: var(--text-muted); background: rgba(255, 255, 255, 0.05); padding: 2px 8px; border-radius: 10px;";
                     }
                 }
-                
+
                 bindCopyTokenButtons();
                 bindDeleteStreamButtons();
-                
+
                 if (typeof showToast === 'function') {
                     showToast(`🗑️ Removed ${removedLabel} streaming link! Click 'Publish' to push live.`, "info");
                 }
@@ -3844,7 +3844,7 @@ function showMovieDetails(movie) {
             input.style.fontFamily = "monospace";
             input.value = item.stream_url || item.url || "";
             input.placeholder = isCurrentSeries ? `Paste token or FileStream link for Ep ${item.episode || (idx + 1)}...` : `Paste token or FileStream link (${item.quality || '720p'})...`;
-            
+
             const currentTokenVal = cleanStreamInput(input.value.trim());
 
             // Test link
@@ -4091,7 +4091,7 @@ function showMovieDetails(movie) {
                 return { quality: s.quality || '720p', stream_url: u, url: u };
             });
             const cleanStreamVal = finalStreams.length > 0 ? finalStreams[0].stream_url : "";
-            
+
             const newTitle = document.getElementById("edit-movie-title")?.value.trim();
             const newId = document.getElementById("edit-movie-id")?.value.trim();
             const newType = document.getElementById("edit-movie-type")?.value;
@@ -4102,15 +4102,15 @@ function showMovieDetails(movie) {
             const newTrailerVal = document.getElementById("edit-movie-trailer")?.value.trim() || "";
             const newTrailerId = extractYoutubeId(newTrailerVal);
             const newReleaseDate = document.getElementById("edit-movie-release-date")?.value.trim() || "";
-            
+
             // Get selected categories
             const newCategories = Array.from(document.querySelectorAll(".edit-cat-checkbox:checked")).map(cb => cb.value);
-            
+
             if (!newTitle || !newId) {
                 alert("Error: Title and TMDB ID / Slug cannot be empty!");
                 return;
             }
-            
+
             const movieIndex = allCatalogMovies.findIndex(m => m.csv_id === movie.csv_id);
             if (movieIndex !== -1) {
                 const prevId = allCatalogMovies[movieIndex].csv_id;
@@ -4118,7 +4118,7 @@ function showMovieDetails(movie) {
                     alert(`Error: Another title in the catalog already uses the ID "${newId}"!`);
                     return;
                 }
-                
+
                 allCatalogMovies[movieIndex].title = newTitle;
                 allCatalogMovies[movieIndex].csv_id = newId;
                 allCatalogMovies[movieIndex].type = newType === 'Series' ? 'Series' : 'Movie';
@@ -4174,7 +4174,7 @@ function showMovieDetails(movie) {
                         updatePayload.status = null;
                         updatePayload.is_ongoing = false;
                     }
-                    db.collection("movies").doc(String(newId)).set(updatePayload, { merge: true }).catch(() => {});
+                    db.collection("movies").doc(String(newId)).set(updatePayload, { merge: true }).catch(() => { });
                 }
                 allCatalogMovies[movieIndex].poster = newPoster || "img/FilmHouse3_nobg.png";
                 allCatalogMovies[movieIndex].backdrop = newBackdrop || "img/FilmHouse.png";
@@ -4182,13 +4182,13 @@ function showMovieDetails(movie) {
                 allCatalogMovies[movieIndex].trailer = newTrailerId;
                 allCatalogMovies[movieIndex].release_date = newReleaseDate;
                 allCatalogMovies[movieIndex].categories = newCategories.length > 0 ? newCategories : ["Main"];
-                
+
                 // Update dynamic TMDB numeric ID mapping if ID changed
                 const numericId = newId.split("-")[0];
                 if (numericId && /^\d+$/.test(numericId)) {
                     allCatalogMovies[movieIndex].tmdb_id = parseInt(numericId);
                 }
-                
+
                 if (prevId !== newId) {
                     newlyDeletedIds = newlyDeletedIds.filter(id => id !== newId);
                     if (!newlyAddedIds.includes(prevId) && !newlyDeletedIds.includes(prevId)) {
@@ -4205,7 +4205,7 @@ function showMovieDetails(movie) {
                         newlyUpdatedIds.push(newId);
                     }
                 }
-                
+
                 invalidateCatalogLookupCache();
                 catalogChangesMade = true;
                 renderCatalogList();
@@ -4213,7 +4213,7 @@ function showMovieDetails(movie) {
                 if (typeof initOngoingSeriesTracker === "function") {
                     initOngoingSeriesTracker(true);
                 }
-                
+
                 alert("Title details updated locally! Click 'Publish Changes 🚀' in the header to save them to GitHub.");
                 movieDetailsModal.classList.remove("active");
             } else {
@@ -4237,7 +4237,7 @@ function showMovieDetails(movie) {
                 deleteBtn.textContent = "Confirm Delete? ⚠️";
                 deleteBtn.style.backgroundColor = "#ff3b30";
                 deleteBtn.style.color = "#ffffff";
-                
+
                 deleteTimeout = setTimeout(() => {
                     deleteBtn.classList.remove("confirming");
                     deleteBtn.textContent = "Delete Title 🗑️";
@@ -4275,7 +4275,7 @@ function showMovieDetails(movie) {
             }
         });
     }
-    
+
     movieDetailsModal.classList.add("active");
 
     // Live Firestore background sync (skip when local edits are pending so deleted/edited streams aren't resurrected)
@@ -4355,8 +4355,8 @@ function showMovieDetails(movie) {
                     }
                     const statusBadge = document.getElementById("details-streaming-status-badge");
                     if (statusBadge) {
-                        statusBadge.textContent = isSeries 
-                            ? `🟢 ${currentStreams.length} Episode Stream(s) Ready` 
+                        statusBadge.textContent = isSeries
+                            ? `🟢 ${currentStreams.length} Episode Stream(s) Ready`
                             : `🟢 Stream Active (${currentStreams.length} Qualities)`;
                         statusBadge.style.cssText = "font-size: 10px; color: #4cd964; background: rgba(76, 217, 100, 0.15); border: 1px solid rgba(76, 217, 100, 0.3); font-weight: 700; padding: 2px 8px; border-radius: 10px;";
                     }
@@ -4401,10 +4401,10 @@ function renderCatalogList() {
         const row = document.createElement("div");
         row.className = "list-row";
         row.style.cursor = "pointer";
-        
+
         const posterUrl = getPosterUrl(m.poster);
         const badgeColor = (m.type || "").toLowerCase() === 'series' || (m.type || "").toLowerCase() === 'tv' ? 'var(--primary-color)' : '#00bcd4';
-        
+
         let diffBadge = "";
         if (newlyAddedIds.includes(m.csv_id)) {
             diffBadge = `<span style="font-size: 9px; background: rgba(76, 175, 80, 0.15); border: 1px solid rgba(76, 175, 80, 0.3); color: #4caf50; padding: 2px 6px; border-radius: 4px; margin-left: 8px; font-weight: 700;">NEW Addition</span>`;
@@ -4419,10 +4419,10 @@ function renderCatalogList() {
         const cinemaCutBadge = hasCinemaCut ? `<span style="font-size: 9px; background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 87, 34, 0.2)); border: 1px solid rgba(255, 152, 0, 0.4); color: #ff9800; padding: 2px 6px; border-radius: 4px; margin-left: 6px; font-weight: 800;">📽️ Cinema Cut</span>` : "";
 
         const isSeriesItem = String(m.type || "").toLowerCase() === "series" || String(m.type || "").toLowerCase() === "tv";
-        const streamsCount = (Array.isArray(m.stream_links) && m.stream_links.length > 0) 
-            ? m.stream_links.length 
+        const streamsCount = (Array.isArray(m.stream_links) && m.stream_links.length > 0)
+            ? m.stream_links.length
             : (m.stream_url || (m.links && m.links[0] && m.links[0].stream_url) ? 1 : 0);
-        
+
         let streamBadgeLabel = "▶️ No Stream";
         if (streamsCount > 0) {
             if (isSeriesItem) {
@@ -4432,8 +4432,8 @@ function renderCatalogList() {
             }
         }
 
-        const streamBadge = streamsCount > 0 
-            ? `<span class="breakdown-tag" style="color: #4cd964; border-color: rgba(76, 217, 100, 0.3); background: rgba(76, 217, 100, 0.1);">${streamBadgeLabel}</span>` 
+        const streamBadge = streamsCount > 0
+            ? `<span class="breakdown-tag" style="color: #4cd964; border-color: rgba(76, 217, 100, 0.3); background: rgba(76, 217, 100, 0.1);">${streamBadgeLabel}</span>`
             : `<span class="breakdown-tag" style="color: var(--text-muted); opacity: 0.65;">▶️ No Stream</span>`;
 
         row.innerHTML = `
@@ -4454,14 +4454,14 @@ function renderCatalogList() {
                 <span style="font-size: 11px; color: var(--text-secondary);">View Details ➔</span>
             </div>
         `;
-        
+
         row.addEventListener("click", () => {
             showMovieDetails(m);
         });
-        
+
         listContainer.appendChild(row);
     });
-    
+
     // Automatically keep the requests list in sync with catalog changes
     renderRequestsList();
 }
@@ -4475,7 +4475,7 @@ function deleteMovie(csvId) {
     // Also remove from local additions and updates to prevent redundant writes
     newlyAddedIds = newlyAddedIds.filter(id => id !== csvId);
     newlyUpdatedIds = newlyUpdatedIds.filter(id => id !== csvId);
-    
+
     catalogChangesMade = true;
     updatePublishButtonState();
     renderCatalogList();
@@ -4486,7 +4486,7 @@ function updatePublishButtonState() {
     if (publishBtn) {
         if (catalogChangesMade) {
             publishBtn.style.display = "inline-flex";
-        const quickPub = document.getElementById("quick-bar-publish-btn"); if (quickPub) quickPub.style.display = "flex";
+            const quickPub = document.getElementById("quick-bar-publish-btn"); if (quickPub) quickPub.style.display = "flex";
             // Save lightweight delta-only draft locally (never save full 25MB catalog snapshot)
             try {
                 localStorage.removeItem("filmhouse_unpublished_catalog");
@@ -4505,11 +4505,11 @@ function updatePublishButtonState() {
             }
         } else {
             publishBtn.style.display = "none";
-        const quickPub = document.getElementById("quick-bar-publish-btn"); if (quickPub) quickPub.style.display = "none";
+            const quickPub = document.getElementById("quick-bar-publish-btn"); if (quickPub) quickPub.style.display = "none";
             try {
                 localStorage.removeItem("filmhouse_unpublished_catalog");
                 localStorage.removeItem("filmhouse_unpublished_deltas");
-            } catch (_) {}
+            } catch (_) { }
         }
     }
 }
@@ -4528,11 +4528,11 @@ function determineAutoCategories(data, title, type) {
     const overviewLower = (data && data.overview ? data.overview : "").toLowerCase();
     const origLang = (data && data.original_language ? data.original_language : "en").toLowerCase();
     const tmdbGenres = data && data.genres ? data.genres.map(g => (typeof g === 'string' ? g : g.name || "").toLowerCase()) : [];
-    
+
     // 1. African
     const africanCountries = ["NG", "ZA", "GH", "KE", "EG", "TZ", "UG", "MA", "DZ", "ET", "RW"];
     const isAfricanCountry = data && ((data.origin_country && data.origin_country.some(c => africanCountries.includes(c))) ||
-                             (data.production_countries && data.production_countries.some(c => africanCountries.includes(c.iso_3166_1))));
+        (data.production_countries && data.production_countries.some(c => africanCountries.includes(c.iso_3166_1))));
     const africanKeywords = ["yolo", "blood and water", "blood & water", "supacell", "nollywood", "ghallywood", "anikulapo", "king of boys", "jagun jagun", "african", "nigeria", "ghana", "south africa", "kenya"];
     if (isAfricanCountry || africanKeywords.some(k => titleLower.includes(k) || overviewLower.includes(k))) {
         categories.push("African");
@@ -4540,9 +4540,9 @@ function determineAutoCategories(data, title, type) {
 
     // Anime & Animated Movies Detection (Evaluated first to strictly exclude from live-action regional categories)
     const isJP = (origLang === 'ja') || (data && ((data.origin_country && data.origin_country.includes('JP')) ||
-                 (data.production_countries && data.production_countries.some(c => c.iso_3166_1 === 'JP'))));
+        (data.production_countries && data.production_countries.some(c => c.iso_3166_1 === 'JP'))));
     const isAnimation = tmdbGenres.includes("animation") || titleLower.includes("anime") || titleLower.includes("animated") || overviewLower.includes("anime");
-    
+
     const animeKeywords = [
         "castlevania", "arcane", "avatar: the last airbender", "avatar the last airbender",
         "legend of korra", "cyberpunk: edgerunners", "cyberpunk edgerunners", "blue eye samurai",
@@ -4572,7 +4572,7 @@ function determineAutoCategories(data, title, type) {
     // 2. Asian / Korean (Korean Drama for Series, Korean Movies for Movies - live action only, never anime)
     const asianCountryCodes = ["KR", "CN", "HK", "TW", "TR", "TH", "ID", "VN", "JP", "PH"];
     const isAsianCountry = data && ((data.origin_country && data.origin_country.some(c => asianCountryCodes.includes(c))) ||
-                           (data.production_countries && data.production_countries.some(c => asianCountryCodes.includes(c.iso_3166_1))));
+        (data.production_countries && data.production_countries.some(c => asianCountryCodes.includes(c.iso_3166_1))));
     const asianLangs = ['ko', 'zh', 'tr', 'th', 'id', 'vi', 'ja', 'tl'];
     const asianKeywords = ["korean", "kdrama", "k-drama", "cdrama", "c-drama", "j-drama", "jdrama", "thai drama", "turkish drama", "squid game", "boys over flowers", "queen of tears", "all of us are dead", "glory", "vincenzo", "crash landing on you", "the untamed", "hidden love", "meteor garden"];
     if (!isAnimeMatch && !isAnimation && (asianLangs.includes(origLang) || isAsianCountry || asianKeywords.some(k => titleLower.includes(k) || overviewLower.includes(k)))) {
@@ -4585,7 +4585,7 @@ function determineAutoCategories(data, title, type) {
 
     // 3. Bollywood (Indian)
     const isIndianCountry = data && ((data.origin_country && data.origin_country.includes("IN")) ||
-                            (data.production_countries && data.production_countries.some(c => c.iso_3166_1 === "IN")));
+        (data.production_countries && data.production_countries.some(c => c.iso_3166_1 === "IN")));
     const indianLangs = ['hi', 'te', 'ta', 'ml', 'kn', 'mr', 'bn', 'pa'];
     const bollywoodKeywords = ["bollywood", "tollywood", "kollywood", "hindi", "telugu", "tamil", "indian"];
     if (indianLangs.includes(origLang) || isIndianCountry || bollywoodKeywords.some(k => titleLower.includes(k) || overviewLower.includes(k))) {
@@ -4594,11 +4594,11 @@ function determineAutoCategories(data, title, type) {
 
     // 5. Kids Shows and Movies (Disney & Nickelodeon)
     const kidsKeywords = [
-        "drake and josh", "henry danger", "sam and cat", "thundermans", 
-        "victorious", "zoey 101", "nicky ricky", "gravity falls", 
-        "baymax", "casagrandes", "carrossel", "loud house", 
-        "phineas and ferb", "nickelodeon", "disney", "icarly", "matilda", "jessie", 
-        "peppa pig", "cocomelon", "sponge bob", "spongebob", "paw patrol", "ben 10", 
+        "drake and josh", "henry danger", "sam and cat", "thundermans",
+        "victorious", "zoey 101", "nicky ricky", "gravity falls",
+        "baymax", "casagrandes", "carrossel", "loud house",
+        "phineas and ferb", "nickelodeon", "disney", "icarly", "matilda", "jessie",
+        "peppa pig", "cocomelon", "sponge bob", "spongebob", "paw patrol", "ben 10",
         "powerpuff", "teen titans go"
     ];
     if (tmdbGenres.includes("family") || tmdbGenres.includes("kids") || kidsKeywords.some(k => titleLower.includes(k) || overviewLower.includes(k))) {
@@ -4612,8 +4612,8 @@ function determineAutoCategories(data, title, type) {
         releaseYear = parseInt(releaseDate.substring(0, 4)) || 0;
     }
     const classicKeywords = [
-        "chucky", "child's play", "bride of chucky", "seed of chucky", "curse of chucky", 
-        "cult of chucky", "american pie", "american wedding", "american reunion", 
+        "chucky", "child's play", "bride of chucky", "seed of chucky", "curse of chucky",
+        "cult of chucky", "american pie", "american wedding", "american reunion",
         "naked mile", "beta house", "girls' rules", "band camp", "hole in one",
         "godfather", "pulp fiction", "casablanca", "matrix", "jurassic park", "terminator", "titanic"
     ];
@@ -4623,12 +4623,12 @@ function determineAutoCategories(data, title, type) {
 
     // 7. Comics
     const comicKeywords = [
-        "marvel", "avengers", "spider-man", "spidey", "iron man", "captain america", "thor", 
-        "guardians of the galaxy", "loki", "wandavision", "hulk", "deadpool", "wolverine", 
-        "venom", "shang-chi", "eternals", "black widow", "hawkeye", "ms. marvel", "moon knight", 
-        "she-hulk", "werewolf by night", "black panther", "echo", "madame web", "x-men", "kraven", 
-        "daredevil", "born again", "ironheart", "fantastic 4", "fantastic four", "wonder man", "gen v", "the boys", 
-        "invincible", "punisher", "batman", "superman", "shazam", "black adam", "dc comics", 
+        "marvel", "avengers", "spider-man", "spidey", "iron man", "captain america", "thor",
+        "guardians of the galaxy", "loki", "wandavision", "hulk", "deadpool", "wolverine",
+        "venom", "shang-chi", "eternals", "black widow", "hawkeye", "ms. marvel", "moon knight",
+        "she-hulk", "werewolf by night", "black panther", "echo", "madame web", "x-men", "kraven",
+        "daredevil", "born again", "ironheart", "fantastic 4", "fantastic four", "wonder man", "gen v", "the boys",
+        "invincible", "punisher", "batman", "superman", "shazam", "black adam", "dc comics",
         "blue beetle", "kakegurui", "hit-monkey", "m.o.d.o.k.", "what if...?"
     ];
     const isToAllTheBoys = titleLower.includes("to all the boys");
@@ -4638,11 +4638,11 @@ function determineAutoCategories(data, title, type) {
 
     // 8. Teen / High-School
     const teenKeywords = [
-        "high school", "teenager", "teen", "college", "coming of age", "prom", 
-        "student", "classmate", "graduation", "to all the boys", "kissing booth", 
-        "euphoria", "sex education", "outer banks", "elite", "riverdale", "gossip girl", 
-        "mean girls", "clueless", "superbad", "booksmart", "lady bird", "the edge of seventeen", 
-        "perks of being a wallflower", "twilight", "heartstopper", "13 reasons why", 
+        "high school", "teenager", "teen", "college", "coming of age", "prom",
+        "student", "classmate", "graduation", "to all the boys", "kissing booth",
+        "euphoria", "sex education", "outer banks", "elite", "riverdale", "gossip girl",
+        "mean girls", "clueless", "superbad", "booksmart", "lady bird", "the edge of seventeen",
+        "perks of being a wallflower", "twilight", "heartstopper", "13 reasons why",
         "cruel summer", "one of us is lying", "pretty little liars"
     ];
     if (teenKeywords.some(k => titleLower.includes(k) || overviewLower.includes(k))) {
@@ -4673,10 +4673,10 @@ function determineAutoCategories(data, title, type) {
 function autoCheckCategoriesUI(selectedCategories, targetSelector = ".add-cat-checkbox") {
     const checkboxes = document.querySelectorAll(targetSelector);
     if (!checkboxes || checkboxes.length === 0) return;
-    
+
     const catSet = new Set(selectedCategories || ["Main"]);
     catSet.add("Main"); // Always ensure Main is included
-    
+
     if (catSet.has("Asian Drama") || catSet.has("Korean Drama")) {
         catSet.add("Asian Drama");
         catSet.add("Korean Drama");
@@ -4685,7 +4685,7 @@ function autoCheckCategoriesUI(selectedCategories, targetSelector = ".add-cat-ch
         catSet.add("Asian Movies");
         catSet.add("Korean Movies");
     }
-    
+
     checkboxes.forEach(cb => {
         // Keep Christian Movies checked ONLY if user manually checked it
         if (cb.value === "Christian Movies") {
@@ -4703,9 +4703,9 @@ async function autoFetchAndCheckCategories(rawId, mediaType, fallbackTitle, targ
     const cleanTitle = String(titleToSearch).replace(/\s*\([^)]+\)\s*$/g, "").replace(/[*_`~]/g, "").trim();
     const numericId = rawId ? String(rawId).trim().split("-")[0] : "";
     const hasValidNumericId = numericId && /^\d+$/.test(numericId);
-    
+
     if (!hasValidNumericId && !cleanTitle) return;
-    
+
     if (autoCategoryFetchController) {
         autoCategoryFetchController.abort();
     }
@@ -4737,7 +4737,7 @@ async function autoFetchAndCheckCategories(rawId, mediaType, fallbackTitle, targ
                         }
                     }
                 }
-            } catch (_) {}
+            } catch (_) { }
         }
 
         // Search by title fallback if numeric ID lookup didn't yield result
@@ -4761,9 +4761,9 @@ async function autoFetchAndCheckCategories(rawId, mediaType, fallbackTitle, targ
                         }
                     }
                 }
-            } catch (_) {}
+            } catch (_) { }
         }
-        
+
         if (data) {
             const matchedTitle = data.title || data.name || cleanTitle || "";
             const autoCats = determineAutoCategories(data, matchedTitle, finalType);
@@ -4782,16 +4782,16 @@ let addMovieLinksState = [{ url: "", quality: "720p" }];
 function renderAddMovieLinks() {
     const wrapper = document.getElementById("add-movie-links-inputs-wrapper");
     if (!wrapper) return;
-    
+
     const movieTypeSelect = document.getElementById("movie-type");
     const isSeries = movieTypeSelect && (movieTypeSelect.value.toLowerCase() === 'tv' || movieTypeSelect.value.toLowerCase() === 'series');
-    
+
     wrapper.innerHTML = addMovieLinksState.map((linkObj, idx) => {
         const urlVal = typeof linkObj === 'object' && linkObj !== null ? linkObj.url : linkObj;
         const qualityVal = typeof linkObj === 'object' && linkObj !== null && linkObj.quality ? linkObj.quality : "720p";
         const seasonLabel = `Season ${idx + 1}`;
         const escaped = escapeHTML(urlVal || "");
-        
+
         return `
             <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
                 <span style="font-size: 11px; color: ${isSeries ? '#ffbc00' : 'var(--text-secondary)'}; font-weight: 700; width: ${isSeries ? '120px' : '45px'}; flex-shrink: 0;">${isSeries ? `Link ${idx + 1} (${seasonLabel}):` : `Link ${idx + 1}:`}</span>
@@ -4813,7 +4813,7 @@ function renderAddMovieLinks() {
             </div>
         `;
     }).join('');
-    
+
     // Bind url input updates
     wrapper.querySelectorAll(".add-movie-link-url-input").forEach(input => {
         input.addEventListener("input", (e) => {
@@ -4840,7 +4840,7 @@ function renderAddMovieLinks() {
             }
         });
     });
-    
+
     // Bind remove button clicks
     wrapper.querySelectorAll(".btn-remove-add-movie-link").forEach(btn => {
         btn.addEventListener("click", (e) => {
@@ -4856,10 +4856,10 @@ let addMovieStreamLinksState = [{ url: "", quality: "720p", episode: 1 }];
 function renderAddMovieStreamLinks() {
     const wrapper = document.getElementById("add-movie-streams-inputs-wrapper");
     if (!wrapper) return;
-    
+
     const movieTypeSelect = document.getElementById("movie-type");
     const isSeries = movieTypeSelect && (movieTypeSelect.value.toLowerCase() === 'tv' || movieTypeSelect.value.toLowerCase() === 'series');
-    
+
     // Update Add button label
     const addBtn = document.getElementById("btn-add-movie-stream-link-input");
     if (addBtn) {
@@ -4872,7 +4872,7 @@ function renderAddMovieStreamLinks() {
         const epNum = typeof linkObj === 'object' && linkObj !== null && linkObj.episode ? linkObj.episode : (idx + 1);
         const escaped = escapeHTML(urlVal || "");
         const cleanToken = cleanStreamInput(urlVal);
-        
+
         return `
             <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
                 <span style="font-size: 11px; color: ${isSeries ? '#00e676' : '#ffbc00'}; font-weight: 700; width: ${isSeries ? '100px' : '65px'}; flex-shrink: 0;">${isSeries ? `Episode ${epNum}:` : `Stream ${idx + 1}:`}</span>
@@ -4898,7 +4898,7 @@ function renderAddMovieStreamLinks() {
             </div>
         `;
     }).join('');
-    
+
     // Bind url input updates
     wrapper.querySelectorAll(".add-movie-stream-url-input").forEach(input => {
         input.addEventListener("input", (e) => {
@@ -4924,7 +4924,7 @@ function renderAddMovieStreamLinks() {
             }
         });
     });
-    
+
     // Bind remove button clicks
     wrapper.querySelectorAll(".btn-remove-add-movie-stream").forEach(btn => {
         btn.addEventListener("click", (e) => {
@@ -5062,12 +5062,12 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
     const performSearch = async () => {
         const query = inputSearchTmdb.value.trim();
         if (!query) return;
-        
+
         btnSearchTmdb.disabled = true;
         btnSearchTmdb.textContent = "Searching...";
         resultsSearchTmdb.innerHTML = `<div style="padding: 12px; text-align: center; color: var(--text-secondary); font-size: 13px;">Searching TMDB... ⏳</div>`;
         resultsSearchTmdb.style.display = "block";
-        
+
         try {
             let rawStr = String(query).toLowerCase().replace(/&/g, " and ");
             const yearMatch = rawStr.match(/\b(19\d\d|20\d\d)\b/);
@@ -5142,12 +5142,12 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
                 const data = await response.json();
                 filteredResults = (data.results || []).filter(item => item.media_type === "movie" || item.media_type === "tv");
             }
-            
+
             if (filteredResults.length === 0) {
                 resultsSearchTmdb.innerHTML = `<div style="padding: 12px; text-align: center; color: var(--text-secondary); font-size: 13px;">No movies or series found ✖</div>`;
                 return;
             }
-            
+
             resultsSearchTmdb.innerHTML = "";
             filteredResults.forEach(item => {
                 const title = item.title || item.name;
@@ -5155,7 +5155,7 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
                 const year = releaseDate ? releaseDate.split("-")[0] : "N/A";
                 const isTv = item.media_type === "tv";
                 const posterPath = item.poster_path ? `https://image.tmdb.org/t/p/w92${item.poster_path}` : "MOVIE/img/FilmHouse3_nobg.png";
-                
+
                 const itemDiv = document.createElement("div");
                 itemDiv.style.display = "flex";
                 itemDiv.style.alignItems = "center";
@@ -5164,7 +5164,7 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
                 itemDiv.style.borderBottom = "1px solid rgba(255, 255, 255, 0.05)";
                 itemDiv.style.cursor = "pointer";
                 itemDiv.style.transition = "background 0.2s";
-                
+
                 // Hover effect styling
                 itemDiv.addEventListener("mouseenter", () => {
                     itemDiv.style.background = "rgba(255, 188, 0, 0.08)";
@@ -5172,7 +5172,7 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
                 itemDiv.addEventListener("mouseleave", () => {
                     itemDiv.style.background = "transparent";
                 });
-                
+
                 itemDiv.innerHTML = `
                     <img src="${posterPath}" style="width: 34px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);" onerror="this.src='MOVIE/img/FilmHouse3_nobg.png'">
                     <div style="flex: 1; min-width: 0;">
@@ -5182,35 +5182,35 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
                         </div>
                     </div>
                 `;
-                
+
                 itemDiv.addEventListener("click", () => {
                     // Auto-fill form values
                     const movieTitleInput = document.getElementById("movie-title");
                     const movieIdInput = document.getElementById("movie-id");
                     const movieTypeSelect = document.getElementById("movie-type");
-                    
+
                     if (movieTitleInput) movieTitleInput.value = title;
-                    
+
                     if (movieTypeSelect) {
                         movieTypeSelect.value = isTv ? "tv" : "movie";
                         movieTypeSelect.dispatchEvent(new Event("change"));
                     }
-                    
+
                     if (movieIdInput) {
                         const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
                         movieIdInput.value = `${item.id}-${slug}`;
                         // Trigger input event to update custom fields visibility automatically
                         movieIdInput.dispatchEvent(new Event("input"));
                     }
-                    
+
                     // Immediately fetch full metadata & auto-check the right categories
                     autoFetchAndCheckCategories(item.id, isTv ? "tv" : "movie", title);
-                    
+
                     // Clear search input and hide results
                     inputSearchTmdb.value = "";
                     resultsSearchTmdb.style.display = "none";
                 });
-                
+
                 resultsSearchTmdb.appendChild(itemDiv);
             });
         } catch (e) {
@@ -5221,7 +5221,7 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
             btnSearchTmdb.textContent = "Search";
         }
     };
-    
+
     btnSearchTmdb.addEventListener("click", performSearch);
     inputSearchTmdb.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -5240,11 +5240,11 @@ if (btnSearchTmdb && inputSearchTmdb && resultsSearchTmdb) {
             resultsSearchTmdb.innerHTML = "";
             return;
         }
-        
+
         // Show loading state under the input
         resultsSearchTmdb.innerHTML = `<div style="padding: 12px; text-align: center; color: var(--text-secondary); font-size: 13px;">Searching TMDB... ⏳</div>`;
         resultsSearchTmdb.style.display = "block";
-        
+
         tmdbSearchTimeout = setTimeout(() => {
             performSearch();
         }, 500);
@@ -5274,13 +5274,13 @@ if (addMovieIdInput) {
                 typeSelect.dispatchEvent(new Event("change"));
             }
         }
-        
+
         const val = addMovieIdInput.value.trim().split("-")[0];
         const isTmdb = val && /^\d+$/.test(val);
         const customSection = document.getElementById("add-movie-custom-fields");
         const toggleBtn = document.getElementById("btn-toggle-custom-fields");
         const toggleContainer = toggleBtn ? toggleBtn.parentElement : null;
-        
+
         if (customSection) {
             if (val === "") {
                 if (toggleContainer) toggleContainer.style.display = "flex";
@@ -5428,7 +5428,7 @@ const addMovieForm = document.getElementById("add-movie-form");
 if (addMovieForm) {
     addMovieForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        
+
         let title = document.getElementById("movie-title").value.trim();
         const id = document.getElementById("movie-id").value.trim();
         const type = document.getElementById("movie-type").value;
@@ -5438,7 +5438,7 @@ if (addMovieForm) {
         const customTrailerVal = document.getElementById("movie-trailer")?.value.trim() || "";
         const customTrailerId = extractYoutubeId(customTrailerVal);
         const customReleaseDate = document.getElementById("movie-release-date")?.value.trim() || "";
-        
+
         const isInitialSeries = (type.toLowerCase() === 'tv' || type.toLowerCase() === 'series');
         const validStreams = addMovieStreamLinksState
             .map((s, idx) => {
@@ -5455,10 +5455,10 @@ if (addMovieForm) {
             .filter(Boolean);
 
         const cleanStreamVal = validStreams.length > 0 ? (validStreams[0].stream_url || validStreams[0].url) : "";
-        
+
         // Get selected categories
         const checkedCategories = Array.from(document.querySelectorAll(".add-cat-checkbox:checked")).map(cb => cb.value);
-        
+
         const linksList = addMovieLinksState.filter(l => {
             const urlVal = typeof l === 'object' && l !== null ? l.url : l;
             return urlVal && urlVal.trim() !== "";
@@ -5474,7 +5474,7 @@ if (addMovieForm) {
             alert("Error: Please add at least one Telegram download link!");
             return;
         }
-        
+
         // Prevent duplicate IDs locally
         if (allCatalogMovies.some(m => m.csv_id === id)) {
             alert("A title with this ID already exists in the catalog!");
@@ -5491,7 +5491,7 @@ if (addMovieForm) {
         // Fetch TMDB rich metadata on the fly if ID is numeric, otherwise use manual fields
         const numericId = id.split("-")[0];
         const isTmdb = numericId && /^\d+$/.test(numericId);
-        
+
         let poster = "";
         let rating = 0;
         let releaseDate = "";
@@ -5501,7 +5501,7 @@ if (addMovieForm) {
         let backdrop = "";
         let original_language = "en";
         let trailerId = "";
-        
+
         let finalType = type;
         if (isTmdb) {
             const mediaType = (type.toLowerCase() === 'tv' || type.toLowerCase() === 'series') ? 'tv' : 'movie';
@@ -5519,7 +5519,7 @@ if (addMovieForm) {
                     if (fallbackRes.ok) {
                         data = await fallbackRes.json();
                         finalType = (fallbackType === 'tv') ? 'Series' : 'Movie';
-                        
+
                         // Update UI dropdown value to match correct type
                         const typeSelect = document.getElementById("movie-type");
                         if (typeSelect) {
@@ -5529,7 +5529,7 @@ if (addMovieForm) {
                         throw new Error(`Failed to fetch from both movie and tv endpoints for TMDB ID ${numericId}`);
                     }
                 }
-                
+
                 title = data.title || data.name || title;
                 poster = data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : "";
                 backdrop = data.backdrop_path ? `https://image.tmdb.org/t/p/w1280${data.backdrop_path}` : "";
@@ -5538,7 +5538,7 @@ if (addMovieForm) {
                 genres = data.genres ? data.genres.map(g => g.name) : [];
                 original_language = data.original_language || "en";
                 overview = data.overview || "No synopsis available.";
-                
+
                 // Extract YouTube trailer key automatically
                 if (data.videos && data.videos.results) {
                     const officialTrailer = data.videos.results.find(v => v.type === "Trailer" && v.site === "YouTube");
@@ -5548,7 +5548,7 @@ if (addMovieForm) {
                         trailerId = data.videos.results[0].key;
                     }
                 }
-                
+
                 // Categorize title automatically using the centralized classifier
                 categories = determineAutoCategories(data, title, finalType);
             } catch (err) {
@@ -5569,7 +5569,7 @@ if (addMovieForm) {
             rating = 0;
             trailerId = customTrailerId || "";
             categories = checkedCategories.length > 0 ? checkedCategories : ["Main"];
-            
+
             // Map selected categories to genres so local filtering works
             genres = categories.filter(c => c !== "Main" && c !== "Hollywood/British Movies" && c !== "Hollywood/British Series");
         }
@@ -5619,21 +5619,21 @@ if (addMovieForm) {
                 });
             }
         }
-        
+
         allCatalogMovies.unshift(newMovie);
         newlyAddedIds.push(id); // Show new addition badge!
         invalidateCatalogLookupCache();
         catalogChangesMade = true;
-        
+
         updatePublishButtonState();
         renderCatalogList();
-        
+
         // Configure whether this new title should be broadcasted upon Publish Changes
         const postAddMovieToChan = document.getElementById("add-movie-post-to-channel");
         if (postAddMovieToChan && !postAddMovieToChan.checked) {
             newMovie.channelBroadcasted = true; // Admin opted out of broadcast
         }
-        
+
         if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = originalBtnText;
@@ -5657,7 +5657,7 @@ function escapeCSV(field) {
 
 function generateCSVContent() {
     const headers = "Title,ID,Type,Link 1 ,Link 2,Link 3 ,Link 4,Link 5,Link 6,Link 7,Link 8,Link 9,Link 10,Link 11,Link 12,Link 13,Link 14,Link 15,Link 16,Link 17,Link 18,Link 19,Link 20,Link 21,Link 22,Link 23,Link 24,Link 25,Link 26,Link 27,Link 28,Link 29,Link 30,Link 31,Link 32,Link 33,Link 34,Link 35,Link 36,Link 37,Link 38,Link 39,Link 40";
-    
+
     // Convert back to original order: reverse unshift sequence if necessary, but we can just write as is
     const rows = allCatalogMovies.map(movie => {
         const mTypeStr = (movie.type || "").toLowerCase();
@@ -5666,7 +5666,7 @@ function generateCSVContent() {
             escapeCSV(movie.csv_id),
             escapeCSV(mTypeStr === 'series' || mTypeStr === 'tv' ? 'tv' : 'movie')
         ];
-        
+
         // Output up to 40 links columns
         const linksList = movie.links || [];
         for (let i = 0; i < 40; i++) {
@@ -5674,10 +5674,10 @@ function generateCSVContent() {
             const linkUrl = typeof linkVal === 'object' && linkVal !== null ? linkVal.url : linkVal;
             row.push(escapeCSV(linkUrl || ''));
         }
-        
+
         return row.join(',');
     });
-    
+
     return [headers, ...rows].join('\n');
 }
 
@@ -5704,7 +5704,7 @@ async function putGitHubFileWithRetry(url, token, bodyObj, maxRetries = 3) {
             try {
                 const errData = await response.json();
                 if (errData && errData.message) errMsg = errData.message;
-            } catch (_) {}
+            } catch (_) { }
 
             const isRuleTimeout = response.status === 403 && /timeout|rule/i.test(errMsg);
             const isServerError = response.status >= 500;
@@ -5841,7 +5841,7 @@ async function fetchRemoteGitHubJsonWithSha(owner, repo, filePath, token) {
         try {
             const errData = await res.json();
             if (errData && errData.message) errMsg = errData.message;
-        } catch (_) {}
+        } catch (_) { }
         if (res.status === 401 || res.status === 403) {
             throw new Error(`GitHub Authentication Failed (HTTP ${res.status}: ${errMsg}). Your Personal Access Token (PAT) is invalid, revoked, or expired. Please update it in ⚙️ System Configuration.`);
         }
@@ -5875,7 +5875,7 @@ if (publishBtn) {
             alert("Error: Please set your GitHub Personal Access Token (PAT) first in the Settings panel.");
             return;
         }
-        
+
         publishBtn.disabled = true;
         publishBtn.textContent = "Publishing... ⏳";
         const quickPub = document.getElementById("quick-bar-publish-btn");
@@ -5883,14 +5883,14 @@ if (publishBtn) {
             quickPub.disabled = true;
             quickPub.innerHTML = '<span style="font-size: 15px;">⏳</span><span>Publishing...</span>';
         }
-        
+
         const owner = "dans123456";
         const repo = "filmhouse";
         const pathCSV = "MOVIE/Data/datafile.csv";
         const pathJSON = "MOVIE/Data/movies_metadata.json";
         const apiCSVUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathCSV}`;
         const apiJSONUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathJSON}`;
-        
+
         try {
             // 1. Fetch CSV metadata and full JSON (using Git Blobs API fallback when > 1 MB) in parallel
             const [getCSVResponse, remoteJsonMeta] = await Promise.all([
@@ -5908,7 +5908,7 @@ if (publishBtn) {
                 try {
                     const errData = await getCSVResponse.json();
                     if (errData && errData.message) errMsg = errData.message;
-                } catch (_) {}
+                } catch (_) { }
                 if (getCSVResponse.status === 401 || getCSVResponse.status === 403) {
                     throw new Error(`GitHub Authentication Failed (HTTP ${getCSVResponse.status}: ${errMsg}). Your Personal Access Token (PAT) is invalid, revoked, or expired. Please update it in ⚙️ System Configuration.`);
                 }
@@ -5918,7 +5918,7 @@ if (publishBtn) {
             const csvData = await getCSVResponse.json();
             const shaCSV = csvData.sha;
             const shaJSON = remoteJsonMeta.sha;
-            
+
             if (Array.isArray(remoteJsonMeta.movies)) {
                 try {
                     reconcileCatalogWithRemoteList(remoteJsonMeta.movies);
@@ -5927,15 +5927,15 @@ if (publishBtn) {
                     console.warn("Auto-merge remote verification check failed:", err);
                 }
             }
-            
+
             // 2. Generate contents
             const csvContent = generateCSVContent();
             const jsonContent = JSON.stringify(allCatalogMovies, null, 2);
-            
+
             // 3. Commit CSV and JSON content sequentially to prevent mobile network socket timeouts/aborts
             const base64CSV = btoa(unescape(encodeURIComponent(csvContent)));
             const base64JSON = btoa(unescape(encodeURIComponent(jsonContent)));
-            
+
             // Upload datafile.csv first
             const putCSVResponse = await putGitHubFileWithRetry(apiCSVUrl, token, {
                 message: "Update catalog (datafile.csv) from Film House Admin Panel",
@@ -5949,13 +5949,13 @@ if (publishBtn) {
                 content: base64JSON,
                 sha: shaJSON
             });
-            
+
             // Update local check SHA from JSON commit response to avoid self-triggering updates dialog
             const jsonResData = await putJSONResponse.json();
             if (jsonResData && jsonResData.content) {
                 lastKnownJsonSha = jsonResData.content.sha;
             }
-            
+
             // Sync changes to Firestore movies collection (chunked in groups of 400 to avoid Firestore limits)
             if (typeof db !== "undefined" && db) {
                 try {
@@ -5968,12 +5968,12 @@ if (publishBtn) {
                     newlyDeletedIds.forEach(id => {
                         operations.push({ type: "delete", docId: id });
                     });
-                    
+
                     const opChunks = [];
                     for (let i = 0; i < operations.length; i += 400) {
                         opChunks.push(operations.slice(i, i + 400));
                     }
-                    
+
                     const fsPromises = opChunks.map(chunk => {
                         const fsBatch = db.batch();
                         chunk.forEach(op => {
@@ -5986,7 +5986,7 @@ if (publishBtn) {
                         });
                         return fsBatch.commit();
                     });
-                    
+
                     await Promise.all(fsPromises);
                 } catch (fsErr) {
                     console.warn("Failed to commit Firestore movie catalog changes:", fsErr);
@@ -6033,7 +6033,7 @@ if (publishBtn) {
                     }
                 }
             }
-            
+
             alert("Catalog CSV and enriched JSON database successfully published directly to GitHub! Updates are live instantly.");
             catalogChangesMade = false;
             newlyAddedIds = [];
@@ -6079,7 +6079,7 @@ if (importBtn && csvFileInput) {
         Papa.parse(file, {
             header: true,
             skipEmptyLines: true,
-            complete: function(results) {
+            complete: function (results) {
                 if (!results.data || results.data.length === 0) {
                     alert("The CSV file appears to be empty or formatted incorrectly.");
                     return;
@@ -6125,7 +6125,7 @@ if (importBtn && csvFileInput) {
                 }
                 csvFileInput.value = ""; // Reset file selector
             },
-            error: function(err) {
+            error: function (err) {
                 alert("Error parsing CSV: " + err.message);
                 csvFileInput.value = "";
             }
@@ -6157,15 +6157,15 @@ if (exportBtn) {
 async function fetchTMDBPreview(csvId, type) {
     const numericId = csvId.split("-")[0];
     if (!numericId || !/^\d+$/.test(numericId)) return null;
-    
+
     const mediaType = (type.toLowerCase() === 'series' || type.toLowerCase() === 'tv') ? 'tv' : 'movie';
     const url = `https://api.themoviedb.org/3/${mediaType}/${numericId}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
-    
+
     try {
         const res = await fetch(url);
         if (res.ok) {
             const data = await res.json();
-            
+
             // Extract YouTube trailer key
             let trailerId = "";
             if (data.videos && data.videos.results) {
@@ -6254,7 +6254,7 @@ function showCSVReviewModal(importedMovies) {
         const checkbox = document.getElementById("csv-import-overwrite");
         const isOverwrite = checkbox ? checkbox.checked : false;
         const activeRemoved = isOverwrite ? removed : [];
-        
+
         reviewBody.innerHTML = `
             <div style="margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
                 <span style="background: rgba(76, 175, 80, 0.15); border: 1px solid rgba(76, 175, 80, 0.3); color: #4caf50; padding: 4px 10px; border-radius: 6px; font-weight: 700;">🟢 Added: ${added.length}</span>
@@ -6383,7 +6383,7 @@ if (confirmCSVImportBtn && csvReviewModal) {
 
             // Build the final catalog by merging imported data with existing rich metadata
             let finalCatalog = [...allCatalogMovies];
-            
+
             if (isOverwrite) {
                 const importedIds = new Set(pendingImportChanges.importedList.map(m => m.csv_id));
                 const missingCount = finalCatalog.filter(ex => !importedIds.has(ex.csv_id)).length;
@@ -6398,7 +6398,7 @@ if (confirmCSVImportBtn && csvReviewModal) {
                 });
                 finalCatalog = finalCatalog.filter(ex => importedIds.has(ex.csv_id));
             }
-            
+
             pendingImportChanges.importedList.forEach(imported => {
                 const existingIdx = finalCatalog.findIndex(ex => ex.csv_id === imported.csv_id);
                 const isImpSeries = (imported.type || "").toLowerCase() === "series" || (imported.type || "").toLowerCase() === "tv";
@@ -6447,7 +6447,7 @@ if (confirmCSVImportBtn && csvReviewModal) {
                     });
                 }
             });
-            
+
             allCatalogMovies = finalCatalog;
             invalidateCatalogLookupCache();
             const restoredCsvIds = new Set([
@@ -6457,11 +6457,11 @@ if (confirmCSVImportBtn && csvReviewModal) {
             newlyDeletedIds = newlyDeletedIds.filter(id => !restoredCsvIds.has(id));
             newlyAddedIds = Array.from(new Set([...newlyAddedIds, ...pendingImportChanges.added.map(m => m.csv_id)]));
             newlyUpdatedIds = Array.from(new Set([...newlyUpdatedIds, ...pendingImportChanges.updated.map(u => u.newMovie.csv_id)]));
-            
+
             catalogChangesMade = true;
             updatePublishButtonState();
             renderCatalogList();
-            
+
             csvReviewModal.classList.remove("active");
             alert(`Changes applied! You have ${newlyAddedIds.length} new additions and ${newlyUpdatedIds.length} updates. Click "Publish Changes 🚀" to save them to your app.`);
         }
@@ -6487,7 +6487,7 @@ const fulfillRequestModal = document.getElementById("fulfill-request-modal");
 const closeFulfillModalBtn = document.getElementById("btn-close-fulfill-modal");
 
 // Accordion Folder Toggle & Badges for Fulfill Request Modal
-window.toggleFulfillFolder = function(folderType) {
+window.toggleFulfillFolder = function (folderType) {
     const content = document.getElementById(`fulfill-${folderType}-folder-content`);
     const chevron = document.getElementById(`fulfill-${folderType}-chevron`);
     if (!content) return;
@@ -6504,16 +6504,16 @@ window.toggleFulfillFolder = function(folderType) {
     }
 };
 
-window.updateFulfillFolderBadges = function() {
+window.updateFulfillFolderBadges = function () {
     const linkRows = document.querySelectorAll("#fulfill-links-inputs-wrapper .fulfill-link-row");
     const streamRows = document.querySelectorAll("#fulfill-streams-inputs-wrapper .fulfill-stream-row");
-    
+
     let filledLinksCount = 0;
     linkRows.forEach(r => {
         const inp = r.querySelector(".fulfill-link-url-input");
         if (inp && inp.value.trim()) filledLinksCount++;
     });
-    
+
     let filledStreamsCount = 0;
     streamRows.forEach(r => {
         const inp = r.querySelector(".fulfill-stream-url-input");
@@ -6551,7 +6551,7 @@ window.updateFulfillFolderBadges = function() {
     }
 };
 
-window.closeFulfillRequestModal = function() {
+window.closeFulfillRequestModal = function () {
     if (currentFulfillDocIds && currentFulfillDocIds.length > 0) {
         releaseClaimLock(currentFulfillTitle, currentFulfillDocIds);
     }
@@ -6608,12 +6608,12 @@ document.addEventListener("keydown", (e) => {
 });
 
 // --- BROADCAST TO UPDATES CHANNEL (Secure Backend Queue Worker) ---
-window.broadcastMovieToMainChannel = async function(movieInfo) {
+window.broadcastMovieToMainChannel = async function (movieInfo) {
     if (!movieInfo || !movieInfo.title) return;
-    
+
     const targetChannel = localStorage.getItem("filmhouse_updates_channel_id") || "-1004272961286"; // Film House Updates Channel
     const currentAdminId = sessionStorage.getItem("admin_auth_id") || window.Telegram?.WebApp?.initDataUnsafe?.user?.id || "1175336733";
-    
+
     const rawTitle = movieInfo.title || "Movie Update";
     const cleanTitle = String(rawTitle).replace(/\s*\([^)]+\)\s*$/g, "").replace(/[*_`~]/g, "").trim();
     const yearText = movieInfo.release_date ? ` (${movieInfo.release_date.substring(0, 4)})` : (movieInfo.year ? ` (${movieInfo.year})` : "");
@@ -6621,7 +6621,7 @@ window.broadcastMovieToMainChannel = async function(movieInfo) {
     const rawSeason = movieInfo.seasonOrPart || (isSeries ? "Complete Series" : "Full Movie");
     const lowerRawSeason = String(rawSeason).toLowerCase();
 
-    let seasonOrQualityText = isSeries 
+    let seasonOrQualityText = isSeries
         ? (lowerRawSeason.includes("season") || lowerRawSeason.includes("episode") || lowerRawSeason.includes("complete") || lowerRawSeason.includes("series") ? rawSeason : `Season ${rawSeason}`)
         : (lowerRawSeason.includes("quality") || lowerRawSeason.includes("full movie") || lowerRawSeason.includes("cut") || lowerRawSeason.includes("cam") ? rawSeason : `${rawSeason} Quality`);
     if (movieInfo.isSeriesComplete) {
@@ -6768,7 +6768,7 @@ function initAdminLeaderboardListener() {
 }
 
 // Track Admin Activity (Fulfillments & Publications)
-window.recordAdminActivity = function(type, title) {
+window.recordAdminActivity = function (type, title) {
     const tgUser = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initDataUnsafe?.user : null;
     let currentAdminName = tgUser ? (tgUser.username ? `@${tgUser.username}` : `${tgUser.first_name || 'Admin'}`) : (localStorage.getItem("filmhouse_admin_name") || sessionStorage.getItem("admin_auth_name") || "");
     let currentAdminId = String(tgUser ? tgUser.id : (sessionStorage.getItem("admin_auth_id") || new URLSearchParams(window.location.search).get("tg_id") || new URLSearchParams(window.location.search).get("admin_id") || localStorage.getItem("filmhouse_admin_id") || ""));
@@ -6790,7 +6790,7 @@ window.recordAdminActivity = function(type, title) {
     try {
         localStorage.setItem("filmhouse_admin_id", currentAdminId);
         if (currentAdminName) localStorage.setItem("filmhouse_admin_name", currentAdminName);
-    } catch (_) {}
+    } catch (_) { }
 
     const adminKey = currentAdminId.replace(/[^a-zA-Z0-9_]/g, "_");
 
@@ -6851,13 +6851,13 @@ window.recordAdminActivity = function(type, title) {
                 console.warn("Could not save admin stats to Firestore (quota or permission):", err.message);
             });
         }
-    } catch (e) {}
+    } catch (e) { }
 
     renderAdminLeaderboard();
 };
 
 // Batch track Admin Activity (e.g. batch TMDB imports or batch catalog additions)
-window.recordAdminBatchActivity = function(type, titles) {
+window.recordAdminBatchActivity = function (type, titles) {
     if (!Array.isArray(titles) || titles.length === 0) return;
     const tgUser = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initDataUnsafe?.user : null;
     let currentAdminName = tgUser ? (tgUser.username ? `@${tgUser.username}` : `${tgUser.first_name || 'Admin'}`) : (localStorage.getItem("filmhouse_admin_name") || sessionStorage.getItem("admin_auth_name") || "");
@@ -6880,7 +6880,7 @@ window.recordAdminBatchActivity = function(type, titles) {
     try {
         localStorage.setItem("filmhouse_admin_id", currentAdminId);
         if (currentAdminName) localStorage.setItem("filmhouse_admin_name", currentAdminName);
-    } catch (_) {}
+    } catch (_) { }
 
     const adminKey = currentAdminId.replace(/[^a-zA-Z0-9_]/g, "_");
 
@@ -6942,7 +6942,7 @@ window.recordAdminBatchActivity = function(type, titles) {
                 console.warn("Could not save batch admin stats to Firestore:", err.message);
             });
         }
-    } catch (e) {}
+    } catch (e) { }
 
     renderAdminLeaderboard();
 };
@@ -6964,7 +6964,7 @@ function getComputedAdminRankings() {
         const key = uidStr.replace(/[^a-zA-Z0-9_]/g, "_");
         const userMatch = Array.isArray(allUsers) ? allUsers.find(u => String(u.id) === uidStr) : null;
         let name = userMatch ? (userMatch.username ? `@${userMatch.username}` : (userMatch.fullName || `Admin (${uidStr})`)) : `Admin (${uidStr})`;
-        
+
         // Known defaults for master admins
         if (uidStr === "1329840839" && (!name || name.startsWith("Admin ("))) name = "@Siawblaze";
         if (uidStr === "1175336733" && (!name || name.startsWith("Admin ("))) name = "@damnitzjoel";
@@ -7182,7 +7182,7 @@ function renderAdminLeaderboard() {
     }
 }
 
-window.openAdminRankingsModal = function(filter = 'active') {
+window.openAdminRankingsModal = function (filter = 'active') {
     const modal = document.getElementById("admin-perf-modal");
     const titleEl = document.getElementById("admin-perf-modal-title");
     const bodyEl = document.getElementById("admin-perf-modal-body");
@@ -7200,9 +7200,9 @@ window.openAdminRankingsModal = function(filter = 'active') {
     if (displayList.length === 0) {
         listHtml = `
             <div style="padding: 28px 16px; text-align: center; color: var(--text-muted); font-size: 13px;">
-                ${filter === 'active' 
-                    ? '😴 No admins active in the last 24 hours. Fulfill a request or publish a movie to get ranked!' 
-                    : '🎯 Rankings start fresh today! Fulfill movie requests or publish duty titles to lead the team!'}
+                ${filter === 'active'
+                ? '😴 No admins active in the last 24 hours. Fulfill a request or publish a movie to get ranked!'
+                : '🎯 Rankings start fresh today! Fulfill movie requests or publish duty titles to lead the team!'}
             </div>
         `;
     } else {
@@ -7288,7 +7288,7 @@ function formatTimeAgo(timestamp) {
     return `${Math.floor(diff / 86400)}d ago`;
 }
 
-window.showAdminTitlesBreakdown = function(adminId) {
+window.showAdminTitlesBreakdown = function (adminId) {
     const adminList = getComputedAdminRankings();
     const adm = adminList.find(a => String(a.id) === String(adminId));
     if (!adm || !adm.titles || adm.titles.length === 0) return;
@@ -7324,7 +7324,7 @@ window.showAdminTitlesBreakdown = function(adminId) {
     `;
 };
 
-window.closeAdminPerfModal = function() {
+window.closeAdminPerfModal = function () {
     const modal = document.getElementById("admin-perf-modal");
     if (modal) modal.classList.remove("active");
 };
@@ -7382,13 +7382,13 @@ function listenToActiveStreamers() {
         const now = Date.now();
         const nextPrimary = new Map();
         const staleKeysToDelete = {};
-        
+
         if (doc && doc.exists) {
             const data = doc.data() || {};
             Object.keys(data).forEach(key => {
                 const s = data[key];
                 if (!s || typeof s !== "object") return;
-                
+
                 const hb = s.lastHeartbeatMs || s.startedAtMs || now;
                 const diff = now - hb;
 
@@ -7407,7 +7407,7 @@ function listenToActiveStreamers() {
             });
 
             if (Object.keys(staleKeysToDelete).length > 0) {
-                db.collection("settings").doc("active_streamers").update(staleKeysToDelete).catch(() => {});
+                db.collection("settings").doc("active_streamers").update(staleKeysToDelete).catch(() => { });
             }
         }
 
@@ -7419,7 +7419,7 @@ function listenToActiveStreamers() {
 
     // Fallback collection listener (if rules permit)
     if (activeStreamsFallbackUnsubscribe) {
-        try { activeStreamsFallbackUnsubscribe(); } catch (_) {}
+        try { activeStreamsFallbackUnsubscribe(); } catch (_) { }
     }
     try {
         activeStreamsFallbackUnsubscribe = db.collection("active_streams").onSnapshot(snapshot => {
@@ -7442,8 +7442,8 @@ function listenToActiveStreamers() {
             }
             fallbackStreamersMap = nextFallback;
             recomputeAndRenderActiveStreamers();
-        }, () => {});
-    } catch (_) {}
+        }, () => { });
+    } catch (_) { }
 
     if (activeStreamersPruneTimer) clearInterval(activeStreamersPruneTimer);
     activeStreamersPruneTimer = setInterval(recomputeAndRenderActiveStreamers, 30000);
@@ -7451,15 +7451,15 @@ function listenToActiveStreamers() {
 
 function renderActiveStreamersUI() {
     const activeCount = currentActiveStreamersList.length;
-    
+
     // Update dashboard counter
     const liveCountEl = document.getElementById("stat-live-count");
     if (liveCountEl) liveCountEl.textContent = activeCount;
 
     const liveSubEl = document.getElementById("stat-live-streamers-sub");
     if (liveSubEl) {
-        liveSubEl.textContent = activeCount === 1 
-            ? "1 active viewer right now" 
+        liveSubEl.textContent = activeCount === 1
+            ? "1 active viewer right now"
             : `${activeCount} active viewers right now`;
     }
 
@@ -7488,10 +7488,10 @@ function renderActiveStreamersUI() {
         let startedMs = st.startedAtMs || now;
         if (st.startedAt && st.startedAt.toMillis) startedMs = st.startedAt.toMillis();
         else if (st.startedAt instanceof Date) startedMs = st.startedAt.getTime();
-        
+
         const elapsedMinutes = Math.max(0, Math.floor((now - startedMs) / 60000));
         const durationText = elapsedMinutes === 0 ? "Just started" : `Streaming for ${elapsedMinutes}m`;
-        
+
         const avatarInitial = (st.name && st.name.charAt(0) ? st.name.charAt(0) : "V").toUpperCase();
         const tgLink = st.username ? `https://t.me/${st.username}` : (st.userId && !st.userId.startsWith("guest") ? `tg://user?id=${st.userId}` : "");
 
@@ -7525,7 +7525,7 @@ function renderActiveStreamersUI() {
     }).join("");
 }
 
-window.openLiveStreamersModal = function() {
+window.openLiveStreamersModal = function () {
     const modal = document.getElementById("live-streamers-modal");
     if (modal) {
         modal.classList.add("active");
@@ -7533,7 +7533,7 @@ window.openLiveStreamersModal = function() {
     }
 };
 
-window.closeLiveStreamersModal = function() {
+window.closeLiveStreamersModal = function () {
     const modal = document.getElementById("live-streamers-modal");
     if (modal) modal.classList.remove("active");
 };
@@ -7625,7 +7625,7 @@ function addFulfillLinkInputRow(idx, defaultUrl = "", defaultQuality = "720p", i
 
     const labelBadge = document.createElement("span");
     labelBadge.style.cssText = "font-size: 11px; color: #ffbc00; font-weight: 800; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;";
-    
+
     const normQuality = normalizeQualityName(defaultQuality);
 
     if (isSeries) {
@@ -7653,7 +7653,7 @@ function addFulfillLinkInputRow(idx, defaultUrl = "", defaultQuality = "720p", i
         const qualitySelect = document.createElement("select");
         qualitySelect.className = "fulfill-link-quality-select";
         qualitySelect.style.cssText = "padding: 8px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 4px; color: #fff; font-size: 12px; width: 115px; cursor: pointer; outline: none; flex-shrink: 0;";
-        
+
         const qualities = ["480p", "720p", "1080p", "2160p (4K)", "Cinema Cut / HDCam"];
         qualities.forEach(q => {
             const opt = document.createElement("option");
@@ -7870,7 +7870,7 @@ function addFulfillStreamLinkInputRow(idx, defaultUrl = "", defaultQuality = "72
 
     const labelBadge = document.createElement("span");
     labelBadge.style.cssText = "font-size: 11px; color: #4cd964; font-weight: 800; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;";
-    
+
     const epNum = defaultEp || (idx + 1);
     const sNumDisplay = parseInt(defaultSeason, 10) || 1;
     const normQuality = normalizeQualityName(defaultQuality);
@@ -7897,7 +7897,7 @@ function addFulfillStreamLinkInputRow(idx, defaultUrl = "", defaultQuality = "72
         const qualitySelect = document.createElement("select");
         qualitySelect.className = "fulfill-stream-quality-select";
         qualitySelect.style.cssText = "padding: 8px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 4px; color: #fff; font-size: 12px; width: 115px; cursor: pointer; outline: none; flex-shrink: 0;";
-        
+
         const qualities = ["720p", "1080p", "2160p (4K)", "480p", "Cinema Cut / HDCam"];
         qualities.forEach(q => {
             const opt = document.createElement("option");
@@ -8008,7 +8008,7 @@ if (btnApplyFulfillBulkStreams && fulfillBulkStreamsInput) {
 if (fulfillForm && fulfillRequestModal) {
     fulfillForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        
+
         const linkRows = Array.from(document.querySelectorAll("#fulfill-links-inputs-wrapper .fulfill-link-row"));
         const linksToSave = [];
         let primaryNotificationLink = "";
@@ -8077,535 +8077,535 @@ if (fulfillForm && fulfillRequestModal) {
         const cleanStreamVal = requestedStreamNotificationVal || primaryCatalogStreamVal;
 
         const downloadLink = primaryNotificationLink;
-        
+
         // Disable form buttons during async operations
         const submitBtn = fulfillForm.querySelector("button[type='submit']");
         const cancelBtn = document.getElementById("btn-close-fulfill-modal");
         if (submitBtn) submitBtn.disabled = true;
 
         try {
-        // 1. Sync to local CSV catalog
+            // 1. Sync to local CSV catalog
 
-        const cleanTitle = currentFulfillTitle.replace(/\s*\([^)]+\)\s*$/g, "").trim();
-        const cleanMatchTitle = cleanTitle.toLowerCase();
+            const cleanTitle = currentFulfillTitle.replace(/\s*\([^)]+\)\s*$/g, "").trim();
+            const cleanMatchTitle = cleanTitle.toLowerCase();
 
-        let movieToSync = null;
+            let movieToSync = null;
 
-        if (existingMovie) {
-            if (!existingMovie.links) existingMovie.links = [];
-            
-            // Only overwrite download links if download URLs were actually provided (protects existing download links during Stream-only fulfillment)
-            if (hasAnyUrl) {
+            if (existingMovie) {
+                if (!existingMovie.links) existingMovie.links = [];
+
+                // Only overwrite download links if download URLs were actually provided (protects existing download links during Stream-only fulfillment)
+                if (hasAnyUrl) {
+                    linksToSave.forEach(item => {
+                        if (!item.url && isDedicatedStreamReq) return;
+                        const formattedLink = isSeries ? { url: item.url, season: item.seasonLabel } : { url: item.url, quality: item.quality };
+                        const targetIdx = item.index;
+                        while (existingMovie.links.length < targetIdx + 1) {
+                            const currentIdx = existingMovie.links.length;
+                            existingMovie.links.push(isSeries ? { season: `Season ${currentIdx + 1}`, url: "" } : { quality: "720p", url: "" });
+                        }
+                        existingMovie.links[targetIdx] = formattedLink;
+                    });
+                }
+
+                if (primaryCatalogStreamVal) {
+                    existingMovie.stream_url = primaryCatalogStreamVal;
+                    existingMovie.stream_links = validFulfillStreams;
+                    if (existingMovie.links && existingMovie.links.length > 0) {
+                        existingMovie.links.forEach((l, idx) => {
+                            if (typeof l === 'object' && l !== null) {
+                                if (idx === 0) {
+                                    l.stream_url = primaryCatalogStreamVal;
+                                } else if (!isSeries) {
+                                    const match = validFulfillStreams.find(vs => normalizeQualityName(vs.quality) === normalizeQualityName(l.quality));
+                                    if (match) l.stream_url = match.stream_url;
+                                    else { delete l.stream_url; l.stream_url = ""; }
+                                } else {
+                                    const match = validFulfillStreams.find(vs => (vs.episode || 1) === (idx + 1));
+                                    if (match) l.stream_url = match.stream_url;
+                                    else { delete l.stream_url; l.stream_url = ""; }
+                                }
+                            }
+                        });
+                    }
+                } else if (isDedicatedStreamReq) {
+                    existingMovie.stream_url = "";
+                    existingMovie.stream_links = [];
+                    if (existingMovie.links && existingMovie.links.length > 0) {
+                        existingMovie.links.forEach(l => {
+                            if (typeof l === 'object' && l !== null) {
+                                delete l.stream_url;
+                                l.stream_url = "";
+                            }
+                        });
+                    }
+                }
+
+                catalogChangesMade = true;
+                if (!newlyUpdatedIds.includes(existingMovie.csv_id)) {
+                    newlyUpdatedIds.push(existingMovie.csv_id);
+                }
+                movieToSync = existingMovie;
+            } else {
+                // Create a new catalog entry
+                const formattedLinksArray = [];
                 linksToSave.forEach(item => {
-                    if (!item.url && isDedicatedStreamReq) return;
                     const formattedLink = isSeries ? { url: item.url, season: item.seasonLabel } : { url: item.url, quality: item.quality };
                     const targetIdx = item.index;
-                    while (existingMovie.links.length < targetIdx + 1) {
-                        const currentIdx = existingMovie.links.length;
-                        existingMovie.links.push(isSeries ? { season: `Season ${currentIdx + 1}`, url: "" } : { quality: "720p", url: "" });
+                    while (formattedLinksArray.length < targetIdx + 1) {
+                        const currentIdx = formattedLinksArray.length;
+                        formattedLinksArray.push(isSeries ? { season: `Season ${currentIdx + 1}`, url: "" } : { quality: "720p", url: "" });
                     }
-                    existingMovie.links[targetIdx] = formattedLink;
+                    formattedLinksArray[targetIdx] = formattedLink;
                 });
-            }
 
-            if (primaryCatalogStreamVal) {
-                existingMovie.stream_url = primaryCatalogStreamVal;
-                existingMovie.stream_links = validFulfillStreams;
-                if (existingMovie.links && existingMovie.links.length > 0) {
-                    existingMovie.links.forEach((l, idx) => {
-                        if (typeof l === 'object' && l !== null) {
-                            if (idx === 0) {
-                                l.stream_url = primaryCatalogStreamVal;
-                            } else if (!isSeries) {
+                const mediaType = isSeries ? 'tv' : 'movie';
+                let tmdbData = null;
+                try {
+                    // Priority 1: Direct fetch by tmdb_id if provided on the request
+                    if (reqTmdbId) {
+                        const detailsUrl = `https://api.themoviedb.org/3/${mediaType}/${reqTmdbId}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
+                        const detailsRes = await fetch(detailsUrl);
+                        if (detailsRes.ok) {
+                            tmdbData = await detailsRes.json();
+                        }
+                    }
+
+                    // Priority 2: Search with specific mediaType and year to avoid mismatched series/movies
+                    if (!tmdbData) {
+                        const yearParam = reqYear ? (isSeries ? `&first_air_date_year=${reqYear}` : `&primary_release_year=${reqYear}`) : '';
+                        const searchUrl = `https://api.themoviedb.org/3/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}${yearParam}`;
+                        const searchRes = await fetch(searchUrl);
+                        if (searchRes.ok) {
+                            const searchObj = await searchRes.json();
+                            if (searchObj.results && searchObj.results.length > 0) {
+                                const bestMatch = searchObj.results[0];
+                                const detailsUrl = `https://api.themoviedb.org/3/${mediaType}/${bestMatch.id}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
+                                const detailsRes = await fetch(detailsUrl);
+                                if (detailsRes.ok) {
+                                    tmdbData = await detailsRes.json();
+                                }
+                            }
+                        }
+                    }
+
+                    // Priority 3: Fallback search without year filter if no exact year match
+                    if (!tmdbData) {
+                        const searchUrl = `https://api.themoviedb.org/3/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}`;
+                        const searchRes = await fetch(searchUrl);
+                        if (searchRes.ok) {
+                            const searchObj = await searchRes.json();
+                            if (searchObj.results && searchObj.results.length > 0) {
+                                let bestMatch = searchObj.results[0];
+                                if (reqYear) {
+                                    const yearMatch = searchObj.results.find(r => (r.first_air_date || r.release_date || "").startsWith(reqYear));
+                                    if (yearMatch) bestMatch = yearMatch;
+                                }
+                                const detailsUrl = `https://api.themoviedb.org/3/${mediaType}/${bestMatch.id}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
+                                const detailsRes = await fetch(detailsUrl);
+                                if (detailsRes.ok) {
+                                    tmdbData = await detailsRes.json();
+                                }
+                            }
+                        }
+                    }
+                } catch (tmdbErr) {
+                    console.warn("Failed to lookup TMDB info for new fulfilled request:", tmdbErr);
+                }
+
+                if (tmdbData) {
+                    const tmdbId = tmdbData.id;
+                    const slug = cleanTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+                    const csvId = `${tmdbId}-${slug}`;
+
+                    let trailerId = "";
+                    if (tmdbData.videos && tmdbData.videos.results) {
+                        const officialTrailer = tmdbData.videos.results.find(v => v.type === "Trailer" && v.site === "YouTube");
+                        if (officialTrailer) {
+                            trailerId = officialTrailer.key;
+                        } else if (tmdbData.videos.results.length > 0) {
+                            trailerId = tmdbData.videos.results[0].key;
+                        }
+                    }
+
+                    const autoCategories = determineAutoCategories(tmdbData, tmdbData.title || tmdbData.name || cleanTitle, isSeries ? 'Series' : 'Movie');
+                    let autoGenres = tmdbData.genres ? tmdbData.genres.map(g => g.name) : [];
+                    if (autoGenres.length === 0) {
+                        autoGenres = autoCategories.filter(c => c !== "Main" && c !== "Hollywood/British Movies" && c !== "Hollywood/British Series");
+                    }
+
+                    const newMovie = {
+                        csv_id: csvId,
+                        tmdb_id: tmdbId,
+                        imdb_id: "",
+                        title: tmdbData.title || tmdbData.name || cleanTitle,
+                        type: isSeries ? 'Series' : 'Movie',
+                        categories: autoCategories,
+                        genres: autoGenres,
+                        overview: tmdbData.overview || "No synopsis available.",
+                        poster: tmdbData.poster_path ? `https://image.tmdb.org/t/p/w500${tmdbData.poster_path}` : "img/FilmHouse3_nobg.png",
+                        backdrop: tmdbData.backdrop_path ? `https://image.tmdb.org/t/p/w1280${tmdbData.backdrop_path}` : "img/FilmHouse.png",
+                        rating: Math.round((tmdbData.vote_average || 0) * 10) / 10,
+                        release_date: tmdbData.release_date || tmdbData.first_air_date || "",
+                        language: tmdbData.original_language || "en",
+                        cast: [],
+                        director: "",
+                        trailer: trailerId,
+                        runtime: "",
+                        stream_url: cleanStreamVal,
+                        stream_links: validFulfillStreams,
+                        links: formattedLinksArray
+                    };
+                    if (cleanStreamVal && formattedLinksArray.length > 0) {
+                        formattedLinksArray[0].stream_url = cleanStreamVal;
+                        if (!isSeries) {
+                            formattedLinksArray.forEach(l => {
                                 const match = validFulfillStreams.find(vs => normalizeQualityName(vs.quality) === normalizeQualityName(l.quality));
                                 if (match) l.stream_url = match.stream_url;
-                                else { delete l.stream_url; l.stream_url = ""; }
-                            } else {
-                                const match = validFulfillStreams.find(vs => (vs.episode || 1) === (idx + 1));
+                            });
+                        }
+                    }
+                    allCatalogMovies.unshift(newMovie);
+                    newlyAddedIds.push(csvId);
+                    catalogChangesMade = true;
+                    movieToSync = newMovie;
+                } else {
+                    const slug = cleanTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+                    const csvId = `manual-${Date.now()}-${slug}`;
+
+                    const newMovie = {
+                        csv_id: csvId,
+                        tmdb_id: null,
+                        imdb_id: "",
+                        title: cleanTitle,
+                        type: isSeries ? 'Series' : 'Movie',
+                        categories: isSeries ? ["Main", "Hollywood/British Series"] : ["Main", "Hollywood/British Movies"],
+                        genres: [],
+                        overview: "No synopsis available.",
+                        poster: "img/FilmHouse3_nobg.png",
+                        backdrop: "img/FilmHouse.png",
+                        rating: 0,
+                        release_date: "",
+                        language: "en",
+                        cast: [],
+                        director: "",
+                        trailer: "",
+                        runtime: "",
+                        stream_url: cleanStreamVal,
+                        stream_links: validFulfillStreams,
+                        links: formattedLinksArray
+                    };
+                    if (cleanStreamVal && formattedLinksArray.length > 0) {
+                        formattedLinksArray[0].stream_url = cleanStreamVal;
+                        if (!isSeries) {
+                            formattedLinksArray.forEach(l => {
+                                const match = validFulfillStreams.find(vs => normalizeQualityName(vs.quality) === normalizeQualityName(l.quality));
                                 if (match) l.stream_url = match.stream_url;
-                                else { delete l.stream_url; l.stream_url = ""; }
-                            }
+                            });
                         }
-                    });
-                }
-            } else if (isDedicatedStreamReq) {
-                existingMovie.stream_url = "";
-                existingMovie.stream_links = [];
-                if (existingMovie.links && existingMovie.links.length > 0) {
-                    existingMovie.links.forEach(l => {
-                        if (typeof l === 'object' && l !== null) {
-                            delete l.stream_url;
-                            l.stream_url = "";
-                        }
-                    });
+                    }
+                    allCatalogMovies.unshift(newMovie);
+                    newlyAddedIds.push(csvId);
+                    catalogChangesMade = true;
+                    movieToSync = newMovie;
                 }
             }
 
-            catalogChangesMade = true;
-            if (!newlyUpdatedIds.includes(existingMovie.csv_id)) {
-                newlyUpdatedIds.push(existingMovie.csv_id);
-            }
-            movieToSync = existingMovie;
-        } else {
-            // Create a new catalog entry
-            const formattedLinksArray = [];
-            linksToSave.forEach(item => {
-                const formattedLink = isSeries ? { url: item.url, season: item.seasonLabel } : { url: item.url, quality: item.quality };
-                const targetIdx = item.index;
-                while (formattedLinksArray.length < targetIdx + 1) {
-                    const currentIdx = formattedLinksArray.length;
-                    formattedLinksArray.push(isSeries ? { season: `Season ${currentIdx + 1}`, url: "" } : { quality: "720p", url: "" });
-                }
-                formattedLinksArray[targetIdx] = formattedLink;
-            });
-
-            const mediaType = isSeries ? 'tv' : 'movie';
-            let tmdbData = null;
-            try {
-                // Priority 1: Direct fetch by tmdb_id if provided on the request
-                if (reqTmdbId) {
-                    const detailsUrl = `https://api.themoviedb.org/3/${mediaType}/${reqTmdbId}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
-                    const detailsRes = await fetch(detailsUrl);
-                    if (detailsRes.ok) {
-                        tmdbData = await detailsRes.json();
-                    }
-                }
-
-                // Priority 2: Search with specific mediaType and year to avoid mismatched series/movies
-                if (!tmdbData) {
-                    const yearParam = reqYear ? (isSeries ? `&first_air_date_year=${reqYear}` : `&primary_release_year=${reqYear}`) : '';
-                    const searchUrl = `https://api.themoviedb.org/3/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}${yearParam}`;
-                    const searchRes = await fetch(searchUrl);
-                    if (searchRes.ok) {
-                        const searchObj = await searchRes.json();
-                        if (searchObj.results && searchObj.results.length > 0) {
-                            const bestMatch = searchObj.results[0];
-                            const detailsUrl = `https://api.themoviedb.org/3/${mediaType}/${bestMatch.id}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
-                            const detailsRes = await fetch(detailsUrl);
-                            if (detailsRes.ok) {
-                                tmdbData = await detailsRes.json();
+            // 2. Commit Firestore batch update (chunked into groups of 450 to avoid Firestore limits)
+            let targetDocIds = Array.isArray(currentFulfillDocIds) && currentFulfillDocIds.length > 0 ? [...currentFulfillDocIds] : [];
+            const cleanT = currentFulfillTitle.toLowerCase().trim().replace(/\s*\([^)]+\)\s*$/g, "").trim();
+            allRequests.forEach(r => {
+                if (r.docId && !targetDocIds.includes(r.docId)) {
+                    // Strictly only auto-sweep pending requests of the SAME request type (Stream vs Download)
+                    if (Boolean(isStreamRequestDoc(r)) !== isDedicatedStreamReq) return;
+                    const rClean = (r.title || "").toLowerCase().trim().replace(/\s*\([^)]+\)\s*$/g, "").trim();
+                    const sameTmdb = reqTmdbId && r.tmdb_id && String(reqTmdbId) === String(r.tmdb_id);
+                    const hasDiffTmdb = reqTmdbId && r.tmdb_id && String(reqTmdbId) !== String(r.tmdb_id);
+                    const sameTitle = !hasDiffTmdb && rClean && (rClean === cleanT || titlesMatch(r.title, currentFulfillTitle));
+                    if ((sameTmdb || sameTitle) && r.status !== "fulfilled" && r.status !== "claimed") {
+                        const matchedSpec = matchedReq && matchedReq.seasonOrPart ? String(matchedReq.seasonOrPart).toLowerCase().trim() : "";
+                        const rSpec = r.seasonOrPart ? String(r.seasonOrPart).toLowerCase().trim() : "";
+                        if (isSeries && matchedSpec) {
+                            if (!rSpec || rSpec === matchedSpec) {
+                                targetDocIds.push(r.docId);
                             }
-                        }
-                    }
-                }
-
-                // Priority 3: Fallback search without year filter if no exact year match
-                if (!tmdbData) {
-                    const searchUrl = `https://api.themoviedb.org/3/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}`;
-                    const searchRes = await fetch(searchUrl);
-                    if (searchRes.ok) {
-                        const searchObj = await searchRes.json();
-                        if (searchObj.results && searchObj.results.length > 0) {
-                            let bestMatch = searchObj.results[0];
-                            if (reqYear) {
-                                const yearMatch = searchObj.results.find(r => (r.first_air_date || r.release_date || "").startsWith(reqYear));
-                                if (yearMatch) bestMatch = yearMatch;
-                            }
-                            const detailsUrl = `https://api.themoviedb.org/3/${mediaType}/${bestMatch.id}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
-                            const detailsRes = await fetch(detailsUrl);
-                            if (detailsRes.ok) {
-                                tmdbData = await detailsRes.json();
-                            }
-                        }
-                    }
-                }
-            } catch (tmdbErr) {
-                console.warn("Failed to lookup TMDB info for new fulfilled request:", tmdbErr);
-            }
-            
-            if (tmdbData) {
-                const tmdbId = tmdbData.id;
-                const slug = cleanTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-                const csvId = `${tmdbId}-${slug}`;
-                
-                let trailerId = "";
-                if (tmdbData.videos && tmdbData.videos.results) {
-                    const officialTrailer = tmdbData.videos.results.find(v => v.type === "Trailer" && v.site === "YouTube");
-                    if (officialTrailer) {
-                        trailerId = officialTrailer.key;
-                    } else if (tmdbData.videos.results.length > 0) {
-                        trailerId = tmdbData.videos.results[0].key;
-                    }
-                }
-                
-                const autoCategories = determineAutoCategories(tmdbData, tmdbData.title || tmdbData.name || cleanTitle, isSeries ? 'Series' : 'Movie');
-                let autoGenres = tmdbData.genres ? tmdbData.genres.map(g => g.name) : [];
-                if (autoGenres.length === 0) {
-                    autoGenres = autoCategories.filter(c => c !== "Main" && c !== "Hollywood/British Movies" && c !== "Hollywood/British Series");
-                }
-                
-                const newMovie = {
-                    csv_id: csvId,
-                    tmdb_id: tmdbId,
-                    imdb_id: "",
-                    title: tmdbData.title || tmdbData.name || cleanTitle,
-                    type: isSeries ? 'Series' : 'Movie',
-                    categories: autoCategories,
-                    genres: autoGenres,
-                    overview: tmdbData.overview || "No synopsis available.",
-                    poster: tmdbData.poster_path ? `https://image.tmdb.org/t/p/w500${tmdbData.poster_path}` : "img/FilmHouse3_nobg.png",
-                    backdrop: tmdbData.backdrop_path ? `https://image.tmdb.org/t/p/w1280${tmdbData.backdrop_path}` : "img/FilmHouse.png",
-                    rating: Math.round((tmdbData.vote_average || 0) * 10) / 10,
-                    release_date: tmdbData.release_date || tmdbData.first_air_date || "",
-                    language: tmdbData.original_language || "en",
-                    cast: [],
-                    director: "",
-                    trailer: trailerId,
-                    runtime: "",
-                    stream_url: cleanStreamVal,
-                    stream_links: validFulfillStreams,
-                    links: formattedLinksArray
-                };
-                if (cleanStreamVal && formattedLinksArray.length > 0) {
-                    formattedLinksArray[0].stream_url = cleanStreamVal;
-                    if (!isSeries) {
-                        formattedLinksArray.forEach(l => {
-                            const match = validFulfillStreams.find(vs => normalizeQualityName(vs.quality) === normalizeQualityName(l.quality));
-                            if (match) l.stream_url = match.stream_url;
-                        });
-                    }
-                }
-                allCatalogMovies.unshift(newMovie);
-                newlyAddedIds.push(csvId);
-                catalogChangesMade = true;
-                movieToSync = newMovie;
-            } else {
-                const slug = cleanTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-                const csvId = `manual-${Date.now()}-${slug}`;
-                
-                const newMovie = {
-                    csv_id: csvId,
-                    tmdb_id: null,
-                    imdb_id: "",
-                    title: cleanTitle,
-                    type: isSeries ? 'Series' : 'Movie',
-                    categories: isSeries ? ["Main", "Hollywood/British Series"] : ["Main", "Hollywood/British Movies"],
-                    genres: [],
-                    overview: "No synopsis available.",
-                    poster: "img/FilmHouse3_nobg.png",
-                    backdrop: "img/FilmHouse.png",
-                    rating: 0,
-                    release_date: "",
-                    language: "en",
-                    cast: [],
-                    director: "",
-                    trailer: "",
-                    runtime: "",
-                    stream_url: cleanStreamVal,
-                    stream_links: validFulfillStreams,
-                    links: formattedLinksArray
-                };
-                if (cleanStreamVal && formattedLinksArray.length > 0) {
-                    formattedLinksArray[0].stream_url = cleanStreamVal;
-                    if (!isSeries) {
-                        formattedLinksArray.forEach(l => {
-                            const match = validFulfillStreams.find(vs => normalizeQualityName(vs.quality) === normalizeQualityName(l.quality));
-                            if (match) l.stream_url = match.stream_url;
-                        });
-                    }
-                }
-                allCatalogMovies.unshift(newMovie);
-                newlyAddedIds.push(csvId);
-                catalogChangesMade = true;
-                movieToSync = newMovie;
-            }
-        }
-        
-        // 2. Commit Firestore batch update (chunked into groups of 450 to avoid Firestore limits)
-        let targetDocIds = Array.isArray(currentFulfillDocIds) && currentFulfillDocIds.length > 0 ? [...currentFulfillDocIds] : [];
-        const cleanT = currentFulfillTitle.toLowerCase().trim().replace(/\s*\([^)]+\)\s*$/g, "").trim();
-        allRequests.forEach(r => {
-            if (r.docId && !targetDocIds.includes(r.docId)) {
-                // Strictly only auto-sweep pending requests of the SAME request type (Stream vs Download)
-                if (Boolean(isStreamRequestDoc(r)) !== isDedicatedStreamReq) return;
-                const rClean = (r.title || "").toLowerCase().trim().replace(/\s*\([^)]+\)\s*$/g, "").trim();
-                const sameTmdb = reqTmdbId && r.tmdb_id && String(reqTmdbId) === String(r.tmdb_id);
-                const hasDiffTmdb = reqTmdbId && r.tmdb_id && String(reqTmdbId) !== String(r.tmdb_id);
-                const sameTitle = !hasDiffTmdb && rClean && (rClean === cleanT || titlesMatch(r.title, currentFulfillTitle));
-                if ((sameTmdb || sameTitle) && r.status !== "fulfilled" && r.status !== "claimed") {
-                    const matchedSpec = matchedReq && matchedReq.seasonOrPart ? String(matchedReq.seasonOrPart).toLowerCase().trim() : "";
-                    const rSpec = r.seasonOrPart ? String(r.seasonOrPart).toLowerCase().trim() : "";
-                    if (isSeries && matchedSpec) {
-                        if (!rSpec || rSpec === matchedSpec) {
+                        } else {
                             targetDocIds.push(r.docId);
                         }
-                    } else {
-                        targetDocIds.push(r.docId);
                     }
                 }
+            });
+
+            const requestChunks = [];
+            for (let i = 0; i < targetDocIds.length; i += 450) {
+                requestChunks.push(targetDocIds.slice(i, i + 450));
             }
-        });
 
-        const requestChunks = [];
-        for (let i = 0; i < targetDocIds.length; i += 450) {
-            requestChunks.push(targetDocIds.slice(i, i + 450));
-        }
- 
-        const { id: currentAdminId, name: currentAdminName } = getCurrentAdminIdentity();
+            const { id: currentAdminId, name: currentAdminName } = getCurrentAdminIdentity();
 
-        const postToChanEl = document.getElementById("fulfill-post-to-channel");
-        const shouldPostToChannel = postToChanEl ? postToChanEl.checked : true;
-        const resolvedCsvId = movieToSync ? (movieToSync.csv_id || "") : (matchedReq?.csv_id || "");
+            const postToChanEl = document.getElementById("fulfill-post-to-channel");
+            const shouldPostToChannel = postToChanEl ? postToChanEl.checked : true;
+            const resolvedCsvId = movieToSync ? (movieToSync.csv_id || "") : (matchedReq?.csv_id || "");
 
-        const fulfillPromises = requestChunks.map((chunk, chunkIdx) => {
-            const batch = db.batch();
-            chunk.forEach(id => {
-                const ref = db.collection("requests").doc(id);
-                const docPayload = {
-                    status: "fulfilled",
-                    fulfilledMode: isDedicatedStreamReq ? "stream" : "download",
-                    requestType: isDedicatedStreamReq ? "stream" : "download",
-                    fulfilledBy: currentAdminName,
-                    fulfilledById: currentAdminId || "",
-                    publishToChannel: shouldPostToChannel,
-                    channelPosted: false,
-                    fulfilledAt: firebase.firestore.FieldValue.serverTimestamp(),
-                    adminClaimId: firebase.firestore.FieldValue.delete(),
-                    adminClaimName: firebase.firestore.FieldValue.delete(),
-                    adminClaimTime: firebase.firestore.FieldValue.delete()
-                };
-                if (resolvedCsvId) {
-                    docPayload.csv_id = resolvedCsvId;
-                }
-                if (isDedicatedStreamReq) {
-                    docPayload.stream_url = cleanStreamVal || "";
-                    docPayload.streamUrl = cleanStreamVal || "";
-                    if (hasAnyUrl && downloadLink) {
+            const fulfillPromises = requestChunks.map((chunk, chunkIdx) => {
+                const batch = db.batch();
+                chunk.forEach(id => {
+                    const ref = db.collection("requests").doc(id);
+                    const docPayload = {
+                        status: "fulfilled",
+                        fulfilledMode: isDedicatedStreamReq ? "stream" : "download",
+                        requestType: isDedicatedStreamReq ? "stream" : "download",
+                        fulfilledBy: currentAdminName,
+                        fulfilledById: currentAdminId || "",
+                        publishToChannel: shouldPostToChannel,
+                        channelPosted: false,
+                        fulfilledAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        adminClaimId: firebase.firestore.FieldValue.delete(),
+                        adminClaimName: firebase.firestore.FieldValue.delete(),
+                        adminClaimTime: firebase.firestore.FieldValue.delete()
+                    };
+                    if (resolvedCsvId) {
+                        docPayload.csv_id = resolvedCsvId;
+                    }
+                    if (isDedicatedStreamReq) {
+                        docPayload.stream_url = cleanStreamVal || "";
+                        docPayload.streamUrl = cleanStreamVal || "";
+                        if (hasAnyUrl && downloadLink) {
+                            docPayload.downloadLink = downloadLink;
+                        }
+                    } else {
                         docPayload.downloadLink = downloadLink;
                     }
-                } else {
-                    docPayload.downloadLink = downloadLink;
+                    batch.update(ref, docPayload);
+                });
+                if (chunkIdx === 0 && movieToSync) {
+                    const sanitizedMovie = JSON.parse(JSON.stringify(movieToSync));
+                    const movieRef = db.collection("movies").doc(movieToSync.csv_id);
+                    batch.set(movieRef, sanitizedMovie, { merge: true });
                 }
-                batch.update(ref, docPayload);
-            });
-            if (chunkIdx === 0 && movieToSync) {
-                const sanitizedMovie = JSON.parse(JSON.stringify(movieToSync));
-                const movieRef = db.collection("movies").doc(movieToSync.csv_id);
-                batch.set(movieRef, sanitizedMovie, { merge: true });
-            }
-            return batch.commit();
-        });
- 
-        Promise.all(fulfillPromises).then(async () => {
-            // Update in-memory allRequests immediately so UI shows fulfilled state without delay
-            targetDocIds.forEach(id => {
-                const reqItem = allRequests.find(r => r.docId === id);
-                if (reqItem) {
-                    reqItem.status = "fulfilled";
-                    reqItem.fulfilledMode = isDedicatedStreamReq ? "stream" : "download";
-                    reqItem.requestType = isDedicatedStreamReq ? "stream" : "download";
-                    reqItem.fulfilledBy = currentAdminName;
-                    reqItem.fulfilledById = currentAdminId || "";
-                    if (isDedicatedStreamReq) {
-                        reqItem.stream_url = cleanStreamVal || "";
-                    } else {
-                        reqItem.downloadLink = downloadLink;
-                    }
-                    reqItem.isFulfilled = true;
-                    reqItem.fulfilledAt = { seconds: Math.floor(Date.now() / 1000) };
-                }
-            });
-            renderRequestsList();
-            updateStatsCounters();
-            renderAdminLeaderboard();
-
-            if (typeof window.recordAdminActivity === 'function') {
-                window.recordAdminActivity("fulfillment", currentFulfillTitle);
-            }
-            // Channel announcement and requester notifications are handled centrally by bot.js via Firestore listener
-
-            const requesters = [];
-            currentFulfillDocIds.forEach(id => {
-                const req = allRequests.find(r => r.docId === id);
-                if (req && req.requestedById) {
-                    requesters.push({
-                        docId: id,
-                        id: req.requestedById,
-                        username: req.requestedBy || "User"
-                    });
-                }
+                return batch.commit();
             });
 
-            // Telegram notification is handled on the backend bot via Firestore requests collection snapshot listener
-
-            // Auto-Publish to GitHub in background if token exists!
-            const token = (document.getElementById("github-token")?.value.trim()) || (githubToken ? githubToken.trim() : "");
-            if (token) {
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = "Publishing to GitHub... ⏳";
-                }
-                
-                const owner = "dans123456";
-                const repo = "filmhouse";
-                const pathCSV = "MOVIE/Data/datafile.csv";
-                const pathJSON = "MOVIE/Data/movies_metadata.json";
-                const apiCSVUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathCSV}`;
-                const apiJSONUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathJSON}`;
-                
-                try {
-                    // Fetch CSV & full JSON (Git Blobs API fallback when > 1 MB)
-                    const [getCSVResponse, remoteJsonMeta] = await Promise.all([
-                        fetch(`${apiCSVUrl}?t=${Date.now()}`, {
-                            headers: {
-                                "Authorization": `token ${token}`,
-                                "Accept": "application/vnd.github.v3+json"
-                            }
-                        }),
-                        fetchRemoteGitHubJsonWithSha(owner, repo, pathJSON, token)
-                    ]);
-                    
-                    if (!getCSVResponse.ok) {
-                        let errMsg = getCSVResponse.statusText;
-                        try { const d = await getCSVResponse.json(); if (d && d.message) errMsg = d.message; } catch (_) {}
-                        if (getCSVResponse.status === 401 || getCSVResponse.status === 403) {
-                            throw new Error(`GitHub PAT invalid or expired (${getCSVResponse.status}: ${errMsg})`);
+            Promise.all(fulfillPromises).then(async () => {
+                // Update in-memory allRequests immediately so UI shows fulfilled state without delay
+                targetDocIds.forEach(id => {
+                    const reqItem = allRequests.find(r => r.docId === id);
+                    if (reqItem) {
+                        reqItem.status = "fulfilled";
+                        reqItem.fulfilledMode = isDedicatedStreamReq ? "stream" : "download";
+                        reqItem.requestType = isDedicatedStreamReq ? "stream" : "download";
+                        reqItem.fulfilledBy = currentAdminName;
+                        reqItem.fulfilledById = currentAdminId || "";
+                        if (isDedicatedStreamReq) {
+                            reqItem.stream_url = cleanStreamVal || "";
+                        } else {
+                            reqItem.downloadLink = downloadLink;
                         }
-                        throw new Error(`Failed to fetch CSV: ${errMsg}`);
+                        reqItem.isFulfilled = true;
+                        reqItem.fulfilledAt = { seconds: Math.floor(Date.now() / 1000) };
+                    }
+                });
+                renderRequestsList();
+                updateStatsCounters();
+                renderAdminLeaderboard();
+
+                if (typeof window.recordAdminActivity === 'function') {
+                    window.recordAdminActivity("fulfillment", currentFulfillTitle);
+                }
+                // Channel announcement and requester notifications are handled centrally by bot.js via Firestore listener
+
+                const requesters = [];
+                currentFulfillDocIds.forEach(id => {
+                    const req = allRequests.find(r => r.docId === id);
+                    if (req && req.requestedById) {
+                        requesters.push({
+                            docId: id,
+                            id: req.requestedById,
+                            username: req.requestedBy || "User"
+                        });
+                    }
+                });
+
+                // Telegram notification is handled on the backend bot via Firestore requests collection snapshot listener
+
+                // Auto-Publish to GitHub in background if token exists!
+                const token = (document.getElementById("github-token")?.value.trim()) || (githubToken ? githubToken.trim() : "");
+                if (token) {
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = "Publishing to GitHub... ⏳";
                     }
 
-                    const csvData = await getCSVResponse.json();
-                    const shaCSV = csvData.sha;
-                    const shaJSON = remoteJsonMeta.sha;
+                    const owner = "dans123456";
+                    const repo = "filmhouse";
+                    const pathCSV = "MOVIE/Data/datafile.csv";
+                    const pathJSON = "MOVIE/Data/movies_metadata.json";
+                    const apiCSVUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathCSV}`;
+                    const apiJSONUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${pathJSON}`;
 
-                    if (Array.isArray(remoteJsonMeta.movies)) {
-                        try {
-                            reconcileCatalogWithRemoteList(remoteJsonMeta.movies);
-                        } catch (mergeErr) {
-                            console.warn("Fulfill auto-merge remote check warning:", mergeErr);
-                        }
-                    }
-                    
-                    const csvContent = generateCSVContent();
-                    const jsonContent = JSON.stringify(allCatalogMovies, null, 2);
-                    
-                    const base64CSV = btoa(unescape(encodeURIComponent(csvContent)));
-                    const base64JSON = btoa(unescape(encodeURIComponent(jsonContent)));
-                    
-                    // Push CSV
-                    const putCSVResponse = await putGitHubFileWithRetry(apiCSVUrl, token, {
-                        message: `Auto-update catalog (datafile.csv) on request fulfill: ${currentFulfillTitle}`,
-                        content: base64CSV,
-                        sha: shaCSV
-                    });
-
-                    // Push JSON
-                    const putJSONResponse = await putGitHubFileWithRetry(apiJSONUrl, token, {
-                        message: `Auto-update metadata (movies_metadata.json) on request fulfill: ${currentFulfillTitle}`,
-                        content: base64JSON,
-                        sha: shaJSON
-                    });
-
-                    const jsonResData = await putJSONResponse.json();
-                    if (jsonResData && jsonResData.content) {
-                        lastKnownJsonSha = jsonResData.content.sha;
-                    }
-
-                    if (typeof db !== "undefined" && db && (newlyDeletedIds.length > 0 || newlyUpdatedIds.length > 0 || newlyAddedIds.length > 0)) {
-                        try {
-                            const ops = [];
-                            allCatalogMovies.forEach(m => {
-                                if (newlyAddedIds.includes(m.csv_id) || newlyUpdatedIds.includes(m.csv_id)) {
-                                    ops.push({ type: "set", docId: m.csv_id, data: JSON.parse(JSON.stringify(m)) });
+                    try {
+                        // Fetch CSV & full JSON (Git Blobs API fallback when > 1 MB)
+                        const [getCSVResponse, remoteJsonMeta] = await Promise.all([
+                            fetch(`${apiCSVUrl}?t=${Date.now()}`, {
+                                headers: {
+                                    "Authorization": `token ${token}`,
+                                    "Accept": "application/vnd.github.v3+json"
                                 }
-                            });
-                            newlyDeletedIds.forEach(id => ops.push({ type: "delete", docId: id }));
-                            for (let i = 0; i < ops.length; i += 400) {
-                                const fsBatch = db.batch();
-                                ops.slice(i, i + 400).forEach(op => {
-                                    const ref = db.collection("movies").doc(op.docId);
-                                    if (op.type === "set") fsBatch.set(ref, op.data, { merge: true });
-                                    else fsBatch.delete(ref);
-                                });
-                                await fsBatch.commit();
+                            }),
+                            fetchRemoteGitHubJsonWithSha(owner, repo, pathJSON, token)
+                        ]);
+
+                        if (!getCSVResponse.ok) {
+                            let errMsg = getCSVResponse.statusText;
+                            try { const d = await getCSVResponse.json(); if (d && d.message) errMsg = d.message; } catch (_) { }
+                            if (getCSVResponse.status === 401 || getCSVResponse.status === 403) {
+                                throw new Error(`GitHub PAT invalid or expired (${getCSVResponse.status}: ${errMsg})`);
                             }
-                        } catch (fsErr) {
-                            console.warn("Fulfill auto-publish Firestore sync warning:", fsErr);
+                            throw new Error(`Failed to fetch CSV: ${errMsg}`);
                         }
-                    }
 
-                    // Broadcast any previously staged additions (excluding the fulfilled request item itself which bot.js handles)
-                    if (typeof db !== "undefined" && db && newlyAddedIds.length > 0) {
-                        const stagedAdditions = allCatalogMovies.filter(m =>
-                            newlyAddedIds.includes(m.csv_id) && (!movieToSync || m.csv_id !== movieToSync.csv_id) && m.channelBroadcasted !== true
-                        );
-                        for (const item of stagedAdditions) {
+                        const csvData = await getCSVResponse.json();
+                        const shaCSV = csvData.sha;
+                        const shaJSON = remoteJsonMeta.sha;
+
+                        if (Array.isArray(remoteJsonMeta.movies)) {
                             try {
-                                await db.collection("admin_broadcast_queue").add({
-                                    type: "channel_post",
-                                    adminId: String(currentAdminId || "1175336733"),
-                                    movie: JSON.parse(JSON.stringify(item)),
-                                    status: "pending",
-                                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                                reconcileCatalogWithRemoteList(remoteJsonMeta.movies);
+                            } catch (mergeErr) {
+                                console.warn("Fulfill auto-merge remote check warning:", mergeErr);
+                            }
+                        }
+
+                        const csvContent = generateCSVContent();
+                        const jsonContent = JSON.stringify(allCatalogMovies, null, 2);
+
+                        const base64CSV = btoa(unescape(encodeURIComponent(csvContent)));
+                        const base64JSON = btoa(unescape(encodeURIComponent(jsonContent)));
+
+                        // Push CSV
+                        const putCSVResponse = await putGitHubFileWithRetry(apiCSVUrl, token, {
+                            message: `Auto-update catalog (datafile.csv) on request fulfill: ${currentFulfillTitle}`,
+                            content: base64CSV,
+                            sha: shaCSV
+                        });
+
+                        // Push JSON
+                        const putJSONResponse = await putGitHubFileWithRetry(apiJSONUrl, token, {
+                            message: `Auto-update metadata (movies_metadata.json) on request fulfill: ${currentFulfillTitle}`,
+                            content: base64JSON,
+                            sha: shaJSON
+                        });
+
+                        const jsonResData = await putJSONResponse.json();
+                        if (jsonResData && jsonResData.content) {
+                            lastKnownJsonSha = jsonResData.content.sha;
+                        }
+
+                        if (typeof db !== "undefined" && db && (newlyDeletedIds.length > 0 || newlyUpdatedIds.length > 0 || newlyAddedIds.length > 0)) {
+                            try {
+                                const ops = [];
+                                allCatalogMovies.forEach(m => {
+                                    if (newlyAddedIds.includes(m.csv_id) || newlyUpdatedIds.includes(m.csv_id)) {
+                                        ops.push({ type: "set", docId: m.csv_id, data: JSON.parse(JSON.stringify(m)) });
+                                    }
                                 });
-                                item.channelBroadcasted = true;
-                            } catch (_) {}
+                                newlyDeletedIds.forEach(id => ops.push({ type: "delete", docId: id }));
+                                for (let i = 0; i < ops.length; i += 400) {
+                                    const fsBatch = db.batch();
+                                    ops.slice(i, i + 400).forEach(op => {
+                                        const ref = db.collection("movies").doc(op.docId);
+                                        if (op.type === "set") fsBatch.set(ref, op.data, { merge: true });
+                                        else fsBatch.delete(ref);
+                                    });
+                                    await fsBatch.commit();
+                                }
+                            } catch (fsErr) {
+                                console.warn("Fulfill auto-publish Firestore sync warning:", fsErr);
+                            }
                         }
-                        if (stagedAdditions.length > 0 && typeof window.recordAdminBatchActivity === "function") {
-                            window.recordAdminBatchActivity("publication", stagedAdditions.map(m => m.title));
+
+                        // Broadcast any previously staged additions (excluding the fulfilled request item itself which bot.js handles)
+                        if (typeof db !== "undefined" && db && newlyAddedIds.length > 0) {
+                            const stagedAdditions = allCatalogMovies.filter(m =>
+                                newlyAddedIds.includes(m.csv_id) && (!movieToSync || m.csv_id !== movieToSync.csv_id) && m.channelBroadcasted !== true
+                            );
+                            for (const item of stagedAdditions) {
+                                try {
+                                    await db.collection("admin_broadcast_queue").add({
+                                        type: "channel_post",
+                                        adminId: String(currentAdminId || "1175336733"),
+                                        movie: JSON.parse(JSON.stringify(item)),
+                                        status: "pending",
+                                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                                    });
+                                    item.channelBroadcasted = true;
+                                } catch (_) { }
+                            }
+                            if (stagedAdditions.length > 0 && typeof window.recordAdminBatchActivity === "function") {
+                                window.recordAdminBatchActivity("publication", stagedAdditions.map(m => m.title));
+                            }
                         }
-                    }
 
-                    catalogChangesMade = false;
-                    newlyAddedIds = [];
-                    newlyUpdatedIds = [];
-                    newlyDeletedIds = [];
-                    localStorage.removeItem("filmhouse_unpublished_catalog");
-                    localStorage.removeItem("filmhouse_unpublished_deltas");
-                    
-                    // Trigger instant catalog sync on the server/bot
-                    if (typeof db !== "undefined" && db) {
-                        db.collection("settings").doc("catalog_sync").set({
-                            lastPublishedAt: Date.now(),
-                            publishedBy: currentAdminName || "admin"
-                        }, { merge: true }).catch(() => {});
-                    }
+                        catalogChangesMade = false;
+                        newlyAddedIds = [];
+                        newlyUpdatedIds = [];
+                        newlyDeletedIds = [];
+                        localStorage.removeItem("filmhouse_unpublished_catalog");
+                        localStorage.removeItem("filmhouse_unpublished_deltas");
 
+                        // Trigger instant catalog sync on the server/bot
+                        if (typeof db !== "undefined" && db) {
+                            db.collection("settings").doc("catalog_sync").set({
+                                lastPublishedAt: Date.now(),
+                                publishedBy: currentAdminName || "admin"
+                            }, { merge: true }).catch(() => { });
+                        }
+
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = "Fulfill Request";
+                        }
+
+                        renderCatalogList();
+                        updatePublishButtonState();
+                        fulfillRequestModal.classList.remove("active");
+                        showToast(`Successfully fulfilled ${isDedicatedStreamReq ? "Stream" : "Download"} request and published "${currentFulfillTitle}" directly live to GitHub! 🚀`, "success");
+                        return;
+                    } catch (publishErr) {
+                        console.error("Auto-publishing failed:", publishErr);
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = "Fulfill Request";
+                        }
+                        renderCatalogList();
+                        updatePublishButtonState();
+                        fulfillRequestModal.classList.remove("active");
+                        showToast(`Firestore updated! Note: GitHub publish failed (${publishErr.message}). Update token in Settings or use 'Publish Changes' in header to retry.`, "warning");
+                    }
+                } else {
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.textContent = "Fulfill Request";
                     }
-                    
                     renderCatalogList();
                     updatePublishButtonState();
                     fulfillRequestModal.classList.remove("active");
-                    showToast(`Successfully fulfilled ${isDedicatedStreamReq ? "Stream" : "Download"} request and published "${currentFulfillTitle}" directly live to GitHub! 🚀`, "success");
-                    return;
-                } catch (publishErr) {
-                    console.error("Auto-publishing failed:", publishErr);
-                    if (submitBtn) {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = "Fulfill Request";
+                    showToast(`⚠️ Request fulfilled & channel notified, but NOT pushed to GitHub! Click the yellow 'Publish Changes' button in the top header NOW to push live to the app.`, "warning", 8000);
+
+                    const pBtn = document.getElementById("btn-publish-catalog");
+                    if (pBtn) {
+                        pBtn.style.boxShadow = "0 0 15px #ffc107";
+                        setTimeout(() => { if (pBtn) pBtn.style.boxShadow = ""; }, 6000);
                     }
-                    renderCatalogList();
-                    updatePublishButtonState();
-                    fulfillRequestModal.classList.remove("active");
-                    showToast(`Firestore updated! Note: GitHub publish failed (${publishErr.message}). Update token in Settings or use 'Publish Changes' in header to retry.`, "warning");
                 }
-            } else {
+            }).catch(err => {
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = "Fulfill Request";
                 }
-                renderCatalogList();
-                updatePublishButtonState();
-                fulfillRequestModal.classList.remove("active");
-                showToast(`⚠️ Request fulfilled & channel notified, but NOT pushed to GitHub! Click the yellow 'Publish Changes' button in the top header NOW to push live to the app.`, "warning", 8000);
-                
-                const pBtn = document.getElementById("btn-publish-catalog");
-                if (pBtn) {
-                    pBtn.style.boxShadow = "0 0 15px #ffc107";
-                    setTimeout(() => { if (pBtn) pBtn.style.boxShadow = ""; }, 6000);
-                }
-            }
-        }).catch(err => {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Fulfill Request";
-            }
-            console.error("Error fulfilling requests:", err);
-            showToast("Failed to fulfill requests: " + err.message, "error");
-        });
+                console.error("Error fulfilling requests:", err);
+                showToast("Failed to fulfill requests: " + err.message, "error");
+            });
         } catch (syncErr) {
             if (submitBtn) {
                 submitBtn.disabled = false;
@@ -8639,13 +8639,13 @@ if (catMoviesSearchInput) {
 function openCategoryMoviesModal(catKey, displayName) {
     activeCategoryKey = catKey;
     activeCategoryDisplayName = displayName;
-    
+
     const titleEl = document.getElementById("category-modal-title");
     if (titleEl) titleEl.textContent = displayName;
-    
+
     const searchEl = document.getElementById("cat-movies-search");
     if (searchEl) searchEl.value = "";
-    
+
     renderCategoryMovies();
     if (catMoviesModal) catMoviesModal.classList.add("active");
 }
@@ -8653,38 +8653,38 @@ function openCategoryMoviesModal(catKey, displayName) {
 function renderCategoryMovies() {
     const listContainer = document.getElementById("category-movies-list");
     if (!listContainer) return;
-    
+
     listContainer.replaceChildren();
-    
+
     // Filter movies in active category
     const catMovies = allCatalogMovies.filter(m => {
         const cats = m.categories || ["Main"];
         return cats.includes(activeCategoryKey);
     });
-    
+
     // Filter by search text
     const searchQuery = (document.getElementById("cat-movies-search")?.value || "").toLowerCase().trim();
     const filtered = catMovies.filter(m => (m.title || "").toLowerCase().includes(searchQuery) || (m.csv_id || "").toLowerCase().includes(searchQuery));
-    
+
     if (filtered.length === 0) {
         listContainer.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--text-secondary);">No titles found.</div>`;
         return;
     }
-    
+
     filtered.forEach(m => {
         const row = document.createElement("div");
         row.className = "list-row";
         row.style.cssText = "cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.015); border-radius: 6px; transition: all 0.2s;";
-        
+
         row.addEventListener("mouseenter", () => {
             row.style.background = "rgba(255, 188, 0, 0.04)";
         });
         row.addEventListener("mouseleave", () => {
             row.style.background = "rgba(255,255,255,0.015)";
         });
-        
+
         const posterUrl = getPosterUrl(m.poster);
-        
+
         row.innerHTML = `
             <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;">
                 <img src="${escapeHTML(posterUrl)}" style="width: 32px; height: 44px; border-radius: 4px; object-fit: cover; border: 1px solid var(--border-color);" onerror="this.src='MOVIE/img/FilmHouse3_nobg.png'">
@@ -8695,12 +8695,12 @@ function renderCategoryMovies() {
             </div>
             <span style="font-size: 11px; color: var(--primary-color); font-weight: 600; flex-shrink: 0; margin-left: 10px;">Edit ➔</span>
         `;
-        
+
         row.addEventListener("click", () => {
             if (catMoviesModal) catMoviesModal.classList.remove("active");
             showMovieDetails(m);
         });
-        
+
         listContainer.appendChild(row);
     });
 }
@@ -8720,7 +8720,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnCancelBroadcast = document.getElementById("btn-cancel-broadcast");
     const includeBtnCheckbox = document.getElementById("broadcast-include-button");
     const btnOptionsContainer = document.getElementById("broadcast-button-options");
-    
+
     // Toggle optional custom button options
     if (includeBtnCheckbox && btnOptionsContainer) {
         includeBtnCheckbox.addEventListener("change", () => {
@@ -8733,14 +8733,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnLoadTourPreset) {
         btnLoadTourPreset.addEventListener("click", () => {
             if (broadcastMessage) {
-                broadcastMessage.value = 
-`🍿 <b>Welcome to the New Film House Cinema!</b> 🎬\n\n` +
-`We've upgraded Film House with powerful new features:\n` +
-`⚡ <b>Ultra-Fast 1080p Cinema Streaming</b>\n` +
-`⏱️ <b>60+ Subtitle Languages with 1-Tap Voice Sync</b>\n` +
-`🍿 <b>4-Hour Cinema Streaming Pass</b>\n` +
-`📥 <b>Direct High-Speed Telegram Downloads</b>\n\n` +
-`Tap the button below for a quick 30-second guided tour of everything new! 👇`;
+                broadcastMessage.value =
+                    `🍿 <b>Welcome to the New Film House Cinema!</b> 🎬\n\n` +
+                    `We've upgraded Film House with powerful new features:\n` +
+                    `⚡ <b>Ultra-Fast 1080p Cinema Streaming</b>\n` +
+                    `⏱️ <b>60+ Subtitle Languages with 1-Tap Voice Sync</b>\n` +
+                    `🍿 <b>4-Hour Cinema Streaming Pass</b>\n` +
+                    `📥 <b>Direct High-Speed Telegram Downloads</b>\n\n` +
+                    `Tap the button below for a quick 30-second guided tour of everything new! 👇`;
                 if (broadcastCharCounter) broadcastCharCounter.textContent = `${broadcastMessage.value.length} chars`;
             }
             if (broadcastTarget) {
@@ -8759,13 +8759,13 @@ document.addEventListener("DOMContentLoaded", () => {
             showToast("✨ Tour Guide broadcast template loaded! Tap 'Send Broadcast Message' when ready.", "info");
         });
     }
-    
+
     // UI elements update on user profile list sync to show target count
     const updateTargetCountLabel = () => {
         const target = broadcastTarget ? broadcastTarget.value : "all";
         const countLabel = document.getElementById("broadcast-recipient-count");
         if (!countLabel) return;
-        
+
         if (target === "all") {
             const total = (typeof allUsers !== 'undefined' && Array.isArray(allUsers)) ? allUsers.length : 0;
             const active = allUsers.filter(u => !u.blockedBot && !u.banned).length;
@@ -8777,7 +8777,7 @@ document.addEventListener("DOMContentLoaded", () => {
             countLabel.textContent = `Target: 1 Specific User`;
         }
     };
-    
+
     // Toggle User ID input
     if (broadcastTarget && broadcastUserIdGroup) {
         broadcastTarget.addEventListener("change", () => {
@@ -8786,7 +8786,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateTargetCountLabel();
         });
     }
-    
+
     // Character Counter
     if (broadcastMessage && broadcastCharCounter) {
         broadcastMessage.addEventListener("input", () => {
@@ -8794,22 +8794,22 @@ document.addEventListener("DOMContentLoaded", () => {
             broadcastCharCounter.textContent = `${chars} chars`;
         });
     }
-    
+
     // Start Broadcast click listener (Secure Backend Queue Worker)
     if (btnStartBroadcast) {
         btnStartBroadcast.addEventListener("click", async () => {
             if (isBroadcasting) return;
-            
+
             const message = broadcastMessage.value.trim();
             if (!message) {
                 alert("Please enter a message to broadcast!");
                 return;
             }
-            
+
             const currentAdminId = sessionStorage.getItem("admin_auth_id") || window.Telegram?.WebApp?.initDataUnsafe?.user?.id || "1175336733";
             const targetType = broadcastTarget.value;
             let parsedIds = null;
-            
+
             if (targetType === "single") {
                 const rawIds = broadcastUserid.value.trim();
                 if (!rawIds) {
@@ -8824,35 +8824,35 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
             }
-            
+
             const targetDesc = targetType === "channel" ? "@filmhousemain Channel" : (targetType === "single" ? `${parsedIds.length} specific user(s)` : "all active subscribers");
             if (!confirm(`Are you sure you want to securely queue this broadcast to ${targetDesc}?`)) {
                 return;
             }
-            
+
             // Show progress panel & set UI state
             isBroadcasting = true;
             btnStartBroadcast.disabled = true;
             btnStartBroadcast.textContent = "Queuing broadcast... ⏳";
-            
+
             const progressContainer = document.getElementById("broadcast-progress-container");
             const statusLabel = document.getElementById("broadcast-status-label");
             const progressRatio = document.getElementById("broadcast-progress-ratio");
             const progressBar = document.getElementById("broadcast-progress-bar");
             const successEl = document.getElementById("broadcast-success-count");
             const failedEl = document.getElementById("broadcast-failed-count");
-            
+
             if (progressContainer) progressContainer.style.display = "block";
             if (statusLabel) statusLabel.textContent = "Submitting task to secure server queue...";
             if (progressBar) progressBar.style.width = "30%";
             if (successEl) successEl.textContent = "0";
             if (failedEl) failedEl.textContent = "0";
-            
+
             try {
                 if (typeof firebase === 'undefined' || !db) {
                     throw new Error("Firestore is not connected.");
                 }
-                
+
                 let queuePayload;
                 const includeBtn = document.getElementById("broadcast-include-button")?.checked || false;
                 const customBtnText = (document.getElementById("broadcast-button-text")?.value.trim()) || "🍿 Open Film House";
@@ -8883,7 +8883,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         timestamp: firebase.firestore.FieldValue.serverTimestamp()
                     };
                 }
-                
+
                 let taskRef = null;
                 let isFallbackMode = false;
                 try {
@@ -8912,14 +8912,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     }, 4000);
                     return;
                 }
-                
+
                 let broadcastWatchdog = setTimeout(() => {
                     if (isBroadcasting) {
                         isBroadcasting = false;
                         btnStartBroadcast.disabled = false;
                         btnStartBroadcast.textContent = "Send Broadcast Message ✈️";
                         if (statusLabel) statusLabel.textContent = "Broadcast queued on server (still processing or bot offline).";
-                        try { unsubscribe(); } catch (_) {}
+                        try { unsubscribe(); } catch (_) { }
                     }
                 }, 45000);
 
@@ -8927,7 +8927,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const unsubscribe = taskRef.onSnapshot((docSnap) => {
                     if (!docSnap.exists) return;
                     const taskData = docSnap.data();
-                    
+
                     if (taskData.status === "completed") {
                         clearTimeout(broadcastWatchdog);
                         if (statusLabel) statusLabel.textContent = `Completed! Delivered to ${taskData.deliveredCount ?? 'all'} active users (${taskData.failedCount ?? 0} blocked/failed)`;
@@ -8935,7 +8935,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         if (progressRatio) progressRatio.textContent = "100%";
                         if (successEl && taskData.deliveredCount !== undefined) successEl.textContent = taskData.deliveredCount;
                         if (failedEl && taskData.failedCount !== undefined) failedEl.textContent = taskData.failedCount;
-                        
+
                         isBroadcasting = false;
                         btnStartBroadcast.disabled = false;
                         btnStartBroadcast.textContent = "Send Broadcast Message ✈️";
@@ -8949,7 +8949,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 btnStartBroadcast.disabled = false;
                                 btnStartBroadcast.textContent = "Send Broadcast Message ✈️";
                                 if (statusLabel) statusLabel.textContent = "Broadcast timed out waiting for final server report.";
-                                try { unsubscribe(); } catch (_) {}
+                                try { unsubscribe(); } catch (_) { }
                             }
                         }, 15 * 60 * 1000);
                         if (statusLabel) statusLabel.textContent = "Server is actively delivering messages to users...";
@@ -8989,7 +8989,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-    
+
     // Cancel Broadcast
     if (btnCancelBroadcast) {
         btnCancelBroadcast.addEventListener("click", () => {
@@ -9011,14 +9011,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // Platform Activity Rankings Listener
     const durationSelect = document.getElementById("ranking-duration-select");
     const metricSelect = document.getElementById("ranking-metric-select");
-    
+
     if (durationSelect && metricSelect) {
         const handleRankingChange = () => {
             loadActivityRankings(durationSelect.value, metricSelect.value);
         };
         durationSelect.addEventListener("change", handleRankingChange);
         metricSelect.addEventListener("change", handleRankingChange);
-        
+
         // Initial load once analytics finishes syncing
         setTimeout(handleRankingChange, 2500);
     }
@@ -9208,7 +9208,7 @@ function renderEditorsChoiceSelectionList() {
         cb.type = "checkbox";
         cb.checked = isChecked;
         cb.style.cssText = "width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary-color);";
-        
+
         cb.addEventListener("change", (e) => {
             const id = m.csv_id;
             if (cb.checked) {
@@ -9224,7 +9224,7 @@ function renderEditorsChoiceSelectionList() {
                 selectedEditorPicks = selectedEditorPicks.filter(item => item !== id);
             }
             if (counter) counter.textContent = `${selectedEditorPicks.length} / 10 selected`;
-            
+
             // Highlight selected rows
             if (cb.checked) {
                 row.style.background = "rgba(255, 188, 0, 0.04)";
@@ -9247,7 +9247,7 @@ function renderEditorsChoiceSelectionList() {
         const title = document.createElement("span");
         title.textContent = m.title;
         title.style.cssText = "color: #fff; font-size: 13px; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;";
-        
+
         const typeBadge = document.createElement("span");
         typeBadge.textContent = m.type === "Series" ? "📺 Series" : "🎬 Movie";
         typeBadge.style.cssText = `font-size: 10px; font-weight: 700; margin-top: 2px; color: ${m.type === "Series" ? "var(--primary-color)" : "#00bcd4"};`;
@@ -9277,28 +9277,28 @@ function populateAllocatorDropdowns() {
     const senderSelect = document.getElementById("allocate-sender");
     const recipientSelect = document.getElementById("allocate-recipient");
     if (!senderSelect || !recipientSelect) return;
-    
+
     const prevSender = senderSelect.value;
     const prevRecipient = recipientSelect.value;
-    
+
     senderSelect.replaceChildren();
     recipientSelect.replaceChildren();
-    
+
     const defaultSenderOpt = document.createElement("option");
     defaultSenderOpt.value = "";
     defaultSenderOpt.textContent = "-- Select Source Admin --";
     senderSelect.appendChild(defaultSenderOpt);
-    
+
     const defaultRecipientOpt = document.createElement("option");
     defaultRecipientOpt.value = "";
     defaultRecipientOpt.textContent = "-- Select Recipient User --";
     recipientSelect.appendChild(defaultRecipientOpt);
-    
+
     allUsers.forEach(u => {
         const userIdStr = u.id ? String(u.id) : "";
         const isAdmin = adminIdsList.includes(userIdStr);
         const nameText = `${u.fullName || "Guest"} (@${u.username || "guest"}) [${u.points || 0} pts]`;
-        
+
         if (isAdmin) {
             const opt = document.createElement("option");
             opt.value = userIdStr;
@@ -9311,7 +9311,7 @@ function populateAllocatorDropdowns() {
             recipientSelect.appendChild(opt);
         }
     });
-    
+
     senderSelect.value = prevSender;
     recipientSelect.value = prevRecipient;
 }
@@ -9325,7 +9325,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const recipientId = document.getElementById("allocate-recipient")?.value;
             const amountInput = document.getElementById("allocate-amount");
             const amount = parseInt(amountInput?.value || 0);
-            
+
             if (!senderId) {
                 alert("Please select a Source Admin Account!");
                 return;
@@ -9338,10 +9338,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("Please enter a valid points transfer amount greater than 0!");
                 return;
             }
-            
+
             const senderUser = allUsers.find(u => String(u.id) === String(senderId));
             const recipientUser = allUsers.find(u => String(u.id) === String(recipientId));
-            
+
             if (!senderUser) {
                 alert("Source Admin not found in user list!");
                 return;
@@ -9350,13 +9350,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("Recipient User not found in user list!");
                 return;
             }
-            
+
             const senderPoints = parseInt(senderUser.points || 0);
             if (senderPoints < amount) {
                 alert(`Insufficient admin points! Source Admin has ${senderPoints} points, cannot transfer ${amount} points.`);
                 return;
             }
-            
+
             if (!confirm(`Are you sure you want to allocate ${amount} points from admin ${senderUser.fullName} to user ${recipientUser.fullName}?`)) {
                 return;
             }
@@ -9365,11 +9365,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("Database connection offline!");
                 return;
             }
-            
+
             // Perform atomic Firestore transaction
             const senderRef = db.collection("users").doc(String(senderId));
             const recipientRef = db.collection("users").doc(String(recipientId));
-            
+
             db.runTransaction(async (t) => {
                 const [sDoc, rDoc] = await Promise.all([t.get(senderRef), t.get(recipientRef)]);
                 const liveSenderPts = sDoc.exists ? parseInt(sDoc.data().points || 0, 10) : senderPoints;
@@ -9389,7 +9389,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 populateAllocatorDropdowns();
                 alert(`Successfully allocated +${amount} points from ${senderUser.fullName} to ${recipientUser.fullName}!`);
                 if (amountInput) amountInput.value = "";
-                
+
                 // Notify recipient securely via admin_broadcast_queue
                 const currentAdminId = getCurrentAdminIdentity().id;
                 const rewardMsg = `🎁 <b>Points Reward Allocated!</b>\n\nAn administrator has allocated <b>+${amount} Points</b> to your Film House account balance! Thank you for using our app! 🍿`;
@@ -9420,33 +9420,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("No users loaded in the list yet.");
                 return;
             }
-            
+
             const idleUsers = allUsers.filter(u => {
                 const farmingStartedAt = u.farmingStartedAt || 0;
                 return farmingStartedAt === 0;
             });
-            
+
             if (idleUsers.length === 0) {
                 alert("Awesome! All registered users are currently mining. No idle users found.");
                 return;
             }
-            
+
             if (!confirm(`Are you sure you want to send a Telegram mining reminder to all ${idleUsers.length} currently idle users?`)) {
                 return;
             }
-            
+
             db.collection("admin_reminders").add({
                 userId: "all_idle",
                 type: "mine",
                 timestamp: firebase.firestore.FieldValue.serverTimestamp()
             })
-            .then(() => {
-                alert(`Broadcast reminder successfully queued for all ${idleUsers.length} idle users! The bot will now deliver them in the background.`);
-            })
-            .catch(err => {
-                console.error("Failed to queue idle reminder:", err);
-                alert("Failed to queue reminders: " + err.message);
-            });
+                .then(() => {
+                    alert(`Broadcast reminder successfully queued for all ${idleUsers.length} idle users! The bot will now deliver them in the background.`);
+                })
+                .catch(err => {
+                    console.error("Failed to queue idle reminder:", err);
+                    alert("Failed to queue reminders: " + err.message);
+                });
         });
     }
 });
@@ -9702,8 +9702,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        const categories = typeof determineAutoCategories === "function" 
-            ? determineAutoCategories(data, title, finalType) 
+        const categories = typeof determineAutoCategories === "function"
+            ? determineAutoCategories(data, title, finalType)
             : ["Main"];
 
         const genres = data.genres ? data.genres.map(g => g.name) : [];
@@ -9740,7 +9740,7 @@ document.addEventListener("DOMContentLoaded", () => {
             language: originalLanguage,
             trailer: trailerId,
             rawLinksText: "",
-            stream_url: (function() {
+            stream_url: (function () {
                 if (!rawStreamHint) return "";
                 if (rawStreamHint.includes(",") || rawStreamHint.includes(";") || rawStreamHint.includes("\n")) {
                     const parsed = parseBulkStreams(rawStreamHint.replace(/[,;]+/g, "\n"), isSeries);
@@ -9748,7 +9748,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 return streamTokenHint || "";
             })(),
-            stream_links: (function() {
+            stream_links: (function () {
                 if (!rawStreamHint) return [];
                 if (rawStreamHint.includes(",") || rawStreamHint.includes(";") || rawStreamHint.includes("\n")) {
                     return parseBulkStreams(rawStreamHint.replace(/[,;]+/g, "\n"), isSeries);
@@ -9758,8 +9758,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 const cleaned = cleanStreamInput(rawStreamHint);
                 if (cleaned) {
-                    return isSeries 
-                        ? [{ episode: 1, season: 1, stream_url: cleaned, url: cleaned }] 
+                    return isSeries
+                        ? [{ episode: 1, season: 1, stream_url: cleaned, url: cleaned }]
                         : [{ quality: "720p", stream_url: cleaned, url: cleaned }];
                 }
                 return [];
@@ -9914,8 +9914,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const posterImg = item.poster || "MOVIE/img/FilmHouse3_nobg.png";
             const yearStr = item.releaseDate ? item.releaseDate.split("-")[0] : "";
-            const categoriesText = (item.categories && item.categories.length > 0) 
-                ? item.categories.join(' • ') 
+            const categoriesText = (item.categories && item.categories.length > 0)
+                ? item.categories.join(' • ')
                 : (item.genres ? item.genres.slice(0, 2).join(' • ') : '');
 
             let linksSectionHtml = "";
@@ -10006,9 +10006,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
                         <div class="batch-series-streams-container" style="display: flex; flex-direction: column; gap: 4px;">
                             ${item.stream_links.map((st, sIdx) => {
-                                const epNum = st.episode || (sIdx + 1);
-                                const tokenVal = cleanStreamInput(st.stream_url || st.url || '');
-                                return `
+                    const epNum = st.episode || (sIdx + 1);
+                    const tokenVal = cleanStreamInput(st.stream_url || st.url || '');
+                    return `
                                     <div style="display: flex; align-items: center; gap: 5px; width: 100%;">
                                         <span style="font-size: 10px; color: #ffbc00; font-weight: 700; width: 34px; flex-shrink: 0;">Ep ${epNum}:</span>
                                         <input type="text" class="batch-series-stream-input" data-item-idx="${idx}" data-stream-idx="${sIdx}" value="${escapeHTML(st.stream_url || st.url || '')}" placeholder="Ep ${epNum} token or stream link..." style="flex: 1; min-width: 0; padding: 3px 6px; background: var(--input-bg); border: 1px solid rgba(255,188,0,0.2); border-radius: 4px; color: #fff; font-size: 11px; font-family: monospace;">
@@ -10020,7 +10020,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                         ` : ''}
                                     </div>
                                 `;
-                            }).join('')}
+                }).join('')}
                         </div>
                         <div class="batch-series-stream-bulk-wrapper" data-index="${idx}" style="display: none; margin-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 6px;">
                             <textarea class="batch-series-stream-bulk-textarea" data-index="${idx}" placeholder="Paste multiple stream tokens/links for ${escapeHTML(item.title)} (one per line)...&#10;Line 1 -> Ep 1&#10;Line 2 -> Ep 2..." style="width: 100%; min-height: 55px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-color); border-radius: 4px; padding: 5px; color: #fff; font-size: 11px; font-family: monospace; resize: vertical; box-sizing: border-box;"></textarea>
@@ -10109,7 +10109,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         const parts = line.split("|").map(p => p.trim());
                         if (parts.length >= 2) {
                             const queryTitle = parts[0].toLowerCase();
-                            const matchedItem = batchStagedMovies.find(m => 
+                            const matchedItem = batchStagedMovies.find(m =>
                                 !m.error && m.title && (m.title.toLowerCase() === queryTitle || m.title.toLowerCase().includes(queryTitle))
                             );
                             if (matchedItem) {
@@ -10127,7 +10127,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                         } else {
                                             matchedItem.stream_links.push({ episode: epNum, stream_url: token, url: token });
                                         }
-                                        matchedItem.stream_links.sort((a,b) => (a.episode || 0) - (b.episode || 0));
+                                        matchedItem.stream_links.sort((a, b) => (a.episode || 0) - (b.episode || 0));
                                         if (matchedItem.stream_links[0]) matchedItem.stream_url = matchedItem.stream_links[0].stream_url;
                                         mappedCount++;
                                     } else {
@@ -10614,7 +10614,7 @@ let seriesSubscriptionsMap = {};
 let activeSeriesFilter = "all"; // all | awaiting | ongoing | break | completed
 let isSeriesTrackerInitialized = false;
 
-window.scrollToOngoingSeries = function() {
+window.scrollToOngoingSeries = function () {
     const panel = document.getElementById("ongoing-series-panel");
     if (panel) {
         panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -10625,7 +10625,7 @@ window.scrollToOngoingSeries = function() {
     }
 };
 
-window.refreshOngoingSeries = function() {
+window.refreshOngoingSeries = function () {
     initOngoingSeriesTracker(true);
 };
 
@@ -10937,7 +10937,7 @@ function renderOngoingSeriesList() {
         }
 
         const subCount = series.subscriber_count || 0;
-        const subBadgeHtml = subCount > 0 
+        const subBadgeHtml = subCount > 0
             ? `<span style="font-size: 10px; font-weight: 700; color: #ffbc00; background: rgba(255, 188, 0, 0.1); border: 1px solid rgba(255, 188, 0, 0.25); padding: 2px 7px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px;">🔔 ${subCount} Subs</span>`
             : `<span style="font-size: 10px; color: var(--text-muted); padding: 2px 6px;">🔔 0 Subs</span>`;
 
@@ -10985,7 +10985,7 @@ function renderOngoingSeriesList() {
     });
 }
 
-window.openUploadEpisodeModal = function(series) {
+window.openUploadEpisodeModal = function (series) {
     if (!series) return;
     const modal = document.getElementById("upload-episode-modal");
     if (!modal) return;
@@ -11011,7 +11011,7 @@ window.openUploadEpisodeModal = function(series) {
     if (titleEl) titleEl.textContent = series.title || "Series";
     if (seasonMetaEl) seasonMetaEl.textContent = `Season ${series.current_season || 1}`;
     if (lastEpMetaEl) lastEpMetaEl.textContent = `Last Uploaded: Ep ${series.last_uploaded_episode || 0}${series.total_episodes ? ` of ${series.total_episodes}` : ""}`;
-    
+
     const subs = series.subscriber_count || 0;
     if (subCountEl) subCountEl.textContent = `${subs} Subscriber${subs === 1 ? '' : 's'} will receive Telegram push`;
 
@@ -11036,12 +11036,12 @@ window.openUploadEpisodeModal = function(series) {
     modal.classList.add("active");
 };
 
-window.closeUploadEpisodeModal = function() {
+window.closeUploadEpisodeModal = function () {
     const modal = document.getElementById("upload-episode-modal");
     if (modal) modal.classList.remove("active");
 };
 
-window.submitEpisodeUpload = async function() {
+window.submitEpisodeUpload = async function () {
     const csvId = document.getElementById("upload-ep-csv-id")?.value.trim();
     const tmdbIdVal = document.getElementById("upload-ep-tmdb-id")?.value.trim();
     const seasonNum = parseInt(document.getElementById("upload-ep-season")?.value, 10) || 1;
@@ -11247,7 +11247,7 @@ window.submitEpisodeUpload = async function() {
     }
 };
 
-window.markSeasonCompleted = async function(series) {
+window.markSeasonCompleted = async function (series) {
     if (!series) return;
     const sTitle = series.title || "this series";
     const season = series.current_season || 1;
@@ -11319,7 +11319,7 @@ window.markSeasonCompleted = async function(series) {
 // ==========================================
 // ONGOING SERIES TRACKER - ADD SERIES MODAL
 // ==========================================
-window.openAddTrackSeriesModal = function() {
+window.openAddTrackSeriesModal = function () {
     const modal = document.getElementById("track-series-modal");
     if (!modal) return;
     modal.classList.add("active");
@@ -11337,12 +11337,12 @@ window.openAddTrackSeriesModal = function() {
     renderTrackSeriesSearch("");
 };
 
-window.closeAddTrackSeriesModal = function() {
+window.closeAddTrackSeriesModal = function () {
     const modal = document.getElementById("track-series-modal");
     if (modal) modal.classList.remove("active");
 };
 
-window.renderTrackSeriesSearch = function(query = "") {
+window.renderTrackSeriesSearch = function (query = "") {
     const list = document.getElementById("track-series-results-list");
     if (!list) return;
     list.replaceChildren();
@@ -11368,7 +11368,7 @@ window.renderTrackSeriesSearch = function(query = "") {
     matches.forEach(m => {
         const card = document.createElement("div");
         card.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; gap: 10px;";
-        
+
         const isAlreadyOngoing = m.status === "Ongoing";
         const posterSrc = typeof getPosterUrl === "function" ? getPosterUrl(m.poster) : (m.poster || "MOVIE/img/FilmHouse3_nobg.png");
 
@@ -11409,7 +11409,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-window.startTrackingSeries = async function(csvId, tmdbId) {
+window.startTrackingSeries = async function (csvId, tmdbId) {
     if (!csvId) return;
     try {
         let detectedSeason = 1;

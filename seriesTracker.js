@@ -225,7 +225,7 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
 
                         // Check we haven't already alerted admins for this exact season & episode
                         if (airedEpNumber > lastAlertedEp) {
-                            const alertMsg = 
+                            const alertMsg =
                                 `🚨 <b>New Episode Aired!</b>\n\n` +
                                 `📺 <b>${escapeHtml(seriesTitle)}</b>\n` +
                                 `🎬 <b>Season ${airedSeason}, Episode ${airedEpNumber}</b>\n` +
@@ -321,13 +321,13 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
             if (processedDueCount >= 50) break;
             const rData = rDoc.data();
             const relDate = rData.release_date ? String(rData.release_date).split("T")[0] : null;
-            
+
             // Check if release date has arrived (<= today)
             if (relDate && relDate <= todayIso) {
                 processedDueCount++;
                 const userTelegramId = rData.user_id;
                 const movieTitle = rData.movie_title || "Your requested movie";
-                
+
                 if (!userTelegramId) {
                     await rDoc.ref.set({
                         status: "failed_invalid_user",
@@ -341,14 +341,14 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
                 }
 
                 try {
-                    const alertMsg = 
+                    const alertMsg =
                         `🍿 <b>"${escapeHtml(movieTitle)}" is Officially Released!</b>\n\n` +
                         `Great news! The movie you asked to be alerted about has officially premiered (${escapeHtml(relDate)}).\n\n` +
                         `👉 Open Film House now to stream or download:`;
-                    
+
                     const miniAppUrl = "https://t.me/Filmhouseappbot/filmhouseapp";
                     const keyboard = [[{ text: "🎬 Open Film House", url: miniAppUrl }]];
-                    
+
                     if (typeof userBot.telegram?.sendMessage === "function") {
                         await userBot.telegram.sendMessage(userTelegramId, alertMsg, { parse_mode: "HTML", reply_markup: { inline_keyboard: keyboard } });
                     } else if (typeof userBot.sendMessage === "function") {
@@ -388,7 +388,7 @@ async function runSeriesTrackerCycle(db, botInstance = null) {
  */
 function startSeriesTrackerService(db, botInstance, intervalMs = 2 * 60 * 60 * 1000) {
     console.log(`[SeriesTracker] Initializing Series Tracker background worker (Interval: ${Math.round(intervalMs / 60000)}m)...`);
-    
+
     // Initial run delayed by 20s to allow server to boot smoothly
     setTimeout(() => {
         runSeriesTrackerCycle(db, botInstance).catch(err => {
