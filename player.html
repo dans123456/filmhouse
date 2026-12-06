@@ -4778,7 +4778,10 @@
       try {
         localStorage.removeItem(resumeKey);
         if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ action: 'videoEnded' }, '*');
+          const dur = (videoEl && videoEl.duration && isFinite(videoEl.duration)) ? videoEl.duration : 0;
+          if (dur > 120) {
+            window.parent.postMessage({ action: 'videoEnded', duration: dur }, '*');
+          }
         }
       } catch (e) { }
     });

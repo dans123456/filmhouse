@@ -10455,7 +10455,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             window.addEventListener("message", (e) => {
                 if (!e.data) return;
                 if (e.data.action === "videoEnded") {
-                    if (typeof window.triggerNextEpisodeAutoplay === "function") {
+                    if ((!e.data.duration || e.data.duration > 120) && typeof window.triggerNextEpisodeAutoplay === "function") {
                         window.triggerNextEpisodeAutoplay();
                     }
                 } else if (e.data.action === "videoTimeUpdate") {
