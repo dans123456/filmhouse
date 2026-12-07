@@ -9018,7 +9018,7 @@ body.desktop-wide-layout .mining-card-container {
     display: block;
 }
 .fh-mining-coin-canvas.is-3d-ready + .fh-mining-2d-fallback {
-    display: none;
+    display: none !important;
 }
 .fh-mining-counter-pill {
     margin-top: 4px;
