@@ -3037,6 +3037,7 @@ function navigateToScreen(targetScreenId, opts = {}) {
         loadUserProfile();
     } else if (targetScreenId === "mining") {
         updateFarmingUI();
+        initMiningCoin3D();
         loadMiningTaskAd();
     } else if (targetScreenId === "leaderboard") {
         renderLeaderboard();
@@ -16304,12 +16305,35 @@ function updateFarmingUI() {
     const btnDaily = document.getElementById("btn-mining-daily-reward");
     if (btnDaily && !btnDaily.dataset.wired) {
         btnDaily.dataset.wired = "1";
-        btnDaily.onclick = () => document.getElementById("btn-daily-checkin")?.click();
+        btnDaily.onclick = () => {
+            if (typeof claimDailyCheckin === "function") {
+                claimDailyCheckin();
+            } else {
+                navigateToScreen("profile");
+            }
+        };
     }
     const btnAdBoost = document.getElementById("btn-mining-ad-boost");
     if (btnAdBoost && !btnAdBoost.dataset.wired) {
         btnAdBoost.dataset.wired = "1";
-        btnAdBoost.onclick = () => document.getElementById("btn-watch-ad-for-points")?.click();
+        btnAdBoost.onclick = () => {
+            const profAdBtn = document.getElementById("btn-watch-ad-for-points");
+            if (profAdBtn) {
+                profAdBtn.click();
+            } else if (typeof showRewardedAd === "function") {
+                btnAdBoost.disabled = true;
+                btnAdBoost.textContent = "⏳ Loading...";
+                showRewardedAd(() => {
+                    btnAdBoost.disabled = false;
+                    btnAdBoost.textContent = "Watch Ad 🚀";
+                    awardPoints(25, "ad_watch");
+                    showToast("🎉 +25 Loyalty Points earned!", "success");
+                }, () => {
+                    btnAdBoost.disabled = false;
+                    btnAdBoost.textContent = "Watch Ad 🚀";
+                });
+            }
+        };
     }
 
     // Refresh Loyalty Points Cinema Pass pill on mining screen
