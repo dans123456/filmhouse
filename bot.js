@@ -2003,9 +2003,10 @@ function setupBot(bot, adminBot) {
 
             const isStreamReq = (reqData.type === "stream" || reqData.requestType === "stream" || reqData.target === "stream_url");
             const reqTitle = (reqData.title || "Movie").trim();
-            const cleanReqTitle = reqTitle.toLowerCase().replace(/\s*\([^)]+\)\s*$/g, "").trim();
+            const cleanReqTitle = reqTitle.replace(/\s*\([^)]+\)\s*$/g, "").trim();
+            const cleanReqTitleLower = cleanReqTitle.toLowerCase();
             const reqCsvId = String(reqData.csv_id || "").toLowerCase().trim();
-            const reqTmdbId = String(reqData.tmdb_id || "").trim();
+            const reqTmdbId = String(reqData.tmdb_id || (/^\d+$/.test(reqCsvId) ? reqCsvId : "")).trim();
             const adminId = String(ctx.from.id);
             const adminUsername = ctx.from.username ? `@${ctx.from.username}` : (ctx.from.first_name || "Admin");
 
@@ -2016,11 +2017,12 @@ function setupBot(bot, adminBot) {
                 existingMovie = cachedMoviesMetadata.find(m => {
                     const mCsv = String(m.csv_id || "").toLowerCase().trim();
                     const mTmdb = String(m.tmdb_id || "").trim();
-                    if (reqTmdbId && mTmdb && reqTmdbId === mTmdb) return true;
-                    if (reqCsvId && mCsv && reqCsvId === mCsv) return true;
-                    if (!reqTmdbId && cleanReqTitle) {
+                    const mIsSeries = ["series", "tv"].includes(String(m.type || "").toLowerCase());
+                    if (reqTmdbId && mTmdb && reqTmdbId === mTmdb && mIsSeries === Boolean(isSeries)) return true;
+                    if (reqCsvId && mCsv && (reqCsvId === mCsv || mCsv.startsWith(reqCsvId + "-"))) return true;
+                    if (!reqTmdbId && cleanReqTitleLower) {
                         const mClean = String(m.title || "").toLowerCase().replace(/\s*\([^)]+\)\s*$/g, "").trim();
-                        return mClean === cleanReqTitle || (typeof titlesMatch === 'function' && titlesMatch(m.title, cleanReqTitle));
+                        return (mClean === cleanReqTitleLower || (typeof titlesMatch === 'function' && titlesMatch(m.title, cleanReqTitleLower))) && mIsSeries === Boolean(isSeries);
                     }
                     return false;
                 });
@@ -2028,8 +2030,8 @@ function setupBot(bot, adminBot) {
 
             if (existingMovie && existingMovie.csv_id) {
                 movieDocKey = existingMovie.csv_id;
-            } else if (!movieDocKey) {
-                const slug = cleanReqTitle.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'movie';
+            } else if (!movieDocKey || /^\d+$/.test(movieDocKey)) {
+                const slug = cleanReqTitleLower.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'movie';
                 movieDocKey = `${reqTmdbId || Date.now()}-${slug}`;
             }
 
