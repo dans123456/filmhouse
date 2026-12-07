@@ -10874,7 +10874,6 @@ async function fetchTvSeriesTotalSeasons(movie) {
     if (movie.number_of_seasons && typeof movie.number_of_seasons === "number") {
         return movie.number_of_seasons;
     }
-    const apiKey = typeof getTmdbApiKey === "function" ? getTmdbApiKey() : "d638f7775bfa1b8d456dfd028ccbef19";
     const tmdbId = movie.tmdb_id || (movie.id && !isNaN(parseInt(movie.id, 10)) ? parseInt(movie.id, 10) : null);
 
     if (tmdbId) {
@@ -16306,11 +16305,23 @@ function updateFarmingUI() {
     if (btnDaily && !btnDaily.dataset.wired) {
         btnDaily.dataset.wired = "1";
         btnDaily.onclick = () => {
-            if (typeof claimDailyCheckin === "function") {
-                claimDailyCheckin();
-            } else {
-                navigateToScreen("profile");
+            const todayStr = new Date().toISOString().split("T")[0];
+            if (state.user.lastCheckInDate === todayStr) {
+                showToast("✅ Daily Reward already claimed today! Come back tomorrow.", "info");
+                return;
             }
+            const yesterdayStr = new Date(Date.now() - 86400000).toISOString().split("T")[0];
+            const nextStreak = (state.user.lastCheckInDate === yesterdayStr) ? ((state.user.checkInStreak || 0) + 1) : 1;
+            const bonus = Math.min(50, 15 + (nextStreak - 1) * 5);
+            state.user.checkInStreak = nextStreak;
+            state.user.lastCheckInDate = todayStr;
+            if (state.user.dailyStats) state.user.dailyStats.checkInClaimed = true;
+            awardPoints(bonus, "daily_checkin");
+            btnDaily.textContent = "Claimed ✓";
+            btnDaily.disabled = true;
+            const streakEl = document.getElementById("mining-streak-val");
+            if (streakEl) streakEl.textContent = `${nextStreak} day${nextStreak > 1 ? "s" : ""}`;
+            showToast(`🎁 Daily Check-In: +${bonus} pts (Streak: ${nextStreak}d)!`, "success");
         };
     }
     const btnAdBoost = document.getElementById("btn-mining-ad-boost");
@@ -16451,6 +16462,7 @@ function updateFarmingUI() {
 
 let particleInterval = null;
 function startFarmingParticles() {
+    if (_mining3dState && _mining3dState.initialized) return;
     const logoBox = document.getElementById("mining-logo-box-el");
     if (!logoBox) return;
 
