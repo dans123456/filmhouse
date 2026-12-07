@@ -8922,3 +8922,232 @@ body.desktop-wide-layout .mining-card-container {
     color: #34d399;
     border: 1px solid rgba(16, 185, 129, 0.4);
 }
+
+/* ===== Mining Screen Redesign + 3D Coin ===== */
+.fh-mining-hero {
+    background-color: var(--bg-dark-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 18px 18px 22px;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+}
+.fh-mining-userbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.fh-mining-user-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+}
+.fh-mining-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--primary-color);
+}
+.fh-mining-greeting {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+.fh-mining-subid {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+}
+.fh-mining-status-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+}
+.fh-mining-gauge-wrap {
+    position: relative;
+    width: 220px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+}
+.fh-mining-arc-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.fh-mining-arc-bg {
+    stroke: rgba(255, 255, 255, 0.08);
+}
+.fh-mining-arc-fill {
+    stroke: var(--primary-color);
+    transition: stroke-dashoffset 0.5s ease-out;
+    filter: drop-shadow(0 0 6px var(--primary-glow));
+}
+.fh-mining-coin-stage {
+    position: relative;
+    width: 118px;
+    height: 118px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+}
+.fh-mining-coin-canvas {
+    width: 118px;
+    height: 118px;
+    display: none;
+}
+.fh-mining-coin-canvas.is-3d-ready {
+    display: block;
+}
+.fh-mining-coin-canvas.is-3d-ready + .fh-mining-2d-fallback {
+    display: none;
+}
+.fh-mining-counter-pill {
+    margin-top: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 22px;
+    min-width: 165px;
+    text-align: center;
+}
+.fh-mining-counter-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-color);
+    font-family: monospace;
+    display: block;
+}
+.fh-mining-counter-lbl {
+    font-size: 9px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.fh-mining-status-meta {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+.fh-mining-stats-row {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+.fh-mining-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.fh-mining-stat-lbl {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+.fh-mining-stat-val {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+}
+.fh-mining-stat-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+}
+.fh-mining-cta-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px var(--primary-glow);
+    border: none;
+}
+.fh-mining-boost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+.fh-mining-boost-card {
+    background: var(--bg-dark-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.fh-mining-boost-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+}
+.fh-mining-boost-val {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.fh-mining-boost-btn {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color-glow);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.fh-mining-bonus-list {
+    margin-top: 12px;
+    background: var(--bg-dark-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.fh-mining-bonus-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 4px 0;
+}
+.fh-mining-bonus-pts {
+    font-weight: 700;
+    color: var(--primary-color);
+}

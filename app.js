@@ -16207,6 +16207,82 @@ const FARMING_REWARD = 90; // points awarded (for full 8h session)
 const FARMING_RATE = FARMING_REWARD / FARMING_DURATION; // points per millisecond
 let farmingInterval = null;
 
+const ENABLE_3D_MINING_COIN = true;
+let _mining3dState = { mode: "inactive", pct: 0, initialized: false, loading: false, paused: false, coinMesh: null, renderer: null, scene: null, camera: null, rafId: null };
+
+async function initMiningCoin3D() {
+    if (!ENABLE_3D_MINING_COIN || localStorage.getItem("fh_disable_3d_coin") === "1") return;
+    if (_mining3dState.initialized || _mining3dState.loading) return;
+    const canvas = document.getElementById("mining-coin-canvas");
+    if (!canvas) return;
+    if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
+
+    _mining3dState.loading = true;
+    try {
+        const THREE = await import("https://unpkg.com/three@0.160.0/build/three.module.min.js");
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(118, 118, false);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 20);
+        camera.position.set(0, 0.25, 4.2);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+        const dirLight = new THREE.DirectionalLight(0xffd700, 1.8);
+        dirLight.position.set(2.5, 3, 4);
+        scene.add(dirLight);
+
+        const texLoader = new THREE.TextureLoader();
+        const logoTex = texLoader.load("MOVIE/img/FilmHouse3_nobg.png");
+        const accentHex = getComputedStyle(document.documentElement).getPropertyValue("--primary-color").trim() || "#ffbc00";
+
+        const rimMat = new THREE.MeshStandardMaterial({ color: accentHex, metalness: 0.85, roughness: 0.22, emissive: accentHex, emissiveIntensity: 0.15 });
+        const faceMat = new THREE.MeshStandardMaterial({ map: logoTex, metalness: 0.35, roughness: 0.35, transparent: true });
+        const coinGeo = new THREE.CylinderGeometry(1.15, 1.15, 0.18, 40);
+        const coinMesh = new THREE.Mesh(coinGeo, [rimMat, faceMat, faceMat]);
+        coinMesh.rotation.x = Math.PI / 2;
+        scene.add(coinMesh);
+
+        _mining3dState = { ..._mining3dState, initialized: true, loading: false, coinMesh, rimMat, renderer, scene, camera };
+        canvas.classList.add("is-3d-ready");
+
+        let lastFrame = 0;
+        const animate = (now) => {
+            _mining3dState.rafId = requestAnimationFrame(animate);
+            if (document.hidden || !document.getElementById("screen-mining")?.classList.contains("active")) return;
+            if (now - lastFrame < 33) return; // 30fps cap
+            lastFrame = now;
+
+            const speed = _mining3dState.mode === "active" ? 0.045 : (_mining3dState.mode === "complete" ? 0.065 : 0.012);
+            coinMesh.rotation.z += speed;
+            coinMesh.position.y = _mining3dState.mode === "complete" ? Math.sin(now * 0.006) * 0.09 : 0;
+            rimMat.emissiveIntensity = _mining3dState.mode === "complete" ? 0.55 : (_mining3dState.mode === "active" ? 0.18 + (_mining3dState.pct / 100) * 0.35 : 0.08);
+            renderer.render(scene, camera);
+        };
+        _mining3dState.rafId = requestAnimationFrame(animate);
+    } catch (e) {
+        _mining3dState.loading = false;
+    }
+}
+
+function setMiningCoinState(mode, pct = 0) {
+    _mining3dState.mode = mode;
+    _mining3dState.pct = pct;
+    const arcFill = document.getElementById("mining-arc-fill");
+    if (arcFill) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        arcFill.style.strokeDashoffset = String(385 - (385 * clamped) / 100);
+    }
+    const statusPill = document.getElementById("mining-hero-status-pill");
+    if (statusPill) {
+        statusPill.textContent = mode === "complete" ? "Ready to Claim!" : (mode === "active" ? `${Math.floor(pct)}% Mining` : "Inactive");
+    }
+    if (document.getElementById("screen-mining")?.classList.contains("active")) {
+        initMiningCoin3D();
+    }
+}
+
 function updateFarmingUI() {
     const btn = document.getElementById("btn-farm-action");
     const statusText = document.getElementById("mining-status-text");
@@ -16218,6 +16294,23 @@ function updateFarmingUI() {
     const progressPercent = document.getElementById("mining-progress-percent");
 
     if (!btn) return;
+
+    // Populate user header & boost cards
+    const greetEl = document.getElementById("mining-user-greeting");
+    const avatarEl = document.getElementById("mining-user-avatar");
+    if (greetEl && state.user) greetEl.textContent = `Hi, ${state.user.fullName || state.user.username || "Miner"}`;
+    if (avatarEl && state.user?.avatar) avatarEl.src = state.user.avatar;
+
+    const btnDaily = document.getElementById("btn-mining-daily-reward");
+    if (btnDaily && !btnDaily.dataset.wired) {
+        btnDaily.dataset.wired = "1";
+        btnDaily.onclick = () => document.getElementById("btn-daily-checkin")?.click();
+    }
+    const btnAdBoost = document.getElementById("btn-mining-ad-boost");
+    if (btnAdBoost && !btnAdBoost.dataset.wired) {
+        btnAdBoost.dataset.wired = "1";
+        btnAdBoost.onclick = () => document.getElementById("btn-watch-ad-for-points")?.click();
+    }
 
     // Refresh Loyalty Points Cinema Pass pill on mining screen
     const passPill = document.getElementById("mining-pass-active-pill");
@@ -16252,6 +16345,7 @@ function updateFarmingUI() {
         }
         if (progressContainer) progressContainer.style.display = "none";
         statusText.textContent = "Mining Inactive";
+        setMiningCoinState("inactive", 0);
         counter.textContent = "+0.000";
         timerText.textContent = `8-hour session • Earn ${FARMING_REWARD} points`;
         btn.textContent = "Start Mining ⚡";
@@ -16277,6 +16371,7 @@ function updateFarmingUI() {
                 if (progressPercent) progressPercent.textContent = "100%";
             }
             statusText.textContent = "Session Complete!";
+            setMiningCoinState("complete", 100);
             counter.textContent = `+${FARMING_REWARD.toFixed(3)}`;
             timerText.textContent = "Claim your Loyalty Points now!";
             btn.textContent = "Claim Points 🪙";
@@ -16318,6 +16413,7 @@ function updateFarmingUI() {
                     const secs = Math.floor((timeLeftMs % (60 * 1000)) / 1000);
                     timerText.textContent = `Ends in ${hrs}h ${mins}m ${secs}s`;
                     statusText.textContent = "Mining points...";
+                    setMiningCoinState("active", pct);
                 }
             };
 

@@ -33,7 +33,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
-    <link rel="stylesheet" href="index.css?v=156">
+    <link rel="stylesheet" href="index.css?v=157">
 
     <style>
         /* Desktop Arrow Buttons (Hidden on mobile/touch screens to not cover posters) */
@@ -796,59 +796,102 @@
                     </div>
                 </div>
 
-                <div class="mining-panel"
-                    style="background-color: var(--bg-dark-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 32px 24px; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-
-                    <!-- Double Logo Fill Animation -->
-                    <div class="mining-logo-box" id="mining-logo-box-el">
-                        <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-bg"
-                            alt="Film House Logo Background">
-                        <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-fill"
-                            alt="Film House Logo Foreground Fill">
-                    </div>
-
-                    <!-- Mining Status indicators -->
-                    <div
-                        style="margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px;">
-                        <span id="mining-status-text"
-                            style="font-size: 15px; font-weight: 700; color: #fff; font-family: var(--font-heading);">Mining
-                            Inactive</span>
-                        <span id="mining-timer-text"
-                            style="font-size: 12px; color: var(--text-muted); font-weight: 600;">8-hour session • Earn
-                            90 points</span>
-                    </div>
-
-                    <!-- Live ticking counter -->
-                    <div
-                        style="margin-top: 16px; background: rgba(255, 188, 0, 0.05); border: 1px solid rgba(255, 188, 0, 0.15); border-radius: 12px; padding: 12px 24px; min-width: 160px;">
-                        <span id="mining-live-counter"
-                            style="font-size: 24px; font-weight: 800; color: #ffbc00; font-family: monospace; display: block;">+0.000</span>
-                        <span
-                            style="font-size: 9px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Farmed
-                            this session</span>
-                    </div>
-
-                    <!-- Horizontal Progress Bar Indicator -->
-                    <div id="mining-progress-container"
-                        style="width: 100%; max-width: 280px; margin-top: 16px; display: none;">
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; font-weight: 600;">
-                            <span style="color: var(--text-secondary);">Mining Progress:</span>
-                            <span id="mining-progress-percent" style="color: #ffbc00;">0%</span>
+                <div class="mining-panel fh-mining-hero">
+                    <!-- User Mining Header -->
+                    <div class="fh-mining-userbar">
+                        <div class="fh-mining-user-left">
+                            <img id="mining-user-avatar" src="MOVIE/img/FilmHouse3_nobg.png" alt="Avatar" class="fh-mining-avatar" onerror="this.src='MOVIE/img/FilmHouse3_nobg.png'">
+                            <div>
+                                <div id="mining-user-greeting" class="fh-mining-greeting">Hi, Miner</div>
+                                <div id="mining-user-sub" class="fh-mining-subid">Film House Vault</div>
+                            </div>
                         </div>
-                        <div
-                            style="background: rgba(255, 255, 255, 0.06); height: 8px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.04); overflow: hidden; position: relative; width: 100%;">
-                            <div id="mining-progress-fill"
-                                style="background: linear-gradient(90deg, #ff9f00, #ffbc00); height: 100%; width: 0%; border-radius: 4px; transition: width 0.5s ease-out;">
+                        <span id="mining-hero-status-pill" class="fh-mining-status-pill">Ready</span>
+                    </div>
+
+                    <!-- 3D Film House Coin + Arc Gauge -->
+                    <div class="fh-mining-gauge-wrap">
+                        <svg class="fh-mining-arc-svg" viewBox="0 0 220 150" aria-hidden="true">
+                            <path class="fh-mining-arc-bg" d="M 24 130 A 86 86 0 1 1 196 130" fill="none" stroke-width="10" stroke-linecap="round" />
+                            <path id="mining-arc-fill" class="fh-mining-arc-fill" d="M 24 130 A 86 86 0 1 1 196 130" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="385" stroke-dashoffset="385" />
+                        </svg>
+                        <div class="fh-mining-coin-stage">
+                            <canvas id="mining-coin-canvas" class="fh-mining-coin-canvas"></canvas>
+                            <div class="mining-logo-box fh-mining-2d-fallback" id="mining-logo-box-el">
+                                <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-bg" alt="Film House Logo Background">
+                                <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-fill" alt="Film House Logo Foreground Fill">
                             </div>
                         </div>
                     </div>
 
-                    <!-- Action button -->
-                    <button id="btn-farm-action" class="btn btn-primary"
-                        style="margin-top: 28px; width: 100%; max-width: 280px; padding: 14px; font-size: 14px; font-weight: 800; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 15px var(--primary-glow); border: none;">Start
-                        Mining ⚡</button>
+                    <!-- Live ticking counter -->
+                    <div class="fh-mining-counter-pill">
+                        <span id="mining-live-counter" class="fh-mining-counter-val">+0.000</span>
+                        <span class="fh-mining-counter-lbl">Farmed this session</span>
+                    </div>
 
+                    <!-- Mining Status indicators -->
+                    <div class="fh-mining-status-meta">
+                        <span id="mining-status-text" style="font-size: 14px; font-weight: 700; color: #fff; font-family: var(--font-heading);">Mining Inactive</span>
+                        <span id="mining-timer-text" style="font-size: 12px; color: var(--text-muted); font-weight: 600;">8-hour session • Earn 90 points</span>
+                    </div>
+
+                    <!-- Stats Row -->
+                    <div class="fh-mining-stats-row">
+                        <div class="fh-mining-stat-item">
+                            <span class="fh-mining-stat-lbl">⚡ Mining Rate</span>
+                            <span id="mining-rate-val" class="fh-mining-stat-val">11.25 pts/hr</span>
+                        </div>
+                        <div class="fh-mining-stat-divider"></div>
+                        <div class="fh-mining-stat-item">
+                            <span class="fh-mining-stat-lbl">⏱️ Session Cap</span>
+                            <span class="fh-mining-stat-val">8 Hours</span>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Progress Bar Indicator -->
+                    <div id="mining-progress-container" style="width: 100%; margin-top: 12px; display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; font-weight: 600;">
+                            <span style="color: var(--text-secondary);">Mining Progress:</span>
+                            <span id="mining-progress-percent" style="color: var(--primary-color);">0%</span>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.06); height: 7px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.04); overflow: hidden; position: relative; width: 100%;">
+                            <div id="mining-progress-fill" style="background: var(--primary-gradient); height: 100%; width: 0%; border-radius: 4px; transition: width 0.5s ease-out;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action button -->
+                    <button id="btn-farm-action" class="btn btn-primary fh-mining-cta-btn">Start Mining ⚡</button>
+                </div>
+
+                <!-- Two Boost Cards (Daily Reward & Ad Boost) -->
+                <div class="fh-mining-boost-grid">
+                    <div class="fh-mining-boost-card">
+                        <div class="fh-mining-boost-title">🎁 Daily Reward</div>
+                        <div class="fh-mining-boost-val">⚡ +15–50 pts</div>
+                        <button type="button" id="btn-mining-daily-reward" class="fh-mining-boost-btn">Check-In 🎁</button>
+                    </div>
+                    <div class="fh-mining-boost-card">
+                        <div class="fh-mining-boost-title">📺 Quick Ad Boost</div>
+                        <div class="fh-mining-boost-val">⚡ +25 pts</div>
+                        <button type="button" id="btn-mining-ad-boost" class="fh-mining-boost-btn">Watch Ad 🚀</button>
+                    </div>
+                </div>
+
+                <!-- Bonus Breakdown List -->
+                <div class="fh-mining-bonus-list">
+                    <div class="fh-mining-bonus-row">
+                        <span>🎉 Welcome Bonus</span>
+                        <span class="fh-mining-bonus-pts">+100 pts</span>
+                    </div>
+                    <div class="fh-mining-bonus-row">
+                        <span>🔥 Daily Streak</span>
+                        <span id="mining-streak-val" class="fh-mining-bonus-pts">Active</span>
+                    </div>
+                    <div class="fh-mining-bonus-row">
+                        <span>🤝 Referral Bonus</span>
+                        <span class="fh-mining-bonus-pts">+50 pts / friend</span>
+                    </div>
                 </div>
 
                 <!-- Mining Premium Booster Task -->
@@ -2715,7 +2758,7 @@
     </div>
 
     <script src="seriesSchema.js?v=4"></script>
-    <script src="app.js?v=184"></script>
+    <script src="app.js?v=185"></script>
     <script src="filmhouse-tour.js?v=5"></script>
 </body>
 
