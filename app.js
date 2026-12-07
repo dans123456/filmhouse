@@ -16255,7 +16255,7 @@ async function initMiningCoin3D() {
             lastFrame = now;
 
             const speed = _mining3dState.mode === "active" ? 0.045 : (_mining3dState.mode === "complete" ? 0.065 : 0.012);
-            coinMesh.rotation.y += speed;
+            coinMesh.rotation.x += speed;
             const fbBox = document.getElementById("mining-logo-box-el");
             if (fbBox && fbBox.style.display !== "none") {
                 fbBox.style.display = "none";
