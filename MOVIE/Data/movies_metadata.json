@@ -243670,15 +243670,21 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQwODA6N2E1NGI2Mjg4YjJjZDE2NA",
+    "stream_url": "MTQwODA6N2E1NGI2Mjg4YjJjZDE2NA",
     "stream_links": [
       {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTQwODA6N2E1NGI2Mjg4YjJjZDE2NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTQwODA6N2E1NGI2Mjg4YjJjZDE2NA"
+        "quality": "720p",
+        "stream_url": "MTQwODA6N2E1NGI2Mjg4YjJjZDE2NA",
+        "url": "MTQwODA6N2E1NGI2Mjg4YjJjZDE2NA"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADEwoAAms8yETupBcauKwI_BYE",
+        "quality": "1080p",
+        "stream_url": "MTQwODA6N2E1NGI2Mjg4YjJjZDE2NA"
+      }
+    ]
   },
   {
     "csv_id": "1026605-a-magical-christmas-village",
