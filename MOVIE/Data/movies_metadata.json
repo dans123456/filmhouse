@@ -638,38 +638,6 @@
     "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTg6MmVkYmY0ZjM3ZTZkNzg1NA"
   },
   {
-    "csv_id": "1588626-in-a-holidaze",
-    "tmdb_id": 1588626,
-    "imdb_id": "",
-    "title": "In a Holidaze (720p Quality)",
-    "year": "2026",
-    "release_date": "2026-01-01",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [],
-    "rating": 0,
-    "poster": "img/FilmHouse3_nobg.png",
-    "backdrop": "img/FilmHouse.png",
-    "overview": "No synopsis available.",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD9QkAAms8yEQHMf13xtExOxYE",
-        "quality": "720p"
-      }
-    ],
-    "stream_links": [],
-    "downloadLink": "https://t.me/filmHouseFile1bot?start=BQADAQAD9QkAAms8yEQHMf13xtExOxYE",
-    "last_updated": "2026-12-08T22:13:40.074Z"
-  },
-  {
     "csv_id": "694190-the-newly-weds",
     "tmdb_id": 694190,
     "imdb_id": "",
