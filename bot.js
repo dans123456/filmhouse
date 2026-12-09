@@ -9340,7 +9340,8 @@ async function init() {
                         const fullKey = specKey ? `${movieKey}_${specKey}` : movieKey;
                         const batchChannelLockKey = `${movieKey}_${isStreamFulfill ? "stream" : "download"}_${isSeriesSpec ? rawSpec : "movie"}`;
 
-                        const isAlreadyBroadcasted = _channelPostingLocks.has(batchChannelLockKey) || (isStreamFulfill
+                        const explicitChannelPublish = data.publishToChannel === true;
+                        const isAlreadyBroadcasted = _channelPostingLocks.has(batchChannelLockKey) || (isStreamFulfill || explicitChannelPublish
                             ? _channelPostingLocks.has(fullKey)
                             : (specKey 
                                 ? (broadcastedCatalogIds.has(fullKey) || _channelPostingLocks.has(fullKey))
