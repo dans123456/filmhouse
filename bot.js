@@ -2204,7 +2204,7 @@ function setupBot(bot, adminBot) {
                 let tmdbEnrich = null;
                 if (!localTarget || !localTarget.poster || !Array.isArray(localTarget.categories) || localTarget.categories.length === 0) {
                     try {
-                        tmdbEnrich = await fetchTmdbMetadata(reqTitle, reqData.year || "", isSeries);
+                        tmdbEnrich = await fetchTmdbMetadata(cleanReqTitle, reqData.year || "", isSeries);
                     } catch (e) {}
                 }
 
@@ -2227,7 +2227,7 @@ function setupBot(bot, adminBot) {
                         csv_id: movieDocKey,
                         tmdb_id: (existingMovie && existingMovie.tmdb_id) || reqData.tmdb_id || (tmdbEnrich && tmdbEnrich.tmdb_id) || "",
                         imdb_id: (existingMovie && existingMovie.imdb_id) || "",
-                        title: (existingMovie && existingMovie.title) || (tmdbEnrich && tmdbEnrich.title) || reqTitle,
+                        title: (existingMovie && existingMovie.title) || (tmdbEnrich && tmdbEnrich.title) || cleanReqTitle || reqTitle,
                         year: resolvedYear,
                         release_date: (existingMovie && existingMovie.release_date) || (tmdbEnrich && tmdbEnrich.release_date) || (resolvedYear ? `${resolvedYear}-01-01` : ""),
                         type: resolvedType,
