@@ -1,5 +1,38 @@
 [
   {
+    "csv_id": "52372-the-chanting",
+    "tmdb_id": 52372,
+    "imdb_id": "",
+    "title": "The Chanting",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Asian Movies",
+      "Teen/High-School"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "overview": "A young college student moves to a new boarding house in a very haunted area.",
+    "poster": "https://image.tmdb.org/t/p/w500/9HM68LAR8Dag38TIALS2kWSytMy.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9rjd55s0QflddBUmTwQrYpnaLoL.jpg",
+    "rating": 5.9,
+    "release_date": "2006-10-27",
+    "language": "id",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADqAsAAut32USS2Ox8YnBVrRYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "786479-kuntilanak",
     "tmdb_id": 786479,
     "imdb_id": "",
