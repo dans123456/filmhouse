@@ -1169,7 +1169,9 @@ function renderUsersList() {
         return;
     }
 
-    filtered.forEach(u => {
+    const usersPageLimit = window._usersRenderLimit || 60;
+    const usersToRender = filtered.slice(0, usersPageLimit);
+    usersToRender.forEach(u => {
         const row = document.createElement("div");
         row.className = "list-row";
         row.style.flexDirection = "column";
@@ -4582,7 +4584,9 @@ function renderCatalogList() {
         return;
     }
 
-    filtered.forEach(m => {
+    const catPageLimit = window._catalogRenderLimit || 60;
+    const catToRender = filtered.slice(0, catPageLimit);
+    catToRender.forEach(m => {
         const row = document.createElement("div");
         row.className = "list-row";
         row.style.cursor = "pointer";
@@ -8856,7 +8860,9 @@ function renderCategoryMovies() {
         return;
     }
 
-    filtered.forEach(m => {
+    const catPageLimit = window._catalogRenderLimit || 60;
+    const catToRender = filtered.slice(0, catPageLimit);
+    catToRender.forEach(m => {
         const row = document.createElement("div");
         row.className = "list-row";
         row.style.cssText = "cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.015); border-radius: 6px; transition: all 0.2s;";
@@ -9379,7 +9385,9 @@ function renderEditorsChoiceSelectionList() {
         return (a.title || "").localeCompare(b.title || "");
     });
 
-    filtered.forEach(m => {
+    const catPageLimit = window._catalogRenderLimit || 60;
+    const catToRender = filtered.slice(0, catPageLimit);
+    catToRender.forEach(m => {
         const row = document.createElement("div");
         row.className = "list-row";
         row.style.cssText = "display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border-color);";
