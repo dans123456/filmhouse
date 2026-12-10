@@ -1,5 +1,40 @@
 [
   {
+    "csv_id": "15999-vampire-hunter-d-bloodlust",
+    "tmdb_id": 15999,
+    "imdb_id": "",
+    "title": "Vampire Hunter D: Bloodlust",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Anime Movies",
+      "Animated Movies"
+    ],
+    "genres": [
+      "Animation",
+      "Fantasy",
+      "Horror"
+    ],
+    "overview": "Legendary dhampir D competes with a motley family of bounty hunters to track down Charlotte Elbourne, a young woman seemingly abducted by undead nobleman Meier Link.",
+    "poster": "https://image.tmdb.org/t/p/w500/9ipbQRgOq6Ilxpwagfa98ikgR9v.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/lwkwVTNdNeG0a1FT06wr1Ylm1OV.jpg",
+    "rating": 7.7,
+    "release_date": "2001-04-21",
+    "language": "ja",
+    "cast": [],
+    "director": "",
+    "trailer": "44xT9LSrgJ4",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADfQkAAut32URjhybj4JSiihYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "manual-1796924433957-primate",
     "tmdb_id": null,
     "imdb_id": "",
