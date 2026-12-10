@@ -1,5 +1,39 @@
 [
   {
+    "csv_id": "1315303-primate",
+    "tmdb_id": 1315303,
+    "imdb_id": "",
+    "title": "Primate",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Teen/High-School",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "overview": "College student Lucy and her friends spend their vacation at her family's home in Hawaii, which includes her pet chimpanzee, Ben. However, when Ben contracts rabies after being bitten by a rabid animal, the group must fight for their lives in order to avoid the now-violent chimp.",
+    "poster": "https://image.tmdb.org/t/p/w500/rKleYiEj4pFqxedTRWfujLooi84.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9uakM2woks0JV8HKIc4oatIVS88.jpg",
+    "rating": 6.4,
+    "release_date": "2026-01-01",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "wo87F-va410",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADRxkAAut30UQpVGe5AXA1qhYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "15999-vampire-hunter-d-bloodlust",
     "tmdb_id": 15999,
     "imdb_id": "",
