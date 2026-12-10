@@ -1,5 +1,44 @@
 [
   {
+    "csv_id": "1588626-in-a-holidaze",
+    "tmdb_id": 1588626,
+    "imdb_id": "",
+    "title": "In a Holidaze",
+    "year": "2026",
+    "release_date": "2026-01-01",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [],
+    "rating": 0,
+    "poster": "img/FilmHouse3_nobg.png",
+    "backdrop": "img/FilmHouse.png",
+    "overview": "No synopsis available.",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD9QkAAms8yEQHMf13xtExOxYE",
+        "quality": "720p"
+      }
+    ],
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDE6ZmRhMDNiZmExNTU5MDVlYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDE6ZmRhMDNiZmExNTU5MDVlYg"
+      }
+    ],
+    "downloadLink": "https://t.me/filmHouseFile1bot?start=BQADAQAD9QkAAms8yEQHMf13xtExOxYE",
+    "last_updated": "2026-12-08T22:13:40.074Z",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDE6ZmRhMDNiZmExNTU5MDVlYg"
+  },
+  {
     "csv_id": "1071215-thanksgiving",
     "tmdb_id": 1071215,
     "imdb_id": "",
@@ -23,8 +62,14 @@
     "director": "",
     "trailer": "rc8vLvZ0fTE",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDQ6MTczMTQ4YzRiYjE3M2IzZQ",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDQ6MTczMTQ4YzRiYjE3M2IzZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDQ6MTczMTQ4YzRiYjE3M2IzZQ"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/filmHouseFile1bot?start=BQADAQADOAoAAms8yEQXiTCjJcecexYE",
@@ -69,16 +114,46 @@
         "url": "MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ"
       },
       {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ"
+      },
+      {
         "episode": 7,
         "season": 1,
         "stream_url": "MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA",
         "url": "MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA"
       },
       {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA"
+      },
+      {
         "episode": 8,
         "season": 1,
         "stream_url": "MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ",
         "url": "MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ"
       }
     ],
     "links": [],
@@ -121,6 +196,16 @@
         "name": "Episode 1",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTc1Nzk6ZTg1NjEwOTUwYjc1ZjlkOA",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc1Nzk6ZTg1NjEwOTUwYjc1ZjlkOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDA6NjIyNmE2OTJiY2Q4YjMwNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDA6NjIyNmE2OTJiY2Q4YjMwNg"
       },
       {
         "season": 1,
@@ -571,38 +656,6 @@
       }
     ],
     "links": []
-  },
-  {
-    "csv_id": "1588626-in-a-holidaze",
-    "tmdb_id": 1588626,
-    "imdb_id": "",
-    "title": "In a Holidaze",
-    "year": "2026",
-    "release_date": "2026-01-01",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [],
-    "rating": 0,
-    "poster": "img/FilmHouse3_nobg.png",
-    "backdrop": "img/FilmHouse.png",
-    "overview": "No synopsis available.",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD9QkAAms8yEQHMf13xtExOxYE",
-        "quality": "720p"
-      }
-    ],
-    "stream_links": [],
-    "downloadLink": "https://t.me/filmHouseFile1bot?start=BQADAQAD9QkAAms8yEQHMf13xtExOxYE",
-    "last_updated": "2026-12-08T22:13:40.074Z"
   },
   {
     "csv_id": "94664",
@@ -102234,6 +102287,11 @@
         "quality": "720P",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTA2MTY6YjhlYWU4MmUyZWI4NzdhOA",
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTA2MTY6YjhlYWU4MmUyZWI4NzdhOA"
+      },
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDI6M2EzOGNkNzdhNjE2NzA1NQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDI6M2EzOGNkNzdhNjE2NzA1NQ"
       }
     ]
   },
