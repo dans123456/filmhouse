@@ -60,40 +60,31 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ",
+    "stream_url": "MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ",
     "stream_links": [
       {
-        "season": 1,
-        "seasonOrPart": "S01E06",
         "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ"
+        "season": 1,
+        "stream_url": "MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ",
+        "url": "MTc4OTU6NjJiMWY1MGZmOTEyNzAxNQ"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E07",
         "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA"
+        "season": 1,
+        "stream_url": "MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA",
+        "url": "MTc4OTY6MGRhM2Y0ZjYzNzczY2FmZA"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E08",
         "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ"
+        "season": 1,
+        "stream_url": "MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ",
+        "url": "MTc4OTc6ODMxZjc4NDA3MWE4ZjcwOQ"
       }
     ],
-    "links": []
+    "links": [],
+    "is_ongoing": false,
+    "current_season": 1,
+    "last_uploaded_episode": 8
   },
   {
     "csv_id": "86430-your-honor",
@@ -8798,7 +8789,23 @@
         "url": "MTY1MDU6MGIyODYzYzMxNTY0MTdiZQ"
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD4Q0AAut30UTEN65KiKmCWBYE",
+        "season": "Season 1",
+        "stream_url": "MTY0OTM6NTIyMmRkZjUzMWY0YTI5ZQ"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD4g0AAut30UTHm-uSexzaTxYE",
+        "season": "Season 2",
+        "stream_url": "MTY0OTQ6ODI3NjQ4NzE3MWNjZWFiZQ"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD5Q0AAut30UT8nHWAyAbbQRYE",
+        "season": "Season 3",
+        "stream_url": "MTY0OTU6MDdlOWY5ZGVlNjdkMmVmYw"
+      }
+    ],
     "current_season": 3,
     "last_uploaded_episode": 1
   },
