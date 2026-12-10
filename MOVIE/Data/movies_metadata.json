@@ -25,12 +25,19 @@
     "director": "",
     "trailer": "44xT9LSrgJ4",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "MTc5NDg6ZjhjZGU0ODI0Njc4NTA4NA",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTc5NDg6ZjhjZGU0ODI0Njc4NTA4NA",
+        "url": "MTc5NDg6ZjhjZGU0ODI0Njc4NTA4NA"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/filmHouseFile1bot?start=BQADAQADfQkAAut32URjhybj4JSiihYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTc5NDg6ZjhjZGU0ODI0Njc4NTA4NA"
       }
     ]
   },
