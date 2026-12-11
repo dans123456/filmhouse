@@ -17690,3 +17690,191 @@ function triggerFloatingCoinsAnimation(sourceElement) {
         }, i * 75);
     }
 }
+
+// ============================================================================
+// FILM HOUSE WATCH TOGETHER (Real-Time PC & Phone Synced Playback + Reactions)
+// ============================================================================
+let _activeWatchParty = {
+    roomId: null,
+    isHost: false,
+    unsub: null,
+    lastReactionTs: 0,
+    lastSyncedAt: 0
+};
+
+function spawnFloatingEmoji(emoji) {
+    const el = document.createElement("div");
+    el.className = "fh-floating-emoji";
+    el.textContent = emoji;
+    el.style.left = (20 + Math.random() * 60) + "vw";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2300);
+}
+
+window.leaveWatchParty = function() {
+    if (_activeWatchParty.unsub) {
+        try { _activeWatchParty.unsub(); } catch (_) {}
+    }
+    _activeWatchParty = { roomId: null, isHost: false, unsub: null, lastReactionTs: 0, lastSyncedAt: 0 };
+    const bar = document.getElementById("fh-party-react-bar");
+    if (bar) bar.remove();
+    const leaveBtn = document.getElementById("btn-leave-party");
+    if (leaveBtn) leaveBtn.style.display = "none";
+    showToast("Left Watch Party", "info");
+};
+
+function renderWatchPartyReactionBar() {
+    if (document.getElementById("fh-party-react-bar")) return;
+    const details = document.getElementById("cinema-details-container");
+    if (!details) return;
+    const bar = document.createElement("div");
+    bar.id = "fh-party-react-bar";
+    bar.className = "fh-party-react-bar";
+    ["😂", "🔥", "😱", "❤️", "🍿"].forEach(em => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "fh-party-react-btn";
+        b.textContent = em;
+        b.onclick = () => window.sendPartyReaction(em);
+        bar.appendChild(b);
+    });
+    details.prepend(bar);
+}
+
+window.sendPartyReaction = function(emoji) {
+    spawnFloatingEmoji(emoji);
+    if (!_activeWatchParty.roomId || typeof db === "undefined" || !db) return;
+    db.collection("watch_parties").doc(_activeWatchParty.roomId).set({
+        lastReaction: { emoji, sender: state.user?.fullName || "Viewer", ts: Date.now() }
+    }, { merge: true }).catch(() => {});
+};
+
+window.startWatchParty = async function(movie) {
+    if (!movie || typeof db === "undefined" || !db) {
+        showToast("Watch Together requires an active connection.", "warning");
+        return;
+    }
+    const roomId = "party_" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const movieId = String(movie.csv_id || movie.id || movie.tmdb_id || "");
+    const payload = {
+        roomId,
+        hostId: String(state.user?.id || "host"),
+        hostName: state.user?.fullName || state.user?.username || "Host",
+        movieId,
+        title: movie.title || "Movie",
+        playing: false,
+        currentTime: 0,
+        updatedAt: Date.now(),
+        members: [{ id: String(state.user?.id || "host"), name: state.user?.fullName || "Host" }]
+    };
+    await db.collection("watch_parties").doc(roomId).set(payload);
+    _activeWatchParty = { roomId, isHost: true, unsub: null, lastReactionTs: 0, lastSyncedAt: 0 };
+    subscribeWatchPartyRoom(roomId, true);
+    openWatchPartyModal(movie.title || "Movie", roomId);
+    renderWatchPartyReactionBar();
+};
+
+function openWatchPartyModal(title, roomId) {
+    const modal = document.getElementById("watch-party-modal");
+    const label = document.getElementById("watch-party-movie-label");
+    const input = document.getElementById("watch-party-link-input");
+    const copyBtn = document.getElementById("btn-copy-party-link");
+    const shareBtn = document.getElementById("btn-share-party-tg");
+    const leaveBtn = document.getElementById("btn-leave-party");
+    if (!modal) return;
+    const shareUrl = `https://t.me/Filmhouseappbot/filmhouseapp?startapp=${roomId}`;
+    if (label) label.textContent = title;
+    if (input) input.value = shareUrl;
+    if (leaveBtn) {
+        leaveBtn.style.display = "inline-block";
+        leaveBtn.onclick = () => {
+            window.leaveWatchParty();
+            modal.style.display = "none";
+        };
+    }
+    if (copyBtn) {
+        copyBtn.onclick = () => {
+            navigator.clipboard?.writeText(shareUrl).catch(() => {});
+            showToast("Party link copied! Share with friends 🎉", "success");
+        };
+    }
+    if (shareBtn) {
+        shareBtn.onclick = () => {
+            const tgShare = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(`🍿 Watch "${title}" together with me on Film House!`)}`;
+            const tg = typeof getActiveTelegramWebApp === "function" ? getActiveTelegramWebApp() : window.Telegram?.WebApp;
+            if (tg && tg.openTelegramLink) tg.openTelegramLink(tgShare);
+            else window.open(tgShare, "_blank");
+        };
+    }
+    modal.style.display = "flex";
+}
+
+function subscribeWatchPartyRoom(roomId, isHost) {
+    if (_activeWatchParty.unsub) {
+        try { _activeWatchParty.unsub(); } catch (_) {}
+    }
+    _activeWatchParty.unsub = db.collection("watch_parties").doc(roomId).onSnapshot(doc => {
+        if (!doc.exists) return;
+        const data = doc.data() || {};
+        const memEl = document.getElementById("watch-party-members");
+        const members = Array.isArray(data.members) ? data.members : [];
+        if (memEl) {
+            memEl.textContent = `👥 ${members.length}/4 joined: ${members.map(m => m.name).join(", ")}`;
+        }
+        if (data.lastReaction && data.lastReaction.ts && data.lastReaction.ts > _activeWatchParty.lastReactionTs) {
+            _activeWatchParty.lastReactionTs = data.lastReaction.ts;
+            spawnFloatingEmoji(data.lastReaction.emoji || "🍿");
+        }
+        if (!isHost && data.updatedAt && data.updatedAt > _activeWatchParty.lastSyncedAt) {
+            _activeWatchParty.lastSyncedAt = data.updatedAt;
+            const elapsed = data.playing ? Math.max(0, (Date.now() - data.updatedAt) / 1000) : 0;
+            const targetTime = (data.currentTime || 0) + elapsed;
+            const frame = document.querySelector("#cinema-iframe-container iframe");
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({
+                    action: "applyPartySync",
+                    playing: Boolean(data.playing),
+                    targetTime
+                }, "*");
+            }
+        }
+    });
+}
+
+window.joinWatchParty = async function(roomId) {
+    if (!roomId || typeof db === "undefined" || !db) return;
+    try {
+        const snap = await db.collection("watch_parties").doc(roomId).get();
+        if (!snap.exists) {
+            showToast("Watch Party not found or ended.", "warning");
+            return;
+        }
+        const data = snap.data() || {};
+        const members = Array.isArray(data.members) ? [...data.members] : [];
+        const myId = String(state.user?.id || "guest_" + Date.now());
+        if (!members.some(m => m.id === myId) && members.length < 4) {
+            members.push({ id: myId, name: state.user?.fullName || state.user?.username || "Friend" });
+            await db.collection("watch_parties").doc(roomId).update({ members }).catch(() => {});
+        }
+        const movie = (state.movies || []).find(m => String(m.csv_id || m.id || m.tmdb_id) === String(data.movieId));
+        if (movie && typeof openCinemaModal === "function") {
+            _activeWatchParty = { roomId, isHost: false, unsub: null, lastReactionTs: Date.now(), lastSyncedAt: 0 };
+            openCinemaModal(movie);
+            subscribeWatchPartyRoom(roomId, false);
+            renderWatchPartyReactionBar();
+            showToast(`🎉 Joined ${data.hostName || "Host"}'s Watch Party!`, "success");
+        }
+    } catch (e) {
+        console.warn("joinWatchParty error:", e);
+    }
+};
+
+window.addEventListener("message", (e) => {
+    if (!e.data || e.data.action !== "partySyncState") return;
+    if (!_activeWatchParty.roomId || !_activeWatchParty.isHost || typeof db === "undefined" || !db) return;
+    db.collection("watch_parties").doc(_activeWatchParty.roomId).set({
+        playing: Boolean(e.data.playing),
+        currentTime: Number(e.data.currentTime || 0),
+        updatedAt: Date.now()
+    }, { merge: true }).catch(() => {});
+});

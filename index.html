@@ -33,7 +33,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
-    <link rel="stylesheet" href="index.css?v=158">
+    <link rel="stylesheet" href="index.css?v=159">
 
     <style>
         /* Desktop Arrow Buttons (Hidden on mobile/touch screens to not cover posters) */
@@ -2758,7 +2758,28 @@
     </div>
 
     <script src="seriesSchema.js?v=4"></script>
-    <script src="app.js?v=189"></script>
+    <!-- Watch Together Modal -->
+    <div id="watch-party-modal" class="modal" style="display:none;z-index:99999;" onclick="if(event.target===this)this.style.display='none'">
+        <div class="modal-content" style="max-width:400px;background:#111522;border:1px solid rgba(255,188,0,0.35);border-radius:16px;padding:20px;color:#fff;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="margin:0;font-size:16px;">🎉 Watch Together</h3>
+                <button type="button" onclick="document.getElementById('watch-party-modal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">×</button>
+            </div>
+            <p id="watch-party-movie-label" style="margin:0 0 10px;font-size:13px;color:var(--primary-color);font-weight:700;"></p>
+            <p style="margin:0 0 12px;font-size:12px;color:#94a3b8;line-height:1.4;">Same moment on every screen (PC & Phone). Share the link below — your friends tap once and join synced!</p>
+            <div id="watch-party-members" style="font-size:12px;color:#cbd5e1;margin-bottom:12px;padding:8px 10px;background:rgba(255,255,255,0.04);border-radius:8px;">Waiting for friends… (1/4 joined)</div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <input id="watch-party-link-input" type="text" readonly style="flex:1;min-width:0;padding:9px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(0,0,0,0.35);color:#fff;font-size:12px;">
+                <button type="button" id="btn-copy-party-link" style="padding:9px 12px;border-radius:8px;border:none;background:var(--primary-gradient);color:#000;font-weight:800;font-size:12px;cursor:pointer;">Copy</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="button" id="btn-share-party-tg" class="btn btn-primary" style="flex:1;padding:10px;font-size:12px;font-weight:800;border-radius:10px;">Share on Telegram 🚀</button>
+                <button type="button" id="btn-leave-party" class="btn btn-secondary" style="padding:10px 12px;font-size:12px;border-radius:10px;display:none;">Leave</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=190"></script>
     <script src="filmhouse-tour.js?v=5"></script>
 </body>
 

@@ -9151,3 +9151,40 @@ body.desktop-wide-layout .mining-card-container {
     font-weight: 700;
     color: var(--primary-color);
 }
+
+/* ===== Watch Together Floating Reactions ===== */
+.fh-party-react-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(17, 21, 34, 0.85);
+    border: 1px solid rgba(255, 188, 0, 0.25);
+    border-radius: 20px;
+    margin: 8px auto 0;
+    width: fit-content;
+}
+.fh-party-react-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    padding: 2px 4px;
+}
+.fh-party-react-btn:active {
+    transform: scale(1.3);
+}
+.fh-floating-emoji {
+    position: fixed;
+    bottom: 90px;
+    font-size: 28px;
+    pointer-events: none;
+    z-index: 2147483646;
+    animation: fhFloatUp 2.2s ease-out forwards;
+}
+@keyframes fhFloatUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-220px) scale(1.35); }
+}

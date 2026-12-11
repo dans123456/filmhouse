@@ -77,6 +77,11 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
+    // Watch Together (Real-time synced playback rooms)
+    match /watch_parties/{roomId} {
+      allow read, write: if true;
+    }
+
     // Default fallback: Deny all other collections
     match /{document=**} {
       allow read, write: if false;
