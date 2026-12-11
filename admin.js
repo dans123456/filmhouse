@@ -1768,7 +1768,7 @@ function renderRequestsList() {
             <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
                 <div class="user-details" style="flex: 1;">
                     <h5 style="margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
-                        ${escapeHTML(req.title)}${req.year && !req.title.includes(req.year) ? ` (${escapeHTML(req.year)})` : ""}${req.seasonOrPart ? ` [${escapeHTML(req.seasonOrPart)}]` : ""}
+                        ${escapeHTML(req.seasonOrPart ? req.title.replace(new RegExp(`\\s*\\(${req.seasonOrPart.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}\\)\\s*`, "i"), " ").trim() : req.title)}${req.year && !req.title.includes(req.year) ? ` (${escapeHTML(req.year)})` : ""}${req.seasonOrPart ? ` [${escapeHTML(req.seasonOrPart)}]` : ""}
                         ${badgeMarkup}
                         ${catalogBadgeMarkup}
                         ${claimBadgeMarkup}

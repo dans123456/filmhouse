@@ -541,6 +541,15 @@ function buildUserFulfillmentNotification(data, rawTitle, rawYear, downloadLink 
     const cleanUserTitle = escapeHtml(baseTitleRaw);
     const cleanYearSuffix = rawYear && !baseTitleRaw.includes(String(rawYear)) ? ` (${escapeHtml(String(rawYear))})` : "";
 
+    const reqQMatch = String(requestedSpec || "").match(/\b(480p|720p|1080p|2160p|4k)\b/i);
+    const actualQRaw = (Array.isArray(data?.fulfilledQualities) && data.fulfilledQualities[0]?.quality)
+        ? String(data.fulfilledQualities[0].quality)
+        : "";
+    const actQMatch = actualQRaw.match(/\b(480p|720p|1080p|2160p|4k)\b/i);
+    const qualityDiffNote = (reqQMatch && actQMatch && reqQMatch[1].toLowerCase() !== actQMatch[1].toLowerCase())
+        ? `\n\nℹ️ <i>Note: <b>${escapeHtml(reqQMatch[1].toUpperCase())}</b> wasn't available, so your request was fulfilled in <b>${escapeHtml(actQMatch[1].toUpperCase())}</b>.</i>`
+        : "";
+
     const safeDeepId = getSafeDeepLinkId({
         csv_id: data?.csv_id || "",
         tmdb_id: data?.tmdb_id || "",
@@ -558,7 +567,7 @@ function buildUserFulfillmentNotification(data, rawTitle, rawYear, downloadLink 
                 const text =
                     `🍿 <b>${isEpSpec ? "Episode" : "Series"} Stream Ready!</b>\n\n` +
                     `Good news! <b>${cleanUserTitle} (${cleanSpec})</b> is now live on the Film House Online Player! ⚡\n\n` +
-                    `Tap below to start watching immediately — no download needed.\n\n` +
+                    `Tap below to start watching immediately — no download needed.${qualityDiffNote}\n\n` +
                     `Thank you for using Film House!`;
                 return {
                     text,
