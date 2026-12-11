@@ -2274,6 +2274,9 @@
         if (subRes.ok) {
           const data = await subRes.json();
           loadedSubtitlesList = data.subtitles || [];
+          if (activeSubLangFilter === 'all' && loadedSubtitlesList.some(s => String(s.lang || '').toLowerCase().startsWith('en'))) {
+            activeSubLangFilter = 'eng';
+          }
           renderSubtitlesPills();
           renderSubtitlesList();
         } else {
@@ -3868,6 +3871,22 @@
     }
 
     function toggleFullscreenState() {
+      const isDesktopFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (isDesktopFine) {
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => { });
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ action: 'toggleParentFullscreen' }, '*');
+            }
+          });
+        } else if (document.documentElement.webkitRequestFullscreen) {
+          document.documentElement.webkitRequestFullscreen();
+        }
+        return;
+      }
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({ action: 'toggleParentFullscreen' }, '*');
         return;
