@@ -4839,6 +4839,10 @@
       } catch (e) { }
     });
 
+    if (finalStreamUrl && !/^https?:\/\//i.test(finalStreamUrl) && !finalStreamUrl.startsWith('/') && !finalStreamUrl.startsWith('blob:') && /^[a-zA-Z0-9_\-=]{12,}$/.test(finalStreamUrl.trim())) {
+      finalStreamUrl = `https://filmhouse-stream.duckdns.org/dl/${finalStreamUrl.trim()}`;
+    }
+
     if (finalStreamUrl) {
       if (downloadBtn) downloadBtn.href = finalStreamUrl;
 
@@ -4961,7 +4965,11 @@
           }
         } catch (e) { }
         // Standalone fallback when opened directly outside parent app
-        if (finalStreamUrl) {
+        if (finalStreamUrl && !/^https?:\/\//i.test(finalStreamUrl) && !finalStreamUrl.startsWith('/') && !finalStreamUrl.startsWith('blob:') && /^[a-zA-Z0-9_\-=]{12,}$/.test(finalStreamUrl.trim())) {
+      finalStreamUrl = `https://filmhouse-stream.duckdns.org/dl/${finalStreamUrl.trim()}`;
+    }
+
+    if (finalStreamUrl) {
           const sep = finalStreamUrl.includes('?') ? '&' : '?';
           const s2Url = finalStreamUrl.includes('server=2') ? finalStreamUrl : `${finalStreamUrl}${sep}server=2`;
           finalStreamUrl = s2Url;
