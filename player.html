@@ -3795,6 +3795,15 @@
       }
       window._cachedAudioTracks = audioTracks;
 
+      // Auto-enable default English embedded subtitle track on first detection
+      if (!window._subtitlesAutoEnabled && !window._subtitlesExplicitlyActive && !window._subtitlesExplicitlyDisabled && subTracks.length > 0) {
+        window._subtitlesAutoEnabled = true;
+        const defaultSub = subTracks.find(s => /^(en|eng)\b/i.test(String(s.lang || '')) || /\b(english|eng)\b/i.test(String(s.label || ''))) || subTracks[0];
+        if (defaultSub && typeof activateEmbeddedSubtitleTrack === 'function') {
+          setTimeout(() => { activateEmbeddedSubtitleTrack(defaultSub); }, 50);
+        }
+      }
+
       try {
         if (window.parent && window.parent !== window) {
           window.parent.postMessage({
