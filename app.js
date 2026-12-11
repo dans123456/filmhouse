@@ -1499,7 +1499,6 @@ function openTelegramSyncModal() {
     }
 
     modal.style.display = "flex";
-    modal.classList.add("active");
     if (input) setTimeout(() => input.focus(), 100);
 }
 
@@ -6417,7 +6416,6 @@ async function openSubtitlesPicker(movie) {
     if (!modal || !content || !movie) return;
 
     modal.style.display = "flex";
-    modal.classList.add("active");
     content.innerHTML = `
         <div style="text-align:center;padding:26px 16px;">
             <div class="spinner" style="margin:0 auto 12px;width:32px;height:32px;border:3px solid rgba(255,188,0,0.2);border-top-color:#ffbc00;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
@@ -10865,6 +10863,33 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
             if (e.target.closest(".cinema-top-bar")) return;
             if (window.innerWidth > window.innerHeight) {
                 if (theaterContainer.classList.contains("controls-hidden")) {
+                    refreshCinemaControls();
+                } else {
+                    theaterContainer.classList.add("controls-hidden");
+                }
+            }
+        });
+    }
+
+    // Telegram Native BackButton support: Ensure shown for cinema modal
+    const tgBack = getActiveTelegramWebApp();
+    if (tgBack && tgBack.BackButton) {
+        try {
+            document.body.classList.add("tg-back-visible");
+            tgBack.BackButton.show();
+        } catch (e) { }
+    }
+
+    modal.classList.add("active");
+    if (typeof triggerHaptic === "function") triggerHaptic("notification");
+}
+
+// Helper to fetch total season count for a TV Series from TMDB
+async function fetchTvSeriesTotalSeasons(movie) {
+    if (!movie) return 0;
+    if (movie.number_of_seasons && typeof movie.number_of_seasons === "number") {
+        return movie.number_of_seasons;
+    }
     const tmdbId = movie.tmdb_id || (movie.id && !isNaN(parseInt(movie.id, 10)) ? parseInt(movie.id, 10) : null);
 
     if (tmdbId) {
@@ -11837,7 +11862,6 @@ function showCinemaPreRollModal(movie, onUnlocked) {
     }
 
     modal.style.display = "flex";
-    modal.classList.add("active");
     requestAnimationFrame(() => {
         modal.classList.add("active");
     });
@@ -13808,7 +13832,6 @@ function openManualRequestModal(prefillTitle) {
 
     modal.classList.add("active");
     modal.style.display = "flex";
-    modal.classList.add("active");
 }
 
 function closeManualRequestModal() {
@@ -17805,7 +17828,6 @@ function openWatchPartyModal(title, roomId) {
         };
     }
     modal.style.display = "flex";
-    modal.classList.add("active");
 }
 
 function subscribeWatchPartyRoom(roomId, isHost) {
