@@ -3344,15 +3344,18 @@ function renderFeaturedGrid(preservePagination = false) {
         }
     }
 
-    // Toggle Carousel and Editor's Choice visibility based on search activity, filter activity, or active category
+    // Toggle Carousel, Seasonal Collection, and Editor's Choice visibility based on search activity, filter activity, or active category
     const carousel = document.getElementById("hero-carousel");
     const recs = document.getElementById("editors-choice-section-wrapper");
+    const seasonalWrap = document.getElementById("seasonal-collection-section-wrapper");
     if (state.searchQuery || state.activeCategory !== "Main" || filtersActive) {
         if (carousel) carousel.style.display = "none";
         if (recs) recs.style.display = "none";
+        if (seasonalWrap) seasonalWrap.style.display = "none";
     } else {
         if (carousel) carousel.style.display = "";
         renderEditorsChoice();
+        renderSeasonalCollection();
     }
 
     // Update Grid Title header based on search query or active category
@@ -3732,6 +3735,147 @@ function renderEditorsChoice() {
             openDetailModal(movie);
         });
 
+        container.appendChild(card);
+    });
+}
+
+// Seasonal & Holiday Auto-Collection Engine
+function getActiveSeasonalCollection(now = new Date()) {
+    const month = now.getMonth() + 1;
+    const day = now.getDate();
+
+    if (month === 12) {
+        return {
+            id: "christmas",
+            title: "🎄 Christmas & Holiday Magic",
+            keywords: ["christmas", "xmas", "santa", "holiday", "grinch", "scrooge", "elf", "north pole", "reindeer", "snowman", "christmas eve", "noel", "nutcracker", "jingle", "mistletoe"]
+        };
+    }
+    if (month === 2 && day <= 15) {
+        return {
+            id: "valentines",
+            title: "❤️ Valentine's Romance",
+            keywords: ["valentine", "romance", "love story", "wedding", "proposal", "heartbreak"],
+            genres: ["Romance"]
+        };
+    }
+    if ((month === 10 && day >= 15) || (month === 11 && day <= 2)) {
+        return {
+            id: "halloween",
+            title: "🎃 Halloween Spooktacular",
+            keywords: ["halloween", "haunted", "ghost", "witch", "vampire", "zombie", "conjuring", "exorcist", "slasher", "scream"],
+            genres: ["Horror"]
+        };
+    }
+    if (month >= 6 && month <= 8) {
+        return {
+            id: "summer",
+            title: "☀️ Summer Blockbusters",
+            keywords: ["summer", "beach", "island", "vacation", "road trip"],
+            genres: ["Action", "Adventure"]
+        };
+    }
+    return null;
+}
+
+function renderSeasonalCollection() {
+    const season = getActiveSeasonalCollection();
+    const editorsWrapper = document.getElementById("editors-choice-section-wrapper");
+    if (!editorsWrapper) return;
+
+    let wrapper = document.getElementById("seasonal-collection-section-wrapper");
+    if (!season || !Array.isArray(state.movies) || state.movies.length === 0) {
+        if (wrapper) wrapper.style.display = "none";
+        return;
+    }
+
+    const matches = state.movies.filter(m => {
+        if (!m || !m.title) return false;
+        const hay = `${m.title} ${m.overview || ""} ${(m.genres || []).join(" ")}`.toLowerCase();
+        const kwHit = (season.keywords || []).some(kw => hay.includes(kw));
+        if (kwHit) return true;
+        if (Array.isArray(season.genres) && Array.isArray(m.genres)) {
+            return m.genres.some(g => season.genres.some(sg => String(g).toLowerCase() === sg.toLowerCase()));
+        }
+        return false;
+    }).slice(0, 20);
+
+    if (matches.length === 0) {
+        if (wrapper) wrapper.style.display = "none";
+        return;
+    }
+
+    if (!wrapper) {
+        wrapper = document.createElement("div");
+        wrapper.id = "seasonal-collection-section-wrapper";
+        wrapper.className = editorsWrapper.className;
+        wrapper.innerHTML = `<div class="section-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><h3 class="section-title" style="margin:0;"></h3></div><div id="seasonal-collection-row" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;"></div>`;
+        editorsWrapper.parentNode.insertBefore(wrapper, editorsWrapper);
+    }
+
+    wrapper.style.display = "block";
+    const titleEl = wrapper.querySelector(".section-title");
+    if (titleEl) titleEl.textContent = season.title;
+
+    const container = document.getElementById("seasonal-collection-row");
+    if (!container) return;
+    container.replaceChildren();
+
+    matches.forEach(movie => {
+        const card = document.createElement("div");
+        card.className = "movie-card";
+        card.dataset.id = movie.csv_id;
+        card.style.cssText = "min-width: 110px; max-width: 110px; flex-shrink: 0; margin-bottom: 0;";
+
+        const imgWrapper = document.createElement("div");
+        imgWrapper.className = "movie-card-poster-wrapper";
+
+        const img = document.createElement("img");
+        img.className = "movie-card-poster";
+        img.src = movie.poster;
+        img.alt = movie.title;
+        img.loading = "lazy";
+        imgWrapper.appendChild(img);
+
+        appendBottomCardBadges(imgWrapper, movie);
+
+        if (movie.rating > 0) {
+            const rating = document.createElement("div");
+            rating.className = "movie-card-rating";
+            rating.appendChild(createSvgIcon("icon-star", "star-card-icon"));
+            const score = document.createElement("span");
+            score.textContent = movie.rating;
+            rating.appendChild(score);
+            imgWrapper.appendChild(rating);
+        }
+
+        const type = document.createElement("div");
+        type.className = "movie-card-type-badge";
+        type.textContent = movie.type === "series" ? "TV" : "MOV";
+        imgWrapper.appendChild(type);
+
+        card.appendChild(imgWrapper);
+
+        const info = document.createElement("div");
+        info.className = "movie-card-info";
+        info.style.padding = "6px 2px";
+
+        const title = document.createElement("h4");
+        title.className = "movie-card-title";
+        title.textContent = movie.title;
+        title.style.fontSize = "11px";
+        title.style.lineHeight = "1.2";
+        info.appendChild(title);
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "movie-card-meta";
+        const yearLabel = document.createElement("span");
+        yearLabel.textContent = movie.release_date ? movie.release_date.substring(0, 4) : "N/A";
+        metaRow.appendChild(yearLabel);
+        info.appendChild(metaRow);
+        card.appendChild(info);
+
+        card.addEventListener("click", () => openDetailModal(movie));
         container.appendChild(card);
     });
 }
