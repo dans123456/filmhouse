@@ -288,9 +288,17 @@
     "links": [
       {
         "url": "https://t.me/filmHouseFile1bot?start=BQADAQADiRAAAut32URRnqnHFJyhKxYE",
-        "season": "Season 1"
+        "season": "Season 1",
+        "stream_url": ""
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADkhEAAut32URo2YEqirudqBYE",
+        "season": "Season 2",
+        "stream_url": ""
       }
-    ]
+    ],
+    "current_season": 1,
+    "is_ongoing": false
   },
   {
     "csv_id": "4909-the-day-of-the-jackal",
