@@ -4139,16 +4139,38 @@
 
     // Always keep controls locked visible when paused, and sync Center Play/Pause icon
     if (videoEl) {
+      const emitPartyState = (evType) => {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              action: 'partySyncState',
+              event: evType,
+              playing: !videoEl.paused && !videoEl.ended,
+              currentTime: videoEl.currentTime || 0
+            }, '*');
+          }
+        } catch (_) { }
+      };
       videoEl.addEventListener('pause', () => {
         syncCenterPlayIcon();
         setControlsVisible(true);
+        emitPartyState('pause');
       });
       videoEl.addEventListener('play', () => {
         syncCenterPlayIcon();
         if (document.body.classList.contains('stream-started')) {
           setControlsVisible(true);
         }
+        emitPartyState('play');
       });
+      videoEl.addEventListener('seeked', () => {
+        emitPartyState('seeked');
+      });
+      setInterval(() => {
+        if (!videoEl.paused && !videoEl.ended && document.body.classList.contains('stream-started')) {
+          emitPartyState('heartbeat');
+        }
+      }, 5000);
       videoEl.addEventListener('playing', () => {
         syncCenterPlayIcon();
       });
@@ -4223,6 +4245,18 @@
           }
           attachStreamSource();
           if (videoEl) videoEl.play().catch(() => { });
+        }
+      } else if (ev.data.action === 'applyPartySync') {
+        if (!videoEl) return;
+        const targetTime = parseFloat(ev.data.targetTime || 0);
+        const shouldPlay = Boolean(ev.data.playing);
+        if (!isNaN(targetTime) && Math.abs((videoEl.currentTime || 0) - targetTime) > 1.5) {
+          try { videoEl.currentTime = targetTime; } catch (_) { }
+        }
+        if (shouldPlay && videoEl.paused) {
+          videoEl.play().catch(() => { });
+        } else if (!shouldPlay && !videoEl.paused) {
+          videoEl.pause();
         }
       } else if (ev.data.action === 'syncParentFullscreen') {
         if (ev.data.active) {

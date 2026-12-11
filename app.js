@@ -8401,6 +8401,22 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
     // Track active cinema movie for seamless return to movie detail page
     state.lastCinemaMovie = movie;
+    setTimeout(() => {
+        const dc = document.getElementById("cinema-details-container");
+        if (dc && !document.getElementById("btn-cinema-watch-together")) {
+            const wpBtn = document.createElement("button");
+            wpBtn.id = "btn-cinema-watch-together";
+            wpBtn.type = "button";
+            wpBtn.className = "btn btn-secondary";
+            wpBtn.style.cssText = "width:100%;margin-bottom:10px;padding:10px;border-radius:10px;font-size:12.5px;font-weight:800;border:1px solid rgba(255,188,0,0.35);color:var(--primary-color);background:rgba(255,188,0,0.08);cursor:pointer;";
+            wpBtn.textContent = "🎉 Watch Together with Friends";
+            wpBtn.onclick = () => {
+                if (_activeWatchParty.roomId) openWatchPartyModal(movie.title || "Movie", _activeWatchParty.roomId);
+                else window.startWatchParty(movie);
+            };
+            dc.prepend(wpBtn);
+        }
+    }, 60);
 
     // Helper to generate strict unique media keys ensuring subtitles & audio state NEVER leak across movies, seasons, or episodes
     function getScopedMediaSubtitleKey(m, sNum, epNum) {
@@ -17878,3 +17894,22 @@ window.addEventListener("message", (e) => {
         updatedAt: Date.now()
     }, { merge: true }).catch(() => {});
 });
+
+// Auto-join Watch Party if opened via ?startapp=party_<roomId>
+setTimeout(() => {
+    try {
+        const tgStart = window.Telegram?.WebApp?.initDataUnsafe?.start_param || "";
+        const urlStart = new URLSearchParams(window.location.search).get("startapp") || "";
+        const partyCode = [tgStart, urlStart].find(s => String(s).startsWith("party_"));
+        if (partyCode && typeof window.joinWatchParty === "function") {
+            const tryJoin = () => {
+                if (Array.isArray(state.movies) && state.movies.length > 0) {
+                    window.joinWatchParty(partyCode);
+                } else {
+                    setTimeout(tryJoin, 500);
+                }
+            };
+            tryJoin();
+        }
+    } catch (_) {}
+}, 800);
