@@ -3165,33 +3165,36 @@ body.tg-back-visible #btn-close-cinema {
     inset: 0;
     z-index: 2600;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 12px;
+    pointer-events: none;
 }
 
 .cinema-sub-hub-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.28);
+    pointer-events: auto;
 }
 
 .cinema-sub-hub-card {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 360px;
+    max-width: 340px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    pointer-events: auto;
     background: rgba(14, 18, 28, 0.97);
     border: 1px solid rgba(255, 188, 0, 0.3);
     border-radius: 16px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-    padding: 18px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    animation: scaleInSub 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: scaleInSub 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes scaleInSub {
