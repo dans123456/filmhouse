@@ -4536,7 +4536,8 @@
       }
     });
 
-    const defaultStreamServer = (serverParam || "https://filmhouse-stream.duckdns.org").replace(/\/+$/, "");
+    const safeServerParam = (serverParam && !serverParam.includes('.trycloudflare.com')) ? serverParam : '';
+    const defaultStreamServer = (safeServerParam || "https://filmhouse-stream.duckdns.org").replace(/\/+$/, "");
     const isSeries = typeParam === 'series' || typeParam === 'tv' || urlParams.has('ep');
 
     const playTitleEl = document.getElementById('streamPlayTitle');

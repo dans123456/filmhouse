@@ -8150,7 +8150,7 @@ if (typeof db !== "undefined" && db) {
         db.collection("system").doc("streaming_config").onSnapshot(doc => {
             if (doc.exists && doc.data()?.server_url) {
                 const sUrl = doc.data().server_url.replace(/\/+$/, "");
-                if (sUrl) {
+                if (sUrl && !sUrl.includes(".trycloudflare.com")) {
                     activeStreamingServerUrl = sUrl;
                     console.log("[StreamEngine] Active Streaming Server synced:", activeStreamingServerUrl);
                 }
