@@ -4841,7 +4841,7 @@
               const audioCodecStr = String(data.audio_codec || (Array.isArray(data.audio_tracks) && data.audio_tracks[0]?.codec) || '').toLowerCase();
               const isUnsupportedAudioCodec = /(ac3|eac3|dts|truehd|mlp|vorbis|opus|flac)/.test(audioCodecStr);
               const isMkvContainer = String(data.container || data.format || data.filename || '').toLowerCase().includes('mkv');
-              const shouldUseHls = !!(data.needs_hls || isUnsupportedAudioCodec || isMkvContainer || (Array.isArray(data.audio_tracks) && data.audio_tracks.length > 1) || probedSubs.length > 0 || audioParam);
+              const shouldUseHls = !!(data.needs_hls || isUnsupportedAudioCodec || (Array.isArray(data.audio_tracks) && data.audio_tracks.length > 1) || probedSubs.length > 0 || audioParam);
               if (!shouldUseHls) return;
 
               const hlsUrl = `${u.origin}${data.hls_path}`;
