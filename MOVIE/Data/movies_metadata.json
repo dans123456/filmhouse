@@ -1,5 +1,40 @@
 [
   {
+    "csv_id": "1493400-camp-rock-3",
+    "tmdb_id": 1493400,
+    "imdb_id": "",
+    "title": "Camp Rock 3",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Music",
+      "Comedy",
+      "Drama",
+      "TV Movie"
+    ],
+    "overview": "When pop group Connect 3 returns to Camp Rock to search for an opening act for their reunion tour, rising tensions and fierce competition among campers test old friendships and spark unexpected romances.",
+    "poster": "https://image.tmdb.org/t/p/w500/rS7byWK9cfPfdLeFNlRIaJxH9mN.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vJb3fniB8E0JnSMr1tDyIsb6gPi.jpg",
+    "rating": 6.4,
+    "release_date": "2026-08-13",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "02-RDIZ5Rdw",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADIREAAut32UQXRd9HQW87KhYE",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
     "csv_id": "80959-your-honor",
     "tmdb_id": 80959,
     "imdb_id": "",
