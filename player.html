@@ -2071,7 +2071,7 @@
         let embeddedTexts = [];
         for (let i = 0; i < videoEl.textTracks.length; i++) {
           const tt = videoEl.textTracks[i];
-          if ((tt.mode === 'hidden' || tt.mode === 'showing') && window._activeNativeTextTrackIndex === i && tt.activeCues && tt.activeCues.length > 0) {
+          if ((tt.mode === 'hidden' || tt.mode === 'showing') && (window._activeNativeTextTrackIndex === undefined || window._activeNativeTextTrackIndex === null || window._activeNativeTextTrackIndex === i) && tt.activeCues && tt.activeCues.length > 0) {
             for (let j = 0; j < tt.activeCues.length; j++) {
               const rawCueTxt = String(tt.activeCues[j].text || '').replace(/<[^>]+>/g, '').trim();
               if (rawCueTxt) embeddedTexts.push(rawCueTxt);
