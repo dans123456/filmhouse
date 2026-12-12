@@ -9389,18 +9389,24 @@
     "director": "",
     "trailer": "LALT2B-Ubpk",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2NzY6M2NjMjUwNmE4MTVlZjAwZA",
+    "stream_url": "MTY2NzY6M2NjMjUwNmE4MTVlZjAwZA",
     "stream_links": [
       {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTY2NzY6M2NjMjUwNmE4MTVlZjAwZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTY2NzY6M2NjMjUwNmE4MTVlZjAwZA"
+        "quality": "1080p",
+        "stream_url": "MTY2NzY6M2NjMjUwNmE4MTVlZjAwZA",
+        "url": "MTY2NzY6M2NjMjUwNmE4MTVlZjAwZA"
       }
     ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADXBcAArZleEQq3H79JntH_RYE",
-        "quality": "1080p"
+        "quality": "1080p",
+        "stream_url": "MTY2NzY6M2NjMjUwNmE4MTVlZjAwZA"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD_QsAAltR6ESFCej58JEprxYE",
+        "quality": "720p",
+        "stream_url": ""
       }
     ]
   },
