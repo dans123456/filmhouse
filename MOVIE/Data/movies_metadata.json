@@ -61,7 +61,13 @@
         "url": "MTgwMDY6MmRlZWQwOGE4MDQ4ZDZlMw"
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADCAwAAltR6ER-zbauslsP9xYE",
+        "season": "Season 1",
+        "stream_url": "MTgwMDE6MmRkNWQxM2NlMDVmOGUxOQ"
+      }
+    ],
     "current_season": 1,
     "last_uploaded_episode": 6
   },
