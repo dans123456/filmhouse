@@ -119919,16 +119919,22 @@
     "runtime": "",
     "links": [
       {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADuyAAAotZGUcV7M2KOpegNhYE",
         "quality": "720p",
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADuyAAAotZGUcV7M2KOpegNhYE"
+        "stream_url": "MTA1Mjc6ODg0YWM1OGNjMTM0MmQzZA"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD-AsAAltR6ETC4n9MoYJKVBYE",
+        "quality": "1080p",
+        "stream_url": ""
       }
     ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTA1Mjc6ODg0YWM1OGNjMTM0MmQzZA",
+    "stream_url": "MTA1Mjc6ODg0YWM1OGNjMTM0MmQzZA",
     "stream_links": [
       {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTA1Mjc6ODg0YWM1OGNjMTM0MmQzZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTA1Mjc6ODg0YWM1OGNjMTM0MmQzZA"
+        "quality": "720p",
+        "stream_url": "MTA1Mjc6ODg0YWM1OGNjMTM0MmQzZA",
+        "url": "MTA1Mjc6ODg0YWM1OGNjMTM0MmQzZA"
       }
     ]
   },
