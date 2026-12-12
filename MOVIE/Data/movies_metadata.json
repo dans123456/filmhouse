@@ -1,5 +1,39 @@
 [
   {
+    "csv_id": "1300968-the-hunger-games-sunrise-on-the-reaping",
+    "tmdb_id": 1300968,
+    "imdb_id": "",
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Science Fiction",
+      "Action",
+      "Adventure"
+    ],
+    "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+    "poster": "https://image.tmdb.org/t/p/w500/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
+    "rating": 7.6,
+    "release_date": "2026-11-18",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "Dr060OLTodE",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADHxkAAltR6ERb9WaC2_f3_RYE",
+        "quality": "Cinema Cut / HDCam"
+      }
+    ]
+  },
+  {
     "csv_id": "248951-the-strongest-magician-in-the-demon-lord-s-army-was-a-human",
     "tmdb_id": 248951,
     "imdb_id": "",
