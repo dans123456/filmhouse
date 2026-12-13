@@ -4302,6 +4302,8 @@
       } else if (ev.data.action === 'toggleMute') {
         toggleMuteState();
       } else if (ev.data.action === 'loadSubtitle') {
+        window._subtitlesDisabled = false;
+        window._subtitlesExplicitlyActive = true;
         const subPromise = ev.data.text
           ? attachSubtitleTrack(ev.data.text, ev.data.lang || 'Captions', true)
           : (ev.data.url ? attachSubtitleTrack(ev.data.url, ev.data.lang || 'Captions', false) : Promise.resolve());

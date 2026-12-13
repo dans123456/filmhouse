@@ -3197,6 +3197,21 @@ body.tg-back-visible #btn-close-cinema {
     animation: scaleInSub 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+@media (max-width: 600px) {
+    .cinema-sub-hub-modal {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .cinema-sub-hub-card {
+        max-width: 100%;
+        max-height: 55vh;
+        border-radius: 18px 18px 0 0;
+        padding: 14px 16px 20px;
+    }
+}
+
 @keyframes scaleInSub {
     from {
         opacity: 0;
