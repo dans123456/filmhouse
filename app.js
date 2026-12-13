@@ -3417,10 +3417,38 @@ function renderFeaturedGrid(preservePagination = false) {
         list = getPrecisionSearchResults(list, state.searchQuery);
 
         if (state.externalSearchResults && state.externalSearchResults.length > 0) {
-            const localTmdbIds = new Set(list.map(m => m.tmdb_id).filter(id => id));
-            const filteredExternal = state.externalSearchResults.filter(ext => !localTmdbIds.has(ext.tmdb_id));
+            const localTmdbIds = new Set(list.map(m => String(m.tmdb_id || "")).filter(Boolean));
+            const filteredExternal = state.externalSearchResults.filter(ext => !localTmdbIds.has(String(ext.tmdb_id || "")));
             list = [...list, ...filteredExternal];
         }
+
+        // Re-rank combined local + cloud results so exact/phrase title matches always appear at the top
+        // and weak unrelated matches don't bury unposted exact matches
+        const qNorm = state.searchQuery.toLowerCase().trim().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ");
+        const qWords = qNorm.split(" ").filter(w => w.length > 1);
+        const scoreTitle = (m) => {
+            const t = String(m.title || "").toLowerCase().trim().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ");
+            if (t === qNorm) return 100;
+            if (t.startsWith(qNorm)) return 90;
+            if (t.includes(qNorm)) return 80;
+            if (qWords.length > 0 && qWords.every(w => t.includes(w))) return 70;
+            const hasLinks = Array.isArray(m.links) && m.links.length > 0;
+            return hasLinks ? 20 : 10;
+        };
+        list.sort((a, b) => {
+            const sa = scoreTitle(a);
+            const sb = scoreTitle(b);
+            if (sb !== sa) return sb - sa;
+            // Within same tier, prefer posted/playable items first
+            const aHas = (Array.isArray(a.links) && a.links.length > 0) ? 1 : 0;
+            const bHas = (Array.isArray(b.links) && b.links.length > 0) ? 1 : 0;
+            if (bHas !== aHas) return bHas - aHas;
+            return (b.popularity || 0) - (a.popularity || 0);
+        });
+        // Cap weak non-title-matching results to at most 8 so unrelated shows don't flood the page
+        const strong = list.filter(m => scoreTitle(m) >= 70);
+        const weak = list.filter(m => scoreTitle(m) < 70).slice(0, 8);
+        list = strong.length > 0 ? [...strong, ...weak] : list.slice(0, 20);
     }
 
     // Apply Multi-select homepage genre chips (AND logic to narrow down matching results case-insensitively)
@@ -10558,16 +10586,19 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                         setCinemaStream(epTarget, epDisplayTitle);
                         showToast(`Playing ${seasonObj.name}: Episode ${epNum}`, "info");
                         if (typeof triggerHaptic === "function") triggerHaptic("selection");
+                        const cinemaModal = document.getElementById("cinema-player-modal");
+                        if (cinemaModal) cinemaModal.scrollTo({ top: 0, behavior: "smooth" });
                     });
 
                     episodesGrid.appendChild(epCard);
                 });
 
-                // Smoothly scroll active episode card into view
+                // Horizontally center active episode card without scrolling the page down away from the video player
                 setTimeout(() => {
                     const activeCard = episodesGrid.querySelector(`.cinema-episode-card.active`);
-                    if (activeCard) {
-                        activeCard.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                    if (activeCard && episodesGrid) {
+                        const targetLeft = activeCard.offsetLeft - (episodesGrid.clientWidth / 2) + (activeCard.clientWidth / 2);
+                        episodesGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
                     }
                 }, 120);
             }
