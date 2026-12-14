@@ -1,5 +1,39 @@
 [
   {
+    "csv_id": "212204-twinkling-watermelon",
+    "tmdb_id": 212204,
+    "imdb_id": "",
+    "title": "Twinkling Watermelon",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Asian Drama",
+      "Teen/High-School"
+    ],
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "overview": "A CODA (child of deaf adult) student born with a gift for music crash lands at an unfamiliar place after time traveling through a suspicious music shop. There, he forms the band Watermelon Sugar with other mysterious youths.",
+    "poster": "https://image.tmdb.org/t/p/w500/bwTzW1wTgUxUOQruhT8DvinUYgR.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/efaMS00Fevc3fw2dbeP7rh22O6D.jpg",
+    "rating": 8.8,
+    "release_date": "2023-09-25",
+    "language": "ko",
+    "cast": [],
+    "director": "",
+    "trailer": "KbWi3VW6QuM",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "Crown for Christmas",
+        "season": "Season 1"
+      }
+    ]
+  },
+  {
     "csv_id": "256040-b-hubali-the-beginning",
     "tmdb_id": 256040,
     "imdb_id": "",
