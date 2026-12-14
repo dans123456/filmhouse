@@ -28,9 +28,16 @@
     "links": [
       {
         "url": "https://t.me/filmHouseFile1bot?start=BQADAQADPRYAAluzAUXTg12mY8rODRYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": ""
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADRBYAAluzAUXrPjoNKPRykBYE",
+        "quality": "1080p",
+        "stream_url": ""
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "360603-crown-for-christmas",
