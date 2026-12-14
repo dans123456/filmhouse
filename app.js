@@ -6854,12 +6854,43 @@ async function openSubtitlesPicker(movie) {
 function getEpisodeUploadStatus(movie, seasonNum, ep) {
     const epNum = ep.episode_number || 1;
     const allStreams = Array.isArray(movie.stream_links) ? movie.stream_links : [];
-    const matchedStream = allStreams.find(s =>
-        s &&
-        (s.episode == epNum || s.episodeNum == epNum || s.episode_number == epNum || s.ep == epNum) &&
-        (s.season == seasonNum || s.season_number == seasonNum || s.seasonNum == seasonNum || s.s == seasonNum || (!s.season && !s.season_number && !s.seasonNum && !s.s)) &&
-        (s.stream_url || s.url) && !String(s.stream_url || s.url).includes("t.me")
-    );
+    const matchedStream = allStreams.find(s => {
+        if (!s) return false;
+        const urlVal = s.stream_url || s.url;
+        if (!urlVal || String(urlVal).includes("t.me")) return false;
+
+        let sEp = s.episode ?? s.episodeNum ?? s.episode_number ?? s.ep;
+        let sSeason = s.season ?? s.season_number ?? s.seasonNum ?? s.s;
+
+        // Parse numeric values if stored as "E01" / "S01"
+        if (typeof sEp === "string") {
+            const m = sEp.match(/\d+/);
+            sEp = m ? parseInt(m[0], 10) : NaN;
+        }
+        if (typeof sSeason === "string") {
+            const m = sSeason.match(/\d+/);
+            sSeason = m ? parseInt(m[0], 10) : NaN;
+        }
+
+        // Fallback: parse SxxExx or Episode X from label/name/title
+        if (sEp === undefined || sEp === null || isNaN(sEp)) {
+            const lbl = String(s.label || s.name || s.title || "");
+            const seMatch = lbl.match(/S(\d+)\s*E(\d+)/i);
+            if (seMatch) {
+                if (sSeason === undefined || sSeason === null || isNaN(sSeason)) sSeason = parseInt(seMatch[1], 10);
+                sEp = parseInt(seMatch[2], 10);
+            } else {
+                const epMatch = lbl.match(/(?:E|Ep|Episode)\s*(\d+)/i);
+                if (epMatch) sEp = parseInt(epMatch[1], 10);
+            }
+        }
+
+        const epOk = Number(sEp) === Number(epNum);
+        const seasonOk = (sSeason === undefined || sSeason === null || sSeason === "" || isNaN(Number(sSeason)))
+            ? true
+            : Number(sSeason) === Number(seasonNum);
+        return epOk && seasonOk;
+    });
 
     const streamUrl = (ep.stream_url && !String(ep.stream_url).includes("t.me"))
         ? ep.stream_url
