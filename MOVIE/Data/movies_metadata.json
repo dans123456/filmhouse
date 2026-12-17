@@ -1,974 +1,133 @@
 [
   {
-    "csv_id": "597890-voyagers",
-    "tmdb_id": 597890,
+    "csv_id": "231801-get-jiro",
+    "tmdb_id": 231801,
     "imdb_id": "",
-    "title": "Voyagers",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Sci-Fi",
-      "Thriller"
-    ],
-    "overview": "With the future of the human race at stake, a group of young men and women -- bred for intelligence and obedience -- embark on an expedition to colonize a distant planet. When they uncover disturbing secrets about the mission, they defy their training and begin to explore their most primitive natures. As life on the ship descends into chaos, they soon become consumed by fear, lust and an insatiable hunger for power.",
-    "poster": "https://image.tmdb.org/t/p/w1280/gn2vCmWO7jQBBto9SYuBHYZARaU.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/sOA1ubMAQ6dCIrjoFIEDt3FCxFf.jpg",
-    "rating": 6,
-    "release_date": "2021-04-08",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDg6ODQwNzEwZGU0ZjRjOWFhMg",
-    "stream_links": [
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDg6ODQwNzEwZGU0ZjRjOWFhMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDg6ODQwNzEwZGU0ZjRjOWFhMg"
-      },
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTA6MmQ1NDE4NzlhNGE2MDcwYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTA6MmQ1NDE4NzlhNGE2MDcwYQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "524736-the-chanting-revisited",
-    "tmdb_id": 524736,
-    "imdb_id": "",
-    "title": "The Chanting: Revisited",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Horror"
-    ],
-    "overview": "A group of kids agree to explore an abandon house in order to win a reality show contest, which requires them to prove that the stories of the evil Kuntilanak are real. They soon discover that the ghost is very much real when it appears from an old mirror and starts haunting them.",
-    "poster": "https://image.tmdb.org/t/p/w1280/pn3wmdsCTDLukJK1lDF68aJ2wVL.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/hQ86bjGpjBXjCoZ9wpRQyZSplqu.jpg",
-    "rating": 5.9,
-    "release_date": "2018-06-14",
-    "language": "id",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDA6ODFmMzE3MWY3MTlmZjdjYQ",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDA6ODFmMzE3MWY3MTlmZjdjYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDA6ODFmMzE3MWY3MTlmZjdjYQ"
-      }
-    ],
-    "links": []
-  },
-  {
-    "csv_id": "44244-camp-rock-2-the-final-jam",
-    "tmdb_id": 44244,
-    "imdb_id": "",
-    "title": "Camp Rock 2: The Final Jam",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Comedy",
-      "Music",
-      "TV Movie"
-    ],
-    "overview": "Mitchie can't wait to go back to Camp Rock and spend the summer making new music with her friends and superstar Shane Gray. But the slick new camp across the lake, Camp Star, has drummed up some serious competition – featuring newcomers Luke and Dana. In a sensational battle of the bands, with Camp Rock's future at stake, will Camp Star's flashy production and over-the-top antics win out, or will Camp Rockers prove that music, teamwork, and spirit are what truly matter?",
-    "poster": "https://image.tmdb.org/t/p/w500/8RSdWqC259zR72Jjo6ANAM4ndhM.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/tGgDjve3sY6me6JtefocFycCgyD.jpg",
-    "rating": 6.3,
-    "release_date": "2010-09-17",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "1yKLEoImqw8",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTQ6Y2JhY2ZmYzMwYWY0MzBmMw",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTQ6Y2JhY2ZmYzMwYWY0MzBmMw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTQ6Y2JhY2ZmYzMwYWY0MzBmMw"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD0woAAut32UT2GIQhKKxLBRYE",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "csv_id": "13655-camp-rock",
-    "tmdb_id": 13655,
-    "imdb_id": "",
-    "title": "Camp Rock",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Kids Shows and Movies (Nickelodeon and Disney)",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Music",
-      "Family",
-      "TV Movie"
-    ],
-    "overview": "When Mitchie gets a chance to attend Camp Rock, her life takes an unpredictable twist, and she learns just how important it is to be true to yourself.",
-    "poster": "https://image.tmdb.org/t/p/w500/7IXMqZnwccogptThay3togKIFWw.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/zn97YrJ53q9V4z62dw7zKK17DlT.jpg",
-    "rating": 6.4,
-    "release_date": "2008-06-20",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "UpmE5h_6Jb0",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTU6YTcyMGY3NTc3ODZhODg0OA",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTU6YTcyMGY3NTc3ODZhODg0OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTU6YTcyMGY3NTc3ODZhODg0OA"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD0AoAAut32USzlRYVjkOXqhYE",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "csv_id": "599809-kuntilanak-2",
-    "tmdb_id": 599809,
-    "imdb_id": "",
-    "title": "Kuntilanak 2",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Asian Movies"
-    ],
-    "genres": [
-      "Horror"
-    ],
-    "overview": "Dinda who escapes the Kuntilanak (female vampire ghost) terror, without the agreement of Aunt Donna, intends to meet someone who is believed to be her biological mother, Karmila. Together with his younger siblings and accompanied by Julia and Edwin, they are trapped in a house in the middle of the forest. Many irregularities occur. Dinda again has to deal with Kuntilanak, but it was different from what she had defeated using spikes or spells.",
-    "poster": "https://image.tmdb.org/t/p/w500/jll3ab5w5tLNFfJfgDgzsHr4jfo.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/t4mmfJHLdJf0NvFjugbStg3WIXu.jpg",
-    "rating": 5,
-    "release_date": "2019-06-04",
-    "language": "id",
-    "cast": [],
-    "director": "",
-    "trailer": "z8dADOiCa6Y",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTg6ODZiODVlNGJiOTQ1MmMzNg",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTg6ODZiODVlNGJiOTQ1MmMzNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTg6ODZiODVlNGJiOTQ1MmMzNg"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADDRAAAut32URDuZqW7d2OMRYE",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "csv_id": "949909-kuntilanak-3",
-    "tmdb_id": 949909,
-    "imdb_id": "",
-    "title": "Kuntilanak 3",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Asian Movies"
-    ],
-    "genres": [
-      "Horror"
-    ],
-    "overview": "Dinda who wants to be able to control her power goes to Mata Hati School. A place where a child with special powers learns to control his strengths, but unexpected dangers follow him wherever he goes. Can Dinda survive there?",
-    "poster": "https://image.tmdb.org/t/p/w500/s0MJ12Lf412G3KD3VkNGplHtK48.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/e3UPYiCBjA8MFrMfQKIj5jgbgER.jpg",
-    "rating": 4.9,
-    "release_date": "2022-04-30",
-    "language": "id",
-    "cast": [],
-    "director": "",
-    "trailer": "pSptzOeVqn8",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTk6NjM0Njc0ZmU1MTc0YTkzOQ",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTk6NjM0Njc0ZmU1MTc0YTkzOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTk6NjM0Njc0ZmU1MTc0YTkzOQ"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADDhAAAut32URGxUtI3T5CPxYE",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "csv_id": "4909-the-day-of-the-jackal",
-    "tmdb_id": 4909,
-    "imdb_id": "",
-    "title": "The Day of the Jackal",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Classic Movies",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Action",
-      "Thriller"
-    ],
-    "overview": "An international assassin known as ‘The Jackal’ is employed by disgruntled French generals to kill President Charles de Gaulle, with a dedicated gendarme on the assassin’s trail.",
-    "poster": "https://image.tmdb.org/t/p/w500/vThgcb3JOj99yETg8WChuci4LV2.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dbYaUQz3oeu4Pyedyy9fxB5AHyU.jpg",
-    "rating": 7.5,
-    "release_date": "1973-05-16",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "2rY6hFgC0XI",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDE6Yzk1YzE5OTM0YTM3OTk1NA",
-    "stream_links": [
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDE6Yzk1YzE5OTM0YTM3OTk1NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDE6Yzk1YzE5OTM0YTM3OTk1NA"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADehAAAut32USej3Z6gdhsZxYE",
-        "quality": "1080p"
-      }
-    ]
-  },
-  {
-    "csv_id": "1493400-camp-rock-3",
-    "tmdb_id": 1493400,
-    "imdb_id": "",
-    "title": "Camp Rock 3",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Music",
-      "Comedy",
-      "Drama",
-      "TV Movie"
-    ],
-    "overview": "When pop group Connect 3 returns to Camp Rock to search for an opening act for their reunion tour, rising tensions and fierce competition among campers test old friendships and spark unexpected romances.",
-    "poster": "https://image.tmdb.org/t/p/w500/rS7byWK9cfPfdLeFNlRIaJxH9mN.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/vJb3fniB8E0JnSMr1tDyIsb6gPi.jpg",
-    "rating": 6.4,
-    "release_date": "2026-08-13",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "02-RDIZ5Rdw",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDI6MDJkYThkNzJhNmM0NDllOA",
-    "stream_links": [
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDI6MDJkYThkNzJhNmM0NDllOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDI6MDJkYThkNzJhNmM0NDllOA"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADIREAAut32UQXRd9HQW87KhYE",
-        "quality": "1080p"
-      }
-    ]
-  },
-  {
-    "csv_id": "204436-jack-and-the-cuckoo-clock-heart",
-    "tmdb_id": 204436,
-    "imdb_id": "",
-    "title": "Jack and the Cuckoo-Clock Heart",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Animated Movies",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Animation",
-      "Romance",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ],
-    "overview": "Jack is born with his heart frozen solid on the coldest day in history. A wise midwife saves him by replacing it with a cuckoo clock. Now Jack must abide by three rules to keep his mechanical heart safe: never touch the clock's hands, master his anger, and never fall in love. He tries his best, but when he meets a girl named Acacia he falls in love, threatening the delicate balance of his artificial heart.",
-    "poster": "https://image.tmdb.org/t/p/w500/ZSrU2mvlzM5Jr30XtKCU1fziIj.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/rjXK74vrvmFMN0vuFw3TViZ18Ha.jpg",
-    "rating": 7.2,
-    "release_date": "2014-01-29",
-    "language": "fr",
-    "cast": [],
-    "director": "",
-    "trailer": "v7VHN4hGlk4",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTU6ZjM4ZGU1OTczYTE4MGMxYQ",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTU6ZjM4ZGU1OTczYTE4MGMxYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTU6ZjM4ZGU1OTczYTE4MGMxYQ"
-      },
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTQ6MDQxNGIxZGFmNjQ0NTI1Zg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTQ6MDQxNGIxZGFmNjQ0NTI1Zg"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADaxQAAg89-UQ1xaxoOFAaIRYE",
-        "quality": "720p"
-      },
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADbxQAAg89-UTRsmZR-zhq4hYE",
-        "quality": "1080p"
-      }
-    ]
-  },
-  {
-    "title": "The Day of the Jackal",
-    "csv_id": "222766-the-day-of-the-jackal",
+    "title": "GET JIRO",
     "type": "Series",
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFilebot?start=BQADAQAD1AgAAiXYYUUzyT6FYzarIhYE",
-        "quality": "720p"
-      }
-    ],
-    "poster": "https://image.tmdb.org/t/p/w500/tYLecM3WSEjlkKhkGiH5G68Dprm.jpg",
-    "rating": 8.2,
-    "release_date": "2024-11-07",
-    "genres": [
-      "Drama",
-      "Action & Adventure",
-      "Mystery"
-    ],
     "categories": [
       "Main",
       "Hollywood/British Series"
     ],
-    "tmdb_id": 222766,
-    "overview": "An unrivalled and highly elusive lone assassin, the Jackal, makes his living carrying out hits for the highest fee. But following his latest kill, he meets his match in a tenacious British intelligence officer who starts to track down the Jackal in a thrilling cat-and-mouse chase across Europe, leaving destruction in its wake.",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/enVrO8TRkdT8dmYXTfI4sEjR5Kp.jpg",
-    "language": "en",
-    "cast": [
-      "Eddie Redmayne",
-      "Lashana Lynch",
-      "Eleanor Matsuura",
-      "Chukwudi Iwuji",
-      "Úrsula Corberó"
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
     ],
-    "director": "Ronan Bennett",
-    "trailer": "EUb_04MdnMI",
-    "current_season": 1,
+    "overview": "In a post-apocalyptic, near-future Los Angeles where culinary culture reigns supreme, the world's most powerful figures are chefs, and food is both currency and a demarcation of class, the mysterious sushi chef Jiro sets out on a quest for vengeance.",
+    "poster": "https://image.tmdb.org/t/p/w1280/li3TH09EF6JyHPVoTvub4nPOfwU.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xe6wbOPKuSMOze4rl48NFWy8PNe.jpg",
+    "rating": 8.3,
+    "release_date": "2026-10-04",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg",
     "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg"
+      },
       {
         "season": 1,
         "seasonOrPart": "S01E02",
         "episode": 2,
         "episodeNum": 2,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTY6NDE4M2I5YTdlMTk2NDNlMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTY6NDE4M2I5YTdlMTk2NDNlMg"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzk6YmFmNjcyODMzNTQxZjQ3NQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzk6YmFmNjcyODMzNTQxZjQ3NQ"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E03",
         "episode": 3,
         "episodeNum": 3,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTc6NTc1NjA3ZmE5ZmExYzE1Yg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTc6NTc1NjA3ZmE5ZmExYzE1Yg"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODA6NmEyZTEzNjNjMzc5M2M0ZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODA6NmEyZTEzNjNjMzc5M2M0ZA"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E04",
         "episode": 4,
         "episodeNum": 4,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTg6MTIwZmVkZTI1M2E1Y2VmNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTg6MTIwZmVkZTI1M2E1Y2VmNQ"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODE6NGI1MDgzYTlkNGU1OTQwYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODE6NGI1MDgzYTlkNGU1OTQwYw"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E05",
         "episode": 5,
         "episodeNum": 5,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTk6OTg1NWIxN2EwMmRkMTQ4Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTk6OTg1NWIxN2EwMmRkMTQ4Ng"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODI6N2M1OTBiNzg5ZTQzMmM0OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODI6N2M1OTBiNzg5ZTQzMmM0OQ"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E06",
         "episode": 6,
         "episodeNum": 6,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjA6MWNjODhmOWYxMzU1MjcyZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjA6MWNjODhmOWYxMzU1MjcyZQ"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODM6YzE1NDIyNGZhYjQzZmQ5Yg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODM6YzE1NDIyNGZhYjQzZmQ5Yg"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E07",
         "episode": 7,
         "episodeNum": 7,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjE6MzFlZDZhZjM3OWQzYWQxZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjE6MzFlZDZhZjM3OWQzYWQxZA"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODQ6Njc1MGY2NzE2ZWMxMTVmYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODQ6Njc1MGY2NzE2ZWMxMTVmYw"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E08",
         "episode": 8,
         "episodeNum": 8,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjI6ZDJmMWFlOTI3YzNiZGQ5OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjI6ZDJmMWFlOTI3YzNiZGQ5OQ"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODU6ZDMyZjE4MjY3NmZjMGU5Mw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODU6ZDMyZjE4MjY3NmZjMGU5Mw"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E09",
         "episode": 9,
         "episodeNum": 9,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjM6MTc0YWIxYTkxMWQ0ZTE5YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjM6MTc0YWIxYTkxMWQ0ZTE5YQ"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODY6MGVhOWExMDQ3ZTc5NzA4OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODY6MGVhOWExMDQ3ZTc5NzA4OA"
       },
       {
         "season": 1,
         "seasonOrPart": "S01E10",
         "episode": 10,
         "episodeNum": 10,
-        "quality": "1080P",
+        "quality": "720P",
         "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjQ6MTVhOTIyOGM1MWNhNzk5Zg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjQ6MTVhOTIyOGM1MWNhNzk5Zg"
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODc6ZGFhM2M3OTQwYWEyMDA1OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODc6ZGFhM2M3OTQwYWEyMDA1OA"
       }
     ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTY6NDE4M2I5YTdlMTk2NDNlMg"
-  },
-  {
-    "csv_id": "85021-gangs-of-london",
-    "tmdb_id": 85021,
-    "imdb_id": "",
-    "title": "Gangs of London",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Action & Adventure",
-      "Drama",
-      "Crime"
-    ],
-    "overview": "When the head of a criminal organisation, Finn Wallace is assassinated, the sudden power vacuum his death creates threatens the fragile peace between the intricate web of gangs operating on the streets of the city. Now it’s up to the grieving, volatile and impulsive Sean Wallace to restore control and find those responsible for killing his father.",
-    "poster": "https://image.tmdb.org/t/p/w500/fVgwa6wGw9ddGM5O7mqrrwB6gHK.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/9aJ6KwLASA38WzdMRVjk7ILpuTv.jpg",
-    "rating": 7.8,
-    "release_date": "2020-04-23",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "VoJ_yZqhmAg",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDA6NjAwMmFhYTRhN2M0ZDc0OQ",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDA6NjAwMmFhYTRhN2M0ZDc0OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDA6NjAwMmFhYTRhN2M0ZDc0OQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDE6ZGEyNTQzMTYwOTUzMDYyMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDE6ZGEyNTQzMTYwOTUzMDYyMg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDI6NzU0MmFmM2ZiOTU3Njc0NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDI6NzU0MmFmM2ZiOTU3Njc0NA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDM6MDcwYmFlMTU1NDk2ODJmYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDM6MDcwYmFlMTU1NDk2ODJmYg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDQ6ZDEzMjlmZGQwNTk3ZjBjNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDQ6ZDEzMjlmZGQwNTk3ZjBjNg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDU6N2ZkYzMwMGFkNmI4OWRhYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDU6N2ZkYzMwMGFkNmI4OWRhYQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDY6ZWI0ZDE1ZWQ3OWZmMTE1ZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDY6ZWI0ZDE1ZWQ3OWZmMTE1ZQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDc6OTY1NGMyZmY4ZDZlZTRhYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDc6OTY1NGMyZmY4ZDZlZTRhYg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "720P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDg6ZTE2OTVhMjg5NDE1YWY0OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDg6ZTE2OTVhMjg5NDE1YWY0OA"
-      },
-      {
-        "season": 2,
-        "seasonOrPart": "S02E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDk6OTBhMmEwODEyMWZiODAxMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDk6OTBhMmEwODEyMWZiODAxMQ"
-      },
-      {
-        "season": 2,
-        "seasonOrPart": "S02E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTA6NmUwYzJlYmE4ZDkzYmEwYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTA6NmUwYzJlYmE4ZDkzYmEwYg"
-      },
-      {
-        "season": 2,
-        "seasonOrPart": "S02E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTE6YTA2ZDRlYWExNGQyNjMxNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTE6YTA2ZDRlYWExNGQyNjMxNQ"
-      },
-      {
-        "season": 2,
-        "seasonOrPart": "S02E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTI6NTIyMTAzZmRmNjhhYTMyOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTI6NTIyMTAzZmRmNjhhYTMyOQ"
-      },
-      {
-        "season": 2,
-        "seasonOrPart": "S02E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTM6YjMyMDVlODhhNDZhNDlmYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTM6YjMyMDVlODhhNDZhNDlmYg"
-      },
-      {
-        "season": 2,
-        "seasonOrPart": "S02E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTQ6ZDcyZjJmMWVmNDZkYzQ0Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTQ6ZDcyZjJmMWVmNDZkYzQ0Ng"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADSBYAAluzAUU_3S-LpCrEDhYE",
-        "season": "Season 1"
-      },
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADShYAAluzAUW2dpxbhsFI6RYE",
-        "season": "Season 2"
-      }
-    ]
-  },
-  {
-    "csv_id": "212204-twinkling-watermelon",
-    "tmdb_id": 212204,
-    "imdb_id": "",
-    "title": "Twinkling Watermelon",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Asian Drama",
-      "Teen/High-School"
-    ],
-    "genres": [
-      "Sci-Fi & Fantasy",
-      "Drama"
-    ],
-    "overview": "A CODA (child of deaf adult) student born with a gift for music crash lands at an unfamiliar place after time traveling through a suspicious music shop. There, he forms the band Watermelon Sugar with other mysterious youths.",
-    "poster": "https://image.tmdb.org/t/p/w500/bwTzW1wTgUxUOQruhT8DvinUYgR.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/efaMS00Fevc3fw2dbeP7rh22O6D.jpg",
-    "rating": 8.8,
-    "release_date": "2023-09-25",
-    "language": "ko",
-    "cast": [],
-    "director": "",
-    "trailer": "KbWi3VW6QuM",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTU6ZTE5NjRmZDYxODFhMTcyZg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTU6ZTE5NjRmZDYxODFhMTcyZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTU6ZTE5NjRmZDYxODFhMTcyZg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTY6NWNlMjNhNDM1MTExZmMyZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTY6NWNlMjNhNDM1MTExZmMyZA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTc6N2JiZWNiZGRhZTdkM2YyMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTc6N2JiZWNiZGRhZTdkM2YyMQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTg6OWQ1NzcxYmNmYWYxNWFmNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTg6OWQ1NzcxYmNmYWYxNWFmNQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTk6M2Y1MTIxNzZmNmNiNWJmMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTk6M2Y1MTIxNzZmNmNiNWJmMg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjA6ZWFmMmYzNTRjMzc4Y2FlMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjA6ZWFmMmYzNTRjMzc4Y2FlMg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjE6ZmJlZTM0NGQ3Mjc2OTY3Mw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjE6ZmJlZTM0NGQ3Mjc2OTY3Mw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "720P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjI6MGY3MmRiNGJlNDA1OWVhZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjI6MGY3MmRiNGJlNDA1OWVhZQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E11",
-        "episode": 11,
-        "episodeNum": 11,
-        "quality": "720P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjM6ZmEzOThlMjkxMzFhYWUzZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjM6ZmEzOThlMjkxMzFhYWUzZg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E12",
-        "episode": 12,
-        "episodeNum": 12,
-        "quality": "720P",
-        "name": "Episode 12",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjQ6MDQxNTJiYjM1YzUyMTc3ZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjQ6MDQxNTJiYjM1YzUyMTc3ZA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E13",
-        "episode": 13,
-        "episodeNum": 13,
-        "quality": "720P",
-        "name": "Episode 13",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjU6MTIwYWE2MWIzNzU2ZDYwNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjU6MTIwYWE2MWIzNzU2ZDYwNQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E14",
-        "episode": 14,
-        "episodeNum": 14,
-        "quality": "720P",
-        "name": "Episode 14",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjY6MTJkYjkzNGUwMzhhZDVmYg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjY6MTJkYjkzNGUwMzhhZDVmYg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E15",
-        "episode": 15,
-        "episodeNum": 15,
-        "quality": "720P",
-        "name": "Episode 15",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjc6MGRkN2RiOGE2Yzg4ODI0Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjc6MGRkN2RiOGE2Yzg4ODI0Ng"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E16",
-        "episode": 16,
-        "episodeNum": 16,
-        "quality": "720P",
-        "name": "Episode 16",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjg6ZDUxZDc1ZmExZWIwYTk5OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjg6ZDUxZDc1ZmExZWIwYTk5OQ"
-      }
-    ],
-    "links": [
-      {
-        "url": "Crown for Christmas",
-        "season": "Season 1"
-      }
-    ]
-  },
-  {
-    "csv_id": "291074-ted-the-animated-series",
-    "tmdb_id": 291074,
-    "imdb_id": "",
-    "title": "ted: the animated series",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Animated Movies",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Comedy"
-    ],
-    "overview": "Now with families of their own, lovable stoners John and Ted continue enabling each other's bad ideas about marriage, parenting and adulthood.",
-    "poster": "https://image.tmdb.org/t/p/w500/xG2uaXJfosfKPUzO3ZkaOgECvYy.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/3gkEfye2E5dP7EOCMV3LmDaMOpQ.jpg",
-    "rating": 0,
-    "release_date": "2026-12-17",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "5cK2fXepkoU",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzA6YTRmNDc1MTRiMGNlNWY4Zg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzA6YTRmNDc1MTRiMGNlNWY4Zg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzA6YTRmNDc1MTRiMGNlNWY4Zg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzE6ZWIxN2MwMTAwYjdjZDE2YQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzE6ZWIxN2MwMTAwYjdjZDE2YQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzI6ZmNiMWU1YTUyNzA4YjA2Yg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzI6ZmNiMWU1YTUyNzA4YjA2Yg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzM6ZTM0Y2MwMmFhYmMyNjBmYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzM6ZTM0Y2MwMmFhYmMyNjBmYQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzQ6OGI2M2EwMTFhN2ZlOTM1OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzQ6OGI2M2EwMTFhN2ZlOTM1OA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzU6ZmMyMTgyMGFiYzZiZjA3ZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzU6ZmMyMTgyMGFiYzZiZjA3ZA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzY6NmI2NjljNTRmMzA4Y2U1NQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzY6NmI2NjljNTRmMzA4Y2U1NQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzc6NmU2OTg3MTkzYjgwNmM1OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzc6NmU2OTg3MTkzYjgwNmM1OQ"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADXQ8AAroVIEUQqQABa_GVXcYWBA",
-        "season": "Season 1"
-      }
-    ]
+    "links": []
   },
   {
     "csv_id": "4574-x-men",
@@ -4610,6 +3769,982 @@
     ],
     "current_season": 9,
     "last_uploaded_episode": 24
+  },
+  {
+    "csv_id": "597890-voyagers",
+    "tmdb_id": 597890,
+    "imdb_id": "",
+    "title": "Voyagers",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "overview": "With the future of the human race at stake, a group of young men and women -- bred for intelligence and obedience -- embark on an expedition to colonize a distant planet. When they uncover disturbing secrets about the mission, they defy their training and begin to explore their most primitive natures. As life on the ship descends into chaos, they soon become consumed by fear, lust and an insatiable hunger for power.",
+    "poster": "https://image.tmdb.org/t/p/w1280/gn2vCmWO7jQBBto9SYuBHYZARaU.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sOA1ubMAQ6dCIrjoFIEDt3FCxFf.jpg",
+    "rating": 6,
+    "release_date": "2021-04-08",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDg6ODQwNzEwZGU0ZjRjOWFhMg",
+    "stream_links": [
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDg6ODQwNzEwZGU0ZjRjOWFhMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDg6ODQwNzEwZGU0ZjRjOWFhMg"
+      },
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTA6MmQ1NDE4NzlhNGE2MDcwYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTA6MmQ1NDE4NzlhNGE2MDcwYQ"
+      },
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDk6OWMxOTY4YmViMDM3YjdlNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDk6OWMxOTY4YmViMDM3YjdlNQ"
+      }
+    ],
+    "links": []
+  },
+  {
+    "csv_id": "524736-the-chanting-revisited",
+    "tmdb_id": 524736,
+    "imdb_id": "",
+    "title": "The Chanting: Revisited",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "overview": "A group of kids agree to explore an abandon house in order to win a reality show contest, which requires them to prove that the stories of the evil Kuntilanak are real. They soon discover that the ghost is very much real when it appears from an old mirror and starts haunting them.",
+    "poster": "https://image.tmdb.org/t/p/w1280/pn3wmdsCTDLukJK1lDF68aJ2wVL.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/hQ86bjGpjBXjCoZ9wpRQyZSplqu.jpg",
+    "rating": 5.9,
+    "release_date": "2018-06-14",
+    "language": "id",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDA6ODFmMzE3MWY3MTlmZjdjYQ",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDA6ODFmMzE3MWY3MTlmZjdjYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDA6ODFmMzE3MWY3MTlmZjdjYQ"
+      }
+    ],
+    "links": []
+  },
+  {
+    "csv_id": "44244-camp-rock-2-the-final-jam",
+    "tmdb_id": 44244,
+    "imdb_id": "",
+    "title": "Camp Rock 2: The Final Jam",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Comedy",
+      "Music",
+      "TV Movie"
+    ],
+    "overview": "Mitchie can't wait to go back to Camp Rock and spend the summer making new music with her friends and superstar Shane Gray. But the slick new camp across the lake, Camp Star, has drummed up some serious competition – featuring newcomers Luke and Dana. In a sensational battle of the bands, with Camp Rock's future at stake, will Camp Star's flashy production and over-the-top antics win out, or will Camp Rockers prove that music, teamwork, and spirit are what truly matter?",
+    "poster": "https://image.tmdb.org/t/p/w500/8RSdWqC259zR72Jjo6ANAM4ndhM.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tGgDjve3sY6me6JtefocFycCgyD.jpg",
+    "rating": 6.3,
+    "release_date": "2010-09-17",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "1yKLEoImqw8",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTQ6Y2JhY2ZmYzMwYWY0MzBmMw",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTQ6Y2JhY2ZmYzMwYWY0MzBmMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTQ6Y2JhY2ZmYzMwYWY0MzBmMw"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD0woAAut32UT2GIQhKKxLBRYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "csv_id": "13655-camp-rock",
+    "tmdb_id": 13655,
+    "imdb_id": "",
+    "title": "Camp Rock",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Kids Shows and Movies (Nickelodeon and Disney)",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Music",
+      "Family",
+      "TV Movie"
+    ],
+    "overview": "When Mitchie gets a chance to attend Camp Rock, her life takes an unpredictable twist, and she learns just how important it is to be true to yourself.",
+    "poster": "https://image.tmdb.org/t/p/w500/7IXMqZnwccogptThay3togKIFWw.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zn97YrJ53q9V4z62dw7zKK17DlT.jpg",
+    "rating": 6.4,
+    "release_date": "2008-06-20",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "UpmE5h_6Jb0",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTU6YTcyMGY3NTc3ODZhODg0OA",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTU6YTcyMGY3NTc3ODZhODg0OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTU6YTcyMGY3NTc3ODZhODg0OA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD0AoAAut32USzlRYVjkOXqhYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "csv_id": "599809-kuntilanak-2",
+    "tmdb_id": 599809,
+    "imdb_id": "",
+    "title": "Kuntilanak 2",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Asian Movies"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "overview": "Dinda who escapes the Kuntilanak (female vampire ghost) terror, without the agreement of Aunt Donna, intends to meet someone who is believed to be her biological mother, Karmila. Together with his younger siblings and accompanied by Julia and Edwin, they are trapped in a house in the middle of the forest. Many irregularities occur. Dinda again has to deal with Kuntilanak, but it was different from what she had defeated using spikes or spells.",
+    "poster": "https://image.tmdb.org/t/p/w500/jll3ab5w5tLNFfJfgDgzsHr4jfo.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/t4mmfJHLdJf0NvFjugbStg3WIXu.jpg",
+    "rating": 5,
+    "release_date": "2019-06-04",
+    "language": "id",
+    "cast": [],
+    "director": "",
+    "trailer": "z8dADOiCa6Y",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTg6ODZiODVlNGJiOTQ1MmMzNg",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTg6ODZiODVlNGJiOTQ1MmMzNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTg6ODZiODVlNGJiOTQ1MmMzNg"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADDRAAAut32URDuZqW7d2OMRYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "csv_id": "949909-kuntilanak-3",
+    "tmdb_id": 949909,
+    "imdb_id": "",
+    "title": "Kuntilanak 3",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Asian Movies"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "overview": "Dinda who wants to be able to control her power goes to Mata Hati School. A place where a child with special powers learns to control his strengths, but unexpected dangers follow him wherever he goes. Can Dinda survive there?",
+    "poster": "https://image.tmdb.org/t/p/w500/s0MJ12Lf412G3KD3VkNGplHtK48.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/e3UPYiCBjA8MFrMfQKIj5jgbgER.jpg",
+    "rating": 4.9,
+    "release_date": "2022-04-30",
+    "language": "id",
+    "cast": [],
+    "director": "",
+    "trailer": "pSptzOeVqn8",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTk6NjM0Njc0ZmU1MTc0YTkzOQ",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTk6NjM0Njc0ZmU1MTc0YTkzOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgwOTk6NjM0Njc0ZmU1MTc0YTkzOQ"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADDhAAAut32URGxUtI3T5CPxYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "csv_id": "4909-the-day-of-the-jackal",
+    "tmdb_id": 4909,
+    "imdb_id": "",
+    "title": "The Day of the Jackal",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Classic Movies",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "overview": "An international assassin known as ‘The Jackal’ is employed by disgruntled French generals to kill President Charles de Gaulle, with a dedicated gendarme on the assassin’s trail.",
+    "poster": "https://image.tmdb.org/t/p/w500/vThgcb3JOj99yETg8WChuci4LV2.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/dbYaUQz3oeu4Pyedyy9fxB5AHyU.jpg",
+    "rating": 7.5,
+    "release_date": "1973-05-16",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "2rY6hFgC0XI",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDE6Yzk1YzE5OTM0YTM3OTk1NA",
+    "stream_links": [
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDE6Yzk1YzE5OTM0YTM3OTk1NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDE6Yzk1YzE5OTM0YTM3OTk1NA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADehAAAut32USej3Z6gdhsZxYE",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
+    "csv_id": "1493400-camp-rock-3",
+    "tmdb_id": 1493400,
+    "imdb_id": "",
+    "title": "Camp Rock 3",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Music",
+      "Comedy",
+      "Drama",
+      "TV Movie"
+    ],
+    "overview": "When pop group Connect 3 returns to Camp Rock to search for an opening act for their reunion tour, rising tensions and fierce competition among campers test old friendships and spark unexpected romances.",
+    "poster": "https://image.tmdb.org/t/p/w500/rS7byWK9cfPfdLeFNlRIaJxH9mN.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vJb3fniB8E0JnSMr1tDyIsb6gPi.jpg",
+    "rating": 6.4,
+    "release_date": "2026-08-13",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "02-RDIZ5Rdw",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDI6MDJkYThkNzJhNmM0NDllOA",
+    "stream_links": [
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDI6MDJkYThkNzJhNmM0NDllOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMDI6MDJkYThkNzJhNmM0NDllOA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADIREAAut32UQXRd9HQW87KhYE",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
+    "csv_id": "204436-jack-and-the-cuckoo-clock-heart",
+    "tmdb_id": 204436,
+    "imdb_id": "",
+    "title": "Jack and the Cuckoo-Clock Heart",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Animated Movies",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Animation",
+      "Romance",
+      "Adventure",
+      "Drama",
+      "Fantasy"
+    ],
+    "overview": "Jack is born with his heart frozen solid on the coldest day in history. A wise midwife saves him by replacing it with a cuckoo clock. Now Jack must abide by three rules to keep his mechanical heart safe: never touch the clock's hands, master his anger, and never fall in love. He tries his best, but when he meets a girl named Acacia he falls in love, threatening the delicate balance of his artificial heart.",
+    "poster": "https://image.tmdb.org/t/p/w500/ZSrU2mvlzM5Jr30XtKCU1fziIj.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/rjXK74vrvmFMN0vuFw3TViZ18Ha.jpg",
+    "rating": 7.2,
+    "release_date": "2014-01-29",
+    "language": "fr",
+    "cast": [],
+    "director": "",
+    "trailer": "v7VHN4hGlk4",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTU6ZjM4ZGU1OTczYTE4MGMxYQ",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTU6ZjM4ZGU1OTczYTE4MGMxYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTU6ZjM4ZGU1OTczYTE4MGMxYQ"
+      },
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTQ6MDQxNGIxZGFmNjQ0NTI1Zg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTQ6MDQxNGIxZGFmNjQ0NTI1Zg"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADaxQAAg89-UQ1xaxoOFAaIRYE",
+        "quality": "720p"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADbxQAAg89-UTRsmZR-zhq4hYE",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
+    "title": "The Day of the Jackal",
+    "csv_id": "222766-the-day-of-the-jackal",
+    "type": "Series",
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQAD1AgAAiXYYUUzyT6FYzarIhYE",
+        "quality": "720p"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/tYLecM3WSEjlkKhkGiH5G68Dprm.jpg",
+    "rating": 8.2,
+    "release_date": "2024-11-07",
+    "genres": [
+      "Drama",
+      "Action & Adventure",
+      "Mystery"
+    ],
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "tmdb_id": 222766,
+    "overview": "An unrivalled and highly elusive lone assassin, the Jackal, makes his living carrying out hits for the highest fee. But following his latest kill, he meets his match in a tenacious British intelligence officer who starts to track down the Jackal in a thrilling cat-and-mouse chase across Europe, leaving destruction in its wake.",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/enVrO8TRkdT8dmYXTfI4sEjR5Kp.jpg",
+    "language": "en",
+    "cast": [
+      "Eddie Redmayne",
+      "Lashana Lynch",
+      "Eleanor Matsuura",
+      "Chukwudi Iwuji",
+      "Úrsula Corberó"
+    ],
+    "director": "Ronan Bennett",
+    "trailer": "EUb_04MdnMI",
+    "current_season": 1,
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTY6NDE4M2I5YTdlMTk2NDNlMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTY6NDE4M2I5YTdlMTk2NDNlMg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTc6NTc1NjA3ZmE5ZmExYzE1Yg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTc6NTc1NjA3ZmE5ZmExYzE1Yg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "1080P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTg6MTIwZmVkZTI1M2E1Y2VmNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTg6MTIwZmVkZTI1M2E1Y2VmNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTk6OTg1NWIxN2EwMmRkMTQ4Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTk6OTg1NWIxN2EwMmRkMTQ4Ng"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "1080P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjA6MWNjODhmOWYxMzU1MjcyZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjA6MWNjODhmOWYxMzU1MjcyZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "1080P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjE6MzFlZDZhZjM3OWQzYWQxZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjE6MzFlZDZhZjM3OWQzYWQxZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "1080P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjI6ZDJmMWFlOTI3YzNiZGQ5OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjI6ZDJmMWFlOTI3YzNiZGQ5OQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "1080P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjM6MTc0YWIxYTkxMWQ0ZTE5YQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjM6MTc0YWIxYTkxMWQ0ZTE5YQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "1080P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjQ6MTVhOTIyOGM1MWNhNzk5Zg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMjQ6MTVhOTIyOGM1MWNhNzk5Zg"
+      }
+    ],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxMTY6NDE4M2I5YTdlMTk2NDNlMg"
+  },
+  {
+    "csv_id": "85021-gangs-of-london",
+    "tmdb_id": 85021,
+    "imdb_id": "",
+    "title": "Gangs of London",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Action & Adventure",
+      "Drama",
+      "Crime"
+    ],
+    "overview": "When the head of a criminal organisation, Finn Wallace is assassinated, the sudden power vacuum his death creates threatens the fragile peace between the intricate web of gangs operating on the streets of the city. Now it’s up to the grieving, volatile and impulsive Sean Wallace to restore control and find those responsible for killing his father.",
+    "poster": "https://image.tmdb.org/t/p/w500/fVgwa6wGw9ddGM5O7mqrrwB6gHK.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9aJ6KwLASA38WzdMRVjk7ILpuTv.jpg",
+    "rating": 7.8,
+    "release_date": "2020-04-23",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "VoJ_yZqhmAg",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDA6NjAwMmFhYTRhN2M0ZDc0OQ",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDA6NjAwMmFhYTRhN2M0ZDc0OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDA6NjAwMmFhYTRhN2M0ZDc0OQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDE6ZGEyNTQzMTYwOTUzMDYyMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDE6ZGEyNTQzMTYwOTUzMDYyMg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDI6NzU0MmFmM2ZiOTU3Njc0NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDI6NzU0MmFmM2ZiOTU3Njc0NA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDM6MDcwYmFlMTU1NDk2ODJmYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDM6MDcwYmFlMTU1NDk2ODJmYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDQ6ZDEzMjlmZGQwNTk3ZjBjNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDQ6ZDEzMjlmZGQwNTk3ZjBjNg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDU6N2ZkYzMwMGFkNmI4OWRhYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDU6N2ZkYzMwMGFkNmI4OWRhYQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDY6ZWI0ZDE1ZWQ3OWZmMTE1ZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDY6ZWI0ZDE1ZWQ3OWZmMTE1ZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDc6OTY1NGMyZmY4ZDZlZTRhYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDc6OTY1NGMyZmY4ZDZlZTRhYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDg6ZTE2OTVhMjg5NDE1YWY0OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDg6ZTE2OTVhMjg5NDE1YWY0OA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDk6OTBhMmEwODEyMWZiODAxMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNDk6OTBhMmEwODEyMWZiODAxMQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTA6NmUwYzJlYmE4ZDkzYmEwYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTA6NmUwYzJlYmE4ZDkzYmEwYg"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTE6YTA2ZDRlYWExNGQyNjMxNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTE6YTA2ZDRlYWExNGQyNjMxNQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTI6NTIyMTAzZmRmNjhhYTMyOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTI6NTIyMTAzZmRmNjhhYTMyOQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTM6YjMyMDVlODhhNDZhNDlmYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTM6YjMyMDVlODhhNDZhNDlmYg"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTQ6ZDcyZjJmMWVmNDZkYzQ0Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTQ6ZDcyZjJmMWVmNDZkYzQ0Ng"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADSBYAAluzAUU_3S-LpCrEDhYE",
+        "season": "Season 1"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADShYAAluzAUW2dpxbhsFI6RYE",
+        "season": "Season 2"
+      }
+    ]
+  },
+  {
+    "csv_id": "212204-twinkling-watermelon",
+    "tmdb_id": 212204,
+    "imdb_id": "",
+    "title": "Twinkling Watermelon",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Asian Drama",
+      "Teen/High-School"
+    ],
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "overview": "A CODA (child of deaf adult) student born with a gift for music crash lands at an unfamiliar place after time traveling through a suspicious music shop. There, he forms the band Watermelon Sugar with other mysterious youths.",
+    "poster": "https://image.tmdb.org/t/p/w500/bwTzW1wTgUxUOQruhT8DvinUYgR.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/efaMS00Fevc3fw2dbeP7rh22O6D.jpg",
+    "rating": 8.8,
+    "release_date": "2023-09-25",
+    "language": "ko",
+    "cast": [],
+    "director": "",
+    "trailer": "KbWi3VW6QuM",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTU6ZTE5NjRmZDYxODFhMTcyZg",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTU6ZTE5NjRmZDYxODFhMTcyZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTU6ZTE5NjRmZDYxODFhMTcyZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTY6NWNlMjNhNDM1MTExZmMyZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTY6NWNlMjNhNDM1MTExZmMyZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTc6N2JiZWNiZGRhZTdkM2YyMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTc6N2JiZWNiZGRhZTdkM2YyMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTg6OWQ1NzcxYmNmYWYxNWFmNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTg6OWQ1NzcxYmNmYWYxNWFmNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTk6M2Y1MTIxNzZmNmNiNWJmMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNTk6M2Y1MTIxNzZmNmNiNWJmMg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjA6ZWFmMmYzNTRjMzc4Y2FlMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjA6ZWFmMmYzNTRjMzc4Y2FlMg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjE6ZmJlZTM0NGQ3Mjc2OTY3Mw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjE6ZmJlZTM0NGQ3Mjc2OTY3Mw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjI6MGY3MmRiNGJlNDA1OWVhZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjI6MGY3MmRiNGJlNDA1OWVhZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "720P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjM6ZmEzOThlMjkxMzFhYWUzZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjM6ZmEzOThlMjkxMzFhYWUzZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "720P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjQ6MDQxNTJiYjM1YzUyMTc3ZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjQ6MDQxNTJiYjM1YzUyMTc3ZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E13",
+        "episode": 13,
+        "episodeNum": 13,
+        "quality": "720P",
+        "name": "Episode 13",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjU6MTIwYWE2MWIzNzU2ZDYwNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjU6MTIwYWE2MWIzNzU2ZDYwNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E14",
+        "episode": 14,
+        "episodeNum": 14,
+        "quality": "720P",
+        "name": "Episode 14",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjY6MTJkYjkzNGUwMzhhZDVmYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjY6MTJkYjkzNGUwMzhhZDVmYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E15",
+        "episode": 15,
+        "episodeNum": 15,
+        "quality": "720P",
+        "name": "Episode 15",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjc6MGRkN2RiOGE2Yzg4ODI0Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjc6MGRkN2RiOGE2Yzg4ODI0Ng"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E16",
+        "episode": 16,
+        "episodeNum": 16,
+        "quality": "720P",
+        "name": "Episode 16",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjg6ZDUxZDc1ZmExZWIwYTk5OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNjg6ZDUxZDc1ZmExZWIwYTk5OQ"
+      }
+    ],
+    "links": [
+      {
+        "url": "Crown for Christmas",
+        "season": "Season 1"
+      }
+    ]
+  },
+  {
+    "csv_id": "291074-ted-the-animated-series",
+    "tmdb_id": 291074,
+    "imdb_id": "",
+    "title": "ted: the animated series",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Animated Movies",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "overview": "Now with families of their own, lovable stoners John and Ted continue enabling each other's bad ideas about marriage, parenting and adulthood.",
+    "poster": "https://image.tmdb.org/t/p/w500/xG2uaXJfosfKPUzO3ZkaOgECvYy.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3gkEfye2E5dP7EOCMV3LmDaMOpQ.jpg",
+    "rating": 0,
+    "release_date": "2026-12-17",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "5cK2fXepkoU",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzA6YTRmNDc1MTRiMGNlNWY4Zg",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzA6YTRmNDc1MTRiMGNlNWY4Zg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzA6YTRmNDc1MTRiMGNlNWY4Zg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzE6ZWIxN2MwMTAwYjdjZDE2YQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzE6ZWIxN2MwMTAwYjdjZDE2YQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzI6ZmNiMWU1YTUyNzA4YjA2Yg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzI6ZmNiMWU1YTUyNzA4YjA2Yg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzM6ZTM0Y2MwMmFhYmMyNjBmYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzM6ZTM0Y2MwMmFhYmMyNjBmYQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzQ6OGI2M2EwMTFhN2ZlOTM1OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzQ6OGI2M2EwMTFhN2ZlOTM1OA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzU6ZmMyMTgyMGFiYzZiZjA3ZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzU6ZmMyMTgyMGFiYzZiZjA3ZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzY6NmI2NjljNTRmMzA4Y2U1NQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzY6NmI2NjljNTRmMzA4Y2U1NQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzc6NmU2OTg3MTkzYjgwNmM1OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzc6NmU2OTg3MTkzYjgwNmM1OQ"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADXQ8AAroVIEUQqQABa_GVXcYWBA",
+        "season": "Season 1"
+      }
+    ]
   },
   {
     "csv_id": "785533-the-princess-switch-3-romancing-the-star",
