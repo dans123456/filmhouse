@@ -1,135 +1,5 @@
 [
   {
-    "csv_id": "231801-get-jiro",
-    "tmdb_id": 231801,
-    "imdb_id": "",
-    "title": "GET JIRO",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "overview": "In a post-apocalyptic, near-future Los Angeles where culinary culture reigns supreme, the world's most powerful figures are chefs, and food is both currency and a demarcation of class, the mysterious sushi chef Jiro sets out on a quest for vengeance.",
-    "poster": "https://image.tmdb.org/t/p/w1280/li3TH09EF6JyHPVoTvub4nPOfwU.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/xe6wbOPKuSMOze4rl48NFWy8PNe.jpg",
-    "rating": 8.3,
-    "release_date": "2026-10-04",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzk6YmFmNjcyODMzNTQxZjQ3NQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzk6YmFmNjcyODMzNTQxZjQ3NQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODA6NmEyZTEzNjNjMzc5M2M0ZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODA6NmEyZTEzNjNjMzc5M2M0ZA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODE6NGI1MDgzYTlkNGU1OTQwYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODE6NGI1MDgzYTlkNGU1OTQwYw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODI6N2M1OTBiNzg5ZTQzMmM0OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODI6N2M1OTBiNzg5ZTQzMmM0OQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODM6YzE1NDIyNGZhYjQzZmQ5Yg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODM6YzE1NDIyNGZhYjQzZmQ5Yg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODQ6Njc1MGY2NzE2ZWMxMTVmYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODQ6Njc1MGY2NzE2ZWMxMTVmYw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODU6ZDMyZjE4MjY3NmZjMGU5Mw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODU6ZDMyZjE4MjY3NmZjMGU5Mw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E09",
-        "episode": 9,
-        "episodeNum": 9,
-        "quality": "720P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODY6MGVhOWExMDQ3ZTc5NzA4OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODY6MGVhOWExMDQ3ZTc5NzA4OA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E10",
-        "episode": 10,
-        "episodeNum": 10,
-        "quality": "720P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODc6ZGFhM2M3OTQwYWEyMDA1OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODc6ZGFhM2M3OTQwYWEyMDA1OA"
-      }
-    ],
-    "links": []
-  },
-  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
@@ -3769,6 +3639,136 @@
     ],
     "current_season": 9,
     "last_uploaded_episode": 24
+  },
+  {
+    "csv_id": "231801-get-jiro",
+    "tmdb_id": 231801,
+    "imdb_id": "",
+    "title": "GET JIRO",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "overview": "In a post-apocalyptic, near-future Los Angeles where culinary culture reigns supreme, the world's most powerful figures are chefs, and food is both currency and a demarcation of class, the mysterious sushi chef Jiro sets out on a quest for vengeance.",
+    "poster": "https://image.tmdb.org/t/p/w1280/li3TH09EF6JyHPVoTvub4nPOfwU.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xe6wbOPKuSMOze4rl48NFWy8PNe.jpg",
+    "rating": 8.3,
+    "release_date": "2026-10-04",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzg6NTFiYTgwMjc4YzFlNWJkNg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzk6YmFmNjcyODMzNTQxZjQ3NQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxNzk6YmFmNjcyODMzNTQxZjQ3NQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODA6NmEyZTEzNjNjMzc5M2M0ZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODA6NmEyZTEzNjNjMzc5M2M0ZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODE6NGI1MDgzYTlkNGU1OTQwYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODE6NGI1MDgzYTlkNGU1OTQwYw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODI6N2M1OTBiNzg5ZTQzMmM0OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODI6N2M1OTBiNzg5ZTQzMmM0OQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODM6YzE1NDIyNGZhYjQzZmQ5Yg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODM6YzE1NDIyNGZhYjQzZmQ5Yg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODQ6Njc1MGY2NzE2ZWMxMTVmYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODQ6Njc1MGY2NzE2ZWMxMTVmYw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODU6ZDMyZjE4MjY3NmZjMGU5Mw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODU6ZDMyZjE4MjY3NmZjMGU5Mw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODY6MGVhOWExMDQ3ZTc5NzA4OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODY6MGVhOWExMDQ3ZTc5NzA4OA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "720P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxODc6ZGFhM2M3OTQwYWEyMDA1OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxODc6ZGFhM2M3OTQwYWEyMDA1OA"
+      }
+    ],
+    "links": []
   },
   {
     "csv_id": "597890-voyagers",
