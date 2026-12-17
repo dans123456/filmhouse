@@ -1,5 +1,45 @@
 [
   {
+    "csv_id": "858035-klara-and-the-sun",
+    "tmdb_id": 858035,
+    "imdb_id": "",
+    "title": "Klara and the Sun",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "overview": "When Klara, an Artificial Friend who wants nothing more than to find the perfect home, meets Josie, each immediately senses a kindred spirit in the other. Josie has a fraught relationship with her mother and they've suffered great loss, but Klara's innocent wonder and unwavering loyalty begin to heal the family and bring light to Josie's complicated world.",
+    "poster": "https://image.tmdb.org/t/p/w500/xqovj2p6HRsgHxN81qYAYF4StgM.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wxggaclXGNdO0U8u8zd8Vn0A5lV.jpg",
+    "rating": 6.3,
+    "release_date": "2026-10-21",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "wixzainceAE",
+    "runtime": "",
+    "stream_url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA",
+        "url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA"
+      }
+    ],
+    "links": [
+      {
+        "url": "",
+        "quality": "720p",
+        "stream_url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA"
+      }
+    ]
+  },
+  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
