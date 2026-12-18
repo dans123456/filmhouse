@@ -183910,7 +183910,8 @@
     "links": [
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADmhEAAh50AAFGn0wgLM2W2XUWBA",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTgxOTE6NTJhOGI5YzVkOGQ2ZTg2Mw"
       }
     ],
     "poster": "https://image.tmdb.org/t/p/w500/lrDx4pd8eJ0sksyXgB7CuHmqufG.jpg",
@@ -183929,7 +183930,14 @@
     "language": "en",
     "cast": [],
     "trailer": "be19c4aRU-s",
-    "stream_links": []
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTgxOTE6NTJhOGI5YzVkOGQ2ZTg2Mw",
+        "url": "MTgxOTE6NTJhOGI5YzVkOGQ2ZTg2Mw"
+      }
+    ],
+    "stream_url": "MTgxOTE6NTJhOGI5YzVkOGQ2ZTg2Mw"
   },
   {
     "csv_id": "9947-elektra",
