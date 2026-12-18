@@ -9223,3 +9223,20 @@ body.desktop-wide-layout .mining-card-container {
         gap: 6px !important;
     }
 }
+
+/* Automatic Desktop Layout (> 768px) */
+@media (min-width: 769px) {
+    .movies-grid,
+    #movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)) !important;
+        gap: 18px !important;
+    }
+
+    #cinema-player-modal .cinema-player-container,
+    #cinema-player-modal .cinema-body,
+    .cinema-details-wrap {
+        max-width: 1180px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
