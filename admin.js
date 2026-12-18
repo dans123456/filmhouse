@@ -1636,7 +1636,7 @@ function renderRequestsList() {
         let fulfillBtnMarkup = "";
         if (!req.isFulfilled) {
             if (isLockedByOther) {
-                fulfillBtnMarkup = isCurrentUserSlaveAdmin ? "" : `
+                fulfillBtnMarkup = `
                     <button class="btn-fulfill-request disabled" disabled style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px 12px; color: var(--text-muted); font-weight: 700; font-size: 11px; cursor: not-allowed; opacity: 0.6;">
                         Locked 🔒
                     </button>
@@ -1646,7 +1646,7 @@ function renderRequestsList() {
                     ? "background: linear-gradient(135deg, #a855f7, #7e22ce); border: none; border-radius: 4px; padding: 6px 12px; color: #fff; font-weight: 700; font-size: 11px; cursor: pointer; transition: opacity 0.2s;"
                     : "background: var(--primary-gradient); border: none; border-radius: 4px; padding: 6px 12px; color: #000; font-weight: 700; font-size: 11px; cursor: pointer; transition: opacity 0.2s;";
                 const btnLabel = req.isStreamRequest ? "Fulfill Stream ⚡" : "Fulfill Download 📥";
-                fulfillBtnMarkup = isCurrentUserSlaveAdmin ? "" : `
+                fulfillBtnMarkup = `
                     <button class="btn-fulfill-request" data-title="${escapeHTML(req.title)}" style="${btnStyle}">
                         ${btnLabel}
                     </button>
@@ -2281,7 +2281,6 @@ async function verifyAdminAccess() {
         const panelsToHide = [
             "settings-panel",
             "stats-grid",
-            "requests-panel",
             "editors-choice-panel",
             "broadcast-panel",
             "allocator-panel",
