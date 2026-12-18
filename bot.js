@@ -3594,7 +3594,16 @@ function setupBot(bot, adminBot) {
             { command: 'pending', description: '📋 View pending movie requests' },
             { command: 'post', description: '📢 Post title announcement to Updates Channel' },
             { command: 'backup', description: '💾 Download weekly CSV backup' },
-            { command: 'stats', description: '📊 Detailed server metrics' }
+            { command: 'stats', description: '📊 Detailed server metrics' },
+            { command: 'scanlibrary', description: '📚 Full Scan Stream Library' },
+            { command: 'scanquick', description: '⚡ Quick Scan Stream Library' },
+            { command: 'autoingest', description: '🤖 Auto-Ingest Scanned Streams' },
+            { command: 'publishcatalog', description: '🚀 Push Catalog to GitHub' },
+            { command: 'sync_catalog', description: '🔄 Sync Catalog Metadata' },
+            { command: 'importlinks', description: '📥 Bulk Import Stream Links' },
+            { command: 'setingest', description: '⚙️ Configure Auto-Ingest' },
+            { command: 'update', description: '⚡ Pull Latest Code & Restart' },
+            { command: 'help', description: '❓ Show Admin Commands Help' }
         ]).catch(err => console.warn('Could not set admin bot commands:', err.message));
 
         // Instant answer for all admin callbacks to eliminate UI lag/spinner
