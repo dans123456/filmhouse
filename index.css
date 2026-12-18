@@ -9206,3 +9206,20 @@ body.desktop-wide-layout .mining-card-container {
     0% { opacity: 1; transform: translateY(0) scale(0.8); }
     100% { opacity: 0; transform: translateY(-220px) scale(1.35); }
 }
+
+/* Mobile polish for Cinema / Streaming page */
+@media (max-width: 600px) {
+    .cinema-player-modal,
+    #cinema-player-modal {
+        padding-top: var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) !important;
+        overflow-x: hidden !important;
+    }
+
+    .cinema-controls-bar,
+    .cinema-pills-row,
+    .cinema-server-row,
+    .cinema-seasons-tabs {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+}
