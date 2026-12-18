@@ -2291,6 +2291,10 @@ async function verifyAdminAccess() {
             const el = document.getElementById(id);
             if (el) el.style.display = "none";
         });
+        ["btn-publish-catalog", "quick-bar-publish-btn"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = "none";
+        });
         const quickStreamBtn = document.querySelector('#admin-mobile-quick-bar [onclick*="openLiveStreamersModal"]');
         if (quickStreamBtn) quickStreamBtn.style.display = "none";
         const quickRankBtn = document.querySelector('#admin-mobile-quick-bar [onclick*="openAdminRankingsModal"]');
