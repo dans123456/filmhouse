@@ -25,12 +25,19 @@
     "director": "",
     "trailer": "Wb8Tq_HD4E8",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
+        "url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADQA4AAroVKEWArdEeTr5BvhYE",
-        "quality": "Cinema Cut / HDCam"
+        "quality": "Cinema Cut / HDCam",
+        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
       }
     ]
   },
