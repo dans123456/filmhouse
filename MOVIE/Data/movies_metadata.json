@@ -1,413 +1,5 @@
 [
   {
-    "csv_id": "1876373-marvel-s-doctor-doom-vs-the-avengers-most-powerful-villain-yet",
-    "tmdb_id": 1876373,
-    "imdb_id": "",
-    "title": "Marvel's Doctor Doom vs. The Avengers: Most Powerful Villain Yet!",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Animated Movies",
-      "Comic",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Animation",
-      "Action",
-      "Science Fiction"
-    ],
-    "overview": "The Avengers – Hulk, Iron Man, Captain America, Thor, and Black Panther – go up against one of their most powerful foes yet: Doctor Doom! After mysterious run-ins with dinosaurs across New York City and robotic Doombots in Avengers Tower, the Fantastic Four's Invisible Woman reveals the culprit and explains Victor Von Doom's backstory. An epic superhero-vs-villain battle ensues in Latveria! Can the Avengers defeat Doctor Doom or are they... doomed?",
-    "poster": "https://image.tmdb.org/t/p/w500/8DBvNEIrieDpRiOJnHD7VIDgHIw.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/iqEDOvhCJsdfR56UbmonUUsz868.jpg",
-    "rating": 3.8,
-    "release_date": "2026-11-24",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTA6MTA2NzQ5ZWFjNDI2YzRhYw",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTA6MTA2NzQ5ZWFjNDI2YzRhYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTA6MTA2NzQ5ZWFjNDI2YzRhYw"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD2BAAAroVKEWFQyCDKx5D6xYE",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "title": "Brotherhood",
-    "csv_id": "1042978-brotherhood",
-    "type": "Movie",
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADjg4AAh50AAFGGDBcqWWyGbAWBA",
-        "quality": "720p"
-      }
-    ],
-    "poster": "https://image.tmdb.org/t/p/w500/t1tRYdnDvv8wWB9gsFUV8pRqRFf.jpg",
-    "rating": 5,
-    "release_date": "2022-09-23",
-    "genres": [
-      "Crime",
-      "Thriller"
-    ],
-    "categories": [
-      "Main",
-      "African"
-    ],
-    "tmdb_id": 1042978,
-    "overview": "After years of fighting to survive on the streets of Lagos, two brothers fall on opposite sides of the law. The bonds of brotherhood are put to the ultimate test as one joins a Taskforce that hunts down the other and his gang.",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/wUPjB5hqnnlBDTkpKxCChyKrFsA.jpg",
-    "language": "en",
-    "cast": [
-      "Jide Kene Achufusi",
-      "Mercy Aigbe",
-      "Dorathy Bachor",
-      "Basketmouth",
-      "Sam Dede"
-    ],
-    "director": "Loukman Ali",
-    "trailer": "cJaR6ScaKmM",
-    "runtime": "112 min",
-    "stream_links": [
-      {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTI6NmYwMTNmZjVhZDMxMjcyZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTI6NmYwMTNmZjVhZDMxMjcyZg"
-      }
-    ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTI6NmYwMTNmZjVhZDMxMjcyZg"
-  },
-  {
-    "title": "Olóládé",
-    "csv_id": "240196-ololade",
-    "type": "Series",
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADXg4AAh50AAFG5HP84btovJIWBA",
-        "quality": "720p"
-      }
-    ],
-    "poster": "https://image.tmdb.org/t/p/w500/nITszxZ1CDwu2Ml1xFvnDF81sbV.jpg",
-    "rating": 8,
-    "release_date": "2023-11-24",
-    "genres": [
-      "Drama",
-      "Comedy"
-    ],
-    "categories": [
-      "Main",
-      "African"
-    ],
-    "tmdb_id": 240196,
-    "overview": "Two friends suddenly become rich in unexpected ways. It seems too good to be true — until they get entangled in a deadly money laundering scheme.",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/6yuWs5ZM7aVMLh9bstcwPcPBKM3.jpg",
-    "language": "en",
-    "cast": [
-      "Frank Donga",
-      "Femi Adebayo",
-      "Mide Funmi Martins",
-      "Mercy Aigbe",
-      "Adebowale Adedayo"
-    ],
-    "director": "Olawale Adetula",
-    "trailer": "FfMnsqvRuac",
-    "current_season": 1,
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTM6MWViNmUwM2NmN2M2NTFkMw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTM6MWViNmUwM2NmN2M2NTFkMw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "1080P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTQ6MGZkZWI5M2Y1ZTFmZjAyMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTQ6MGZkZWI5M2Y1ZTFmZjAyMg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "1080P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTU6M2JhMzVhZjg2MWIyZDMxMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTU6M2JhMzVhZjg2MWIyZDMxMQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "1080P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTY6NzM4M2E3NGEzNGFkZDUwOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTY6NzM4M2E3NGEzNGFkZDUwOA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "1080P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTc6NWExMmY5ZWVmYTMyOGViZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTc6NWExMmY5ZWVmYTMyOGViZA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "1080P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTg6ZGZmNGFmYzk5NjNlMDkxMg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTg6ZGZmNGFmYzk5NjNlMDkxMg"
-      }
-    ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTM6MWViNmUwM2NmN2M2NTFkMw"
-  },
-  {
-    "title": "Adulting",
-    "csv_id": "245679-adulting",
-    "type": "Series",
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADmA4AAh50AAFGnuKYx_DuP-0WBA",
-        "quality": "720p"
-      }
-    ],
-    "poster": "https://image.tmdb.org/t/p/w500/wLkjvLTBdx52J2JsvTVar84KgA3.jpg",
-    "rating": 6.3,
-    "release_date": "2023-03-20",
-    "genres": [
-      "Drama"
-    ],
-    "categories": [
-      "Main",
-      "African"
-    ],
-    "tmdb_id": 245679,
-    "overview": "Four varsity friends, whose strong bond has held them together even as their journeys in life have taken them in very different directions. As they try to find love and success in Johannesburg after university.",
-    "backdrop": "img/FilmHouse.png",
-    "language": "en",
-    "cast": [
-      "Thembinkosi Mthembu",
-      "Dumisani Dlamini"
-    ],
-    "director": "Phathutshedzo Makwarela",
-    "runtime": "54 min",
-    "current_season": 1,
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTk6NWU1OGI1NDk5YzlmNjk1OA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTk6NWU1OGI1NDk5YzlmNjk1OA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "1080P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDA6ZWJhYTMzOGVkZDU0NDQxOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDA6ZWJhYTMzOGVkZDU0NDQxOQ"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E03",
-        "episode": 3,
-        "episodeNum": 3,
-        "quality": "1080P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDE6NWRlOWM5ZmM4NTZlZWE3Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDE6NWRlOWM5ZmM4NTZlZWE3Ng"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E04",
-        "episode": 4,
-        "episodeNum": 4,
-        "quality": "1080P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDI6YmY0MzUwYTRkM2RhNzJhZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDI6YmY0MzUwYTRkM2RhNzJhZg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E05",
-        "episode": 5,
-        "episodeNum": 5,
-        "quality": "1080P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDM6ZWM0YTY4MWU1NzU3MzA0Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDM6ZWM0YTY4MWU1NzU3MzA0Ng"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E06",
-        "episode": 6,
-        "episodeNum": 6,
-        "quality": "1080P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDQ6ZDg3MWI1NjljNjViODBkNw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDQ6ZDg3MWI1NjljNjViODBkNw"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E07",
-        "episode": 7,
-        "episodeNum": 7,
-        "quality": "1080P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDU6MTIwMmZjZjY2ZTVhM2YzOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDU6MTIwMmZjZjY2ZTVhM2YzOA"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E08",
-        "episode": 8,
-        "episodeNum": 8,
-        "quality": "1080P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDY6ZmRlYzdiMjYzNmNhNjJlOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDY6ZmRlYzdiMjYzNmNhNjJlOA"
-      }
-    ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTk6NWU1OGI1NDk5YzlmNjk1OA"
-  },
-  {
-    "csv_id": "Passion_Of_The_Soul",
-    "tmdb_id": null,
-    "imdb_id": "",
-    "title": "Passion Of The Soul",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "African"
-    ],
-    "genres": [
-      "African"
-    ],
-    "overview": "The love they shared was an inseperable bond. But can she defy the wishes of her father to marry another suitor?",
-    "poster": "https://afford-rna-students-candidate.trycloudflare.com/p/poster_e94f826b.jpg",
-    "backdrop": "https://afford-rna-students-candidate.trycloudflare.com/p/poster_e94f826b.jpg",
-    "rating": 0,
-    "release_date": "2008",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "U2-lVXmDadk",
-    "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADcREAAroVKEVQO5E9zAxm_BYE",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "csv_id": "1003596-avengers-doomsday",
-    "tmdb_id": 1003596,
-    "imdb_id": "",
-    "title": "Avengers: Doomsday",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Comic",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Science Fiction",
-      "Action",
-      "Adventure"
-    ],
-    "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-    "poster": "https://image.tmdb.org/t/p/w500/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
-    "rating": 6.8,
-    "release_date": "2026-12-16",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "Wb8Tq_HD4E8",
-    "runtime": "",
-    "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
-    "stream_links": [
-      {
-        "quality": "720p",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
-        "url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADQA4AAroVKEWArdEeTr5BvhYE",
-        "quality": "Cinema Cut / HDCam",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
-      }
-    ]
-  },
-  {
-    "csv_id": "858035-klara-and-the-sun",
-    "tmdb_id": 858035,
-    "imdb_id": "",
-    "title": "Klara and the Sun",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Science Fiction",
-      "Drama"
-    ],
-    "overview": "When Klara, an Artificial Friend who wants nothing more than to find the perfect home, meets Josie, each immediately senses a kindred spirit in the other. Josie has a fraught relationship with her mother and they've suffered great loss, but Klara's innocent wonder and unwavering loyalty begin to heal the family and bring light to Josie's complicated world.",
-    "poster": "https://image.tmdb.org/t/p/w500/xqovj2p6HRsgHxN81qYAYF4StgM.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/wxggaclXGNdO0U8u8zd8Vn0A5lV.jpg",
-    "rating": 6.3,
-    "release_date": "2026-10-21",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "wixzainceAE",
-    "runtime": "",
-    "stream_url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA",
-    "stream_links": [
-      {
-        "quality": "720p",
-        "stream_url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA",
-        "url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA"
-      }
-    ],
-    "links": []
-  },
-  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
@@ -4047,6 +3639,414 @@
     ],
     "current_season": 9,
     "last_uploaded_episode": 24
+  },
+  {
+    "csv_id": "1876373-marvel-s-doctor-doom-vs-the-avengers-most-powerful-villain-yet",
+    "tmdb_id": 1876373,
+    "imdb_id": "",
+    "title": "Marvel's Doctor Doom vs. The Avengers: Most Powerful Villain Yet!",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Animated Movies",
+      "Comic",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Animation",
+      "Action",
+      "Science Fiction"
+    ],
+    "overview": "The Avengers – Hulk, Iron Man, Captain America, Thor, and Black Panther – go up against one of their most powerful foes yet: Doctor Doom! After mysterious run-ins with dinosaurs across New York City and robotic Doombots in Avengers Tower, the Fantastic Four's Invisible Woman reveals the culprit and explains Victor Von Doom's backstory. An epic superhero-vs-villain battle ensues in Latveria! Can the Avengers defeat Doctor Doom or are they... doomed?",
+    "poster": "https://image.tmdb.org/t/p/w500/8DBvNEIrieDpRiOJnHD7VIDgHIw.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/iqEDOvhCJsdfR56UbmonUUsz868.jpg",
+    "rating": 3.8,
+    "release_date": "2026-11-24",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTA6MTA2NzQ5ZWFjNDI2YzRhYw",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTA6MTA2NzQ5ZWFjNDI2YzRhYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTA6MTA2NzQ5ZWFjNDI2YzRhYw"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD2BAAAroVKEWFQyCDKx5D6xYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "title": "Brotherhood",
+    "csv_id": "1042978-brotherhood",
+    "type": "Movie",
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADjg4AAh50AAFGGDBcqWWyGbAWBA",
+        "quality": "720p"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/t1tRYdnDvv8wWB9gsFUV8pRqRFf.jpg",
+    "rating": 5,
+    "release_date": "2022-09-23",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "categories": [
+      "Main",
+      "African"
+    ],
+    "tmdb_id": 1042978,
+    "overview": "After years of fighting to survive on the streets of Lagos, two brothers fall on opposite sides of the law. The bonds of brotherhood are put to the ultimate test as one joins a Taskforce that hunts down the other and his gang.",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wUPjB5hqnnlBDTkpKxCChyKrFsA.jpg",
+    "language": "en",
+    "cast": [
+      "Jide Kene Achufusi",
+      "Mercy Aigbe",
+      "Dorathy Bachor",
+      "Basketmouth",
+      "Sam Dede"
+    ],
+    "director": "Loukman Ali",
+    "trailer": "cJaR6ScaKmM",
+    "runtime": "112 min",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTI6NmYwMTNmZjVhZDMxMjcyZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTI6NmYwMTNmZjVhZDMxMjcyZg"
+      }
+    ],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTI6NmYwMTNmZjVhZDMxMjcyZg"
+  },
+  {
+    "title": "Olóládé",
+    "csv_id": "240196-ololade",
+    "type": "Series",
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADXg4AAh50AAFG5HP84btovJIWBA",
+        "quality": "720p"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/nITszxZ1CDwu2Ml1xFvnDF81sbV.jpg",
+    "rating": 8,
+    "release_date": "2023-11-24",
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "categories": [
+      "Main",
+      "African"
+    ],
+    "tmdb_id": 240196,
+    "overview": "Two friends suddenly become rich in unexpected ways. It seems too good to be true — until they get entangled in a deadly money laundering scheme.",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6yuWs5ZM7aVMLh9bstcwPcPBKM3.jpg",
+    "language": "en",
+    "cast": [
+      "Frank Donga",
+      "Femi Adebayo",
+      "Mide Funmi Martins",
+      "Mercy Aigbe",
+      "Adebowale Adedayo"
+    ],
+    "director": "Olawale Adetula",
+    "trailer": "FfMnsqvRuac",
+    "current_season": 1,
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "1080P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTM6MWViNmUwM2NmN2M2NTFkMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTM6MWViNmUwM2NmN2M2NTFkMw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTQ6MGZkZWI5M2Y1ZTFmZjAyMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTQ6MGZkZWI5M2Y1ZTFmZjAyMg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTU6M2JhMzVhZjg2MWIyZDMxMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTU6M2JhMzVhZjg2MWIyZDMxMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "1080P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTY6NzM4M2E3NGEzNGFkZDUwOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTY6NzM4M2E3NGEzNGFkZDUwOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTc6NWExMmY5ZWVmYTMyOGViZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTc6NWExMmY5ZWVmYTMyOGViZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "1080P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTg6ZGZmNGFmYzk5NjNlMDkxMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTg6ZGZmNGFmYzk5NjNlMDkxMg"
+      }
+    ],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTM6MWViNmUwM2NmN2M2NTFkMw"
+  },
+  {
+    "title": "Adulting",
+    "csv_id": "245679-adulting",
+    "type": "Series",
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADmA4AAh50AAFGnuKYx_DuP-0WBA",
+        "quality": "720p"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/wLkjvLTBdx52J2JsvTVar84KgA3.jpg",
+    "rating": 6.3,
+    "release_date": "2023-03-20",
+    "genres": [
+      "Drama"
+    ],
+    "categories": [
+      "Main",
+      "African"
+    ],
+    "tmdb_id": 245679,
+    "overview": "Four varsity friends, whose strong bond has held them together even as their journeys in life have taken them in very different directions. As they try to find love and success in Johannesburg after university.",
+    "backdrop": "img/FilmHouse.png",
+    "language": "en",
+    "cast": [
+      "Thembinkosi Mthembu",
+      "Dumisani Dlamini"
+    ],
+    "director": "Phathutshedzo Makwarela",
+    "runtime": "54 min",
+    "current_season": 1,
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "1080P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTk6NWU1OGI1NDk5YzlmNjk1OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTk6NWU1OGI1NDk5YzlmNjk1OA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDA6ZWJhYTMzOGVkZDU0NDQxOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDA6ZWJhYTMzOGVkZDU0NDQxOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDE6NWRlOWM5ZmM4NTZlZWE3Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDE6NWRlOWM5ZmM4NTZlZWE3Ng"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "1080P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDI6YmY0MzUwYTRkM2RhNzJhZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDI6YmY0MzUwYTRkM2RhNzJhZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDM6ZWM0YTY4MWU1NzU3MzA0Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDM6ZWM0YTY4MWU1NzU3MzA0Ng"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "1080P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDQ6ZDg3MWI1NjljNjViODBkNw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDQ6ZDg3MWI1NjljNjViODBkNw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "1080P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDU6MTIwMmZjZjY2ZTVhM2YzOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDU6MTIwMmZjZjY2ZTVhM2YzOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "1080P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDY6ZmRlYzdiMjYzNmNhNjJlOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDY6ZmRlYzdiMjYzNmNhNjJlOA"
+      }
+    ],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgxOTk6NWU1OGI1NDk5YzlmNjk1OA"
+  },
+  {
+    "csv_id": "Passion_Of_The_Soul",
+    "tmdb_id": null,
+    "imdb_id": "",
+    "title": "Passion Of The Soul",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "African"
+    ],
+    "genres": [
+      "African"
+    ],
+    "overview": "The love they shared was an inseperable bond. But can she defy the wishes of her father to marry another suitor?",
+    "poster": "https://afford-rna-students-candidate.trycloudflare.com/p/poster_e94f826b.jpg",
+    "backdrop": "https://afford-rna-students-candidate.trycloudflare.com/p/poster_e94f826b.jpg",
+    "rating": 0,
+    "release_date": "2008",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "U2-lVXmDadk",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADcREAAroVKEVQO5E9zAxm_BYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "csv_id": "1003596-avengers-doomsday",
+    "tmdb_id": 1003596,
+    "imdb_id": "",
+    "title": "Avengers: Doomsday",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Comic",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Science Fiction",
+      "Action",
+      "Adventure"
+    ],
+    "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+    "poster": "https://image.tmdb.org/t/p/w500/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+    "rating": 6.8,
+    "release_date": "2026-12-16",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "Wb8Tq_HD4E8",
+    "runtime": "",
+    "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
+        "url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADQA4AAroVKEWArdEeTr5BvhYE",
+        "quality": "Cinema Cut / HDCam",
+        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
+      }
+    ]
+  },
+  {
+    "csv_id": "858035-klara-and-the-sun",
+    "tmdb_id": 858035,
+    "imdb_id": "",
+    "title": "Klara and the Sun",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "overview": "When Klara, an Artificial Friend who wants nothing more than to find the perfect home, meets Josie, each immediately senses a kindred spirit in the other. Josie has a fraught relationship with her mother and they've suffered great loss, but Klara's innocent wonder and unwavering loyalty begin to heal the family and bring light to Josie's complicated world.",
+    "poster": "https://image.tmdb.org/t/p/w500/xqovj2p6HRsgHxN81qYAYF4StgM.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wxggaclXGNdO0U8u8zd8Vn0A5lV.jpg",
+    "rating": 6.3,
+    "release_date": "2026-10-21",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "wixzainceAE",
+    "runtime": "",
+    "stream_url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA",
+        "url": "MTgxODg6NWMxZDc1NzhlZmZmOGFiNA"
+      }
+    ],
+    "links": []
   },
   {
     "csv_id": "231801-get-jiro",
