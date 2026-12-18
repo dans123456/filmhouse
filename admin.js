@@ -11653,3 +11653,58 @@ window.startTrackingSeries = async function (csvId, tmdbId) {
         if (typeof showToast === "function") showToast("Error tracking series: " + err.message, "error");
     }
 };
+
+
+// Keep Admin Mini App open when clicking Test ▶️ or Test 🔗 links
+(function bindAdminTestLinkInterceptor() {
+    document.addEventListener("click", (e) => {
+        const a = e.target && e.target.closest ? e.target.closest("a[target='_blank']") : null;
+        if (!a) return;
+        const txt = (a.textContent || "").trim();
+        const titleAttr = (a.getAttribute("title") || "").trim();
+        if (!txt.includes("Test") && !titleAttr.includes("Test")) return;
+
+        const href = a.getAttribute("href") || "";
+        if (!href || href === "#") return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        // If it's a player.html stream test, open in an in-page iframe modal so Admin stays open
+        if (href.includes("player.html")) {
+            let modal = document.getElementById("admin-test-player-modal");
+            if (!modal) {
+                modal = document.createElement("div");
+                modal.id = "admin-test-player-modal";
+                modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;";
+                modal.innerHTML = `
+                    <div style="width:100%;max-width:720px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="color:#ffbc00;font-weight:800;font-size:13px;">▶ Admin Stream Test</span>
+                        <button id="admin-test-player-close" type="button" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;">✕ Close</button>
+                    </div>
+                    <iframe id="admin-test-player-frame" style="width:100%;max-width:720px;height:65vh;border:1px solid rgba(255,188,0,0.3);border-radius:10px;background:#000;" allowfullscreen></iframe>
+                `;
+                document.body.appendChild(modal);
+                document.getElementById("admin-test-player-close").onclick = () => {
+                    const fr = document.getElementById("admin-test-player-frame");
+                    if (fr) fr.src = "about:blank";
+                    modal.style.display = "none";
+                };
+            }
+            const fr = document.getElementById("admin-test-player-frame");
+            if (fr) fr.src = href;
+            modal.style.display = "flex";
+            return;
+        }
+
+        // For t.me or external links, use Telegram WebApp API so it doesn't exit Admin
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && href.includes("t.me/") && typeof tg.openTelegramLink === "function") {
+            tg.openTelegramLink(href);
+        } else if (tg && typeof tg.openLink === "function") {
+            tg.openLink(href);
+        } else {
+            window.open(href, "_blank", "noopener,noreferrer");
+        }
+    }, true);
+})();
