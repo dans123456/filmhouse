@@ -1,5 +1,39 @@
 [
   {
+    "csv_id": "1480790-the-sin-trade",
+    "tmdb_id": 1480790,
+    "imdb_id": "",
+    "title": "The Sin Trade",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Asian Movies"
+    ],
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "overview": "In the late 1990s, detective Chi Feng navigates a violent turf war between rival trafficking syndicates to dismantle both criminal groups and rescue a group of abducted women.",
+    "poster": "https://image.tmdb.org/t/p/w500/979Gv37v3rQGgYactcSXeCR5Ms0.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/Yjxlvqb1QxyUGCOzm9SIkq53Wr.jpg",
+    "rating": 6.1,
+    "release_date": "2026-04-10",
+    "language": "zh",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADZQ0AAvKpQUV85oNwXtStWxYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "39681-seven-days",
     "tmdb_id": 39681,
     "imdb_id": "",
