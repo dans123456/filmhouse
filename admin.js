@@ -3574,10 +3574,12 @@ function showMovieDetails(movie) {
                 select.style.cursor = "pointer";
 
                 const options = ["480p", "720p", "1080p", "2160p (4K)", "Cinema Cut / HDCam"];
+                if (qualityVal && !options.includes(qualityVal) && qualityVal !== "Cinema Cut" && qualityVal !== "HDCam") options.push(qualityVal);
+                options.push("__custom__");
                 options.forEach(opt => {
                     const o = document.createElement("option");
                     o.value = opt;
-                    o.textContent = opt;
+                    o.textContent = opt === "__custom__" ? "✏️ Custom..." : opt;
                     if (opt === qualityVal || (opt === "Cinema Cut / HDCam" && (qualityVal === "Cinema Cut" || qualityVal === "HDCam"))) o.selected = true;
                     select.appendChild(o);
                 });
@@ -3913,11 +3915,11 @@ function showMovieDetails(movie) {
                 select.style.width = "95px";
                 select.style.cursor = "pointer";
 
-                const qualities = ["480p", "720p", "1080p", "2160p (4K)", "Cinema Cut / HDCam"];
+                const qualities = ["480p", "720p", "1080p", "2160p (4K)", "Cinema Cut / HDCam", "__custom__"];
                 qualities.forEach(q => {
                     const opt = document.createElement("option");
                     opt.value = q;
-                    opt.textContent = q;
+                    opt.textContent = q === "__custom__" ? "✏️ Custom..." : q;
                     if (q === item.quality) opt.selected = true;
                     select.appendChild(opt);
                 });
@@ -7847,11 +7849,11 @@ function addFulfillLinkInputRow(idx, defaultUrl = "", defaultQuality = "720p", i
         qualitySelect.className = "fulfill-link-quality-select";
         qualitySelect.style.cssText = "padding: 8px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 4px; color: #fff; font-size: 12px; width: 115px; cursor: pointer; outline: none; flex-shrink: 0;";
 
-        const qualities = ["480p", "720p", "1080p", "2160p (4K)", "Cinema Cut / HDCam"];
+        const qualities = ["480p", "720p", "1080p", "2160p (4K)", "Cinema Cut / HDCam", "__custom__"];
         qualities.forEach(q => {
             const opt = document.createElement("option");
             opt.value = q;
-            opt.textContent = q;
+            opt.textContent = q === "__custom__" ? "✏️ Custom..." : q;
             if (q === normQuality) opt.selected = true;
             qualitySelect.appendChild(opt);
         });
@@ -11711,4 +11713,29 @@ window.startTrackingSeries = async function (csvId, tmdbId) {
             window.open(href, "_blank", "noopener,noreferrer");
         }
     }, true);
+})();
+
+
+// Custom Quality / Edition label handler ("✏️ Custom...")
+(function bindCustomQualitySelectHandler() {
+    document.addEventListener("change", (e) => {
+        const sel = e.target;
+        if (!sel || sel.tagName !== "SELECT" || sel.value !== "__custom__") return;
+        const customLabel = window.prompt("Enter custom quality / edition label (e.g. Encore Version, Extended Cut, Behind the Scenes):", "");
+        const trimmed = (customLabel || "").trim();
+        if (!trimmed) {
+            sel.value = "720p";
+            return;
+        }
+        let existing = Array.from(sel.options).find(o => o.value === trimmed);
+        if (!existing) {
+            existing = document.createElement("option");
+            existing.value = trimmed;
+            existing.textContent = trimmed;
+            const customOpt = Array.from(sel.options).find(o => o.value === "__custom__");
+            if (customOpt) sel.insertBefore(existing, customOpt);
+            else sel.appendChild(existing);
+        }
+        sel.value = trimmed;
+    });
 })();
