@@ -216,8 +216,8 @@
     "type": "Movie",
     "categories": [
       "Main",
-      "Kids Shows and Movies (Nickelodeon and Disney)",
-      "Hollywood/British Movies"
+      "Hollywood/British Movies",
+      "Kids Shows and Movies (Nickelodeon and Disney)"
     ],
     "genres": [
       "Comedy",
@@ -246,14 +246,10 @@
         "quality": "720p",
         "stream_url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw",
         "url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw"
-      },
-      {
-        "quality": "1080p",
-        "stream_url": "MTgyMjc6YjVjODdlNDdhMzk4ZGVlNg",
-        "url": "MTgyMjc6YjVjODdlNDdhMzk4ZGVlNg"
       }
     ],
-    "stream_url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw"
+    "stream_url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw",
+    "is_ongoing": false
   },
   {
     "csv_id": "4574-x-men",
