@@ -27,10 +27,13 @@
     "stream_links": [],
     "links": [
       {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD1wsAAvKpQUUab2UxD0n6XxYE",
-        "season": "Season 1"
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD7gsAAvKpQUW0awEqOdQOZhYE",
+        "season": "Season 1",
+        "stream_url": ""
       }
-    ]
+    ],
+    "is_ongoing": false,
+    "current_season": 1
   },
   {
     "csv_id": "8587-the-lion-king",
