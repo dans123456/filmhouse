@@ -6064,6 +6064,7 @@ if (publishBtn) {
     publishBtn.addEventListener("click", async () => {
         const token = (document.getElementById("github-token")?.value.trim()) || (githubToken ? githubToken.trim() : "");
         if (!token) {
+            if (isCurrentUserSlaveAdmin) return;
             alert("Error: Please set your GitHub Personal Access Token (PAT) first in the Settings panel.");
             return;
         }
