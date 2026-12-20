@@ -31,7 +31,11 @@
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD-AsAAvKpQUWOohy61zEmzBYE",
         "season": "Season 1"
       }
-    ]
+    ],
+    "status": "Ongoing",
+    "is_ongoing": true,
+    "current_season": 1,
+    "last_uploaded_episode": 0
   },
   {
     "csv_id": "228547-when-i-fly-towards-you",
