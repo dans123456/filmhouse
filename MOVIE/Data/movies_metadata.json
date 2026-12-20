@@ -237,22 +237,23 @@
     "links": [
       {
         "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADzBAAArgzqEUHN62wCGp97xYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw"
       }
     ],
     "stream_links": [
       {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw"
+        "quality": "720p",
+        "stream_url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw",
+        "url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw"
       },
       {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjc6YjVjODdlNDdhMzk4ZGVlNg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjc6YjVjODdlNDdhMzk4ZGVlNg"
+        "quality": "1080p",
+        "stream_url": "MTgyMjc6YjVjODdlNDdhMzk4ZGVlNg",
+        "url": "MTgyMjc6YjVjODdlNDdhMzk4ZGVlNg"
       }
     ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw"
+    "stream_url": "MTgyMjg6Y2RjYmFjNmYzMGUzOTdjNw"
   },
   {
     "csv_id": "4574-x-men",
