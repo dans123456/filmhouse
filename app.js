@@ -1,4 +1,4 @@
-
+ir
 // Reset any stale audio track overrides on startup so high-speed direct stream is always default
 try { localStorage.removeItem("fh_audio_pref"); } catch (_) { }
 
@@ -10627,11 +10627,11 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                 // Horizontally center active episode card without scrolling the page down away from the video player
                 setTimeout(() => {
                     const activeCard = episodesGrid.querySelector(`.cinema-episode-card.active`);
-                        if (activeCard && episodesGrid) {
-                            const targetLeft = activeCard.offsetLeft - (episodesGrid.clientWidth / 2) + (activeCard.clientWidth / 2);
-                            episodesGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-                        }
-                    }, 120);
+                    if (activeCard && episodesGrid) {
+                        const targetLeft = activeCard.offsetLeft - (episodesGrid.clientWidth / 2) + (activeCard.clientWidth / 2);
+                        episodesGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+                    }
+                }, 120);
             }
 
             // Populate Seasons Tabs
@@ -10919,175 +10919,175 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                 const metaEl = document.createElement("div");
                 metaEl.className = "cinema-rec-meta";
                 const recYear = rec.year || (rec.release_date ? rec.release_date.split("-")[0] : "");
-            const isRecSeries = (rec.type || "").toLowerCase() === "series" || (rec.type || "").toLowerCase() === "tv";
-            metaEl.innerHTML = `<span>${recYear || (isRecSeries ? "Series" : "Movie")}</span><span>${isRecSeries ? "Series" : "HD"}</span>`;
-            recCard.appendChild(metaEl);
+                const isRecSeries = (rec.type || "").toLowerCase() === "series" || (rec.type || "").toLowerCase() === "tv";
+                metaEl.innerHTML = `<span>${recYear || (isRecSeries ? "Series" : "Movie")}</span><span>${isRecSeries ? "Series" : "HD"}</span>`;
+                recCard.appendChild(metaEl);
 
-            recCard.addEventListener("click", () => {
-                openCinemaModalCore(rec);
-                const theater = document.querySelector(".cinema-theater-container");
-                if (theater) theater.scrollTop = 0;
-                if (typeof triggerHaptic === "function") triggerHaptic("selection");
+                recCard.addEventListener("click", () => {
+                    openCinemaModalCore(rec);
+                    const theater = document.querySelector(".cinema-theater-container");
+                    if (theater) theater.scrollTop = 0;
+                    if (typeof triggerHaptic === "function") triggerHaptic("selection");
+                });
+
+                recGrid.appendChild(recCard);
             });
 
-            recGrid.appendChild(recCard);
-        });
-
-        recSection.appendChild(recGrid);
-        detailsContainer.appendChild(recSection);
+            recSection.appendChild(recGrid);
+            detailsContainer.appendChild(recSection);
+        }
     }
-}
 
-// Fullscreen Toggle Button Binding (with auto-orientation lock and floating controls)
-const fsBtn = document.getElementById("btn-cinema-fullscreen");
-if (fsBtn && !fsBtn._bound) {
-    fsBtn._bound = true;
-    fsBtn.addEventListener("click", () => {
-        const theater = document.querySelector(".cinema-theater-container");
-        const cinemaModal = document.getElementById("cinema-modal");
-        const frame = document.querySelector("#cinema-iframe-container iframe");
-        const fsLabel = fsBtn.querySelector(".tool-label") || fsBtn.querySelector("span");
-        if (theater) {
-            const isFs = theater.classList.toggle("is-fullscreen");
-            if (cinemaModal) cinemaModal.classList.toggle("has-fullscreen", isFs);
-
-            if (isFs) {
-                if (fsLabel) fsLabel.textContent = "Exit";
-                showToast("⛶ Fullscreen Active (Tap screen to toggle controls)", "info");
-                try {
-                    if (window.Telegram?.WebApp?.requestFullscreen) {
-                        window.Telegram.WebApp.requestFullscreen();
-                    }
-                } catch (e) { }
-                // Enter HTML5 fullscreen FIRST (Android Chrome only allows orientation lock while fullscreen),
-                // then auto-rotate to landscape for true edge-to-edge mobile viewing.
-                const lockLandscapeNow = () => {
-                    try {
-                        if (screen.orientation && screen.orientation.lock) {
-                            return screen.orientation.lock("landscape").catch(() => { });
-                        }
-                    } catch (e) { }
-                    try {
-                        if (window.Telegram?.WebApp?.lockOrientation) {
-                            window.Telegram.WebApp.lockOrientation("landscape");
-                        }
-                    } catch (e) { }
-                };
-                let fsRequest = null;
-                try {
-                    if (theater.requestFullscreen) {
-                        fsRequest = theater.requestFullscreen();
-                    } else if (document.documentElement.requestFullscreen) {
-                        fsRequest = document.documentElement.requestFullscreen();
-                    }
-                } catch (e) { }
-                Promise.resolve(fsRequest).then(lockLandscapeNow).catch(lockLandscapeNow);
-                // Fallback: if the phone refused the rotation lock, rotate the layout with CSS instead
-                setTimeout(() => {
-                    if (theater.classList.contains("is-fullscreen") && window.innerWidth < window.innerHeight && window.innerWidth <= 850) {
-                        theater.classList.add("theater-pseudo-landscape");
-                    }
-                }, 600);
-                if (frame && frame.contentWindow) {
-                    frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: true }, "*");
-                }
-                theater.classList.remove("controls-hidden");
-            } else {
-                if (fsLabel) fsLabel.textContent = "Full";
-                theater.classList.remove("theater-pseudo-landscape");
-                try {
-                    if (window.Telegram?.WebApp?.exitFullscreen) {
-                        window.Telegram.WebApp.exitFullscreen();
-                    }
-                } catch (e) { }
-                try {
-                    if (window.Telegram?.WebApp?.unlockOrientation) {
-                        window.Telegram.WebApp.unlockOrientation();
-                    }
-                } catch (e) { }
-                try {
-                    if (screen.orientation && screen.orientation.unlock) {
-                        screen.orientation.unlock();
-                    }
-                } catch (e) { }
-                if (document.fullscreenElement && document.exitFullscreen) {
-                    document.exitFullscreen().catch(() => { });
-                }
-                if (frame && frame.contentWindow) {
-                    frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: false }, "*");
-                    frame.contentWindow.postMessage({ action: "exitFullscreen" }, "*");
-                }
-                theater.classList.remove("controls-hidden");
-            }
-        }
-    });
-}
-
-// Auto-sync fullscreen state when exited via keyboard Escape or browser UI
-if (!window._cinemaFsListenerBound) {
-    window._cinemaFsListenerBound = true;
-    document.addEventListener("fullscreenchange", () => {
-        const theater = document.querySelector(".cinema-theater-container");
-        const cinemaModal = document.getElementById("cinema-modal");
-        const frame = document.querySelector("#cinema-iframe-container iframe");
-        const fsBtnEl = document.getElementById("btn-cinema-fullscreen");
-        const fsLabel = fsBtnEl ? (fsBtnEl.querySelector(".tool-label") || fsBtnEl.querySelector("span")) : null;
-        if (!document.fullscreenElement) {
+    // Fullscreen Toggle Button Binding (with auto-orientation lock and floating controls)
+    const fsBtn = document.getElementById("btn-cinema-fullscreen");
+    if (fsBtn && !fsBtn._bound) {
+        fsBtn._bound = true;
+        fsBtn.addEventListener("click", () => {
+            const theater = document.querySelector(".cinema-theater-container");
+            const cinemaModal = document.getElementById("cinema-modal");
+            const frame = document.querySelector("#cinema-iframe-container iframe");
+            const fsLabel = fsBtn.querySelector(".tool-label") || fsBtn.querySelector("span");
             if (theater) {
-                theater.classList.remove("is-fullscreen");
-                theater.classList.remove("theater-pseudo-landscape");
-                theater.classList.remove("controls-hidden");
-                if (cinemaModal) cinemaModal.classList.remove("has-fullscreen");
-                if (fsLabel) fsLabel.textContent = "Full";
-                if (frame && frame.contentWindow) {
-                    frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: false }, "*");
+                const isFs = theater.classList.toggle("is-fullscreen");
+                if (cinemaModal) cinemaModal.classList.toggle("has-fullscreen", isFs);
+
+                if (isFs) {
+                    if (fsLabel) fsLabel.textContent = "Exit";
+                    showToast("⛶ Fullscreen Active (Tap screen to toggle controls)", "info");
+                    try {
+                        if (window.Telegram?.WebApp?.requestFullscreen) {
+                            window.Telegram.WebApp.requestFullscreen();
+                        }
+                    } catch (e) { }
+                    // Enter HTML5 fullscreen FIRST (Android Chrome only allows orientation lock while fullscreen),
+                    // then auto-rotate to landscape for true edge-to-edge mobile viewing.
+                    const lockLandscapeNow = () => {
+                        try {
+                            if (screen.orientation && screen.orientation.lock) {
+                                return screen.orientation.lock("landscape").catch(() => { });
+                            }
+                        } catch (e) { }
+                        try {
+                            if (window.Telegram?.WebApp?.lockOrientation) {
+                                window.Telegram.WebApp.lockOrientation("landscape");
+                            }
+                        } catch (e) { }
+                    };
+                    let fsRequest = null;
+                    try {
+                        if (theater.requestFullscreen) {
+                            fsRequest = theater.requestFullscreen();
+                        } else if (document.documentElement.requestFullscreen) {
+                            fsRequest = document.documentElement.requestFullscreen();
+                        }
+                    } catch (e) { }
+                    Promise.resolve(fsRequest).then(lockLandscapeNow).catch(lockLandscapeNow);
+                    // Fallback: if the phone refused the rotation lock, rotate the layout with CSS instead
+                    setTimeout(() => {
+                        if (theater.classList.contains("is-fullscreen") && window.innerWidth < window.innerHeight && window.innerWidth <= 850) {
+                            theater.classList.add("theater-pseudo-landscape");
+                        }
+                    }, 600);
+                    if (frame && frame.contentWindow) {
+                        frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: true }, "*");
+                    }
+                    theater.classList.remove("controls-hidden");
+                } else {
+                    if (fsLabel) fsLabel.textContent = "Full";
+                    theater.classList.remove("theater-pseudo-landscape");
+                    try {
+                        if (window.Telegram?.WebApp?.exitFullscreen) {
+                            window.Telegram.WebApp.exitFullscreen();
+                        }
+                    } catch (e) { }
+                    try {
+                        if (window.Telegram?.WebApp?.unlockOrientation) {
+                            window.Telegram.WebApp.unlockOrientation();
+                        }
+                    } catch (e) { }
+                    try {
+                        if (screen.orientation && screen.orientation.unlock) {
+                            screen.orientation.unlock();
+                        }
+                    } catch (e) { }
+                    if (document.fullscreenElement && document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => { });
+                    }
+                    if (frame && frame.contentWindow) {
+                        frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: false }, "*");
+                        frame.contentWindow.postMessage({ action: "exitFullscreen" }, "*");
+                    }
+                    theater.classList.remove("controls-hidden");
                 }
             }
-        }
-    });
-}
+        });
+    }
 
-// Auto-hide controls in landscape mode
-let cinemaControlsTimer = null;
-const theaterContainer = document.querySelector(".cinema-theater-container");
-const refreshCinemaControls = () => {
-    if (!theaterContainer) return;
-    theaterContainer.classList.remove("controls-hidden");
-    clearTimeout(cinemaControlsTimer);
-    cinemaControlsTimer = setTimeout(() => {
-        if (window.innerWidth > window.innerHeight) {
-            theaterContainer.classList.add("controls-hidden");
-        }
-    }, 3500);
-};
+    // Auto-sync fullscreen state when exited via keyboard Escape or browser UI
+    if (!window._cinemaFsListenerBound) {
+        window._cinemaFsListenerBound = true;
+        document.addEventListener("fullscreenchange", () => {
+            const theater = document.querySelector(".cinema-theater-container");
+            const cinemaModal = document.getElementById("cinema-modal");
+            const frame = document.querySelector("#cinema-iframe-container iframe");
+            const fsBtnEl = document.getElementById("btn-cinema-fullscreen");
+            const fsLabel = fsBtnEl ? (fsBtnEl.querySelector(".tool-label") || fsBtnEl.querySelector("span")) : null;
+            if (!document.fullscreenElement) {
+                if (theater) {
+                    theater.classList.remove("is-fullscreen");
+                    theater.classList.remove("theater-pseudo-landscape");
+                    theater.classList.remove("controls-hidden");
+                    if (cinemaModal) cinemaModal.classList.remove("has-fullscreen");
+                    if (fsLabel) fsLabel.textContent = "Full";
+                    if (frame && frame.contentWindow) {
+                        frame.contentWindow.postMessage({ action: "syncParentFullscreen", active: false }, "*");
+                    }
+                }
+            }
+        });
+    }
 
-if (theaterContainer && !theaterContainer._controlsBound) {
-    theaterContainer._controlsBound = true;
-    theaterContainer.addEventListener("touchstart", refreshCinemaControls, { passive: true });
-    theaterContainer.addEventListener("mousemove", refreshCinemaControls, { passive: true });
-    theaterContainer.addEventListener("click", (e) => {
-        if (e.target.closest(".cinema-top-bar")) return;
-        if (window.innerWidth > window.innerHeight) {
-            if (theaterContainer.classList.contains("controls-hidden")) {
-                refreshCinemaControls();
-            } else {
+    // Auto-hide controls in landscape mode
+    let cinemaControlsTimer = null;
+    const theaterContainer = document.querySelector(".cinema-theater-container");
+    const refreshCinemaControls = () => {
+        if (!theaterContainer) return;
+        theaterContainer.classList.remove("controls-hidden");
+        clearTimeout(cinemaControlsTimer);
+        cinemaControlsTimer = setTimeout(() => {
+            if (window.innerWidth > window.innerHeight) {
                 theaterContainer.classList.add("controls-hidden");
             }
-        }
-    });
-}
+        }, 3500);
+    };
 
-// Telegram Native BackButton support: Ensure shown for cinema modal
-const tgBack = getActiveTelegramWebApp();
-if (tgBack && tgBack.BackButton) {
-    try {
-        document.body.classList.add("tg-back-visible");
-        tgBack.BackButton.show();
-    } catch (e) { }
-}
+    if (theaterContainer && !theaterContainer._controlsBound) {
+        theaterContainer._controlsBound = true;
+        theaterContainer.addEventListener("touchstart", refreshCinemaControls, { passive: true });
+        theaterContainer.addEventListener("mousemove", refreshCinemaControls, { passive: true });
+        theaterContainer.addEventListener("click", (e) => {
+            if (e.target.closest(".cinema-top-bar")) return;
+            if (window.innerWidth > window.innerHeight) {
+                if (theaterContainer.classList.contains("controls-hidden")) {
+                    refreshCinemaControls();
+                } else {
+                    theaterContainer.classList.add("controls-hidden");
+                }
+            }
+        });
+    }
 
-modal.classList.add("active");
-if (typeof triggerHaptic === "function") triggerHaptic("notification");
+    // Telegram Native BackButton support: Ensure shown for cinema modal
+    const tgBack = getActiveTelegramWebApp();
+    if (tgBack && tgBack.BackButton) {
+        try {
+            document.body.classList.add("tg-back-visible");
+            tgBack.BackButton.show();
+        } catch (e) { }
+    }
+
+    modal.classList.add("active");
+    if (typeof triggerHaptic === "function") triggerHaptic("notification");
 }
 
 // Helper to fetch total season count for a TV Series from TMDB
