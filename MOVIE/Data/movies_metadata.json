@@ -4257,12 +4257,19 @@
     "director": "",
     "trailer": "S2_fpu7JCNk",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "MTgyNjg6NDY3NjdlMDM1Mzc1MDcwZg",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MTgyNjg6NDY3NjdlMDM1Mzc1MDcwZg",
+        "url": "MTgyNjg6NDY3NjdlMDM1Mzc1MDcwZg"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/filmHouseFile1bot?start=BQADAQADXA0AAvKpQUW3p84GPgjDXRYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MTgyNjg6NDY3NjdlMDM1Mzc1MDcwZg"
       }
     ]
   },
