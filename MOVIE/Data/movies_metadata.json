@@ -244213,20 +244213,27 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTIzMTM6YjkzYjg4NDU1NTI1NWFlNQ",
+    "stream_url": "MTIzMTM6YjkzYjg4NDU1NTI1NWFlNQ",
     "stream_links": [
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTIzMTM6YjkzYjg4NDU1NTI1NWFlNQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTIzMTM6YjkzYjg4NDU1NTI1NWFlNQ"
+        "stream_url": "MTIzMTM6YjkzYjg4NDU1NTI1NWFlNQ",
+        "url": "MTIzMTM6YjkzYjg4NDU1NTI1NWFlNQ"
       },
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDc6NzQxZWM4NmRmNDMwY2E1OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTc5NDc6NzQxZWM4NmRmNDMwY2E1OQ"
+        "stream_url": "MTc5NDc6NzQxZWM4NmRmNDMwY2E1OQ",
+        "url": "MTc5NDc6NzQxZWM4NmRmNDMwY2E1OQ"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADDAwAAvKpQUUzHPdjSE9FaBYE",
+        "quality": "720p",
+        "stream_url": "MTIzMTM6YjkzYjg4NDU1NTI1NWFlNQ"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "646380-don-t-look-up",
