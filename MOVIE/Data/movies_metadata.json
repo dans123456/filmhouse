@@ -1,5 +1,45 @@
 [
   {
+    "csv_id": "940009-ray-gunn",
+    "tmdb_id": 940009,
+    "imdb_id": "",
+    "title": "Ray Gunn",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Animated Movies",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Animation",
+      "Science Fiction",
+      "Crime",
+      "Mystery"
+    ],
+    "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+    "poster": "https://image.tmdb.org/t/p/w500/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/hhBoWDKmq9u8V2qi0Rtm3XGiydn.jpg",
+    "rating": 7.9,
+    "release_date": "2026-12-02",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "oAmCTknTA6I",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADew0AAvKpQUV2G2wRr9FN0xYE",
+        "quality": "720p"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADgg0AAvKpQUVpCfi71KLDmBYE",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
     "csv_id": "1480790-the-sin-trade",
     "tmdb_id": 1480790,
     "imdb_id": "",
