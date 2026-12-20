@@ -24,12 +24,56 @@
     "director": "",
     "trailer": "pWdt8WMCqnc",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg",
+    "stream_links": [
+      {
+        "episode": 1,
+        "season": 1,
+        "stream_url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg",
+        "url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg"
+      },
+      {
+        "episode": 2,
+        "season": 1,
+        "stream_url": "MTgyNjI6ODUwYjQ0NmQ1NjMzNjE1Mg",
+        "url": "MTgyNjI6ODUwYjQ0NmQ1NjMzNjE1Mg"
+      },
+      {
+        "episode": 3,
+        "season": 1,
+        "stream_url": "MTgyNjM6ZTc1NjA2NTI2YjgwNWE2ZA",
+        "url": "MTgyNjM6ZTc1NjA2NTI2YjgwNWE2ZA"
+      },
+      {
+        "episode": 4,
+        "season": 1,
+        "stream_url": "MTgyNjQ6MjViMGYwM2FjYWVjNWQ2Mg",
+        "url": "MTgyNjQ6MjViMGYwM2FjYWVjNWQ2Mg"
+      },
+      {
+        "episode": 5,
+        "season": 1,
+        "stream_url": "MTgyNjU6MjYyMjdhNDY1YmZkZGFkMQ",
+        "url": "MTgyNjU6MjYyMjdhNDY1YmZkZGFkMQ"
+      },
+      {
+        "episode": 6,
+        "season": 1,
+        "stream_url": "MTgyNjY6OGE2NThiNDM4MTYzODdlMA",
+        "url": "MTgyNjY6OGE2NThiNDM4MTYzODdlMA"
+      },
+      {
+        "episode": 7,
+        "season": 1,
+        "stream_url": "MTgyNjc6ODBlZGUyZWJiMDU0YTg1MQ",
+        "url": "MTgyNjc6ODBlZGUyZWJiMDU0YTg1MQ"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD-AsAAvKpQUWOohy61zEmzBYE",
-        "season": "Season 1"
+        "season": "Season 1",
+        "stream_url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg"
       }
     ],
     "status": "Ongoing",
