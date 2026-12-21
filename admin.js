@@ -11807,7 +11807,7 @@ window.openActive24hModal = async function () {
             const uid = String(doc.id);
             if (adminSet.has(uid)) return;
             const d = doc.data() || {};
-            const la = d.lastActive;
+            const la = d.lastActive || d.lastSeen || d.updatedAt || d.lastLogin || d.createdAt;
             let ms = 0;
             if (la && typeof la.toMillis === "function") ms = la.toMillis();
             else if (la && typeof la.seconds === "number") ms = la.seconds * 1000;
