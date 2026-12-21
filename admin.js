@@ -9687,6 +9687,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (btnCloseBatchModal && batchModal) {
+        btnCloseBatchModal.addEventListener("click", () => {
+            batchModal.classList.remove("active");
+        });
+    }
+
+    if (batchModal) {
+        batchModal.addEventListener("click", (e) => {
+            if (e.target === batchModal) {
+                batchModal.classList.remove("active");
+            }
+        });
+    }
+
     function updateInputCounter() {
         if (!batchTitlesInput || !batchInputCounter) return;
         const lines = batchTitlesInput.value.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
