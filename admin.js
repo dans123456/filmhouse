@@ -7611,6 +7611,19 @@ function listenToActiveStreamers() {
 
         primaryStreamersMap = nextPrimary;
         recomputeAndRenderActiveStreamers();
+        if (!window._activeStreamersPruneTimer) {
+            window._activeStreamersPruneTimer = setInterval(() => {
+                const tNow = Date.now();
+                let changed = false;
+                primaryStreamersMap.forEach((v, k) => {
+                    if (tNow - (v.lastHeartbeatMs || 0) >= 120000) {
+                        primaryStreamersMap.delete(k);
+                        changed = true;
+                    }
+                });
+                if (changed) recomputeAndRenderActiveStreamers();
+            }, 30000);
+        }
     }, err => {
         console.warn("settings/active_streamers listener notice:", err);
     });
