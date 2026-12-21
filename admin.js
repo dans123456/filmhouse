@@ -7587,7 +7587,7 @@ function listenToActiveStreamers() {
                 const s = data[key];
                 if (!s || typeof s !== "object") return;
 
-                const hb = s.lastHeartbeatMs || s.startedAtMs || now;
+                const hb = s.lastHeartbeatMs || s.startedAtMs || 0;
                 const diff = now - hb;
 
                 // Active if heartbeat is within last 120 seconds (tolerant of clock skew)
