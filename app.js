@@ -1,4 +1,3 @@
-ir
 // Reset any stale audio track overrides on startup so high-speed direct stream is always default
 try { localStorage.removeItem("fh_audio_pref"); } catch (_) { }
 
