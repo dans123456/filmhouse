@@ -857,9 +857,9 @@
             </div>
             <div class="stat-lbl">Total Registered Users</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card stat-card-interactive" id="stat-active-24h-card" onclick="openActive24hModal()" style="cursor: pointer;" title="Tap to see users active in last 24h">
             <div class="stat-num" id="stat-active-today">0</div>
-            <div class="stat-lbl">Active in last 24h</div>
+            <div class="stat-lbl">Active in last 24h <span style="opacity:0.7;font-size:9px;">(Tap →)</span></div>
         </div>
         <div class="stat-card">
             <div class="stat-num" id="stat-requests">0</div>
@@ -1925,6 +1925,6 @@
     </div>
 
     <script src="seriesSchema.js?v=4"></script>
-    <script src="admin.js?v=139"></script>
+    <script src="admin.js?v=140"></script>
 </body>
 </html>

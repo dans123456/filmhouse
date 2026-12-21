@@ -11742,3 +11742,115 @@ window.startTrackingSeries = async function (csvId, tmdbId) {
         sel.value = trimmed;
     });
 })();
+
+
+// Tappable "Active in Last 24h" Modal (Non-admin users + Visit counts + New/Returning + Sort + Search)
+window.openActive24hModal = async function () {
+    let modal = document.getElementById("active-24h-modal");
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "active-24h-modal";
+        modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:14px;";
+        modal.innerHTML = `
+            <div style="width:100%;max-width:460px;max-height:82vh;background:#121521;border:1px solid rgba(255,188,0,0.3);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.08);">
+                    <span style="font-weight:800;font-size:14px;color:#ffbc00;">👥 Active in Last 24h (No Admins)</span>
+                    <button id="active-24h-close" type="button" style="background:rgba(255,255,255,0.1);color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:700;">✕</button>
+                </div>
+                <div style="padding:10px 14px;display:flex;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);">
+                    <input id="active-24h-search" type="text" placeholder="Search name, @username, ID..." style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:7px 10px;color:#fff;font-size:12px;outline:none;">
+                    <select id="active-24h-sort" style="background:#1c2033;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:7px 8px;color:#fff;font-size:11.5px;">
+                        <option value="recent">Most Recent</option>
+                        <option value="visits">Most Visits</option>
+                    </select>
+                </div>
+                <div id="active-24h-list" style="flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="text-align:center;color:#94a3b8;padding:24px;font-size:12px;">Loading active users...</div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        document.getElementById("active-24h-close").onclick = () => { modal.style.display = "none"; };
+        modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+    }
+    modal.style.display = "flex";
+
+    const listEl = document.getElementById("active-24h-list");
+    const searchEl = document.getElementById("active-24h-search");
+    const sortEl = document.getElementById("active-24h-sort");
+    if (listEl) listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:24px;font-size:12px;">Loading active users...</div>`;
+
+    try {
+        const cutoffMs = Date.now() - 24 * 60 * 60 * 1000;
+        const adminSet = new Set([
+            ...(window.cachedMasterAdminIds || []),
+            ...(window.cachedSlaveAdminIds || []),
+            "1329840839", "1175336733"
+        ].map(x => String(x)));
+
+        const snap = await db.collection("users").get();
+        let activeUsers = [];
+        snap.forEach(doc => {
+            const uid = String(doc.id);
+            if (adminSet.has(uid)) return;
+            const d = doc.data() || {};
+            const la = d.lastActive;
+            let ms = 0;
+            if (la && typeof la.toMillis === "function") ms = la.toMillis();
+            else if (la && typeof la.seconds === "number") ms = la.seconds * 1000;
+            else if (typeof la === "number") ms = la;
+            else if (typeof la === "string") ms = Date.parse(la) || 0;
+
+            if (ms >= cutoffMs) {
+                activeUsers.push({
+                    id: uid,
+                    name: d.firstName || d.name || d.username || `User ${uid}`,
+                    username: d.username ? `@${d.username}` : "",
+                    visits: Number(d.visitCount || 1),
+                    points: Number(d.points || 0),
+                    lastActiveMs: ms
+                });
+            }
+        });
+
+        const statEl = document.getElementById("stat-active-today");
+        if (statEl) statEl.textContent = String(activeUsers.length);
+
+        const renderList = () => {
+            const q = (searchEl?.value || "").toLowerCase().trim();
+            const sortMode = sortEl?.value || "recent";
+            let filtered = activeUsers.filter(u => !q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q) || u.id.includes(q));
+            filtered.sort((a, b) => sortMode === "visits" ? (b.visits - a.visits) : (b.lastActiveMs - a.lastActiveMs));
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:24px;font-size:12px;">No non-admin users active in the last 24h.</div>`;
+                return;
+            }
+            listEl.innerHTML = filtered.map(u => {
+                const minsAgo = Math.max(1, Math.floor((Date.now() - u.lastActiveMs) / 60000));
+                const agoLabel = minsAgo < 60 ? `${minsAgo}m ago` : `${Math.floor(minsAgo / 60)}h ago`;
+                const badge = u.visits <= 1 ? `<span style="background:rgba(16,185,129,0.18);color:#34d399;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;">🆕 New</span>` : `<span style="background:rgba(59,130,246,0.18);color:#60a5fa;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;">🔁 ${u.visits} visits</span>`;
+                return `
+                    <div onclick="this.querySelector('.u-det').style.display = this.querySelector('.u-det').style.display === 'none' ? 'block' : 'none'" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;cursor:pointer;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                            <div style="min-width:0;">
+                                <div style="font-weight:700;font-size:12.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name} <span style="color:#94a3b8;font-weight:400;font-size:11px;">${u.username}</span></div>
+                                <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">Active ${agoLabel}</div>
+                            </div>
+                            ${badge}
+                        </div>
+                        <div class="u-det" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06);font-size:11px;color:#cbd5e1;">
+                            ID: <code>${u.id}</code> • Total Visits: <b>${u.visits}</b> • Points: <b>${u.points}</b>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        };
+
+        if (searchEl) searchEl.oninput = renderList;
+        if (sortEl) sortEl.onchange = renderList;
+        renderList();
+    } catch (e) {
+        if (listEl) listEl.innerHTML = `<div style="text-align:center;color:#ef4444;padding:24px;font-size:12px;">Error loading active users: ${e.message}</div>`;
+    }
+};

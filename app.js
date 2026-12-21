@@ -18123,3 +18123,26 @@ setTimeout(() => {
         }
     } catch (_) { }
 }, 800);
+
+
+// Track individual non-admin visits once per session
+(function trackNonAdminVisit() {
+    try {
+        if (sessionStorage.getItem("fh_visit_counted") === "1") return;
+        const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+        const uid = tgUser && tgUser.id ? String(tgUser.id) : "";
+        if (!uid || typeof db === "undefined" || !db) return;
+
+        sessionStorage.setItem("fh_visit_counted", "1");
+        db.collection("settings").doc("admins").get().then(doc => {
+            const data = doc.exists ? (doc.data() || {}) : {};
+            const adminSet = new Set([...(data.ids || []), ...(data.masters || []), ...(data.slaves || [])].map(x => String(x)));
+            if (adminSet.has(uid)) return; // Exclude admins
+
+            db.collection("users").doc(uid).set({
+                visitCount: firebase.firestore.FieldValue.increment(1),
+                lastActive: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true }).catch(() => {});
+        }).catch(() => {});
+    } catch (_) { }
+})();
