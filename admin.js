@@ -6066,7 +6066,10 @@ if (publishBtn) {
     publishBtn.addEventListener("click", async () => {
         const token = (document.getElementById("github-token")?.value.trim()) || (githubToken ? githubToken.trim() : "");
         if (!token) {
-            if (isCurrentUserSlaveAdmin) return;
+            if (isCurrentUserSlaveAdmin) {
+                showToast("✅ Changes are already live in Firestore! (Master Admin handles GitHub backup)", "success");
+                return;
+            }
             alert("Error: Please set your GitHub Personal Access Token (PAT) first in the Settings panel.");
             return;
         }
@@ -9684,19 +9687,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (btnCloseBatchModal && batchModal) {
-        btnCloseBatchModal.addEventListener("click", () => {
-            batchModal.classList.remove("active");
-        });
-    }
-
-    if (batchModal) {
-        batchModal.addEventListener("click", (e) => {
-            if (e.target === batchModal) {
-                batchModal.classList.remove("active");
-            }
-        });
-    }
-
     function updateInputCounter() {
         if (!batchTitlesInput || !batchInputCounter) return;
         const lines = batchTitlesInput.value.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
