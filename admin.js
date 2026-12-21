@@ -1105,6 +1105,7 @@ function renderUsersList() {
     if (!listContainer) return;
 
     listContainer.replaceChildren();
+    if (typeof window.updateBroadcastTargetCountLabel === "function") window.updateBroadcastTargetCountLabel();
 
     const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
     const counts = { all: allUsers.length, active: 0, idle: 0, streamers: 0, downloaders: 0, requesters: 0, vip: 0 };
@@ -1386,6 +1387,7 @@ function renderRequestsList() {
     if (!listContainer) return;
 
     listContainer.replaceChildren();
+    if (typeof window.updateBroadcastTargetCountLabel === "function") window.updateBroadcastTargetCountLabel();
 
     const counts = {};
     const reqSearchEl = document.getElementById("request-search-input") || document.getElementById("requests-search");
@@ -4512,6 +4514,7 @@ function renderCatalogList() {
     if (!listContainer) return;
 
     listContainer.replaceChildren();
+    if (typeof window.updateBroadcastTargetCountLabel === "function") window.updateBroadcastTargetCountLabel();
 
     const catCounts = { all: allCatalogMovies.length, no_download: 0, no_stream: 0, missing_both: 0, series: 0, movie: 0, cam: 0 };
     allCatalogMovies.forEach(m => {
@@ -8866,6 +8869,7 @@ function renderCategoryMovies() {
     if (!listContainer) return;
 
     listContainer.replaceChildren();
+    if (typeof window.updateBroadcastTargetCountLabel === "function") window.updateBroadcastTargetCountLabel();
 
     // Filter movies in active category
     const catMovies = allCatalogMovies.filter(m => {
@@ -8959,7 +8963,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (broadcastTarget) {
                 broadcastTarget.value = "all";
                 if (broadcastUserIdGroup) broadcastUserIdGroup.style.display = "none";
-                updateTargetCountLabel();
+                window.updateBroadcastTargetCountLabel = updateTargetCountLabel;
+    updateTargetCountLabel();
             }
             if (includeBtnCheckbox) {
                 includeBtnCheckbox.checked = true;
@@ -8996,7 +9001,8 @@ document.addEventListener("DOMContentLoaded", () => {
         broadcastTarget.addEventListener("change", () => {
             const val = broadcastTarget.value;
             broadcastUserIdGroup.style.display = val === "single" ? "block" : "none";
-            updateTargetCountLabel();
+            window.updateBroadcastTargetCountLabel = updateTargetCountLabel;
+    updateTargetCountLabel();
         });
     }
 
@@ -9274,6 +9280,7 @@ function renderActivityRankingsFromDocs(docs, cutoffDate, metric, listContainer,
 
     const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10);
     listContainer.replaceChildren();
+    if (typeof window.updateBroadcastTargetCountLabel === "function") window.updateBroadcastTargetCountLabel();
 
     if (sorted.length === 0) {
         listContainer.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 11px; padding: 12px 0;">No ${escapeHTML(pluralUnit)} recorded for this period yet</div>`;
@@ -11073,6 +11080,7 @@ function renderOngoingSeriesList() {
     if (!listContainer) return;
 
     listContainer.replaceChildren();
+    if (typeof window.updateBroadcastTargetCountLabel === "function") window.updateBroadcastTargetCountLabel();
 
     const searchQuery = (document.getElementById("series-search-input")?.value || "").toLowerCase().trim();
 
@@ -11178,12 +11186,14 @@ function renderOngoingSeriesList() {
                 </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-primary btn-sm btn-upload-next-ep" style="font-size: 11px; padding: 6px 14px; font-weight: 700; background: linear-gradient(135deg, #ffbc00 0%, #ff8800 100%); color: #000; border: none; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                    <span>⚡ Upload Ep ${(series.last_uploaded_episode || 0) + 1}</span>
-                </button>
-                <button type="button" class="btn btn-secondary btn-sm btn-finish-season" title="Mark Season Complete & Purge Subscriptions" style="font-size: 11px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-secondary); cursor: pointer;">
-                    <span>🏁 Complete</span>
-                </button>
+                ${(badge && badge.variant === "completed")
+                    ? `<span style="font-size: 11px; font-weight: 700; color: #4cd964; background: rgba(76, 217, 100, 0.12); border: 1px solid rgba(76, 217, 100, 0.3); padding: 6px 12px; border-radius: 6px;">✅ Season Complete</span>`
+                    : `<button type="button" class="btn btn-primary btn-sm btn-upload-next-ep" style="font-size: 11px; padding: 6px 14px; font-weight: 700; background: linear-gradient(135deg, #ffbc00 0%, #ff8800 100%); color: #000; border: none; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        <span>⚡ Upload Ep ${(series.last_uploaded_episode || 0) + 1}</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm btn-finish-season" title="Mark Season Complete & Purge Subscriptions" style="font-size: 11px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-secondary); cursor: pointer;">
+                        <span>🏁 Complete</span>
+                    </button>`}
             </div>
         `;
 
