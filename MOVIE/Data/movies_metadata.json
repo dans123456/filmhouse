@@ -248551,15 +248551,26 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA",
+    "stream_url": "MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA",
     "stream_links": [
       {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA"
+        "quality": "1080p",
+        "stream_url": "MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA",
+        "url": "MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADXgwAAr5aUEWo5DVtqSeKghYE",
+        "quality": "720p",
+        "stream_url": "MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADYgwAAr5aUEVR_dxeefXjfhYE",
+        "quality": "1080p",
+        "stream_url": "MTM0Mzc6YTgzMjkyMjE4YzFkZjMxZA"
+      }
+    ]
   },
   {
     "csv_id": "801526-darlings",
