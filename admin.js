@@ -11877,3 +11877,69 @@ window.openActive24hModal = async function () {
         if (listEl) listEl.innerHTML = `<div style="text-align:center;color:#ef4444;padding:24px;font-size:12px;">Error loading active users: ${e.message}</div>`;
     }
 };
+
+
+// Master Admin "Pending GitHub Backup" Reminder Banner
+(function initMasterBackupReminder() {
+    if (typeof db === "undefined" || !db) return;
+
+    function ensureBanner(show, countOrTime) {
+        let banner = document.getElementById("master-backup-banner");
+        if (!show) {
+            if (banner) banner.style.display = "none";
+            return;
+        }
+        if (!banner) {
+            banner = document.createElement("div");
+            banner.id = "master-backup-banner";
+            banner.style.cssText = "margin:0 auto 12px auto;max-width:1400px;padding:10px 14px;border-radius:10px;background:rgba(255,188,0,0.12);border:1px solid rgba(255,188,0,0.4);color:#ffd700;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:600;";
+            banner.innerHTML = `
+                <span>🟡 Slave Admin made catalog updates — click <b>Publish Changes 🚀</b> to back up to GitHub.</span>
+                <button id="btn-banner-publish-now" type="button" style="background:#ffbc00;color:#000;border:none;border-radius:6px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;">Publish Now 🚀</button>
+            `;
+            const target = document.getElementById("stats-grid") || document.body.firstChild;
+            if (target && target.parentNode) target.parentNode.insertBefore(banner, target);
+            const btn = document.getElementById("btn-banner-publish-now");
+            if (btn) {
+                btn.onclick = () => {
+                    const pub = document.getElementById("btn-publish-catalog");
+                    if (pub) pub.click();
+                };
+            }
+        }
+        banner.style.display = "flex";
+    }
+
+    db.collection("settings").doc("catalog_sync").onSnapshot(doc => {
+        const isSlave = typeof isCurrentUserSlaveAdmin !== "undefined" && isCurrentUserSlaveAdmin;
+        if (isSlave) {
+            ensureBanner(false);
+            return;
+        }
+        const d = doc.exists ? (doc.data() || {}) : {};
+        ensureBanner(Boolean(d.pendingGitHubBackup));
+    }, () => {});
+
+    // Mark pendingGitHubBackup when a Slave Admin saves or clicks Publish
+    window.markPendingGitHubBackup = function () {
+        db.collection("settings").doc("catalog_sync").set({
+            pendingGitHubBackup: true,
+            lastSlaveEditAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch(() => {});
+    };
+
+    // Clear pendingGitHubBackup when Master Admin clicks Publish
+    document.addEventListener("click", (e) => {
+        const pub = e.target && e.target.closest ? e.target.closest("#btn-publish-catalog, #quick-bar-publish-btn") : null;
+        if (!pub) return;
+        const isSlave = typeof isCurrentUserSlaveAdmin !== "undefined" && isCurrentUserSlaveAdmin;
+        if (isSlave) {
+            window.markPendingGitHubBackup();
+        } else {
+            db.collection("settings").doc("catalog_sync").set({
+                pendingGitHubBackup: false,
+                lastMasterPublishAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true }).catch(() => {});
+        }
+    }, true);
+})();
