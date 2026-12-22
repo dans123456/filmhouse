@@ -1,56 +1,5 @@
 [
   {
-    "csv_id": "30980-a-certain-magical-index",
-    "tmdb_id": 30980,
-    "imdb_id": "",
-    "title": "A Certain Magical Index",
-    "type": "Series",
-    "categories": [
-      "Main",
-      "Hollywood/British Series"
-    ],
-    "genres": [
-      "Animation",
-      "Sci-Fi & Fantasy",
-      "Comedy",
-      "Mystery"
-    ],
-    "overview": "Touma Kamijou is a student living in Academy City, a highly advanced place in terms of technology. Despite being gauged as a level zero esper (no powers), he possesses on his right hand the Imagine Breaker, an ability that negates any power whatsoever.\n\nTouma finds a young girl named Index who is trying to run away from Necessarius, a powerful magic organization that she is member of. Blessed with the skill of memorizing any sort of information, she holds 103,000 forbidden magical books within her head.\n\nAs science and magic cross paths, Touma must face several dangers amid espers and magicians who appear in the exciting scientific town.",
-    "poster": "https://image.tmdb.org/t/p/w1280/v3Ka0J3iMte50oiH4cmXPISM3rm.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/73uQJImy9J9w93zFEh8JtdQVOQR.jpg",
-    "rating": 7.4,
-    "release_date": "2008-10-05",
-    "language": "ja",
-    "cast": [],
-    "director": "",
-    "trailer": "",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzODc6MjFhOWMxODc0NGUwZDYxZg",
-    "stream_links": [
-      {
-        "season": 1,
-        "seasonOrPart": "S01E01",
-        "episode": 1,
-        "episodeNum": 1,
-        "quality": "1080P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzODc6MjFhOWMxODc0NGUwZDYxZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzODc6MjFhOWMxODc0NGUwZDYxZg"
-      },
-      {
-        "season": 1,
-        "seasonOrPart": "S01E02",
-        "episode": 2,
-        "episodeNum": 2,
-        "quality": "1080P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzODg6ZDVhN2ExYjZhOGRjYzBmYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzODg6ZDVhN2ExYjZhOGRjYzBmYw"
-      }
-    ],
-    "links": []
-  },
-  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
@@ -3690,6 +3639,87 @@
     ],
     "current_season": 9,
     "last_uploaded_episode": 24
+  },
+  {
+    "csv_id": "30980-a-certain-magical-index",
+    "tmdb_id": 30980,
+    "imdb_id": "",
+    "title": "A Certain Magical Index",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Animation",
+      "Sci-Fi & Fantasy",
+      "Comedy",
+      "Mystery"
+    ],
+    "overview": "Touma Kamijou is a student living in Academy City, a highly advanced place in terms of technology. Despite being gauged as a level zero esper (no powers), he possesses on his right hand the Imagine Breaker, an ability that negates any power whatsoever.\n\nTouma finds a young girl named Index who is trying to run away from Necessarius, a powerful magic organization that she is member of. Blessed with the skill of memorizing any sort of information, she holds 103,000 forbidden magical books within her head.\n\nAs science and magic cross paths, Touma must face several dangers amid espers and magicians who appear in the exciting scientific town.",
+    "poster": "https://image.tmdb.org/t/p/w1280/v3Ka0J3iMte50oiH4cmXPISM3rm.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/73uQJImy9J9w93zFEh8JtdQVOQR.jpg",
+    "rating": 7.4,
+    "release_date": "2008-10-05",
+    "language": "ja",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzODc6MjFhOWMxODc0NGUwZDYxZg",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "1080P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzODc6MjFhOWMxODc0NGUwZDYxZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzODc6MjFhOWMxODc0NGUwZDYxZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzODg6ZDVhN2ExYjZhOGRjYzBmYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzODg6ZDVhN2ExYjZhOGRjYzBmYw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzODk6MzY2YzdlY2RkYmJlYmFjZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzODk6MzY2YzdlY2RkYmJlYmFjZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "1080P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzOTA6ZDc4MDE4MWNiNDFkOWJhZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzOTA6ZDc4MDE4MWNiNDFkOWJhZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzOTE6NTQxZDE3MTBmYTFmODhkNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzOTE6NTQxZDE3MTBmYTFmODhkNQ"
+      }
+    ],
+    "links": []
   },
   {
     "csv_id": "72506-a-centaur-s-life",
