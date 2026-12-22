@@ -1,5 +1,263 @@
 [
   {
+    "csv_id": "44300-a-bridge-to-the-starry-skies",
+    "tmdb_id": 44300,
+    "imdb_id": "",
+    "title": "A Bridge to the Starry Skies",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Sci-Fi & Fantasy"
+    ],
+    "overview": "Kazuma Hoshino moves to the beautiful countryside to take care of his little brother, Ayumu Hoshino. They ended up they getting lost on their way to the Japanese Inn.",
+    "poster": "https://image.tmdb.org/t/p/w1280/dSUsT4JKMLN31XZFJ8ibSb4t0Q3.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/e7W6OX3tPkdazhhgnzB2pLeXXQh.jpg",
+    "rating": 6.2,
+    "release_date": "2011-04-11",
+    "language": "ja",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTU6MWJmOWRlMjk2ZDY3MDllOQ",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "1080P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTU6MWJmOWRlMjk2ZDY3MDllOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTU6MWJmOWRlMjk2ZDY3MDllOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTY6MTIzZTU1YmFiZjc1MDZlNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTY6MTIzZTU1YmFiZjc1MDZlNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTc6MWVlNmRmZmUzZmNmMjViZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTc6MWVlNmRmZmUzZmNmMjViZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "1080P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTg6OTVlYmUxNWU0OWQwYmJkOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTg6OTVlYmUxNWU0OWQwYmJkOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTk6YzdiZjhiOWMyYzA5YTBhYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTk6YzdiZjhiOWMyYzA5YTBhYQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "1080P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjA6MzA2OGM3M2NlZDc5OWE4NQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjA6MzA2OGM3M2NlZDc5OWE4NQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "1080P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjE6Y2Q1N2IzYTZhODk3OTAzNQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjE6Y2Q1N2IzYTZhODk3OTAzNQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "1080P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjI6YzBhZjU4NzljZmNlMjk2MA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjI6YzBhZjU4NzljZmNlMjk2MA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "1080P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjM6N2Y4MjRiYmViNzQ4ZDk0Nw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjM6N2Y4MjRiYmViNzQ4ZDk0Nw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "1080P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjQ6MGU4MjQyYWQyM2Q3OTA4MA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjQ6MGU4MjQyYWQyM2Q3OTA4MA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "1080P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjU6YTBhMDJkMjBjNWUxZDU3OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjU6YTBhMDJkMjBjNWUxZDU3OQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "1080P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjY6NjJmYjA3N2U1YmQyYzZmOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMjY6NjJmYjA3N2U1YmQyYzZmOQ"
+      }
+    ],
+    "links": []
+  },
+  {
+    "csv_id": "249023-north-of-north",
+    "tmdb_id": 249023,
+    "imdb_id": "",
+    "title": "North of North",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Comedy"
+    ],
+    "overview": "A young Inuk woman wants to build a new future for herself after a spontaneous and extremely public exit from her marriage. It won't be easy in a small Arctic town where everybody knows your business.",
+    "poster": "https://image.tmdb.org/t/p/w1280/h1gTM6eEsXqlTh4RykSgM22gIG9.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sDxHU2H98qa7DSpQ0mylVNlRj7X.jpg",
+    "rating": 7,
+    "release_date": "2025-01-07",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzM6MDg4MmIxOTljZjhlNjBlMQ",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzM6MDg4MmIxOTljZjhlNjBlMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzM6MDg4MmIxOTljZjhlNjBlMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzQ6OGVmNzg2N2ZmZTM5NmY0Mw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzQ6OGVmNzg2N2ZmZTM5NmY0Mw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzU6MWNmNTk1Zjg1ZDg1NGIyMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzU6MWNmNTk1Zjg1ZDg1NGIyMw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzY6NDczNjExNDcxZGNkYTYyMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzY6NDczNjExNDcxZGNkYTYyMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzc6MWM4NTUzZjZjYmI0YTFhZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzc6MWM4NTUzZjZjYmI0YTFhZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzg6ZGU3NGI1MDVmNjYyZjRjOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzg6ZGU3NGI1MDVmNjYyZjRjOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzk6ZTc3MjE5NzA3N2RhN2UxNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyNzk6ZTc3MjE5NzA3N2RhN2UxNA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyODA6NDU0ZmVlNDVjNzE5MTMwMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyODA6NDU0ZmVlNDVjNzE5MTMwMQ"
+      }
+    ],
+    "links": []
+  },
+  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
