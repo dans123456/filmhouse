@@ -1,5 +1,155 @@
 [
   {
+    "csv_id": "72506-a-centaur-s-life",
+    "tmdb_id": 72506,
+    "imdb_id": "",
+    "title": "A Centaur's Life",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Sci-Fi & Fantasy"
+    ],
+    "overview": "Kimihara Himeno, also known as \"Hime,\" goes about her life, love, and studies just like any ordinary high school girl. The only difference is that she's a centaur. She enjoys her school life along with classmates of many unique shapes, including Nozomi the draconid, Kyoko the goatfolk, an angelfolk class representative, and Sassas-chan the Antarctican. Hime's younger cousin Shino-chan, her friend Maki-chan, and the class representative's four younger sisters also join the cast in this very cute slice-of-life story about girls who are human, yet aren't!",
+    "poster": "https://image.tmdb.org/t/p/w1280/m3WqZmeXgdjTu6ZieU4wFGjmjR8.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/gPf5EiSL6Cbx1qKCf0vLPBHgsWG.jpg",
+    "rating": 6.5,
+    "release_date": "2017-07-09",
+    "language": "ja",
+    "cast": [],
+    "director": "",
+    "trailer": "",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDQ6YTZhNTJlY2VmMjFhMjgxNw",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "1080P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDQ6YTZhNTJlY2VmMjFhMjgxNw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDQ6YTZhNTJlY2VmMjFhMjgxNw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "1080P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDU6Njk5NjVhMTYyMGY2N2U3Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDU6Njk5NjVhMTYyMGY2N2U3Ng"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "1080P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDY6YjkyMzI2YTU3ZjFlOGEwYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDY6YjkyMzI2YTU3ZjFlOGEwYQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "1080P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDc6MmE5ZTliYjMzOWJkMzQyZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDc6MmE5ZTliYjMzOWJkMzQyZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "1080P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDg6NzJjZDNjYThiNTMwMmY2OA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDg6NzJjZDNjYThiNTMwMmY2OA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "1080P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDk6NzE0MmY5OGRmZTdhMTZkMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNDk6NzE0MmY5OGRmZTdhMTZkMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "1080P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTA6MzBlYWYxMTcyYTA3NTE2Mg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTA6MzBlYWYxMTcyYTA3NTE2Mg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "1080P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTE6ZGEyZTM4ZWVjMDk1YmUyZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTE6ZGEyZTM4ZWVjMDk1YmUyZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "1080P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTI6OTVjNjRkNTkwNmFhYzc0NQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTI6OTVjNjRkNTkwNmFhYzc0NQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "1080P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTM6ZGNhOGJjZTg5OGIyZGRkNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTM6ZGNhOGJjZTg5OGIyZGRkNg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "1080P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTQ6NjJmM2Y3YzYzZjBlM2I0Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTQ6NjJmM2Y3YzYzZjBlM2I0Ng"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "1080P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTU6ZDA5MGU3NjM2ZTg3N2RmNw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzNTU6ZDA5MGU3NjM2ZTg3N2RmNw"
+      }
+    ],
+    "links": []
+  },
+  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
