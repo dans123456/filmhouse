@@ -5522,6 +5522,27 @@ function setupBot(bot, adminBot) {
             executeLibraryScanWorkflow(ctx, false, true, false).catch(e => console.error('[AutoIngest] Background error:', e));
         });
 
+        // Listen for Slave Admin server-side publish requests from Web Admin
+        let _slavePublishBusy = false;
+        db.collection('settings').doc('catalog_sync').onSnapshot(async (doc) => {
+            if (!doc.exists || _slavePublishBusy) return;
+            const d = doc.data() || {};
+            if (!d.publishRequested) return;
+            _slavePublishBusy = true;
+            try {
+                await publishMetadataToGitHub("Server-side publish requested from Web Admin");
+                await db.collection('settings').doc('catalog_sync').set({
+                    publishRequested: false,
+                    pendingGitHubBackup: false,
+                    lastServerPublishAt: admin.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            } catch (e) {
+                console.error('[ServerPublish] Error:', e.message);
+            } finally {
+                _slavePublishBusy = false;
+            }
+        }, () => {});
+
         adminBot.command(['publishcatalog', 'pushcatalog', 'syncgithub'], async (ctx) => {
             const senderId = String(ctx.from?.id || '');
             const isAuthorized = await isAdmin(senderId).catch(() => false);

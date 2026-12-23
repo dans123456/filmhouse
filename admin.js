@@ -2293,10 +2293,6 @@ async function verifyAdminAccess() {
             const el = document.getElementById(id);
             if (el) el.style.display = "none";
         });
-        ["btn-publish-catalog", "quick-bar-publish-btn"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.style.display = "none";
-        });
         const quickStreamBtn = document.querySelector('#admin-mobile-quick-bar [onclick*="openLiveStreamersModal"]');
         if (quickStreamBtn) quickStreamBtn.style.display = "none";
         const quickRankBtn = document.querySelector('#admin-mobile-quick-bar [onclick*="openAdminRankingsModal"]');
@@ -6070,7 +6066,14 @@ if (publishBtn) {
         const token = (document.getElementById("github-token")?.value.trim()) || (githubToken ? githubToken.trim() : "");
         if (!token) {
             if (isCurrentUserSlaveAdmin) {
-                showToast("✅ Changes are already live in Firestore! (Master Admin handles GitHub backup)", "success");
+                db.collection("settings").doc("catalog_sync").set({
+                    publishRequested: true,
+                    requestedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true }).then(() => {
+                    showToast("🚀 Publish queued! Server bot is pushing changes to GitHub...", "success");
+                }).catch(() => {
+                    showToast("❌ Could not queue publish. Try again.", "error");
+                });
                 return;
             }
             alert("Error: Please set your GitHub Personal Access Token (PAT) first in the Settings panel.");
