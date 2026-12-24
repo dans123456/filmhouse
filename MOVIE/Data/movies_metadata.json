@@ -17759,14 +17759,8 @@
     "director": "",
     "trailer": "pWdt8WMCqnc",
     "runtime": "",
-    "stream_url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMDg6NzFmZGU0NTMwY2NiZDUwNA",
     "stream_links": [
-      {
-        "episode": 1,
-        "season": 1,
-        "stream_url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg",
-        "url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg"
-      },
       {
         "episode": 1,
         "season": 1,
@@ -17776,12 +17770,6 @@
         "episodeNum": 1,
         "quality": "1080P",
         "name": "Episode 1"
-      },
-      {
-        "episode": 2,
-        "season": 1,
-        "stream_url": "MTgyNjI6ODUwYjQ0NmQ1NjMzNjE1Mg",
-        "url": "MTgyNjI6ODUwYjQ0NmQ1NjMzNjE1Mg"
       },
       {
         "episode": 2,
@@ -17796,24 +17784,12 @@
       {
         "episode": 3,
         "season": 1,
-        "stream_url": "MTgyNjM6ZTc1NjA2NTI2YjgwNWE2ZA",
-        "url": "MTgyNjM6ZTc1NjA2NTI2YjgwNWE2ZA"
-      },
-      {
-        "episode": 3,
-        "season": 1,
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTA6Mjc3ODI2YzJhNjdhN2Q5MQ",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTA6Mjc3ODI2YzJhNjdhN2Q5MQ",
         "seasonOrPart": "S01E03",
         "episodeNum": 3,
         "quality": "1080P",
         "name": "Episode 3"
-      },
-      {
-        "episode": 4,
-        "season": 1,
-        "stream_url": "MTgyNjQ6MjViMGYwM2FjYWVjNWQ2Mg",
-        "url": "MTgyNjQ6MjViMGYwM2FjYWVjNWQ2Mg"
       },
       {
         "episode": 4,
@@ -17828,24 +17804,12 @@
       {
         "episode": 5,
         "season": 1,
-        "stream_url": "MTgyNjU6MjYyMjdhNDY1YmZkZGFkMQ",
-        "url": "MTgyNjU6MjYyMjdhNDY1YmZkZGFkMQ"
-      },
-      {
-        "episode": 5,
-        "season": 1,
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTI6MDI2MmRkNWNhZDM1MzYxYg",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTI6MDI2MmRkNWNhZDM1MzYxYg",
         "seasonOrPart": "S01E05",
         "episodeNum": 5,
         "quality": "1080P",
         "name": "Episode 5"
-      },
-      {
-        "episode": 6,
-        "season": 1,
-        "stream_url": "MTgyNjY6OGE2NThiNDM4MTYzODdlMA",
-        "url": "MTgyNjY6OGE2NThiNDM4MTYzODdlMA"
       },
       {
         "episode": 6,
@@ -17860,18 +17824,22 @@
       {
         "episode": 7,
         "season": 1,
-        "stream_url": "MTgyNjc6ODBlZGUyZWJiMDU0YTg1MQ",
-        "url": "MTgyNjc6ODBlZGUyZWJiMDU0YTg1MQ"
-      },
-      {
-        "episode": 7,
-        "season": 1,
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTQ6MDJmNGJhNjUzYTc1MDdjYw",
         "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMTQ6MDJmNGJhNjUzYTc1MDdjYw",
         "seasonOrPart": "S01E07",
         "episodeNum": 7,
         "quality": "1080P",
         "name": "Episode 7"
+      },
+      {
+        "episode": 8,
+        "episodeNum": 8,
+        "season": 1,
+        "quality": "720p",
+        "name": "Episode 8",
+        "seasonOrPart": "S01E08",
+        "stream_url": "MTk0OTM6YWY3ZjY2NWIxNjY1NzY0Yw",
+        "url": "MTk0OTM6YWY3ZjY2NWIxNjY1NzY0Yw"
       }
     ],
     "links": [
@@ -17879,12 +17847,18 @@
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD-AsAAvKpQUWOohy61zEmzBYE",
         "season": "Season 1",
         "stream_url": "MTgyNjE6NmFhNDJlYmU3OGEzMDQyMg"
+      },
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQAD2xQAAtV0aUXCMzZTCgThZhYE",
+        "season": "Season 1 Ep 8"
       }
     ],
-    "status": "Ongoing",
-    "is_ongoing": true,
+    "status": "Completed",
+    "is_ongoing": false,
     "current_season": 1,
-    "last_uploaded_episode": 0
+    "last_uploaded_episode": 8,
+    "total_episodes": 8,
+    "next_air_date": "2026-12-23"
   },
   {
     "title": "The Fantastic 4: First Steps",
