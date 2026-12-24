@@ -6065,7 +6065,8 @@ if (publishBtn) {
     publishBtn.addEventListener("click", async () => {
         const token = (document.getElementById("github-token")?.value.trim()) || (githubToken ? githubToken.trim() : "");
         if (!token) {
-            if (isCurrentUserSlaveAdmin) {
+            const settingsHidden = document.getElementById("settings-panel")?.style.display === "none";
+            if ((typeof isCurrentUserSlaveAdmin !== "undefined" && isCurrentUserSlaveAdmin) || settingsHidden) {
                 db.collection("settings").doc("catalog_sync").set({
                     publishRequested: true,
                     requestedAt: firebase.firestore.FieldValue.serverTimestamp()
