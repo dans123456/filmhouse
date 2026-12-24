@@ -3393,6 +3393,9 @@ function renderFeaturedGrid(preservePagination = false) {
     // Filter by active category (or search globally if search term is active)
     let list = state.movies;
     if (!state.searchQuery) {
+        if (state.activeCategory === "Main" && !filtersActive && window._seasonalShownIds && window._seasonalShownIds.size > 0) {
+            list = list.filter(m => !window._seasonalShownIds.has(m.csv_id));
+        }
         if (state.activeCategory !== "Main") {
             // Local matching titles with links
             list = list.filter(m => matchesMovieCategory(m, state.activeCategory) && m.links && m.links.length > 0);
@@ -3828,9 +3831,11 @@ function renderSeasonalCollection() {
     }).slice(0, 20);
 
     if (matches.length === 0) {
+        window._seasonalShownIds = new Set();
         if (wrapper) wrapper.style.display = "none";
         return;
     }
+    window._seasonalShownIds = new Set(matches.map(m => m.csv_id).filter(Boolean));
 
     if (!wrapper) {
         wrapper = document.createElement("div");
