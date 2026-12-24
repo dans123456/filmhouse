@@ -3819,7 +3819,7 @@ function renderSeasonalCollection() {
         return;
     }
 
-    const matches = state.movies.filter(m => {
+    const allMatches = state.movies.filter(m => {
         if (!m || !m.title) return false;
         const hay = `${m.title} ${m.overview || ""} ${(m.genres || []).join(" ")}`.toLowerCase();
         const kwHit = (season.keywords || []).some(kw => hay.includes(kw));
@@ -3828,7 +3828,12 @@ function renderSeasonalCollection() {
             return m.genres.some(g => season.genres.some(sg => String(g).toLowerCase() === sg.toLowerCase()));
         }
         return false;
-    }).slice(0, 20);
+    });
+    for (let i = allMatches.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allMatches[i], allMatches[j]] = [allMatches[j], allMatches[i]];
+    }
+    const matches = allMatches.slice(0, 20);
 
     if (matches.length === 0) {
         window._seasonalShownIds = new Set();
