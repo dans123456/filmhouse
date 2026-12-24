@@ -6065,19 +6065,14 @@ if (publishBtn) {
     publishBtn.addEventListener("click", async () => {
         const token = (document.getElementById("github-token")?.value.trim()) || (githubToken ? githubToken.trim() : "");
         if (!token) {
-            const settingsHidden = document.getElementById("settings-panel")?.style.display === "none";
-            if ((typeof isCurrentUserSlaveAdmin !== "undefined" && isCurrentUserSlaveAdmin) || settingsHidden) {
-                db.collection("settings").doc("catalog_sync").set({
-                    publishRequested: true,
-                    requestedAt: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true }).then(() => {
-                    showToast("🚀 Publish queued! Server bot is pushing changes to GitHub...", "success");
-                }).catch(() => {
-                    showToast("❌ Could not queue publish. Try again.", "error");
-                });
-                return;
-            }
-            alert("Error: Please set your GitHub Personal Access Token (PAT) first in the Settings panel.");
+            db.collection("settings").doc("catalog_sync").set({
+                publishRequested: true,
+                requestedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true }).then(() => {
+                showToast("🚀 Publish queued! Server bot is pushing changes to GitHub...", "success");
+            }).catch(() => {
+                showToast("❌ Could not queue publish. Try again.", "error");
+            });
             return;
         }
 
