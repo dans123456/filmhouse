@@ -1,120 +1,132 @@
 [
   {
-    "csv_id": "1393964-after-the-silence",
-    "tmdb_id": 1393964,
+    "csv_id": "287620-stuart-fails-to-save-the-universe",
+    "tmdb_id": 287620,
     "imdb_id": "",
-    "title": "After the Silence",
-    "type": "Movie",
+    "title": "Stuart Fails to Save the Universe",
+    "type": "Series",
     "categories": [
       "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Mystery",
-      "Thriller"
-    ],
-    "overview": "When his sister vanishes without a trace, a former true-crime podcaster returns to rural New England and finds himself locked in a dangerous game with a powerful man and drawn to a grieving widow who may be his only ally.",
-    "poster": "https://image.tmdb.org/t/p/w500/9Iz5KhFlc46UxvxteAcBliwkdXy.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/lwMiVCUkNjtiz1kC4YtKBxio8UI.jpg",
-    "rating": 7.4,
-    "release_date": "2026-12-18",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "EV2qSXsLT-E",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTQ6Zjg2NGU5ODJjMTdjZWI4NA",
-    "stream_links": [
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTQ6Zjg2NGU5ODJjMTdjZWI4NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTQ6Zjg2NGU5ODJjMTdjZWI4NA"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADHQsAA9t5RZH35uGgfs1lFgQ",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "csv_id": "1744003-the-secret-lives-of-baba-segi-s-wives",
-    "tmdb_id": 1744003,
-    "imdb_id": "",
-    "title": "The Secret Lives of Baba Segi's Wives",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "African"
+      "Hollywood/British Series"
     ],
     "genres": [
       "Comedy",
-      "Drama",
-      "Romance"
+      "Sci-Fi & Fantasy"
     ],
-    "overview": "A rich patriarch's delicate family falls apart when his youngest of four wives cannot have a child.",
-    "poster": "https://image.tmdb.org/t/p/w500/6khwtQpSPI6MfDrqekz8vMwsYlZ.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/300GlvA8Evvkmy9IqUvt2X9Chch.jpg",
-    "rating": 0.5,
-    "release_date": "2026-12-04",
-    "language": "yo",
-    "cast": [],
-    "director": "",
-    "trailer": "_e55mukOB8Y",
-    "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTY6YjIyMTczZDYwMjQ4Yjc3ZA",
-    "stream_links": [
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTY6YjIyMTczZDYwMjQ4Yjc3ZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTY6YjIyMTczZDYwMjQ4Yjc3ZA"
-      }
-    ],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADjwsAA9t5Ret7Nxu2GRwMFgQ",
-        "quality": "1080p"
-      }
-    ]
-  },
-  {
-    "csv_id": "1559982-give-me-some-sugah",
-    "tmdb_id": 1559982,
-    "imdb_id": "",
-    "title": "Give Me Some Sugah",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Drama"
-    ],
-    "overview": "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in the unexpected.",
-    "poster": "https://image.tmdb.org/t/p/w500/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
-    "rating": 7.8,
-    "release_date": "2026-12-16",
+    "overview": "After accidentally creating a new multiverse, comic book store owner Stuart Bloom must locate a quantum-interference device to restore reality.",
+    "poster": "https://image.tmdb.org/t/p/w1280/txj8ujTZwGUjpCdhCsQBnTlh4aS.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/nW7oUFiJrIWwll4mZ8tYays7XRm.jpg",
+    "rating": 8,
+    "release_date": "2026-07-23",
     "language": "en",
     "cast": [],
     "director": "",
-    "trailer": "tLdpJLVaVRQ",
+    "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTg6MjMzNTNiNjA4MjM3ZDJhYQ",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTk6MDdkZmE1OWVhMmNhMGJjMA",
     "stream_links": [
       {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTg6MjMzNTNiNjA4MjM3ZDJhYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTg6MjMzNTNiNjA4MjM3ZDJhYQ"
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTk6MDdkZmE1OWVhMmNhMGJjMA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTk6MDdkZmE1OWVhMmNhMGJjMA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDA6ZWQ5MTc2NzU0NjI0NTJhMA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDA6ZWQ5MTc2NzU0NjI0NTJhMA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDE6YWIxODIwMDU0MzI0OGJhMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDE6YWIxODIwMDU0MzI0OGJhMw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDI6ZDIxZTZiOGNiZWRjZWRiNg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDI6ZDIxZTZiOGNiZWRjZWRiNg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDM6ZTdiYzQwZmJlYWMxOGFmOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDM6ZTdiYzQwZmJlYWMxOGFmOA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDQ6N2Y3MDdiNDEwYjlhN2RhMg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDQ6N2Y3MDdiNDEwYjlhN2RhMg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDU6NzNkMDNiMzZkZTFhZjVhYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDU6NzNkMDNiMzZkZTFhZjVhYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDY6OWFhMWQyMzBkNjA1MGQwOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDY6OWFhMWQyMzBkNjA1MGQwOQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDc6Nzk3OWU1ZGJlZWRhMGFlYg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDc6Nzk3OWU1ZGJlZWRhMGFlYg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "720P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDg6NWRlYjRhMWUxOTMwNzM3NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MDg6NWRlYjRhMWUxOTMwNzM3NA"
       }
     ],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD4wsAA9t5RZSFF3hvsZs3FgQ",
-        "quality": "720p"
-      }
-    ]
+    "links": []
   },
   {
     "csv_id": "4574-x-men",
@@ -3931,6 +3943,123 @@
     ],
     "current_season": 1,
     "last_uploaded_episode": 14
+  },
+  {
+    "csv_id": "1393964-after-the-silence",
+    "tmdb_id": 1393964,
+    "imdb_id": "",
+    "title": "After the Silence",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "overview": "When his sister vanishes without a trace, a former true-crime podcaster returns to rural New England and finds himself locked in a dangerous game with a powerful man and drawn to a grieving widow who may be his only ally.",
+    "poster": "https://image.tmdb.org/t/p/w500/9Iz5KhFlc46UxvxteAcBliwkdXy.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/lwMiVCUkNjtiz1kC4YtKBxio8UI.jpg",
+    "rating": 7.4,
+    "release_date": "2026-12-18",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "EV2qSXsLT-E",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTQ6Zjg2NGU5ODJjMTdjZWI4NA",
+    "stream_links": [
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTQ6Zjg2NGU5ODJjMTdjZWI4NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTQ6Zjg2NGU5ODJjMTdjZWI4NA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADHQsAA9t5RZH35uGgfs1lFgQ",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "csv_id": "1744003-the-secret-lives-of-baba-segi-s-wives",
+    "tmdb_id": 1744003,
+    "imdb_id": "",
+    "title": "The Secret Lives of Baba Segi's Wives",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "African"
+    ],
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "overview": "A rich patriarch's delicate family falls apart when his youngest of four wives cannot have a child.",
+    "poster": "https://image.tmdb.org/t/p/w500/6khwtQpSPI6MfDrqekz8vMwsYlZ.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/300GlvA8Evvkmy9IqUvt2X9Chch.jpg",
+    "rating": 0.5,
+    "release_date": "2026-12-04",
+    "language": "yo",
+    "cast": [],
+    "director": "",
+    "trailer": "_e55mukOB8Y",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTY6YjIyMTczZDYwMjQ4Yjc3ZA",
+    "stream_links": [
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTY6YjIyMTczZDYwMjQ4Yjc3ZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTY6YjIyMTczZDYwMjQ4Yjc3ZA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADjwsAA9t5Ret7Nxu2GRwMFgQ",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
+    "csv_id": "1559982-give-me-some-sugah",
+    "tmdb_id": 1559982,
+    "imdb_id": "",
+    "title": "Give Me Some Sugah",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "overview": "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in the unexpected.",
+    "poster": "https://image.tmdb.org/t/p/w500/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
+    "rating": 7.8,
+    "release_date": "2026-12-16",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "tLdpJLVaVRQ",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTg6MjMzNTNiNjA4MjM3ZDJhYQ",
+    "stream_links": [
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTg6MjMzNTNiNjA4MjM3ZDJhYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk0OTg6MjMzNTNiNjA4MjM3ZDJhYQ"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD4wsAA9t5RZSFF3hvsZs3FgQ",
+        "quality": "720p"
+      }
+    ]
   },
   {
     "csv_id": "110093-when-a-man-loves-a-woman",
