@@ -6104,6 +6104,15 @@ function renderMediaDownloadRows(movie, container) {
             }
         });
 
+        if (seasonMap.size === 0 && Array.isArray(movie.links) && movie.links.length > 0) {
+            movie.links.forEach((lnk, idx) => {
+                const u = typeof lnk === "string" ? lnk : (lnk.url || lnk.link || "");
+                if (!u) return;
+                const lbl = (lnk && (lnk.quality || lnk.label)) ? String(lnk.quality || lnk.label) : `Download ${idx + 1}`;
+                seasonMap.set(lbl, { url: u, size: lnk.size || "", seasonLabel: lbl });
+            });
+        }
+
         if (seasonMap.size === 0) {
             const emptyBox = document.createElement("div");
             emptyBox.style.cssText = "text-align: center; padding: 18px 12px; color: var(--text-secondary); font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 8px;";
