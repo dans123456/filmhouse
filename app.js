@@ -11097,7 +11097,6 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
     modal.classList.add("active");
     if (typeof triggerHaptic === "function") triggerHaptic("notification");
-}
 
 // Helper to fetch total season count for a TV Series from TMDB
 async function fetchTvSeriesTotalSeasons(movie) {
