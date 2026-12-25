@@ -3774,6 +3774,14 @@ function getActiveSeasonalCollection(now = new Date()) {
     const month = now.getMonth() + 1;
     const day = now.getDate();
 
+    if (month === 1) {
+        return {
+            id: "newyear",
+            title: "🎆 New Year Blockbusters & Top Picks",
+            keywords: ["new year", "2026", "2025", "party", "celebration"],
+            genres: ["Action", "Comedy", "Adventure"]
+        };
+    }
     if (month === 12) {
         return {
             id: "christmas",
@@ -18153,4 +18161,21 @@ setTimeout(() => {
             }, { merge: true }).catch(() => {});
         }).catch(() => {});
     } catch (_) { }
+})();
+
+
+// Automatic Seasonal Theme (Dec: Christmas, Jan: New Year)
+(function applySeasonalAppTheme() {
+    const m = new Date().getMonth() + 1;
+    if (m === 12) {
+        document.body.classList.add("theme-christmas");
+    } else if (m === 1) {
+        document.body.classList.add("theme-newyear");
+    }
+    window.getSeasonalRequestToast = function (title) {
+        const t = title || "your title";
+        if (m === 12) return `🎄✨ Ho ho ho! "${t}" is on Santa's list! We'll notify you as soon as it's ready. 🍿`;
+        if (m === 1) return `🎆✨ New Year, New Movies! "${t}" has been requested — we'll notify you soon! 🥂`;
+        return `✅ Request submitted for "${t}"! We'll notify you when it's ready.`;
+    };
 })();

@@ -9825,3 +9825,36 @@ process.on("uncaughtException", (error) => {
 });
 
 init();
+
+
+// Seasonal Request / Fulfill Message Helper (Dec: Christmas, Jan: New Year)
+function getSeasonalBotTheme() {
+    const m = new Date().getMonth() + 1;
+    if (m === 12) return "christmas";
+    if (m === 1) return "newyear";
+    return null;
+}
+
+function formatSeasonalRequestReply(title) {
+    const t = getSeasonalBotTheme();
+    if (t === "christmas") return `🎄✨ Ho ho ho! Your request for "${title}" is on Santa's list! We'll notify you as soon as it's ready. 🍿`;
+    if (t === "newyear") return `🎆✨ New Year, New Movies! Your request for "${title}" is queued! We'll notify you as soon as it's ready. 🥂`;
+    return `✅ Your request for "${title}" has been received! We'll notify you when it's ready.`;
+}
+
+function formatSeasonalFulfillReply(title, isStream) {
+    const t = getSeasonalBotTheme();
+    if (t === "christmas") {
+        return isStream
+            ? `🎄🎬 Lights, Camera, Christmas! "${title}" is now live to stream in Film House! Grab your popcorn and press play! 🍿🔥`
+            : `🎁🎄 Your Christmas Gift is Ready! "${title}" is now available to download in Film House! 🍿✨`;
+    }
+    if (t === "newyear") {
+        return isStream
+            ? `🎆🎬 Happy New Year! "${title}" is now live to stream in Film House! 🥂🍿`
+            : `🎆🎁 Happy New Year! "${title}" is now ready to download in Film House! 🥂✨`;
+    }
+    return isStream
+        ? `▶️ "${title}" is now live to stream in Film House!`
+        : `📥 "${title}" is now available to download in Film House!`;
+}
