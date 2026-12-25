@@ -18174,6 +18174,16 @@ setTimeout(() => {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swapXmasLogos);
     } else if (m === 1) {
         document.body.classList.add("theme-newyear");
+        const swapNyLogos = () => {
+            document.querySelectorAll('img[src*="FilmHouse"], .splash-logo img, header img').forEach(img => {
+                if (!img.src.includes("FilmHouse_NewYear.jpg")) {
+                    img.src = "MOVIE/img/FilmHouse_NewYear.jpg";
+                    img.style.borderRadius = "10px";
+                }
+            });
+        };
+        swapNyLogos();
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swapNyLogos);
     }
     window.getSeasonalRequestToast = function (title) {
         const t = title || "your title";

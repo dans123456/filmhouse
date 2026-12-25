@@ -6719,14 +6719,15 @@ function setupBot(bot, adminBot) {
             ]
         };
 
-        // Determine best photo source: Seasonal Christmas logo in Dec > Custom > Cached > Local > GitHub Raw CDN
-        const _isXmas = typeof getSeasonalBotTheme === "function" && getSeasonalBotTheme() === "christmas";
-        const localImagePath = path.join(__dirname, "MOVIE", "img", _isXmas ? "FilmHouse_Christmas.jpg" : "FilmHouse.png");
-        const defaultCdnUrl = _isXmas
-            ? "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/img/FilmHouse_Christmas.jpg"
-            : "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/img/FilmHouse.png";
+        // Determine best photo source: Seasonal Christmas/NewYear logo > Custom > Cached > Local > GitHub Raw CDN
+        const _seasonTheme = typeof getSeasonalBotTheme === "function" ? getSeasonalBotTheme() : null;
+        const _isXmas = _seasonTheme === "christmas";
+        const _isNy = _seasonTheme === "newyear";
+        const _seasonalFile = _isXmas ? "FilmHouse_Christmas.jpg" : (_isNy ? "FilmHouse_NewYear.jpg" : "FilmHouse.png");
+        const localImagePath = path.join(__dirname, "MOVIE", "img", _seasonalFile);
+        const defaultCdnUrl = `https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/img/${_seasonalFile}`;
 
-        let photoSource = _isXmas ? null : (welcomePhotoFileId || welcomePhotoUrl || cachedWelcomePhotoFileId);
+        let photoSource = (_isXmas || _isNy) ? null : (welcomePhotoFileId || welcomePhotoUrl || cachedWelcomePhotoFileId);
         if (!photoSource) {
             if (fs.existsSync(localImagePath)) {
                 photoSource = { source: localImagePath };
@@ -9867,3 +9868,49 @@ function formatSeasonalFulfillReply(title, isStream) {
         ? `▶️ "${title}" is now live to stream in Film House!`
         : `📥 "${title}" is now available to download in Film House!`;
 }
+
+
+// One-shot Midnight Jan 1, 2027 New Year Broadcast
+(function scheduleNewYear2027Broadcast() {
+    let nyBusy = false;
+    setInterval(async () => {
+        if (nyBusy) return;
+        const now = Date.now();
+        const target = Date.parse("2027-01-01T00:00:00Z");
+        if (now < target || typeof db === "undefined" || !db || typeof bot === "undefined" || !bot) return;
+        nyBusy = true;
+        try {
+            const syncRef = db.collection("settings").doc("catalog_sync");
+            const syncDoc = await syncRef.get();
+            if (syncDoc.exists && syncDoc.data()?.newYear2027BroadcastSent) return;
+            await syncRef.set({ newYear2027BroadcastSent: true }, { merge: true });
+
+            const nyImg = path.join(__dirname, "MOVIE", "img", "FilmHouse_NewYear.jpg");
+            const caption =
+                "🎆✨ <b>Happy New Year 2027 from Film House!</b> 🥂🍿\n\n" +
+                "Thank you for every movie night, every stream, and every moment you spent with us in 2026. You’re the heart of the Film House family! ❤️🎬\n\n" +
+                "🚀 We’re also working hard to make your experience even greater with exciting new features in 2027!\n\n" +
+                "🌟 <b>Stepping into 2027 together:</b>\n" +
+                "• 🎆 <b>New Year Blockbusters & Top Picks</b> — fresh hits waiting at the top of the app\n" +
+                "• 🎉 <b>Watch Together</b> — share movie nights with friends & family in real time\n" +
+                "• ⚡ <b>Instant Requests</b> — tell us what you want to watch, and we’ll bring it to you\n\n" +
+                "Wishing you a 2027 filled with peace, joy, success, and unforgettable movies! 🥂✨";
+
+            const snap = await db.collection("users").get();
+            for (const doc of snap.docs) {
+                try {
+                    await bot.telegram.sendPhoto(doc.id, { source: nyImg }, {
+                        caption,
+                        parse_mode: "HTML",
+                        reply_markup: { inline_keyboard: [[{ text: "🎬 Open Film House", web_app: { url: "https://dans123456.github.io/filmhouse/" } }]] }
+                    });
+                } catch (_) { }
+                await new Promise(r => setTimeout(r, 45));
+            }
+        } catch (e) {
+            console.error("[NewYear2027Broadcast] Error:", e.message);
+        } finally {
+            nyBusy = false;
+        }
+    }, 60 * 1000);
+})();
