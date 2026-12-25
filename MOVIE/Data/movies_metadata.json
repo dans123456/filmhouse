@@ -23,8 +23,29 @@
     "director": "",
     "trailer": "5wUzpKCAD6k",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTM6NmM0Y2Q1ZmExYzI1ZTU0NA",
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTM6NmM0Y2Q1ZmExYzI1ZTU0NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTM6NmM0Y2Q1ZmExYzI1ZTU0NA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTQ6ODRhNWE2NjRlOTkyYjkxNw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTQ6ODRhNWE2NjRlOTkyYjkxNw"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD5hQAA9t5RcoLes_GQWLgFgQ",
