@@ -6692,7 +6692,13 @@ function setupBot(bot, adminBot) {
                 .replace(/{fullname}/g, escapedFullName)
                 .replace(/{username}/g, username);
         } else {
-            caption = `🍿 <b>Welcome to Film House, ${escapedFullName}!</b> 🍿\n\nTo start downloading movies & series:\n1. Click the <b>Launch Film House 🚀</b> button below to open the movie library.\n2. Tap any movie or season to unlock download links.\n3. Can't find a title? Request it inside the app and we will notify you here directly!\n\n<i>Make sure you join our channel @filmhouse_main to stay updated! 🤟</i>`;
+            const _season = typeof getSeasonalBotTheme === "function" ? getSeasonalBotTheme() : null;
+            const _seasonPrefix = _season === "christmas"
+                ? `🎄✨ <b>Merry Christmas & Welcome to Film House, ${escapedFullName}!</b> 🎅🍿`
+                : (_season === "newyear"
+                    ? `🎆✨ <b>Happy New Year & Welcome to Film House, ${escapedFullName}!</b> 🥂🍿`
+                    : `🍿 <b>Welcome to Film House, ${escapedFullName}!</b> 🍿`);
+            caption = `${_seasonPrefix}\n\nTo start downloading movies & series:\n1. Click the <b>Launch Film House 🚀</b> button below to open the movie library.\n2. Tap any movie or season to unlock download links.\n3. Can't find a title? Request it inside the app and we will notify you here directly!\n\n<i>Make sure you join our channel @filmhouse_main to stay updated! 🤟</i>`;
         }
 
         const replyMarkup = {
@@ -6713,11 +6719,14 @@ function setupBot(bot, adminBot) {
             ]
         };
 
-        // Determine best photo source: Custom fileId > Custom URL > Cached Telegram fileId > Local File > GitHub Raw CDN
-        const localImagePath = path.join(__dirname, "MOVIE", "img", "FilmHouse.png");
-        const defaultCdnUrl = "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/img/FilmHouse.png";
+        // Determine best photo source: Seasonal Christmas logo in Dec > Custom > Cached > Local > GitHub Raw CDN
+        const _isXmas = typeof getSeasonalBotTheme === "function" && getSeasonalBotTheme() === "christmas";
+        const localImagePath = path.join(__dirname, "MOVIE", "img", _isXmas ? "FilmHouse_Christmas.jpg" : "FilmHouse.png");
+        const defaultCdnUrl = _isXmas
+            ? "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/img/FilmHouse_Christmas.jpg"
+            : "https://raw.githubusercontent.com/dans123456/filmhouse/main/MOVIE/img/FilmHouse.png";
 
-        let photoSource = welcomePhotoFileId || welcomePhotoUrl || cachedWelcomePhotoFileId;
+        let photoSource = _isXmas ? null : (welcomePhotoFileId || welcomePhotoUrl || cachedWelcomePhotoFileId);
         if (!photoSource) {
             if (fs.existsSync(localImagePath)) {
                 photoSource = { source: localImagePath };
