@@ -801,7 +801,8 @@
                     <!-- User Mining Header -->
                     <div class="fh-mining-userbar">
                         <div class="fh-mining-user-left">
-                            <img id="mining-user-avatar" src="MOVIE/img/FilmHouse3_nobg.png" alt="Avatar" class="fh-mining-avatar" onerror="this.src='MOVIE/img/FilmHouse3_nobg.png'">
+                            <img id="mining-user-avatar" src="MOVIE/img/FilmHouse3_nobg.png" alt="Avatar"
+                                class="fh-mining-avatar" onerror="this.src='MOVIE/img/FilmHouse3_nobg.png'">
                             <div>
                                 <div id="mining-user-greeting" class="fh-mining-greeting">Hi, Miner</div>
                                 <div id="mining-user-sub" class="fh-mining-subid">Film House Vault</div>
@@ -813,14 +814,19 @@
                     <!-- 3D Film House Coin + Arc Gauge -->
                     <div class="fh-mining-gauge-wrap">
                         <svg class="fh-mining-arc-svg" viewBox="0 0 220 150" aria-hidden="true">
-                            <path class="fh-mining-arc-bg" d="M 24 130 A 86 86 0 1 1 196 130" fill="none" stroke-width="10" stroke-linecap="round" />
-                            <path id="mining-arc-fill" class="fh-mining-arc-fill" d="M 24 130 A 86 86 0 1 1 196 130" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="385" stroke-dashoffset="385" />
+                            <path class="fh-mining-arc-bg" d="M 24 130 A 86 86 0 1 1 196 130" fill="none"
+                                stroke-width="10" stroke-linecap="round" />
+                            <path id="mining-arc-fill" class="fh-mining-arc-fill" d="M 24 130 A 86 86 0 1 1 196 130"
+                                fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="385"
+                                stroke-dashoffset="385" />
                         </svg>
                         <div class="fh-mining-coin-stage">
                             <canvas id="mining-coin-canvas" class="fh-mining-coin-canvas"></canvas>
                             <div class="mining-logo-box fh-mining-2d-fallback" id="mining-logo-box-el">
-                                <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-bg" alt="Film House Logo Background">
-                                <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-fill" alt="Film House Logo Foreground Fill">
+                                <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-bg"
+                                    alt="Film House Logo Background">
+                                <img src="MOVIE/img/FilmHouse3_nobg.png" class="mining-logo-fill"
+                                    alt="Film House Logo Foreground Fill">
                             </div>
                         </div>
                     </div>
@@ -833,8 +839,12 @@
 
                     <!-- Mining Status indicators -->
                     <div class="fh-mining-status-meta">
-                        <span id="mining-status-text" style="font-size: 14px; font-weight: 700; color: #fff; font-family: var(--font-heading);">Mining Inactive</span>
-                        <span id="mining-timer-text" style="font-size: 12px; color: var(--text-muted); font-weight: 600;">8-hour session • Earn 90 points</span>
+                        <span id="mining-status-text"
+                            style="font-size: 14px; font-weight: 700; color: #fff; font-family: var(--font-heading);">Mining
+                            Inactive</span>
+                        <span id="mining-timer-text"
+                            style="font-size: 12px; color: var(--text-muted); font-weight: 600;">8-hour session • Earn
+                            90 points</span>
                     </div>
 
                     <!-- Stats Row -->
@@ -852,12 +862,16 @@
 
                     <!-- Horizontal Progress Bar Indicator -->
                     <div id="mining-progress-container" style="width: 100%; margin-top: 12px; display: none;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; font-weight: 600;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; font-weight: 600;">
                             <span style="color: var(--text-secondary);">Mining Progress:</span>
                             <span id="mining-progress-percent" style="color: var(--primary-color);">0%</span>
                         </div>
-                        <div style="background: rgba(255, 255, 255, 0.06); height: 7px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.04); overflow: hidden; position: relative; width: 100%;">
-                            <div id="mining-progress-fill" style="background: var(--primary-gradient); height: 100%; width: 0%; border-radius: 4px; transition: width 0.5s ease-out;"></div>
+                        <div
+                            style="background: rgba(255, 255, 255, 0.06); height: 7px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.04); overflow: hidden; position: relative; width: 100%;">
+                            <div id="mining-progress-fill"
+                                style="background: var(--primary-gradient); height: 100%; width: 0%; border-radius: 4px; transition: width 0.5s ease-out;">
+                            </div>
                         </div>
                     </div>
 
@@ -870,7 +884,8 @@
                     <div class="fh-mining-boost-card">
                         <div class="fh-mining-boost-title">🎁 Daily Reward</div>
                         <div class="fh-mining-boost-val">⚡ +15–50 pts</div>
-                        <button type="button" id="btn-mining-daily-reward" class="fh-mining-boost-btn">Check-In 🎁</button>
+                        <button type="button" id="btn-mining-daily-reward" class="fh-mining-boost-btn">Check-In
+                            🎁</button>
                     </div>
                     <div class="fh-mining-boost-card">
                         <div class="fh-mining-boost-title">📺 Quick Ad Boost</div>
@@ -2760,27 +2775,40 @@
 
     <script src="seriesSchema.js?v=4"></script>
     <!-- Watch Together Modal -->
-    <div id="watch-party-modal" style="display:none;position:fixed;inset:0;z-index:2147483645;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
-        <div class="modal-content" style="max-width:400px;background:#111522;border:1px solid rgba(255,188,0,0.35);border-radius:16px;padding:20px;color:#fff;">
+    <div id="watch-party-modal"
+        style="display:none;position:fixed;inset:0;z-index:2147483645;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;"
+        onclick="if(event.target===this)this.style.display='none'">
+        <div class="modal-content"
+            style="max-width:400px;background:#111522;border:1px solid rgba(255,188,0,0.35);border-radius:16px;padding:20px;color:#fff;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
                 <h3 style="margin:0;font-size:16px;">🎉 Watch Together</h3>
-                <button type="button" onclick="document.getElementById('watch-party-modal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">×</button>
+                <button type="button" onclick="document.getElementById('watch-party-modal').style.display='none'"
+                    style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">×</button>
             </div>
-            <p id="watch-party-movie-label" style="margin:0 0 10px;font-size:13px;color:var(--primary-color);font-weight:700;"></p>
-            <p style="margin:0 0 12px;font-size:12px;color:#94a3b8;line-height:1.4;">Same moment on every screen (PC & Phone). Share the link below — your friends tap once and join synced!</p>
-            <div id="watch-party-members" style="font-size:12px;color:#cbd5e1;margin-bottom:12px;padding:8px 10px;background:rgba(255,255,255,0.04);border-radius:8px;">Waiting for friends… (1/4 joined)</div>
+            <p id="watch-party-movie-label"
+                style="margin:0 0 10px;font-size:13px;color:var(--primary-color);font-weight:700;"></p>
+            <p style="margin:0 0 12px;font-size:12px;color:#94a3b8;line-height:1.4;">Same moment on every screen (PC &
+                Phone). Share the link below — your friends tap once and join synced!</p>
+            <div id="watch-party-members"
+                style="font-size:12px;color:#cbd5e1;margin-bottom:12px;padding:8px 10px;background:rgba(255,255,255,0.04);border-radius:8px;">
+                Waiting for friends… (1/4 joined)</div>
             <div style="display:flex;gap:8px;margin-bottom:12px;">
-                <input id="watch-party-link-input" type="text" readonly style="flex:1;min-width:0;padding:9px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(0,0,0,0.35);color:#fff;font-size:12px;">
-                <button type="button" id="btn-copy-party-link" style="padding:9px 12px;border-radius:8px;border:none;background:var(--primary-gradient);color:#000;font-weight:800;font-size:12px;cursor:pointer;">Copy</button>
+                <input id="watch-party-link-input" type="text" readonly
+                    style="flex:1;min-width:0;padding:9px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(0,0,0,0.35);color:#fff;font-size:12px;">
+                <button type="button" id="btn-copy-party-link"
+                    style="padding:9px 12px;border-radius:8px;border:none;background:var(--primary-gradient);color:#000;font-weight:800;font-size:12px;cursor:pointer;">Copy</button>
             </div>
             <div style="display:flex;gap:8px;">
-                <button type="button" id="btn-share-party-tg" class="btn btn-primary" style="flex:1;padding:10px;font-size:12px;font-weight:800;border-radius:10px;">Share on Telegram 🚀</button>
-                <button type="button" id="btn-leave-party" class="btn btn-secondary" style="padding:10px 12px;font-size:12px;border-radius:10px;display:none;">Leave</button>
+                <button type="button" id="btn-share-party-tg" class="btn btn-primary"
+                    style="flex:1;padding:10px;font-size:12px;font-weight:800;border-radius:10px;">Share on Telegram
+                    🚀</button>
+                <button type="button" id="btn-leave-party" class="btn btn-secondary"
+                    style="padding:10px 12px;font-size:12px;border-radius:10px;display:none;">Leave</button>
             </div>
         </div>
     </div>
 
-    <script src="app.js?v=200"></script>
+    <script src="app.js?v=201"></script>
     <script src="filmhouse-tour.js?v=5"></script>
 </body>
 

@@ -18162,10 +18162,16 @@ setTimeout(() => {
     const m = new Date().getMonth() + 1;
     if (m === 12) {
         document.body.classList.add("theme-christmas");
-        document.querySelectorAll('img[src*="FilmHouse3"], .splash-logo img, header img').forEach(img => {
-            img.src = "MOVIE/img/FilmHouse_Christmas.jpg";
-            img.style.borderRadius = "10px";
-        });
+        const swapXmasLogos = () => {
+            document.querySelectorAll('img[src*="FilmHouse"], .splash-logo img, header img').forEach(img => {
+                if (!img.src.includes("FilmHouse_Christmas.jpg")) {
+                    img.src = "MOVIE/img/FilmHouse_Christmas.jpg";
+                    img.style.borderRadius = "10px";
+                }
+            });
+        };
+        swapXmasLogos();
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swapXmasLogos);
     } else if (m === 1) {
         document.body.classList.add("theme-newyear");
     }
