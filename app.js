@@ -10884,17 +10884,6 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         const recMovies = getMoreLikeThisMovies(movie, 8);
         if (recMovies && recMovies.length > 0) {
             const recSection = document.createElement("div");
-            recSection.className = "cinema-recommendations-section";
-
-            const recHeader = document.createElement("div");
-            recHeader.className = "cinema-rec-header";
-            recHeader.innerHTML = `
-                <div class="cinema-rec-title-group">
-                    <svg><use href="#icon-tv"></use></svg>
-                    <span>More Like This</span>
-                </div>
-                <span class="cinema-rec-count">${recMovies.length} Titles</span>
-            `;
             recSection.appendChild(recHeader);
 
             const recGrid = document.createElement("div");
