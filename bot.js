@@ -412,7 +412,7 @@ function syncStreamingServerConfig() {
     }
 }
 syncStreamingServerConfig();
-setInterval(syncStreamingServerConfig, 30000);
+setInterval(syncStreamingServerConfig, 5 * 60 * 1000);
 
 
 // Helper: Safe remote server updater with syntax integrity checks and PM2 reload
