@@ -1,5 +1,38 @@
 [
   {
+    "csv_id": "224377-harry-potter",
+    "tmdb_id": 224377,
+    "imdb_id": "",
+    "title": "Harry Potter",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure"
+    ],
+    "overview": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
+    "poster": "https://image.tmdb.org/t/p/w500/zqhAvZvEQ51ocWegraztkwAEucN.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
+    "rating": 7,
+    "release_date": "2026-12-25",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "5wUzpKCAD6k",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD5hQAA9t5RcoLes_GQWLgFgQ",
+        "season": "Season 1"
+      }
+    ]
+  },
+  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
