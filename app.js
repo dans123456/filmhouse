@@ -11095,7 +11095,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         } catch (e) { }
     }
 
-    modal.classList.add("active");
+    if (typeof modal !== "undefined" && modal) modal.classList.add("active");
     if (typeof triggerHaptic === "function") triggerHaptic("notification");
 
 // Helper to fetch total season count for a TV Series from TMDB
