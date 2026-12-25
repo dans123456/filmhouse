@@ -175359,22 +175359,27 @@
     "director": "",
     "trailer": "aYB8awjIfAo",
     "runtime": "",
-    "links": [],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/OTkxMTowYzhjMzhkNmIwNzZiODM4",
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile3bot?start=BQADAQADrhAAA9t5RQseM5_aItJ5FgQ",
+        "quality": "720p",
+        "stream_url": "OTkxMTowYzhjMzhkNmIwNzZiODM4"
+      }
+    ],
+    "stream_url": "OTkxMTowYzhjMzhkNmIwNzZiODM4",
     "stream_links": [
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/OTkxMTowYzhjMzhkNmIwNzZiODM4",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/OTkxMTowYzhjMzhkNmIwNzZiODM4",
-        "season": "S01E03"
+        "stream_url": "OTkxMTowYzhjMzhkNmIwNzZiODM4",
+        "url": "OTkxMTowYzhjMzhkNmIwNzZiODM4"
       },
       {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/OTkxMjozZWY3MDc5MjVjMmNmNzI3",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/OTkxMjozZWY3MDc5MjVjMmNmNzI3",
-        "season": "S01E04"
+        "stream_url": "OTkxMjozZWY3MDc5MjVjMmNmNzI3",
+        "url": "OTkxMjozZWY3MDc5MjVjMmNmNzI3"
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "285020-christmas-again",
