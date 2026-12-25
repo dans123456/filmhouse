@@ -10888,12 +10888,6 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
 
 
-        // 6. "More Like This" Recommendations Carousel (Suggestion D)
-        const recMovies = getMoreLikeThisMovies(movie, 8);
-        if (recMovies && recMovies.length > 0) {
-            const recSection = document.createElement("div");
-            recSection.appendChild(recHeader);
-
             const recGrid = document.createElement("div");
             recGrid.className = "cinema-rec-grid";
 
@@ -18158,8 +18152,8 @@ setTimeout(() => {
             db.collection("users").doc(uid).set({
                 visitCount: firebase.firestore.FieldValue.increment(1),
                 lastActive: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true }).catch(() => {});
-        }).catch(() => {});
+            }, { merge: true }).catch(() => { });
+        }).catch(() => { });
     } catch (_) { }
 })();
 
@@ -18169,6 +18163,10 @@ setTimeout(() => {
     const m = new Date().getMonth() + 1;
     if (m === 12) {
         document.body.classList.add("theme-christmas");
+        document.querySelectorAll('img[src*="FilmHouse3"], .splash-logo img, header img').forEach(img => {
+            img.src = "MOVIE/img/FilmHouse_Christmas.jpg";
+            img.style.borderRadius = "10px";
+        });
     } else if (m === 1) {
         document.body.classList.add("theme-newyear");
     }
