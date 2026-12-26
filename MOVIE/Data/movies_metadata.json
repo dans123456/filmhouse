@@ -1,5 +1,391 @@
 [
   {
+    "csv_id": "458305-vivarium",
+    "tmdb_id": 458305,
+    "imdb_id": "",
+    "title": "Vivarium",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Science Fiction",
+      "Mystery",
+      "Horror"
+    ],
+    "overview": "A young woman and her fiancé are in search of the perfect starter home. After following a mysterious real estate agent to a new housing development, the couple finds themselves trapped in a maze of identical houses and forced to raise an otherworldly child.",
+    "poster": "https://image.tmdb.org/t/p/w500/myf3qzpeN0JbuFRPwSpJcz7rmAT.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zLa8fA7boGtNoNH7n6iYi9UqoaH.jpg",
+    "rating": 6.1,
+    "release_date": "2019-09-07",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "ywzmicMitN0",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTU6YjYwYmE2ZjM4MTM3OTc2MA",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTU6YjYwYmE2ZjM4MTM3OTc2MA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTU6YjYwYmE2ZjM4MTM3OTc2MA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
+    "csv_id": "1058424-hope",
+    "tmdb_id": 1058424,
+    "imdb_id": "",
+    "title": "Hope",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Asian Movies"
+    ],
+    "genres": [
+      "Science Fiction",
+      "Mystery",
+      "Action"
+    ],
+    "overview": "In the remote South Korean village of Hope Harbor, police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community. But all is not as it seems, and perceptions can be misleading. What begins as ignorance plants the seed of disaster, escalating through human conflict into a tragedy of cosmic proportions.",
+    "poster": "https://image.tmdb.org/t/p/w500/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
+    "rating": 7.1,
+    "release_date": "2026-07-15",
+    "language": "ko",
+    "cast": [],
+    "director": "",
+    "trailer": "OFaJzL83y0Q",
+    "runtime": "",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTk6MDYxYzUwNDE5MDQ3YjQ4NA",
+    "stream_links": [
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTk6MDYxYzUwNDE5MDQ3YjQ4NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTk6MDYxYzUwNDE5MDQ3YjQ4NA"
+      },
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTg6ZWNkM2QzMTdkYjViMWJmZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTg6ZWNkM2QzMTdkYjViMWJmZg"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTM",
+        "quality": "720p"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTQ",
+        "quality": "1080p"
+      }
+    ]
+  },
+  {
+    "title": "Ajin",
+    "csv_id": "65292-ajin",
+    "type": "Series",
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADtxcAArFaKUYanhuwGZFNlxYE",
+        "quality": "720p"
+      },
+      {
+        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADvhcAArFaKUa309-JVLHSDhYE",
+        "quality": "720p"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/fnHBwIKxwrFleSzvHzTqcAzDRM.jpg",
+    "rating": 7.9,
+    "release_date": "2016-01-16",
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Mystery"
+    ],
+    "categories": [
+      "Main",
+      "Anime",
+      "Teen/High-School"
+    ],
+    "tmdb_id": 65292,
+    "overview": "17 years ago, immortals first appeared on the battlefields of Africa. Later, rare, unknown new immortal lifeforms began appearing among humans, and they became known as \"Ajin\" (demi-humans). Just before summer vacation, a Japanese high school student is instantly killed in a traffic accident on his way home from school. However, he is revived, and a price is placed on his head. Thus begins a boy's life on the run from all of humankind.",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/kOQkt6e18Fe5h9qnkd3PmffX7og.jpg",
+    "language": "ja",
+    "cast": [],
+    "current_season": 1,
+    "stream_links": [
+      {
+        "season": 1,
+        "seasonOrPart": "S01E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjA6MTc4NjAxNzVlODgxMGFmZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjA6MTc4NjAxNzVlODgxMGFmZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjE6MjZiMjY0ODYzOTlkNDc3Ng",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjE6MjZiMjY0ODYzOTlkNDc3Ng"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjI6ODMyNzM3ZTJlMTljMTgwMA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjI6ODMyNzM3ZTJlMTljMTgwMA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjM6ZTEyZGQ1MDIzOTdkZmQzNA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjM6ZTEyZGQ1MDIzOTdkZmQzNA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjQ6NWU4Y2RiNTg1Y2FlM2E2ZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjQ6NWU4Y2RiNTg1Y2FlM2E2ZQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjU6YmE1NmZmMjNlZTU5MmYxMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjU6YmE1NmZmMjNlZTU5MmYxMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjY6ODkxODRlZTVmMjRmNGZiYQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjY6ODkxODRlZTVmMjRmNGZiYQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjc6NjMwMDQzZDg3MGUwZjJkZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjc6NjMwMDQzZDg3MGUwZjJkZg"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjg6NjE4ZDhjZDE3N2JlY2JhZA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjg6NjE4ZDhjZDE3N2JlY2JhZA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "720P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjk6MmJjZmYzZTE4OTEwYmU5Mw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjk6MmJjZmYzZTE4OTEwYmU5Mw"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "720P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzA6MzYwY2I0Yjc4N2Y2NzFmMA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzA6MzYwY2I0Yjc4N2Y2NzFmMA"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "720P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzE6MDVjOTg2MDFhNTdjMDFhMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzE6MDVjOTg2MDFhNTdjMDFhMQ"
+      },
+      {
+        "season": 1,
+        "seasonOrPart": "S01E13",
+        "episode": 13,
+        "episodeNum": 13,
+        "quality": "720P",
+        "name": "Episode 13",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzI6OTA1OTUzMmM4NTkwOWE5NA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzI6OTA1OTUzMmM4NTkwOWE5NA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E01",
+        "episode": 1,
+        "episodeNum": 1,
+        "quality": "720P",
+        "name": "Episode 1",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzM6ZWE4OWQ2ODEwOTYyODUxYw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzM6ZWE4OWQ2ODEwOTYyODUxYw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E02",
+        "episode": 2,
+        "episodeNum": 2,
+        "quality": "720P",
+        "name": "Episode 2",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzQ6N2JmMWE1Njg0ZDk4YzM0MA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzQ6N2JmMWE1Njg0ZDk4YzM0MA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E03",
+        "episode": 3,
+        "episodeNum": 3,
+        "quality": "720P",
+        "name": "Episode 3",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzU6MzQyNGQ2MGI5ZTU4NzFkMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzU6MzQyNGQ2MGI5ZTU4NzFkMw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E04",
+        "episode": 4,
+        "episodeNum": 4,
+        "quality": "720P",
+        "name": "Episode 4",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzY6N2NjOGJiMGI4YzZjYWQyMQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzY6N2NjOGJiMGI4YzZjYWQyMQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E05",
+        "episode": 5,
+        "episodeNum": 5,
+        "quality": "720P",
+        "name": "Episode 5",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzc6MTNiNzk2NjNhMzM1ZTcwZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzc6MTNiNzk2NjNhMzM1ZTcwZg"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E06",
+        "episode": 6,
+        "episodeNum": 6,
+        "quality": "720P",
+        "name": "Episode 6",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzg6ZWZiY2QwY2Q2YzNhNWMxOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzg6ZWZiY2QwY2Q2YzNhNWMxOQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E07",
+        "episode": 7,
+        "episodeNum": 7,
+        "quality": "720P",
+        "name": "Episode 7",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzk6OWM4ZmY5NGE0ZTA1MmY0MA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzk6OWM4ZmY5NGE0ZTA1MmY0MA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E08",
+        "episode": 8,
+        "episodeNum": 8,
+        "quality": "720P",
+        "name": "Episode 8",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDA6MjRkODY3NjlkNDY4ZDIzOA",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDA6MjRkODY3NjlkNDY4ZDIzOA"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E09",
+        "episode": 9,
+        "episodeNum": 9,
+        "quality": "720P",
+        "name": "Episode 9",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDE6ZWUzNzIyNmNmYTg0NmQ5Yw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDE6ZWUzNzIyNmNmYTg0NmQ5Yw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E10",
+        "episode": 10,
+        "episodeNum": 10,
+        "quality": "720P",
+        "name": "Episode 10",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDI6NDlhY2RhMTZjNzhiYzQ2OQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDI6NDlhY2RhMTZjNzhiYzQ2OQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E11",
+        "episode": 11,
+        "episodeNum": 11,
+        "quality": "720P",
+        "name": "Episode 11",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDM6YmY2YzEwZTRmNDZmZmIyMw",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDM6YmY2YzEwZTRmNDZmZmIyMw"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E12",
+        "episode": 12,
+        "episodeNum": 12,
+        "quality": "720P",
+        "name": "Episode 12",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDQ6ZGMzMGNkODAzNGZiNmU2ZQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDQ6ZGMzMGNkODAzNGZiNmU2ZQ"
+      },
+      {
+        "season": 2,
+        "seasonOrPart": "S02E13",
+        "episode": 13,
+        "episodeNum": 13,
+        "quality": "720P",
+        "name": "Episode 13",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDU6YTU4ZGJmNjNhYjMxYjFmOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDU6YTU4ZGJmNjNhYjMxYjFmOQ"
+      }
+    ],
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjA6MTc4NjAxNzVlODgxMGFmZg"
+  },
+  {
     "csv_id": "240-the-godfather-part-ii",
     "tmdb_id": 240,
     "imdb_id": "",
@@ -41,44 +427,6 @@
     "is_ongoing": false
   },
   {
-    "csv_id": "1058424-hope",
-    "tmdb_id": 1058424,
-    "imdb_id": "",
-    "title": "Hope",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Asian Movies"
-    ],
-    "genres": [
-      "Science Fiction",
-      "Mystery",
-      "Action"
-    ],
-    "overview": "In the remote South Korean village of Hope Harbor, police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community. But all is not as it seems, and perceptions can be misleading. What begins as ignorance plants the seed of disaster, escalating through human conflict into a tragedy of cosmic proportions.",
-    "poster": "https://image.tmdb.org/t/p/w500/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
-    "rating": 7.1,
-    "release_date": "2026-07-15",
-    "language": "ko",
-    "cast": [],
-    "director": "",
-    "trailer": "OFaJzL83y0Q",
-    "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTM",
-        "quality": "720p"
-      },
-      {
-        "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTQ",
-        "quality": "1080p"
-      }
-    ]
-  },
-  {
     "csv_id": "1690098-sidelined-3-end-game",
     "tmdb_id": 1690098,
     "imdb_id": "",
@@ -108,40 +456,6 @@
     "links": [
       {
         "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTI",
-        "quality": "720p"
-      }
-    ]
-  },
-  {
-    "csv_id": "458305-vivarium",
-    "tmdb_id": 458305,
-    "imdb_id": "",
-    "title": "Vivarium",
-    "type": "Movie",
-    "categories": [
-      "Main",
-      "Hollywood/British Movies"
-    ],
-    "genres": [
-      "Science Fiction",
-      "Mystery",
-      "Horror"
-    ],
-    "overview": "A young woman and her fiancé are in search of the perfect starter home. After following a mysterious real estate agent to a new housing development, the couple finds themselves trapped in a maze of identical houses and forced to raise an otherworldly child.",
-    "poster": "https://image.tmdb.org/t/p/w500/myf3qzpeN0JbuFRPwSpJcz7rmAT.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/zLa8fA7boGtNoNH7n6iYi9UqoaH.jpg",
-    "rating": 6.1,
-    "release_date": "2019-09-07",
-    "language": "en",
-    "cast": [],
-    "director": "",
-    "trailer": "ywzmicMitN0",
-    "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTE",
         "quality": "720p"
       }
     ]
@@ -44376,6 +44690,16 @@
         "quality": "1080p",
         "stream_url": "MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ",
         "url": "MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ"
+      },
+      {
+        "quality": "1080P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ"
+      },
+      {
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTc6MTllNDNiMDAyNjExNzQ1Mg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MTc6MTllNDNiMDAyNjExNzQ1Mg"
       }
     ],
     "links": [
@@ -187139,41 +187463,6 @@
         "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTA2NDI6MGM2MGZmYjc0MWY3OTdmYw"
       }
     ]
-  },
-  {
-    "title": "Ajin",
-    "csv_id": "65292-ajin",
-    "type": "Series",
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADtxcAArFaKUYanhuwGZFNlxYE",
-        "quality": "720p"
-      },
-      {
-        "url": "https://t.me/FilmHouseFilebot?start=BQADAQADvhcAArFaKUa309-JVLHSDhYE",
-        "quality": "720p"
-      }
-    ],
-    "poster": "https://image.tmdb.org/t/p/w500/fnHBwIKxwrFleSzvHzTqcAzDRM.jpg",
-    "rating": 7.9,
-    "release_date": "2016-01-16",
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Mystery"
-    ],
-    "categories": [
-      "Main",
-      "Anime",
-      "Teen/High-School"
-    ],
-    "tmdb_id": 65292,
-    "overview": "17 years ago, immortals first appeared on the battlefields of Africa. Later, rare, unknown new immortal lifeforms began appearing among humans, and they became known as \"Ajin\" (demi-humans). Just before summer vacation, a Japanese high school student is instantly killed in a traffic accident on his way home from school. However, he is revived, and a price is placed on his head. Thus begins a boy's life on the run from all of humankind.",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/kOQkt6e18Fe5h9qnkd3PmffX7og.jpg",
-    "language": "ja",
-    "cast": [],
-    "current_season": 1,
-    "stream_links": []
   },
   {
     "title": "Akame ga Kill!",
