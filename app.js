@@ -9678,7 +9678,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         window._lastCinemaIframeSrc = iframe.src.replace(/v=180_\d+/, "v=180");
         window._lastCinemaIframeAt = Date.now();
 
-        const _cm = document.getElementById("cinema-player-modal");
+        const _cm = document.getElementById("cinema-modal") || document.getElementById("cinema-player-modal");
         if (_cm) {
             _cm.classList.add("active");
             _cm.style.display = "flex";
