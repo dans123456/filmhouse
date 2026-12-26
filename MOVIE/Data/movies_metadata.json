@@ -1,5 +1,37 @@
 [
   {
+    "csv_id": "1822888-the-chosen-the-three-kings",
+    "tmdb_id": 1822888,
+    "imdb_id": "",
+    "title": "The Chosen: The Three Kings",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "overview": "An impossible bright light over the tiny town of Bethlehem astonishes even distant lands. But for three kings, it fulfills a prophecy signaling the birth of a new ruler. Terrified of regime change or even death, they set out on a high-stakes journey to pay tribute to the newborn king. But when they arrive, their shocking discovery changes their lives, and the entire world, forever.",
+    "poster": "https://image.tmdb.org/t/p/w500/pNqSTOACufAVr8GPLz0qXmxAYNs.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/g1usV1NkXUuq6gasZkxn0RzAFTx.jpg",
+    "rating": 6.9,
+    "release_date": "2026-12-14",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "fHaJCW-BI4E",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADvw8AApu5gUWxXZNTdPEduhYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "640146-ant-man-and-the-wasp-quantumania",
     "tmdb_id": 640146,
     "imdb_id": "",
