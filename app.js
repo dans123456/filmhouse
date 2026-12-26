@@ -10888,6 +10888,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
 
 
 
+            const recMovies = (typeof state !== "undefined" && Array.isArray(state.movies)) ? state.movies.filter(m => m && m.csv_id !== movie.csv_id).slice(0, 8) : [];
             const recGrid = document.createElement("div");
             recGrid.className = "cinema-rec-grid";
 
