@@ -11108,6 +11108,7 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
     if (_cinemaModalEl) {
         _cinemaModalEl.classList.add("active");
         _cinemaModalEl.style.display = "flex";
+        _cinemaModalEl.style.zIndex = "99999";
     }
     if (typeof triggerHaptic === "function") triggerHaptic("notification");
 
