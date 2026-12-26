@@ -9672,6 +9672,12 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         });
         setTimeout(dismissLoader, 1500);
 
+        if (window._lastCinemaIframeSrc === iframe.src.replace(/v=180_\d+/, "v=180") && Date.now() - (window._lastCinemaIframeAt || 0) < 400) {
+            return;
+        }
+        window._lastCinemaIframeSrc = iframe.src.replace(/v=180_\d+/, "v=180");
+        window._lastCinemaIframeAt = Date.now();
+
         container.appendChild(iframe);
 
         // Relay parent window visibility/focus lifecycle to player iframe (critical for iPhone SFSafariViewController return)
