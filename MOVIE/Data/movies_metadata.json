@@ -44329,15 +44329,21 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ",
+    "stream_url": "MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ",
     "stream_links": [
       {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ"
+        "quality": "1080p",
+        "stream_url": "MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ",
+        "url": "MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=ZmhfMTU",
+        "quality": "720p",
+        "stream_url": "MTI0OTA6YjNiMWFjYTE5NTIyNTZlOQ"
+      }
+    ]
   },
   {
     "csv_id": "241863-as-the-gods-will",
