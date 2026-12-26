@@ -11104,12 +11104,6 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
         } catch (e) { }
     }
 
-    const _cinemaModalEl = document.getElementById("cinema-player-modal") || document.getElementById("cinema-modal");
-    if (_cinemaModalEl) {
-        _cinemaModalEl.classList.add("active");
-        _cinemaModalEl.style.display = "flex";
-        _cinemaModalEl.style.zIndex = "99999";
-    }
     if (typeof triggerHaptic === "function") triggerHaptic("notification");
 
 // Helper to fetch total season count for a TV Series from TMDB
