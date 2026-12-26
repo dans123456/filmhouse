@@ -3992,11 +3992,13 @@
     "links": [
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADtxcAArFaKUYanhuwGZFNlxYE",
-        "quality": "720p"
+        "season": "Season 1",
+        "stream_url": "MTk1MjA6MTc4NjAxNzVlODgxMGFmZg"
       },
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADvhcAArFaKUa309-JVLHSDhYE",
-        "quality": "720p"
+        "season": "Season 2",
+        "stream_url": "MTk1MjE6MjZiMjY0ODYzOTlkNDc3Ng"
       }
     ],
     "poster": "https://image.tmdb.org/t/p/w500/fnHBwIKxwrFleSzvHzTqcAzDRM.jpg",
@@ -4020,267 +4022,164 @@
     "current_season": 1,
     "stream_links": [
       {
-        "season": 1,
-        "seasonOrPart": "S01E01",
         "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjA6MTc4NjAxNzVlODgxMGFmZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjA6MTc4NjAxNzVlODgxMGFmZg"
+        "season": 1,
+        "stream_url": "MTk1MjA6MTc4NjAxNzVlODgxMGFmZg",
+        "url": "MTk1MjA6MTc4NjAxNzVlODgxMGFmZg"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E02",
         "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjE6MjZiMjY0ODYzOTlkNDc3Ng",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjE6MjZiMjY0ODYzOTlkNDc3Ng"
+        "season": 1,
+        "stream_url": "MTk1MjE6MjZiMjY0ODYzOTlkNDc3Ng",
+        "url": "MTk1MjE6MjZiMjY0ODYzOTlkNDc3Ng"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E03",
         "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjI6ODMyNzM3ZTJlMTljMTgwMA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjI6ODMyNzM3ZTJlMTljMTgwMA"
+        "season": 1,
+        "stream_url": "MTk1MjI6ODMyNzM3ZTJlMTljMTgwMA",
+        "url": "MTk1MjI6ODMyNzM3ZTJlMTljMTgwMA"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E04",
         "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjM6ZTEyZGQ1MDIzOTdkZmQzNA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjM6ZTEyZGQ1MDIzOTdkZmQzNA"
+        "season": 1,
+        "stream_url": "MTk1MjM6ZTEyZGQ1MDIzOTdkZmQzNA",
+        "url": "MTk1MjM6ZTEyZGQ1MDIzOTdkZmQzNA"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E05",
         "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjQ6NWU4Y2RiNTg1Y2FlM2E2ZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjQ6NWU4Y2RiNTg1Y2FlM2E2ZQ"
+        "season": 1,
+        "stream_url": "MTk1MjQ6NWU4Y2RiNTg1Y2FlM2E2ZQ",
+        "url": "MTk1MjQ6NWU4Y2RiNTg1Y2FlM2E2ZQ"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E06",
         "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjU6YmE1NmZmMjNlZTU5MmYxMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjU6YmE1NmZmMjNlZTU5MmYxMQ"
+        "season": 1,
+        "stream_url": "MTk1MjU6YmE1NmZmMjNlZTU5MmYxMQ",
+        "url": "MTk1MjU6YmE1NmZmMjNlZTU5MmYxMQ"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E07",
         "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjY6ODkxODRlZTVmMjRmNGZiYQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjY6ODkxODRlZTVmMjRmNGZiYQ"
+        "season": 1,
+        "stream_url": "MTk1MjY6ODkxODRlZTVmMjRmNGZiYQ",
+        "url": "MTk1MjY6ODkxODRlZTVmMjRmNGZiYQ"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E08",
         "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjc6NjMwMDQzZDg3MGUwZjJkZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjc6NjMwMDQzZDg3MGUwZjJkZg"
+        "season": 1,
+        "stream_url": "MTk1Mjc6NjMwMDQzZDg3MGUwZjJkZg",
+        "url": "MTk1Mjc6NjMwMDQzZDg3MGUwZjJkZg"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E09",
         "episode": 9,
-        "episodeNum": 9,
-        "quality": "720P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjg6NjE4ZDhjZDE3N2JlY2JhZA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjg6NjE4ZDhjZDE3N2JlY2JhZA"
+        "season": 1,
+        "stream_url": "MTk1Mjg6NjE4ZDhjZDE3N2JlY2JhZA",
+        "url": "MTk1Mjg6NjE4ZDhjZDE3N2JlY2JhZA"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E10",
         "episode": 10,
-        "episodeNum": 10,
-        "quality": "720P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjk6MmJjZmYzZTE4OTEwYmU5Mw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mjk6MmJjZmYzZTE4OTEwYmU5Mw"
+        "season": 1,
+        "stream_url": "MTk1Mjk6MmJjZmYzZTE4OTEwYmU5Mw",
+        "url": "MTk1Mjk6MmJjZmYzZTE4OTEwYmU5Mw"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E11",
         "episode": 11,
-        "episodeNum": 11,
-        "quality": "720P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzA6MzYwY2I0Yjc4N2Y2NzFmMA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzA6MzYwY2I0Yjc4N2Y2NzFmMA"
+        "season": 1,
+        "stream_url": "MTk1MzA6MzYwY2I0Yjc4N2Y2NzFmMA",
+        "url": "MTk1MzA6MzYwY2I0Yjc4N2Y2NzFmMA"
       },
       {
-        "season": 1,
-        "seasonOrPart": "S01E12",
         "episode": 12,
-        "episodeNum": 12,
-        "quality": "720P",
-        "name": "Episode 12",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzE6MDVjOTg2MDFhNTdjMDFhMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzE6MDVjOTg2MDFhNTdjMDFhMQ"
-      },
-      {
         "season": 1,
-        "seasonOrPart": "S01E13",
-        "episode": 13,
-        "episodeNum": 13,
-        "quality": "720P",
-        "name": "Episode 13",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzI6OTA1OTUzMmM4NTkwOWE5NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzI6OTA1OTUzMmM4NTkwOWE5NA"
+        "stream_url": "MTk1MzE6MDVjOTg2MDFhNTdjMDFhMQ",
+        "url": "MTk1MzE6MDVjOTg2MDFhNTdjMDFhMQ"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E01",
+        "episode": 13,
+        "season": 1,
+        "stream_url": "MTk1MzI6OTA1OTUzMmM4NTkwOWE5NA",
+        "url": "MTk1MzI6OTA1OTUzMmM4NTkwOWE5NA"
+      },
+      {
         "episode": 1,
-        "episodeNum": 1,
-        "quality": "720P",
-        "name": "Episode 1",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzM6ZWE4OWQ2ODEwOTYyODUxYw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzM6ZWE4OWQ2ODEwOTYyODUxYw"
+        "season": 2,
+        "stream_url": "MTk1MzM6ZWE4OWQ2ODEwOTYyODUxYw",
+        "url": "MTk1MzM6ZWE4OWQ2ODEwOTYyODUxYw"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E02",
         "episode": 2,
-        "episodeNum": 2,
-        "quality": "720P",
-        "name": "Episode 2",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzQ6N2JmMWE1Njg0ZDk4YzM0MA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzQ6N2JmMWE1Njg0ZDk4YzM0MA"
+        "season": 2,
+        "stream_url": "MTk1MzQ6N2JmMWE1Njg0ZDk4YzM0MA",
+        "url": "MTk1MzQ6N2JmMWE1Njg0ZDk4YzM0MA"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E03",
         "episode": 3,
-        "episodeNum": 3,
-        "quality": "720P",
-        "name": "Episode 3",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzU6MzQyNGQ2MGI5ZTU4NzFkMw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzU6MzQyNGQ2MGI5ZTU4NzFkMw"
+        "season": 2,
+        "stream_url": "MTk1MzU6MzQyNGQ2MGI5ZTU4NzFkMw",
+        "url": "MTk1MzU6MzQyNGQ2MGI5ZTU4NzFkMw"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E04",
         "episode": 4,
-        "episodeNum": 4,
-        "quality": "720P",
-        "name": "Episode 4",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzY6N2NjOGJiMGI4YzZjYWQyMQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MzY6N2NjOGJiMGI4YzZjYWQyMQ"
+        "season": 2,
+        "stream_url": "MTk1MzY6N2NjOGJiMGI4YzZjYWQyMQ",
+        "url": "MTk1MzY6N2NjOGJiMGI4YzZjYWQyMQ"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E05",
         "episode": 5,
-        "episodeNum": 5,
-        "quality": "720P",
-        "name": "Episode 5",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzc6MTNiNzk2NjNhMzM1ZTcwZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzc6MTNiNzk2NjNhMzM1ZTcwZg"
+        "season": 2,
+        "stream_url": "MTk1Mzc6MTNiNzk2NjNhMzM1ZTcwZg",
+        "url": "MTk1Mzc6MTNiNzk2NjNhMzM1ZTcwZg"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E06",
         "episode": 6,
-        "episodeNum": 6,
-        "quality": "720P",
-        "name": "Episode 6",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzg6ZWZiY2QwY2Q2YzNhNWMxOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzg6ZWZiY2QwY2Q2YzNhNWMxOQ"
+        "season": 2,
+        "stream_url": "MTk1Mzg6ZWZiY2QwY2Q2YzNhNWMxOQ",
+        "url": "MTk1Mzg6ZWZiY2QwY2Q2YzNhNWMxOQ"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E07",
         "episode": 7,
-        "episodeNum": 7,
-        "quality": "720P",
-        "name": "Episode 7",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzk6OWM4ZmY5NGE0ZTA1MmY0MA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1Mzk6OWM4ZmY5NGE0ZTA1MmY0MA"
+        "season": 2,
+        "stream_url": "MTk1Mzk6OWM4ZmY5NGE0ZTA1MmY0MA",
+        "url": "MTk1Mzk6OWM4ZmY5NGE0ZTA1MmY0MA"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E08",
         "episode": 8,
-        "episodeNum": 8,
-        "quality": "720P",
-        "name": "Episode 8",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDA6MjRkODY3NjlkNDY4ZDIzOA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDA6MjRkODY3NjlkNDY4ZDIzOA"
+        "season": 2,
+        "stream_url": "MTk1NDA6MjRkODY3NjlkNDY4ZDIzOA",
+        "url": "MTk1NDA6MjRkODY3NjlkNDY4ZDIzOA"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E09",
         "episode": 9,
-        "episodeNum": 9,
-        "quality": "720P",
-        "name": "Episode 9",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDE6ZWUzNzIyNmNmYTg0NmQ5Yw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDE6ZWUzNzIyNmNmYTg0NmQ5Yw"
+        "season": 2,
+        "stream_url": "MTk1NDE6ZWUzNzIyNmNmYTg0NmQ5Yw",
+        "url": "MTk1NDE6ZWUzNzIyNmNmYTg0NmQ5Yw"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E10",
         "episode": 10,
-        "episodeNum": 10,
-        "quality": "720P",
-        "name": "Episode 10",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDI6NDlhY2RhMTZjNzhiYzQ2OQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDI6NDlhY2RhMTZjNzhiYzQ2OQ"
+        "season": 2,
+        "stream_url": "MTk1NDI6NDlhY2RhMTZjNzhiYzQ2OQ",
+        "url": "MTk1NDI6NDlhY2RhMTZjNzhiYzQ2OQ"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E11",
         "episode": 11,
-        "episodeNum": 11,
-        "quality": "720P",
-        "name": "Episode 11",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDM6YmY2YzEwZTRmNDZmZmIyMw",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDM6YmY2YzEwZTRmNDZmZmIyMw"
+        "season": 2,
+        "stream_url": "MTk1NDM6YmY2YzEwZTRmNDZmZmIyMw",
+        "url": "MTk1NDM6YmY2YzEwZTRmNDZmZmIyMw"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E12",
         "episode": 12,
-        "episodeNum": 12,
-        "quality": "720P",
-        "name": "Episode 12",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDQ6ZGMzMGNkODAzNGZiNmU2ZQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDQ6ZGMzMGNkODAzNGZiNmU2ZQ"
+        "season": 2,
+        "stream_url": "MTk1NDQ6ZGMzMGNkODAzNGZiNmU2ZQ",
+        "url": "MTk1NDQ6ZGMzMGNkODAzNGZiNmU2ZQ"
       },
       {
-        "season": 2,
-        "seasonOrPart": "S02E13",
         "episode": 13,
-        "episodeNum": 13,
-        "quality": "720P",
-        "name": "Episode 13",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDU6YTU4ZGJmNjNhYjMxYjFmOQ",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1NDU6YTU4ZGJmNjNhYjMxYjFmOQ"
+        "season": 2,
+        "stream_url": "MTk1NDU6YTU4ZGJmNjNhYjMxYjFmOQ",
+        "url": "MTk1NDU6YTU4ZGJmNjNhYjMxYjFmOQ"
       }
     ],
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTk1MjA6MTc4NjAxNzVlODgxMGFmZg"
+    "stream_url": "MTk1MjA6MTc4NjAxNzVlODgxMGFmZg",
+    "last_uploaded_episode": 13
   },
   {
     "csv_id": "240-the-godfather-part-ii",
