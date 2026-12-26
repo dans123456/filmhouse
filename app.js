@@ -10943,6 +10943,8 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                 recGrid.appendChild(recCard);
             });
 
+            const recSection = document.createElement("div");
+            recSection.className = "cinema-rec-section";
             recSection.appendChild(recGrid);
             detailsContainer.appendChild(recSection);
         }
