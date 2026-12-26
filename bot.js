@@ -5530,6 +5530,17 @@ function setupBot(bot, adminBot) {
             if (!d.publishRequested) return;
             _slavePublishBusy = true;
             try {
+                try {
+                    const recentSnap = await db.collection('movies').orderBy('updatedAt', 'desc').limit(50).get();
+                    recentSnap.forEach(mDoc => {
+                        const mData = mDoc.data();
+                        if (mData && mData.title && typeof localStore !== 'undefined' && typeof localStore.upsertMovie === 'function') {
+                            localStore.upsertMovie({ ...mData, csv_id: mData.csv_id || mDoc.id });
+                        }
+                    });
+                } catch (syncErr) {
+                    console.warn('[ServerPublish] Recent Firestore merge notice:', syncErr.message);
+                }
                 await publishMetadataToGitHub("Server-side publish requested from Web Admin");
                 await db.collection('settings').doc('catalog_sync').set({
                     publishRequested: false,
