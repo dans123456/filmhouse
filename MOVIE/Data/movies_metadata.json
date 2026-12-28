@@ -1,5 +1,58 @@
 [
   {
+    "csv_id": "82596-emily-in-paris",
+    "tmdb_id": 82596,
+    "imdb_id": "",
+    "title": "Emily in Paris",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "overview": "New passions. New fashions. New Emily? A plucky American marketing whiz spreads her wings in life and love after landing her dream job in Paris.",
+    "poster": "https://image.tmdb.org/t/p/w500/wPfMtuCyACsDMMSw4YACpmVWhC0.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xkKIruOg4NoADdPjJJrvfiJHRdZ.jpg",
+    "rating": 7.5,
+    "release_date": "2020-10-02",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "lptctjAT-Mk",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=batch_V6F8n7PcftU",
+        "season": "Season 1"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=batch_w7vqFU9Juqs",
+        "season": "Season 2"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=batch_k6PAm9aQdI0",
+        "season": "Season 3"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=batch_Kxc2m2KKJKo",
+        "season": "Season 4"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=batch_u3AoeJlu8rE",
+        "season": "Season 5"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile4bot?start=batch_DVxowUs_ybA",
+        "season": "Season 6"
+      }
+    ]
+  },
+  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
