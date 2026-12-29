@@ -2281,7 +2281,6 @@ async function verifyAdminAccess() {
     // Apply view restrictions if they are a slave admin
     if (isCurrentUserSlaveAdmin) {
         const panelsToHide = [
-            "settings-panel",
             "stats-grid",
             "editors-choice-panel",
             "broadcast-panel",
@@ -2289,6 +2288,10 @@ async function verifyAdminAccess() {
             "admin-analytics-panel",
             "users-panel"
         ];
+        // Keep settings-panel visible for Fine-Grained GitHub PAT, but hide non-GitHub tabs
+        document.querySelectorAll('#settings-panel [data-settings-tab]:not([data-settings-tab="github"])').forEach(el => {
+            el.style.display = "none";
+        });
         panelsToHide.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = "none";
