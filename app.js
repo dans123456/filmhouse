@@ -18173,7 +18173,12 @@ setTimeout(() => {
 
 // Automatic Seasonal Theme (Dec: Christmas, Jan: New Year)
 (function applySeasonalAppTheme() {
-    const m = new Date().getMonth() + 1;
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const isPreview2027 = new URLSearchParams(window.location.search).get("preview") === "2027";
+    if (now >= new Date("2027-01-01T00:00:00") || isPreview2027) {
+        document.body.classList.add("ui-2027");
+    }
     if (m === 12) {
         document.body.classList.add("theme-christmas");
         const swapXmasLogos = () => {
