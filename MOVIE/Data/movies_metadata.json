@@ -1,5 +1,39 @@
 [
   {
+    "csv_id": "330613-the-rules",
+    "tmdb_id": 330613,
+    "imdb_id": "",
+    "title": "The Rules",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Asian Drama"
+    ],
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "overview": "Haunted by his past, Metha takes a night shift at a mysterious convenience store where breaking its strange rules leads to supernatural death, forcing him to confront both the store's dark secrets and his own sins.",
+    "poster": "https://image.tmdb.org/t/p/w500/IECgq0Hd4ezuyGhbQgQawURGKT.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/VgW1XPEFiwEZgYuR2Wl204DxGL.jpg",
+    "rating": 8.7,
+    "release_date": "2026-10-28",
+    "language": "th",
+    "cast": [],
+    "director": "",
+    "trailer": "UmXswXF5fI4",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADKBAAAkcNqUVWFIUTufYgdxYE",
+        "season": "Season 1"
+      }
+    ]
+  },
+  {
     "csv_id": "1562642-ghost-soldier",
     "tmdb_id": 1562642,
     "imdb_id": "",
