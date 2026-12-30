@@ -1,5 +1,79 @@
 [
   {
+    "csv_id": "1562642-ghost-soldier",
+    "tmdb_id": 1562642,
+    "imdb_id": "",
+    "title": "Ghost Soldier",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Asian Movies"
+    ],
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "overview": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+    "poster": "https://image.tmdb.org/t/p/w500/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3yBbNsYEvhpC5IFTOie4muljvsI.jpg",
+    "rating": 7.6,
+    "release_date": "2026-11-04",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "UKaWzMf9Ybc",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADng4AAkcNqUVXRNqD5XbNjhYE",
+        "quality": "720p",
+        "stream_url": ""
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADxQ4AAkcNqUVkmk39pD2UGxYE",
+        "quality": "1080p",
+        "stream_url": ""
+      }
+    ],
+    "is_ongoing": false
+  },
+  {
+    "csv_id": "54445-s-w-a-t-firefight",
+    "tmdb_id": 54445,
+    "imdb_id": "",
+    "title": "S.W.A.T.: Firefight",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "overview": "Los Angeles S.W.A.T. officer, Lt. Paul Cutler, is sent to train the Detroit S.W.A.T. team on new anti-terrorism and homeland security techniques. Cutler has a hard time settling into his assignment as he locks horns with his new captain and encounters resistance from the team he must lead. Cutler begins to adjust to his new assignment, starting a budding romance with police psychologist Kim Byers along the way. Unexpectedly, a routine hostage call turns deadly, and a relentless ex-government agent named Walter Hatch vows revenge on Cutler and the entire S.W.A.T. team for killing the woman he loves. Cutler must use his considerable S.W.A.T. training and knowledge to save his teammates and defeat a trained killer.",
+    "poster": "https://image.tmdb.org/t/p/w500/aUr0RzL0jDxdlpJsOiBy4mkLC0i.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qZCBveX62G2yNJ9YHqEI2lKCdZN.jpg",
+    "rating": 5.7,
+    "release_date": "2011-03-01",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "m1OCLApuHjE",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD3g4AAkcNqUUhmsnusCHhbhYE",
+        "quality": "720p"
+      }
+    ]
+  },
+  {
     "csv_id": "940721-godzilla-minus-one",
     "tmdb_id": 940721,
     "imdb_id": "",
