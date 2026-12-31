@@ -9395,10 +9395,11 @@ body.theme-newyear .hero-particle {
     }
 
     body.ui-2027 .logo-icon {
-        width: 38px !important;
-        height: 38px !important;
-        border-radius: 10px !important;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        filter: drop-shadow(0 2px 10px rgba(255, 196, 60, 0.35)) !important;
     }
 
     body.ui-2027 .brand-title {
