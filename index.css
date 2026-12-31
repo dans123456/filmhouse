@@ -10733,3 +10733,23 @@ body.ui-2027 #screen-media-detail .app-content-container {
         pointer-events: auto !important;
     }
 }
+
+/* Floating Rounded Hero Card on Desktop: shifted below navbar, sleeker height, framed by gold-charcoal gradient */
+@media (min-width: 769px) {
+    body.ui-2027 #hero-carousel {
+        width: calc(100% - (var(--ui2027-gutter) * 2)) !important;
+        margin: 86px var(--ui2027-gutter) 24px !important;
+        border-radius: 24px !important;
+        height: 62vh !important;
+        min-height: 420px !important;
+        max-height: 580px !important;
+        overflow: hidden !important;
+        border: 1px solid rgba(255, 195, 77, 0.22) !important;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52) !important;
+    }
+
+    body.ui-2027 #hero-carousel .hero-carousel-track,
+    body.ui-2027 #hero-carousel .carousel-slide {
+        border-radius: 24px !important;
+    }
+}
