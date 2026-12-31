@@ -10300,16 +10300,16 @@ body.ui-2027.header-scrolled .app-header {
         flex-direction: column !important;
     }
 
-    .movie-listing-section.has-surprise-sidebar > #surprise-me-card-section {
+    .movie-listing-section.has-surprise-sidebar>#surprise-me-card-section {
         order: 1 !important;
         margin: 8px 0 22px !important;
     }
 
-    .movie-listing-section.has-surprise-sidebar > #grid-title {
+    .movie-listing-section.has-surprise-sidebar>#grid-title {
         order: 2 !important;
     }
 
-    .movie-listing-section.has-surprise-sidebar > #movies-grid-container {
+    .movie-listing-section.has-surprise-sidebar>#movies-grid-container {
         order: 3 !important;
     }
 }
@@ -10336,9 +10336,17 @@ body.ui-2027.header-scrolled .app-header {
 }
 
 @keyframes ny2027SnowFall {
-    0% { transform: translateY(-10px) translateX(0); }
-    50% { transform: translateY(50vh) translateX(14px); }
-    100% { transform: translateY(105vh) translateX(-10px); }
+    0% {
+        transform: translateY(-10px) translateX(0);
+    }
+
+    50% {
+        transform: translateY(50vh) translateX(14px);
+    }
+
+    100% {
+        transform: translateY(105vh) translateX(-10px);
+    }
 }
 
 /* 2-layer depth for golden snow (far crisp sparkles + soft-glow foreground flakes) */
@@ -10457,7 +10465,7 @@ body.cinema-modal-open #ny2027-global-snow {
     body.ui-2027 #screen-media-detail .media-detail-content a,
     body.ui-2027 #screen-media-detail .media-detail-content .media-actions-row,
     body.ui-2027 #screen-media-detail .media-detail-content .media-synopsis-expand-btn,
-    body.ui-2027 #screen-media-detail .media-detail-content > *:not(.media-detail-title):not(.media-synopsis-wrapper):not(.media-meta-chips-row):not(.media-primary-actions-row) {
+    body.ui-2027 #screen-media-detail .media-detail-content>*:not(.media-detail-title):not(.media-synopsis-wrapper):not(.media-meta-chips-row):not(.media-primary-actions-row) {
         pointer-events: auto !important;
     }
 
@@ -10592,6 +10600,7 @@ body.cinema-modal-open #ny2027-global-snow {
 
 /* Clean transparent quick-action buttons + push Cast & More Like This below hero edge */
 @media (min-width: 769px) {
+
     body.ui-2027 #screen-media-detail .media-quick-btn,
     body.ui-2027 #screen-media-detail .media-quick-btn:hover,
     body.ui-2027 #screen-media-detail .media-quick-btn:focus {
@@ -10659,9 +10668,9 @@ body.ui-2027 .desktop-topnav-btn.active {
 /* Warm Cinema Charcoal + Pale Glowing Gold (#FFC34D) Gradient */
 body.ui-2027 {
     background:
-        radial-gradient(ellipse 75% 48% at 14% 6%, rgba(255, 195, 77, 0.14) 0%, rgba(230, 194, 122, 0.05) 38%, transparent 68%),
-        radial-gradient(ellipse 60% 42% at 88% 12%, rgba(230, 194, 122, 0.10) 0%, transparent 60%),
-        linear-gradient(180deg, #16130e 0%, #121113 48%, #08080a 100%) !important;
+        radial-gradient(ellipse 78% 52% at 14% 6%, rgba(230, 194, 122, 0.21) 0%, rgba(255, 195, 77, 0.08) 40%, transparent 70%),
+        radial-gradient(ellipse 65% 46% at 88% 12%, rgba(230, 194, 122, 0.16) 0%, transparent 62%),
+        linear-gradient(180deg, #1d1912 0%, #161411 48%, #09090b 100%) !important;
     background-attachment: fixed !important;
 }
 
