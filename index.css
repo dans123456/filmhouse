@@ -11161,3 +11161,24 @@ body.hero-hidden #hero-ambient-glow,
         height: 82px;
     }
 }
+
+/* Fix ambient glow hard right-side edge + keep full hats/heads visible in hero */
+body.ui-2027 #hero-ambient-glow {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-height: none !important;
+    transform: scale(1.12);
+    transform-origin: center top;
+    filter: blur(80px) saturate(1.4) !important;
+    opacity: 0.36 !important;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 55%, transparent 92%) !important;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 55%, transparent 92%) !important;
+}
+
+body.ui-2027 #hero-carousel .carousel-backdrop-img {
+    object-position: center 6% !important;
+}
