@@ -9808,7 +9808,9 @@ body.theme-newyear .hero-particle {
 
 /* In-Page Surprise Me Banner Card (ui-2027) */
 #surprise-me-card-section {
-    margin: 22px 0 28px;
+    margin: 28px 0 32px !important;
+    position: relative;
+    z-index: 1;
 }
 
 .surprise-me-heading {

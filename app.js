@@ -18365,8 +18365,9 @@ setTimeout(() => {
             };
             renderPick();
 
-            const anchor = document.getElementById("editors-choice-section-wrapper") || home.querySelector("#hero-carousel");
-            if (anchor && anchor.nextSibling) home.insertBefore(sec, anchor.nextSibling);
+            const grid = document.getElementById("movies-grid-container");
+            const anchor = (grid && grid.parentElement) || document.getElementById("editors-choice-section-wrapper") || home.querySelector("#hero-carousel");
+            if (anchor && anchor.parentElement) anchor.parentElement.insertBefore(sec, anchor);
             else home.appendChild(sec);
         };
         setTimeout(mountSurpriseMeCard, 1200);
@@ -18440,7 +18441,16 @@ setTimeout(() => {
             overlay.querySelector("#ny2027-claim-btn")?.addEventListener("click", () => overlay.remove());
             overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
         };
-        setTimeout(showNewYear2027Welcome, 1400);
+        const waitForPreloaderThenCelebrate = () => {
+            const pre = document.getElementById("preloader");
+            const isHidden = !pre || pre.style.display === "none" || pre.classList.contains("hidden") || getComputedStyle(pre).opacity === "0" || getComputedStyle(pre).display === "none";
+            if (isHidden) {
+                setTimeout(showNewYear2027Welcome, 250);
+            } else {
+                setTimeout(waitForPreloaderThenCelebrate, 250);
+            }
+        };
+        setTimeout(waitForPreloaderThenCelebrate, 400);
     }
     if (m === 1 || isPreview2027) {
         document.body.classList.add("theme-newyear");
