@@ -10605,3 +10605,21 @@ body.cinema-modal-open #ny2027-global-snow {
         margin-bottom: 44px !important;
     }
 }
+
+/* Seamless navbar (no black line) + Rich Midnight-Obsidian Gradient with Soft Gold Ambient Glow */
+body.ui-2027 .app-header,
+body.ui-2027.header-scrolled .app-header,
+body.ui-2027.hero-hidden .app-header,
+body.ui-2027.not-home-screen .app-header,
+body.ui-2027.search-active .app-header {
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+body.ui-2027 {
+    background:
+        radial-gradient(ellipse 65% 42% at 12% 4%, rgba(255, 188, 0, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 38% at 88% 8%, rgba(255, 188, 0, 0.06) 0%, transparent 60%),
+        linear-gradient(180deg, #0b0e18 0%, #0e1222 48%, #080a10 100%) !important;
+    background-attachment: fixed !important;
+}
