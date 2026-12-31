@@ -9899,12 +9899,12 @@ function formatSeasonalFulfillReply(title, isStream) {
             const nyImg = path.join(__dirname, "MOVIE", "img", "FilmHouse_NewYear.jpg");
             const caption =
                 "🎆✨ <b>Happy New Year 2027 from Film House!</b> 🥂🍿\n\n" +
-                "Thank you for every movie night, every stream, and every moment you spent with us in 2026. You’re the heart of the Film House family! ❤️🎬\n\n" +
-                "🚀 We’re also working hard to make your experience even greater with exciting new features in 2027!\n\n" +
-                "🌟 <b>Stepping into 2027 together:</b>\n" +
-                "• 🎆 <b>New Year Blockbusters & Top Picks</b> — fresh hits waiting at the top of the app\n" +
-                "• 🎉 <b>Watch Together</b> — share movie nights with friends & family in real time\n" +
-                "• ⚡ <b>Instant Requests</b> — tell us what you want to watch, and we’ll bring it to you\n\n" +
+                "Thank you for streaming, downloading, and celebrating cinema with us all year long. We’ve rolled out a <b>brand-new Film House 2027 experience</b> to make your movie nights even better:\n\n" +
+                "✨ Fresh <b>Gold & Cinema</b> look + faster loading\n" +
+                "🧭 New <b>Browse</b> hub (<b>Top Rated</b> including <b>African</b>, <b>Asian</b>, <b>Anime</b> & <b>Collections</b>)\n" +
+                "🎲 <b>Surprise Me</b> — smart picks when you can’t decide\n" +
+                "🎬 Upgraded full-screen <b>Streaming Player</b> with live pause info\n\n" +
+                "And we’re bringing <b>even more features and faster streams</b> all year long!\n\n" +
                 "Wishing you a 2027 filled with peace, joy, success, and unforgettable movies! 🥂✨";
 
             const snap = await db.collection("users").get();
