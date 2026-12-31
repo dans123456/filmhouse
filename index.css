@@ -11375,3 +11375,39 @@ body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) .cinema
         scrollbar-width: thin;
     }
 }
+
+/* Fullscreen must always win: true edge-to-edge, no card sizing/margins/shadows from ui-2027 */
+body.ui-2027 #cinema-modal .cinema-theater-container.is-fullscreen {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #000 !important;
+    display: flex !important;
+}
+
+body.ui-2027 #cinema-modal .cinema-theater-container.is-fullscreen .cinema-sticky-player,
+body.ui-2027 #cinema-modal .cinema-theater-container.is-fullscreen .cinema-iframe-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    padding-top: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #000 !important;
+}
+
+/* Phones: keep the player edge-to-edge (no rounded card), stacked layout below it */
+@media (max-width: 768px) {
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) .cinema-iframe-wrapper {
+        border-radius: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+    }
+}
