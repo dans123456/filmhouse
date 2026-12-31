@@ -10780,7 +10780,7 @@ body.ui-2027 #screen-media-detail .app-content-container {
         bottom: 84px !important;
     }
 
-    #screen-home > #surprise-me-card-section {
+    #screen-home>#surprise-me-card-section {
         order: 3 !important;
         margin: 8px 0 18px !important;
     }
@@ -11037,7 +11037,7 @@ body.ui-2027 #hero-ambient-glow {
     mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
 }
 
-body.ui-2027 #screen-home > :not(#hero-ambient-glow) {
+body.ui-2027 #screen-home> :not(#hero-ambient-glow) {
     position: relative;
     z-index: 1;
 }
@@ -11242,6 +11242,7 @@ body.ui-2027 #hero-carousel .carousel-backdrop-img {
 
 /* Mobile: native touch-swipe on Browse rows, hide desktop arrows, compact Back bar */
 @media (max-width: 899px) {
+
     .browse-collections-row,
     .browse-horizontal-row {
         overflow-x: auto !important;
@@ -11285,5 +11286,92 @@ body.ui-2027 #hero-carousel .carousel-backdrop-img {
     .browse-seg-btn {
         white-space: nowrap;
         flex-shrink: 0;
+    }
+}
+
+/* ===== ONE-PAGE CINEMA (ui-2027): no page-in-a-page, episodes in a side rail on desktop ===== */
+body.ui-2027 #cinema-modal.active {
+    background:
+        radial-gradient(ellipse 70% 45% at 14% 4%, rgba(255, 195, 77, 0.20) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 90% 8%, rgba(230, 194, 122, 0.12) 0%, transparent 62%),
+        linear-gradient(180deg, #1d1810 0%, #14110d 50%, #090807 100%) !important;
+}
+
+body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-width: 1560px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) .cinema-header-wrapper {
+    background: transparent !important;
+    border-bottom: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) .cinema-sticky-player {
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) .cinema-iframe-wrapper {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 195, 77, 0.22) !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 195, 77, 0.10) !important;
+}
+
+body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) .cinema-player-controls-bar {
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) .cinema-details-scroll-body {
+    background: transparent !important;
+}
+
+@media (min-width: 1100px) {
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        grid-template-rows: auto auto 1fr;
+        column-gap: 26px;
+        padding: 0 var(--ui2027-gutter, 40px) 40px !important;
+        align-items: start;
+    }
+
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) > .cinema-header-wrapper {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) > .cinema-sticky-player {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) > .cinema-player-controls-bar {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) > .cinema-details-scroll-body {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        position: sticky;
+        top: 64px;
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto !important;
+        padding: 14px !important;
+        border-radius: 16px;
+        background: rgba(14, 12, 9, 0.55) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        scrollbar-width: thin;
     }
 }
