@@ -10117,3 +10117,81 @@ body.ui-2027.header-scrolled .app-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
 }
+
+/* Fix #screen-home Flexbox Order so Surprise Me sits RIGHT ABOVE Featured (never at top order:0!) */
+#screen-home #seasonal-collection-section-wrapper {
+    order: 3 !important;
+}
+
+#screen-home .genre-chips-container-outer {
+    order: 4 !important;
+}
+
+#screen-home #surprise-me-card-section {
+    order: 5 !important;
+}
+
+#screen-home .movie-listing-section:not(#editors-choice-section-wrapper):not(#seasonal-collection-section-wrapper) {
+    order: 6 !important;
+}
+
+body.hero-hidden #surprise-me-card-section,
+#screen-home.search-active #surprise-me-card-section {
+    display: none !important;
+}
+
+.surprise-me-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.surprise-me-header-row .surprise-me-sub {
+    margin-bottom: 0;
+}
+
+.surprise-me-pref-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.surprise-pref-pill {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.surprise-pref-pill:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.surprise-pref-pill.active {
+    background: #ffffff;
+    color: #0b0d14;
+    border-color: #ffffff;
+    font-weight: 700;
+}
+
+.surprise-discover-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 188, 0, 0.18);
+    border: 1px solid rgba(255, 188, 0, 0.45);
+    color: #ffd86b;
+}

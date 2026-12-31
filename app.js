@@ -18323,52 +18323,194 @@ setTimeout(() => {
         };
         setTimeout(maybeShowA2HS, 6500);
 
-        // In-Page Surprise Me Card (auto-rolls on Home load)
+        // In-Page Surprise Me Card (auto-rolls on Home load from Catalog + TMDB based on User Preference)
         const mountSurpriseMeCard = () => {
             const home = document.getElementById("screen-home");
             if (!home || document.getElementById("surprise-me-card-section")) return;
-            const pool = (typeof state !== "undefined" && Array.isArray(state.movies))
+            const catalogPool = (typeof state !== "undefined" && Array.isArray(state.movies))
                 ? state.movies.filter(mv => mv && mv.title && (mv.poster || mv.backdrop))
                 : [];
-            if (!pool.length) { setTimeout(mountSurpriseMeCard, 800); return; }
+            if (!catalogPool.length) { setTimeout(mountSurpriseMeCard, 800); return; }
+
+            const TMDB_GENRE_MAP = {
+                28: "Action", 12: "Adventure", 16: "Animation", 35: "Comedy", 80: "Crime",
+                99: "Documentary", 18: "Drama", 10751: "Family", 14: "Fantasy", 36: "History",
+                27: "Horror", 10402: "Music", 9648: "Mystery", 10749: "Romance", 878: "Sci-Fi",
+                53: "Thriller", 10752: "War", 37: "Western", 10759: "Action & Adventure",
+                10765: "Sci-Fi & Fantasy", 10768: "War & Politics"
+            };
+
+            // Infer initial preference from saved choice or Watchlist/Watched history
+            const inferDefaultPref = () => {
+                const saved = localStorage.getItem("fh_surprise_pref");
+                if (saved) return saved;
+                try {
+                    const history = [
+                        ...(Array.isArray(state?.watchlist) ? state.watchlist : []),
+                        ...(Array.isArray(state?.watched) ? state.watched : [])
+                    ];
+                    if (history.some(id => {
+                        const m = catalogPool.find(x => (x.csv_id || x.id) === id);
+                        return m && Array.isArray(m.categories) && m.categories.some(c => /anime/i.test(c));
+                    })) return "anime";
+                    if (history.some(id => {
+                        const m = catalogPool.find(x => (x.csv_id || x.id) === id);
+                        return m && Array.isArray(m.categories) && m.categories.some(c => /korean|asian/i.test(c));
+                    })) return "asian";
+                } catch (_) {}
+                return "all";
+            };
+
+            let activePref = inferDefaultPref();
+            let tmdbCache = {};
+            const seenTitles = new Set();
+
+            const fetchTmdbPool = async (pref) => {
+                if (tmdbCache[pref]) return tmdbCache[pref];
+                try {
+                    const key = typeof getTmdbApiKey === "function" ? getTmdbApiKey() : "d638f7775bfa1b8d456dfd028ccbef19";
+                    const page = 1 + Math.floor(Math.random() * 4);
+                    let url = `https://api.themoviedb.org/3/trending/all/week?api_key=${key}&page=${page}`;
+                    if (pref === "movie") url = `https://api.themoviedb.org/3/discover/movie?api_key=${key}&sort_by=popularity.desc&vote_count.gte=120&page=${page}`;
+                    else if (pref === "series") url = `https://api.themoviedb.org/3/discover/tv?api_key=${key}&sort_by=popularity.desc&vote_count.gte=80&page=${page}`;
+                    else if (pref === "anime") url = `https://api.themoviedb.org/3/discover/tv?api_key=${key}&with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=${page}`;
+                    else if (pref === "asian") url = `https://api.themoviedb.org/3/discover/tv?api_key=${key}&with_original_language=ko&sort_by=popularity.desc&page=${page}`;
+                    const res = await fetch(url);
+                    if (!res.ok) return [];
+                    const data = await res.json();
+                    const mapped = (data.results || []).filter(r => r && (r.title || r.name) && (r.backdrop_path || r.poster_path)).map(r => {
+                        const isTv = r.media_type === "tv" || (!r.title && !!r.name) || pref === "series" || pref === "anime" || pref === "asian";
+                        const title = r.title || r.name;
+                        const year = (r.release_date || r.first_air_date || "").split("-")[0];
+                        const inCat = catalogPool.find(m => typeof isSameCatalogMedia === "function"
+                            ? isSameCatalogMedia(m, { tmdb_id: r.id, title, year })
+                            : String(m.title || "").toLowerCase() === String(title).toLowerCase());
+                        if (inCat) return inCat;
+                        return {
+                            tmdb_id: r.id,
+                            title,
+                            year,
+                            release_date: r.release_date || r.first_air_date || "",
+                            rating: r.vote_average ? Number(r.vote_average).toFixed(1) : "",
+                            overview: r.overview || "Explore or request this title right inside Film House.",
+                            poster: r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : `https://image.tmdb.org/t/p/w780${r.backdrop_path}`,
+                            backdrop: r.backdrop_path ? `https://image.tmdb.org/t/p/w1280${r.backdrop_path}` : `https://image.tmdb.org/t/p/w500${r.poster_path}`,
+                            genres: Array.isArray(r.genre_ids) ? r.genre_ids.map(id => TMDB_GENRE_MAP[id]).filter(Boolean) : [],
+                            type: isTv ? "Series" : "Movie",
+                            _fromTmdbDiscover: true
+                        };
+                    });
+                    tmdbCache[pref] = mapped;
+                    return mapped;
+                } catch (_) {
+                    return [];
+                }
+            };
+
+            const filterCatalogByPref = (pref) => {
+                return catalogPool.filter(m => {
+                    const cats = (m.categories || []).join(" ").toLowerCase();
+                    const gens = (Array.isArray(m.genres) ? m.genres.join(" ") : (m.genre || "")).toLowerCase();
+                    const t = String(m.type || "").toLowerCase();
+                    const isSeries = t === "tv" || t === "series" || /series|drama/i.test(cats);
+                    if (pref === "movie") return !isSeries;
+                    if (pref === "series") return isSeries;
+                    if (pref === "anime") return /anime/i.test(cats) || (/animation/i.test(gens) && m.language === "ja");
+                    if (pref === "asian") return /korean|asian/i.test(cats) || m.language === "ko" || m.language === "zh";
+                    return true;
+                });
+            };
 
             const sec = document.createElement("div");
             sec.id = "surprise-me-card-section";
-            const renderPick = () => {
-                const pick = pool[Math.floor(Math.random() * pool.length)];
+
+            const prefs = [
+                { id: "all", label: "All" },
+                { id: "movie", label: "Movies" },
+                { id: "series", label: "Series" },
+                { id: "anime", label: "Anime" },
+                { id: "asian", label: "Asian" }
+            ];
+
+            const renderPick = async () => {
+                const localMatches = filterCatalogByPref(activePref);
+                const tmdbMatches = await fetchTmdbPool(activePref);
+                const combined = [...localMatches, ...tmdbMatches];
+                const source = combined.length ? combined : catalogPool;
+                let candidates = source.filter(item => !seenTitles.has(item.title));
+                if (!candidates.length) {
+                    seenTitles.clear();
+                    candidates = source;
+                }
+                // Give ~35% chance to fresh TMDB Discover picks when available so users discover non-catalog titles too
+                const tmdbOnly = candidates.filter(x => x._fromTmdbDiscover);
+                const catOnly = candidates.filter(x => !x._fromTmdbDiscover);
+                let pick;
+                if (tmdbOnly.length && (!catOnly.length || Math.random() < 0.35)) {
+                    pick = tmdbOnly[Math.floor(Math.random() * tmdbOnly.length)];
+                } else {
+                    const arr = catOnly.length ? catOnly : candidates;
+                    pick = arr[Math.floor(Math.random() * arr.length)];
+                }
+                if (!pick) return;
+                seenTitles.add(pick.title);
+
                 const poster = pick.poster || pick.backdrop || "";
                 const bg = pick.backdrop || pick.poster || "";
                 const genres = Array.isArray(pick.genres) ? pick.genres.slice(0, 3).join(" · ") : (pick.genre || "");
                 const rating = pick.rating ? `⭐ ${pick.rating}` : "";
+                const isCatalog = !pick._fromTmdbDiscover;
+                const typeLabel = /tv|series/i.test(String(pick.type || "")) ? "Series" : "Movie";
+
                 sec.innerHTML = `
-                    <h3 class="surprise-me-heading">🎲 Surprise me</h3>
-                    <p class="surprise-me-sub">Can't decide? Let us pick one for you.</p>
+                    <div class="surprise-me-header-row">
+                        <div>
+                            <h3 class="surprise-me-heading">🎲 Surprise me</h3>
+                            <p class="surprise-me-sub">Can't decide? Pick your vibe and let us roll one for you.</p>
+                        </div>
+                        <div class="surprise-me-pref-pills">
+                            ${prefs.map(p => `<button type="button" class="surprise-pref-pill ${p.id === activePref ? "active" : ""}" data-pref="${p.id}">${p.label}</button>`).join("")}
+                        </div>
+                    </div>
                     <div class="surprise-me-banner">
                         <img class="surprise-me-bg" src="${bg}" alt="">
                         <div class="surprise-me-shade"></div>
                         <img class="surprise-me-poster" src="${poster}" alt="${(pick.title || "").replace(/"/g, "&quot;")}">
                         <div class="surprise-me-info">
-                            <div class="surprise-me-meta">${[pick.type === "tv" ? "Series" : "Movie", pick.year || "", rating, genres].filter(Boolean).join(" · ")}</div>
+                            <div class="surprise-me-meta">
+                                ${[typeLabel, pick.year || "", rating, genres].filter(Boolean).join(" · ")}
+                                ${!isCatalog ? `<span class="surprise-discover-badge">✨ Discover</span>` : ""}
+                            </div>
                             <h4 class="surprise-me-title">${pick.title}</h4>
-                            <p class="surprise-me-overview">${pick.overview || "Tap Open title to explore this pick."}</p>
+                            <p class="surprise-me-overview">${pick.overview || "Tap below to explore this recommendation."}</p>
                             <div class="surprise-me-actions">
-                                <button type="button" class="surprise-btn-open" id="surprise-open-btn">Open title</button>
+                                <button type="button" class="surprise-btn-open" id="surprise-open-btn">${isCatalog ? "Open title" : "Open & Request"}</button>
                                 <button type="button" class="surprise-btn-roll" id="surprise-roll-btn">🎲 Roll again</button>
                             </div>
                         </div>
                     </div>
                 `;
-                sec.querySelector("#surprise-open-btn")?.addEventListener("click", () => {
-                    if (typeof openMediaDetail === "function") openMediaDetail(pick);
+                sec.querySelectorAll(".surprise-pref-pill").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        activePref = btn.getAttribute("data-pref") || "all";
+                        try { localStorage.setItem("fh_surprise_pref", activePref); } catch (_) {}
+                        renderPick();
+                    });
                 });
-                sec.querySelector("#surprise-roll-btn")?.addEventListener("click", renderPick);
+                sec.querySelector("#surprise-open-btn")?.addEventListener("click", () => {
+                    if (typeof openMediaDetailPage === "function") openMediaDetailPage(pick);
+                });
+                sec.querySelector("#surprise-roll-btn")?.addEventListener("click", () => {
+                    renderPick();
+                });
             };
-            renderPick();
 
             const grid = document.getElementById("movies-grid-container");
-            const anchor = (grid && grid.parentElement) || document.getElementById("editors-choice-section-wrapper") || home.querySelector("#hero-carousel");
-            if (anchor && anchor.parentElement) anchor.parentElement.insertBefore(sec, anchor);
+            const anchor = (grid && grid.parentElement) || home.lastElementChild;
+            if (anchor && anchor.parentElement === home) home.insertBefore(sec, anchor);
             else home.appendChild(sec);
+
+            renderPick();
         };
         setTimeout(mountSurpriseMeCard, 1200);
 
