@@ -10292,3 +10292,24 @@ body.ui-2027.header-scrolled .app-header {
         font-size: 12px !important;
     }
 }
+
+/* Put Surprise Me ABOVE Featured on mobile phones (< 900px) */
+@media (max-width: 899px) {
+    .movie-listing-section.has-surprise-sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .movie-listing-section.has-surprise-sidebar > #surprise-me-card-section {
+        order: 1 !important;
+        margin: 8px 0 22px !important;
+    }
+
+    .movie-listing-section.has-surprise-sidebar > #grid-title {
+        order: 2 !important;
+    }
+
+    .movie-listing-section.has-surprise-sidebar > #movies-grid-container {
+        order: 3 !important;
+    }
+}
