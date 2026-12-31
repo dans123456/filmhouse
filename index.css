@@ -10691,3 +10691,43 @@ body.ui-2027 {
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 20px rgba(0, 0, 0, 0.75) !important;
     }
 }
+
+/* Let the glowing gold-charcoal body.ui-2027 gradient shine through EVERY screen */
+body.ui-2027 .app-screen,
+body.ui-2027 #screen-home,
+body.ui-2027 #screen-media-detail,
+body.ui-2027 #screen-watchlist,
+body.ui-2027 #screen-mining,
+body.ui-2027 #screen-profile,
+body.ui-2027 #screen-leaderboard,
+body.ui-2027 #screen-feedback,
+body.ui-2027 #screen-help {
+    background: transparent !important;
+}
+
+/* Ensure zero solid black band behind Top Cast & Crew / More Like This + keep Replay Play button accessible */
+body.ui-2027 #screen-media-detail .media-detail-content,
+body.ui-2027 #screen-media-detail .media-cast-section,
+body.ui-2027 #screen-media-detail .media-more-like-this-section,
+body.ui-2027 #screen-media-detail .app-content-container {
+    background: transparent !important;
+}
+
+@media (min-width: 769px) {
+    body.ui-2027 #screen-media-detail .media-hero-viewport::after {
+        background:
+            linear-gradient(90deg, rgba(16, 13, 8, 0.88) 0%, rgba(16, 13, 8, 0.56) 36%, rgba(16, 13, 8, 0.10) 66%, transparent 100%),
+            linear-gradient(0deg, rgba(22, 19, 14, 0.92) 0%, rgba(22, 19, 14, 0.28) 20%, transparent 48%) !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-hero-play-fab {
+        position: absolute !important;
+        top: 24px !important;
+        right: var(--ui2027-gutter) !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        z-index: 6 !important;
+        pointer-events: auto !important;
+    }
+}
