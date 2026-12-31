@@ -10773,3 +10773,23 @@ body.ui-2027 #screen-media-detail .app-content-container {
         border-radius: 18px !important;
     }
 }
+
+/* Lift A2HS popup above mobile bottom nav + place Surprise Me above Filter by Genre on phones */
+@media (max-width: 899px) {
+    #fh-a2hs-popup {
+        bottom: 84px !important;
+    }
+
+    #screen-home > #surprise-me-card-section {
+        order: 3 !important;
+        margin: 8px 0 18px !important;
+    }
+
+    #screen-home .genre-chips-container-outer {
+        order: 4 !important;
+    }
+
+    #screen-home .movie-listing-section:not(#editors-choice-section-wrapper):not(#seasonal-collection-section-wrapper) {
+        order: 5 !important;
+    }
+}

@@ -18281,45 +18281,69 @@ setTimeout(() => {
             setTimeout(() => ripple.remove(), 550);
         }, { passive: true });
 
-        // Random "Add to Home Screen" prompt (until added or dismissed)
+        // Random "Add to Home Screen" prompt (MOBILE ONLY, until added or dismissed)
         const maybeShowA2HS = () => {
             try {
+                if (typeof isDesktopEnvironment === "function" && isDesktopEnvironment()) return;
                 if (localStorage.getItem("fh_a2hs_dismissed") === "1") return;
                 if (document.getElementById("ny2027-welcome-overlay")) return;
                 if (Math.random() > 0.25 && !isPreview2027) return;
                 if (document.getElementById("fh-a2hs-popup")) return;
             } catch (_) { return; }
 
-            const pop = document.createElement("div");
-            pop.id = "fh-a2hs-popup";
-            pop.innerHTML = `
-                <div class="fh-a2hs-content">
-                    <div class="fh-a2hs-title">📲 Add Film House to Home Screen</div>
-                    <div class="fh-a2hs-sub">Tap the <strong>three dots (⋮)</strong> at the top-right corner, then select <strong>Add to Home Screen</strong>.</div>
-                    <div class="fh-a2hs-actions">
-                        <button type="button" class="fh-a2hs-btn-add" id="fh-a2hs-add">Add Now</button>
-                        <button type="button" class="fh-a2hs-btn-later" id="fh-a2hs-later">Later</button>
-                        <button type="button" class="fh-a2hs-btn-never" id="fh-a2hs-never">Don't show again</button>
+            const tg = window.Telegram && window.Telegram.WebApp;
+            const renderPop = () => {
+                if (document.getElementById("fh-a2hs-popup")) return;
+                const pop = document.createElement("div");
+                pop.id = "fh-a2hs-popup";
+                pop.innerHTML = `
+                    <div class="fh-a2hs-content">
+                        <div class="fh-a2hs-title">📲 Add Film House to Home Screen</div>
+                        <div class="fh-a2hs-sub">Tap the <strong>three dots (⋮)</strong> at the top-right corner, then select <strong>Add to Home Screen</strong>.</div>
+                        <div class="fh-a2hs-actions">
+                            <button type="button" class="fh-a2hs-btn-add" id="fh-a2hs-add">Add Now</button>
+                            <button type="button" class="fh-a2hs-btn-later" id="fh-a2hs-later">Later</button>
+                            <button type="button" class="fh-a2hs-btn-never" id="fh-a2hs-never">Don't show again</button>
+                        </div>
                     </div>
-                </div>
-            `;
-            document.body.appendChild(pop);
-            pop.querySelector("#fh-a2hs-add")?.addEventListener("click", () => {
+                `;
+                document.body.appendChild(pop);
+                if (tg && typeof tg.onEvent === "function") {
+                    tg.onEvent("homeScreenAdded", () => {
+                        try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
+                        pop.remove();
+                    });
+                }
+                pop.querySelector("#fh-a2hs-add")?.addEventListener("click", () => {
+                    try {
+                        if (tg && typeof tg.addToHomeScreen === "function") {
+                            tg.addToHomeScreen();
+                        } else if (typeof showToast === "function") {
+                            showToast("Tap the three dots (⋮) → Add to Home Screen 📲", "info");
+                        }
+                    } catch (_) {}
+                    pop.remove();
+                });
+                pop.querySelector("#fh-a2hs-later")?.addEventListener("click", () => pop.remove());
+                pop.querySelector("#fh-a2hs-never")?.addEventListener("click", () => {
+                    try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
+                    pop.remove();
+                });
+            };
+
+            if (tg && typeof tg.checkHomeScreenStatus === "function") {
                 try {
-                    if (window.Telegram?.WebApp?.addToHomeScreen) {
-                        window.Telegram.WebApp.addToHomeScreen();
-                    } else if (typeof showToast === "function") {
-                        showToast("Open browser menu → Add to Home Screen 📲", "info");
-                    }
-                    localStorage.setItem("fh_a2hs_dismissed", "1");
+                    tg.checkHomeScreenStatus((status) => {
+                        if (status === "added") {
+                            try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
+                            return;
+                        }
+                        renderPop();
+                    });
+                    return;
                 } catch (_) {}
-                pop.remove();
-            });
-            pop.querySelector("#fh-a2hs-later")?.addEventListener("click", () => pop.remove());
-            pop.querySelector("#fh-a2hs-never")?.addEventListener("click", () => {
-                try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
-                pop.remove();
-            });
+            }
+            renderPop();
         };
         setTimeout(maybeShowA2HS, 6500);
 
@@ -18542,7 +18566,10 @@ setTimeout(() => {
 
             const grid = document.getElementById("movies-grid-container");
             const listingSection = grid && grid.parentElement;
-            if (listingSection) {
+            const genreSection = home.querySelector(".genre-chips-container-outer");
+            if (window.innerWidth < 900 && genreSection && genreSection.parentElement === home) {
+                home.insertBefore(sec, genreSection);
+            } else if (listingSection) {
                 listingSection.classList.add("has-surprise-sidebar");
                 listingSection.appendChild(sec);
             } else {
