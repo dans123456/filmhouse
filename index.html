@@ -34,6 +34,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
+    <link rel="preload" as="image" href="MOVIE/img/FilmHouse_NewYear_nobg.png">
     <link rel="stylesheet" href="index.css?v=168">
 
     <style>
@@ -375,8 +376,18 @@
     <div id="preloader" class="preloader">
         <div class="preloader-content">
             <div class="logo-pulse">
-                <img src="./MOVIE/img/FilmHouse3_nobg.png" alt="Film House Logo" class="preloader-logo"
-                    id="preloader-logo-img">
+                <img alt="Film House Logo" class="preloader-logo" id="preloader-logo-img">
+                <script>
+                    (function () {
+                        var m = new Date().getMonth() + 1;
+                        var p = String(new URLSearchParams(window.location.search).get("preview") || "").indexOf("2027") === 0;
+                        var el = document.getElementById("preloader-logo-img");
+                        if (!el) return;
+                        if (m === 1 || p) { el.src = "./MOVIE/img/FilmHouse_NewYear_nobg.png"; }
+                        else if (m === 12) { el.src = "./MOVIE/img/FilmHouse_Christmas.jpg"; el.style.borderRadius = "14px"; }
+                        else { el.src = "./MOVIE/img/FilmHouse3_nobg.png"; }
+                    })();
+                </script>
             </div>
             <div class="user-custom-loader">
                 <div class="loader-line-top"></div>
@@ -412,7 +423,18 @@
     <header class="app-header">
         <div class="header-container">
             <div class="logo-area" id="logo-home-trigger">
-                <img src="./MOVIE/m.png" alt="Film House Logo Icon" class="logo-icon" id="logo-icon-img">
+                <img alt="Film House Logo Icon" class="logo-icon" id="logo-icon-img">
+                <script>
+                    (function () {
+                        var m = new Date().getMonth() + 1;
+                        var p = String(new URLSearchParams(window.location.search).get("preview") || "").indexOf("2027") === 0;
+                        var el = document.getElementById("logo-icon-img");
+                        if (!el) return;
+                        if (m === 1 || p) { el.src = "./MOVIE/img/FilmHouse_NewYear_nobg.png"; }
+                        else if (m === 12) { el.src = "./MOVIE/img/FilmHouse_Christmas.jpg"; el.style.borderRadius = "10px"; }
+                        else { el.src = "./MOVIE/m.png"; }
+                    })();
+                </script>
                 <div class="brand-text-group"
                     style="display: flex; flex-direction: column; line-height: 1.1; text-align: left;">
                     <span class="brand-title" style="margin: 0; line-height: 1.1;">FILM HOUSE</span>
