@@ -11013,3 +11013,36 @@ body.ui-2027 #screen-media-detail .app-content-container {
         flex: 0 0 128px;
     }
 }
+
+/* Apple TV+ Style Ambient Blurred Backdrop Glow Behind Floating Hero Card */
+#screen-home {
+    position: relative;
+}
+
+body.ui-2027 #hero-ambient-glow {
+    position: absolute;
+    top: -40px;
+    left: -10%;
+    right: -10%;
+    height: 92vh;
+    max-height: 860px;
+    background-size: cover;
+    background-position: center 22%;
+    filter: blur(72px) saturate(1.45);
+    opacity: 0.44;
+    pointer-events: none;
+    z-index: 0;
+    transition: background-image 0.9s ease, opacity 0.5s ease;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
+}
+
+body.ui-2027 #screen-home > :not(#hero-ambient-glow) {
+    position: relative;
+    z-index: 1;
+}
+
+body.hero-hidden #hero-ambient-glow,
+#screen-home.search-active #hero-ambient-glow {
+    opacity: 0 !important;
+}

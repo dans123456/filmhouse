@@ -18775,6 +18775,37 @@ setTimeout(() => {
             renderBrowseTopRated("movie");
         };
         setTimeout(mountBrowseHub, 600);
+
+        // Ambient Apple TV+ style blurred backdrop glow synced to active hero slide
+        const mountHeroAmbientGlow = () => {
+            const home = document.getElementById("screen-home");
+            if (!home || document.getElementById("hero-ambient-glow")) return;
+            const glow = document.createElement("div");
+            glow.id = "hero-ambient-glow";
+            glow.setAttribute("aria-hidden", "true");
+            home.insertBefore(glow, home.firstChild);
+
+            let lastSrc = "";
+            const syncGlow = () => {
+                const carousel = document.getElementById("hero-carousel");
+                if (!carousel || carousel.style.display === "none") {
+                    glow.style.opacity = "0";
+                    return;
+                }
+                const slides = carousel.querySelectorAll(".carousel-slide");
+                const active = carousel.querySelector(".carousel-slide.active") || slides[0];
+                const img = active ? active.querySelector("img.carousel-backdrop-img, img") : null;
+                const src = img && img.currentSrc ? img.currentSrc : (img ? img.src : "");
+                if (src && src !== lastSrc) {
+                    lastSrc = src;
+                    glow.style.backgroundImage = `url("${src}")`;
+                }
+                glow.style.opacity = "";
+            };
+            syncGlow();
+            setInterval(syncGlow, 1200);
+        };
+        setTimeout(mountHeroAmbientGlow, 500);
     }
     if (m === 1 || isPreview2027) {
         document.body.classList.add("theme-newyear");
