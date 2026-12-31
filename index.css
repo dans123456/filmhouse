@@ -10589,3 +10589,19 @@ body.cinema-modal-open #ny2027-global-snow {
         margin: 0 !important;
     }
 }
+
+/* Clean transparent quick-action buttons + push Cast & More Like This below hero edge */
+@media (min-width: 769px) {
+    body.ui-2027 #screen-media-detail .media-quick-btn,
+    body.ui-2027 #screen-media-detail .media-quick-btn:hover,
+    body.ui-2027 #screen-media-detail .media-quick-btn:focus {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-quick-actions-grid {
+        margin-bottom: 44px !important;
+    }
+}
