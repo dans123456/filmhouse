@@ -4165,6 +4165,24 @@
         syncCenterPlayIcon();
         setControlsVisible(true);
         emitPartyState('pause');
+        // Show sleek pause info overlay (Dexter-inspired)
+        try {
+          if (document.body.classList.contains('stream-started') && !videoEl.ended) {
+            let po = document.getElementById('fh-pause-info-overlay');
+            if (!po) {
+              const qp = new URLSearchParams(window.location.search);
+              const t = qp.get('title') || 'Now Playing';
+              const ty = (qp.get('type') || '').toLowerCase() === 'series' ? 'Series' : 'Movie';
+              po = document.createElement('div');
+              po.id = 'fh-pause-info-overlay';
+              po.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 68px;background:linear-gradient(0deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.28) 38%,transparent 65%);transition:opacity 0.25s ease;';
+              po.innerHTML = '<div style="max-width:520px;"><div style="font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffc34d;margin-bottom:4px;">PAUSED · ' + ty + '</div><div style="font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.85);">' + t.replace(/</g, '&lt;') + '</div></div>';
+              document.body.appendChild(po);
+            }
+            po.style.opacity = '1';
+            po.style.display = 'flex';
+          }
+        } catch (_) { }
       });
       videoEl.addEventListener('play', () => {
         syncCenterPlayIcon();
@@ -4172,6 +4190,8 @@
           setControlsVisible(true);
         }
         emitPartyState('play');
+        const po = document.getElementById('fh-pause-info-overlay');
+        if (po) { po.style.opacity = '0'; setTimeout(() => { if (videoEl.paused === false) po.style.display = 'none'; }, 220); }
       });
       videoEl.addEventListener('seeked', () => {
         emitPartyState('seeked');

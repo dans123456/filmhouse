@@ -11411,3 +11411,22 @@ body.ui-2027 #cinema-modal .cinema-theater-container.is-fullscreen .cinema-ifram
         border-right: none !important;
     }
 }
+
+/* Remove desktop side panel — keep player centered & full width, episodes/details stacked below */
+@media (min-width: 1100px) {
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) {
+        display: flex !important;
+        flex-direction: column !important;
+        max-width: 1200px !important;
+        padding: 0 var(--ui2027-gutter, 32px) 48px !important;
+    }
+
+    body.ui-2027 #cinema-modal .cinema-theater-container:not(.is-fullscreen) > .cinema-details-scroll-body {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 14px 0 0 !important;
+    }
+}
