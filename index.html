@@ -37,7 +37,7 @@
     <link rel="preload" as="image" href="MOVIE/img/FilmHouse_NewYear_nobg.png">
     <link rel="stylesheet" href="index.css?v=169">
     <link rel="stylesheet" href="index.css?v=193">
-    <link rel="stylesheet" href="index.css?v=201">
+    <link rel="stylesheet" href="index.css?v=202">
 
     <style>
         /* Desktop Arrow Buttons (Hidden on mobile/touch screens to not cover posters) */
@@ -641,6 +641,57 @@
                 <h3 class="section-title" id="grid-title">Featured Movies</h3>
                 <div class="movies-grid" id="movies-grid-container">
                     <!-- Dynamic Movie Cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- BROWSE DISCOVERY HUB SCREEN (ui-2027) -->
+        <section id="screen-browse" class="app-screen">
+            <h2 class="screen-title browse-page-title">Browse</h2>
+
+            <div class="browse-shortcuts-grid">
+                <button type="button" class="browse-shortcut-card" data-browse-action="family">
+                    <span class="browse-shortcut-icon">👨‍👩‍👧</span>
+                    <div class="browse-shortcut-text">
+                        <strong>Family Night</strong>
+                        <span>Films the whole family can watch together</span>
+                    </div>
+                    <span class="browse-shortcut-chevron">›</span>
+                </button>
+                <button type="button" class="browse-shortcut-card" data-browse-action="filter">
+                    <span class="browse-shortcut-icon">🎛</span>
+                    <div class="browse-shortcut-text">
+                        <strong>Discover by Filtering</strong>
+                        <span>Type, genre, year, rating & more</span>
+                    </div>
+                    <span class="browse-shortcut-chevron">›</span>
+                </button>
+                <button type="button" class="browse-shortcut-card" data-browse-action="tags">
+                    <span class="browse-shortcut-icon">🏷</span>
+                    <div class="browse-shortcut-text">
+                        <strong>Browse by Tags</strong>
+                        <span>Action, K-Drama, Anime, African & classics</span>
+                    </div>
+                    <span class="browse-shortcut-chevron">›</span>
+                </button>
+            </div>
+
+            <div id="browse-seasonal-host"></div>
+            <div id="browse-editors-host"></div>
+
+            <div class="browse-section-block" id="browse-top-rated-section">
+                <div class="browse-section-header">
+                    <h3 class="browse-section-heading">Top Rated <span class="browse-heading-chevron">›</span></h3>
+                    <div class="browse-segmented-tabs" id="browse-top-rated-tabs">
+                        <button type="button" class="browse-seg-btn active" data-tab="movie">Movie</button>
+                        <button type="button" class="browse-seg-btn" data-tab="tv">TV Show</button>
+                        <button type="button" class="browse-seg-btn" data-tab="anime">Anime</button>
+                        <button type="button" class="browse-seg-btn" data-tab="asian">Asian</button>
+                        <button type="button" class="browse-seg-btn" data-tab="african">African</button>
+                    </div>
+                </div>
+                <div class="browse-horizontal-row" id="browse-top-rated-row">
+                    <!-- Dynamically populated Top Rated cards -->
                 </div>
             </div>
         </section>
@@ -2832,7 +2883,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=228"></script>
+    <script src="app.js?v=229"></script>
     <script src="filmhouse-tour.js?v=5"></script>
 </body>
 

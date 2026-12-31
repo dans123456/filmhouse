@@ -18243,7 +18243,8 @@ setTimeout(() => {
             nav.id = "desktop-topnav";
             nav.className = "desktop-topnav";
             const items = [
-                { id: "home", label: "Browse" },
+                { id: "home", label: "Home" },
+                { id: "browse", label: "Browse" },
                 { id: "watchlist", label: "Watchlist" },
                 { id: "mining", label: "Mining" },
                 { id: "profile", label: "Profile" },
@@ -18683,6 +18684,97 @@ setTimeout(() => {
         };
         mountGlobalGoldSnow();
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGlobalGoldSnow);
+
+        // Mount Browse Hub: move Seasonal & Editor's Choice into Browse + wire Top Rated tabs (Movie/TV/Anime/Asian/African)
+        const mountBrowseHub = () => {
+            const browse = document.getElementById("screen-browse");
+            const topRow = document.getElementById("browse-top-rated-row");
+            if (!browse || !topRow) return;
+
+            const moveCollectionsToBrowse = () => {
+                const seasonalHost = document.getElementById("browse-seasonal-host");
+                const editorsHost = document.getElementById("browse-editors-host");
+                const seasonalEl = document.getElementById("seasonal-collection-section-wrapper");
+                const editorsEl = document.getElementById("editors-choice-section-wrapper");
+                if (seasonalHost && seasonalEl && seasonalEl.parentElement !== seasonalHost) {
+                    seasonalEl.style.display = "block";
+                    seasonalHost.appendChild(seasonalEl);
+                }
+                if (editorsHost && editorsEl && editorsEl.parentElement !== editorsHost) {
+                    editorsEl.style.display = "block";
+                    editorsHost.appendChild(editorsEl);
+                }
+            };
+
+            const renderBrowseTopRated = (tab = "movie") => {
+                const all = (typeof state !== "undefined" && Array.isArray(state.movies)) ? state.movies : [];
+                if (!all.length) { setTimeout(() => renderBrowseTopRated(tab), 600); return; }
+
+                const filtered = all.filter(m => {
+                    if (!m || !m.title) return false;
+                    const cats = (m.categories || []).join(" ").toLowerCase();
+                    const type = String(m.type || "").toLowerCase();
+                    const isSeries = type === "series" || type === "tv" || /series|drama/i.test(cats);
+                    if (tab === "movie") return !isSeries;
+                    if (tab === "tv") return isSeries && !/anime/i.test(cats);
+                    if (tab === "anime") return /anime/i.test(cats) || m.language === "ja";
+                    if (tab === "asian") return /korean|asian/i.test(cats) || m.language === "ko" || m.language === "zh";
+                    if (tab === "african") return /african|nollywood|ghana|nigeria/i.test(cats);
+                    return true;
+                }).sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0)).slice(0, 18);
+
+                topRow.replaceChildren();
+                filtered.forEach(movie => {
+                    const card = document.createElement("div");
+                    card.className = "browse-poster-card";
+                    const poster = movie.poster || movie.backdrop || "MOVIE/img/FilmHouse3_nobg.png";
+                    const year = movie.year || (movie.release_date ? String(movie.release_date).slice(0, 4) : "");
+                    const rating = movie.rating ? `⭐ ${movie.rating}` : "";
+                    card.innerHTML = `
+                        <img class="browse-poster-img" src="${poster}" alt="${(movie.title || "").replace(/"/g, "&quot;")}" loading="lazy">
+                        <div class="browse-poster-title">${movie.title}</div>
+                        <div class="browse-poster-badges">
+                            ${rating ? `<span class="browse-pill-rating">${rating}</span>` : ""}
+                            ${year ? `<span class="browse-pill-year">${year}</span>` : ""}
+                        </div>
+                    `;
+                    card.addEventListener("click", () => {
+                        if (typeof openMediaDetailPage === "function") openMediaDetailPage(movie);
+                    });
+                    topRow.appendChild(card);
+                });
+            };
+
+            browse.querySelectorAll("#browse-top-rated-tabs .browse-seg-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    browse.querySelectorAll("#browse-top-rated-tabs .browse-seg-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderBrowseTopRated(btn.getAttribute("data-tab") || "movie");
+                });
+            });
+
+            browse.querySelectorAll(".browse-shortcut-card").forEach(card => {
+                card.addEventListener("click", () => {
+                    const act = card.getAttribute("data-browse-action");
+                    if (typeof navigateToScreen === "function") navigateToScreen("home");
+                    if (act === "family") {
+                        state.filters.genre = "Family";
+                        if (typeof renderFeaturedGrid === "function") renderFeaturedGrid();
+                    } else if (act === "filter") {
+                        const gx = document.querySelector(".genre-chips-container-outer");
+                        if (gx) gx.scrollIntoView({ behavior: "smooth", block: "center" });
+                    } else if (act === "tags") {
+                        const cats = document.querySelector(".categories-container-outer");
+                        if (cats) cats.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                });
+            });
+
+            moveCollectionsToBrowse();
+            setTimeout(moveCollectionsToBrowse, 1200);
+            renderBrowseTopRated("movie");
+        };
+        setTimeout(mountBrowseHub, 600);
     }
     if (m === 1 || isPreview2027) {
         document.body.classList.add("theme-newyear");

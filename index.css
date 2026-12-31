@@ -10793,3 +10793,223 @@ body.ui-2027 #screen-media-detail .app-content-container {
         order: 5 !important;
     }
 }
+
+/* Browse Discovery Hub Screen (ui-2027) */
+#screen-browse {
+    padding: 96px var(--ui2027-gutter, 20px) 72px !important;
+    box-sizing: border-box !important;
+}
+
+.browse-page-title {
+    font-size: clamp(24px, 2.8vw, 34px) !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    margin: 0 0 18px !important;
+    text-align: left !important;
+}
+
+.browse-shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.browse-shortcut-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.browse-shortcut-card:hover {
+    background: rgba(255, 195, 77, 0.08);
+    border-color: rgba(255, 195, 77, 0.55);
+    transform: translateY(-2px);
+}
+
+.browse-shortcut-icon {
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.browse-shortcut-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.browse-shortcut-text strong {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.browse-shortcut-text span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.browse-shortcut-chevron {
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.browse-section-block {
+    margin-top: 26px;
+}
+
+.browse-section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.browse-section-heading {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.browse-heading-chevron {
+    color: #ffc34d;
+}
+
+.browse-segmented-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-wrap: wrap;
+}
+
+.browse-seg-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.browse-seg-btn:hover {
+    color: #fff;
+}
+
+.browse-seg-btn.active {
+    background: #ffffff;
+    color: #0b0d14;
+    box-shadow: 0 0 0 1px rgba(255, 195, 77, 0.55);
+}
+
+.browse-horizontal-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.browse-horizontal-row::-webkit-scrollbar {
+    display: none;
+}
+
+.browse-poster-card {
+    flex: 0 0 164px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.browse-poster-card:hover {
+    transform: translateY(-4px);
+}
+
+.browse-poster-img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 8px;
+}
+
+.browse-poster-card:hover .browse-poster-img {
+    border-color: rgba(255, 195, 77, 0.65);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 195, 77, 0.22);
+}
+
+.browse-poster-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 5px;
+}
+
+.browse-poster-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.browse-pill-rating,
+.browse-pill-year {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.browse-pill-rating {
+    color: #ffc34d;
+    border-color: rgba(255, 195, 77, 0.35);
+}
+
+@media (max-width: 899px) {
+    #screen-browse {
+        padding: 74px 14px 92px !important;
+    }
+
+    .browse-shortcuts-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .browse-poster-card {
+        flex: 0 0 128px;
+    }
+}
