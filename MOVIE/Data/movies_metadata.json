@@ -1,5 +1,39 @@
 [
   {
+    "csv_id": "292742-s-w-a-t-exiles",
+    "tmdb_id": 292742,
+    "imdb_id": "",
+    "title": "S.W.A.T. Exiles",
+    "type": "Series",
+    "categories": [
+      "Main",
+      "Hollywood/British Series"
+    ],
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "overview": "After a high-profile mission goes sideways, Daniel 'Hondo' Harrelson is pulled out of forced retirement to lead a last-chance experimental SWAT unit made up of untested, unpredictable young recruits. Hondo must bridge a generational divide, navigate clashing personalities, and turn a squad of outsiders into a team capable of protecting the city and saving the program that made him who he is.",
+    "poster": "https://image.tmdb.org/t/p/w500/pPiEujhVa2MBSowmvnNWqEzxH0x.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/mNIc5QqjBuXHeeyj6P4WSqTCBu9.jpg",
+    "rating": 6.2,
+    "release_date": "2026-09-25",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "wRbxI9muoIw",
+    "runtime": "",
+    "stream_url": "",
+    "stream_links": [],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD3xAAAkJYuEXjl5ctdpKA-hYE",
+        "season": "Season 1"
+      }
+    ],
+    "current_season": 1
+  },
+  {
     "csv_id": "45287-fighting-spirit-champion-road",
     "tmdb_id": 45287,
     "imdb_id": "",
@@ -38385,10 +38419,17 @@
     "stream_links": [],
     "links": [
       {
-        "url": "https://t.me/filmHouseFile1bot?start=BQADAQADHxkAAltR6ERb9WaC2_f3_RYE",
-        "quality": "Cinema Cut / HDCam"
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADoRMAAkJYuEWgWUMd8gHh3xYE",
+        "quality": "720p",
+        "stream_url": ""
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADpRMAAkJYuEWBNPwxhmhLwhYE",
+        "quality": "1080p",
+        "stream_url": ""
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "288671-the-map-of-longing",
