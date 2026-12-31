@@ -10541,3 +10541,51 @@ body.cinema-modal-open #ny2027-global-snow {
         font-size: 11.5px !important;
     }
 }
+
+/* Borderless, compact, left-aligned inline icon row (Watchlist · Watched · Subtitles · Like · Share) */
+@media (min-width: 769px) {
+    body.ui-2027 #screen-media-detail .media-quick-actions-grid {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 18px !important;
+        width: auto !important;
+        max-width: 680px !important;
+        margin: 8px 0 6px !important;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-quick-btn {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 4px 2px !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        color: rgba(255, 255, 255, 0.88) !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        transition: color 0.18s ease, transform 0.18s ease !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-quick-btn:hover {
+        color: #ffbc00 !important;
+        transform: translateY(-1px) !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-quick-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+        margin: 0 !important;
+    }
+}
