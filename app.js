@@ -18295,7 +18295,7 @@ setTimeout(() => {
             pop.innerHTML = `
                 <div class="fh-a2hs-content">
                     <div class="fh-a2hs-title">📲 Add Film House to Home Screen</div>
-                    <div class="fh-a2hs-sub">Launch movies faster in one tap right from your phone.</div>
+                    <div class="fh-a2hs-sub">Tap the <strong>three dots (⋮)</strong> at the top-right corner, then select <strong>Add to Home Screen</strong>.</div>
                     <div class="fh-a2hs-actions">
                         <button type="button" class="fh-a2hs-btn-add" id="fh-a2hs-add">Add Now</button>
                         <button type="button" class="fh-a2hs-btn-later" id="fh-a2hs-later">Later</button>
@@ -18551,7 +18551,7 @@ setTimeout(() => {
 
             renderPick();
         };
-        setTimeout(mountSurpriseMeCard, 1200);
+        setTimeout(mountSurpriseMeCard, 400);
 
         const onScrollHeader = () => {
             document.body.classList.toggle("header-scrolled", window.scrollY > 36);

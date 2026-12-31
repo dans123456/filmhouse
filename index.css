@@ -10343,8 +10343,7 @@ body.ui-2027.header-scrolled .app-header {
 
 /* 2-layer depth for golden snow (far crisp sparkles + soft-glow foreground flakes) */
 .ny2027-snow-front {
-    filter: blur(0.6px);
-    box-shadow: 0 0 8px rgba(255, 204, 77, 0.55);
+    box-shadow: 0 0 6px rgba(255, 204, 77, 0.5);
 }
 
 .ny2027-snow-far {
