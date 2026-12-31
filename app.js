@@ -18445,7 +18445,7 @@ setTimeout(() => {
     if (m === 1 || isPreview2027) {
         document.body.classList.add("theme-newyear");
         const swapNyLogos = () => {
-            document.querySelectorAll('#preloader-logo-img, #logo-icon-img, img[src*="FilmHouse"], img[src*="m.png"], .splash-logo img, header img').forEach(img => {
+            document.querySelectorAll('#preloader-logo-img, #logo-icon-img, #mining-user-avatar, .mining-logo-bg, .mining-logo-fill, .profile-avatar-large, img[src*="FilmHouse"], img[src*="m.png"], .splash-logo img, header img').forEach(img => {
                 if (!img.src.includes("FilmHouse_NewYear_nobg.png")) {
                     img.src = "MOVIE/img/FilmHouse_NewYear_nobg.png";
                     img.style.borderRadius = "0";
@@ -18455,6 +18455,7 @@ setTimeout(() => {
         };
         swapNyLogos();
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swapNyLogos);
+        setTimeout(swapNyLogos, 400);
     } else if (m === 12) {
         document.body.classList.add("theme-christmas");
         const swapXmasLogos = () => {

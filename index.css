@@ -10081,3 +10081,28 @@ body.theme-newyear .hero-particle {
         font-size: 11.5px;
         cursor: pointer;
     }
+
+/* Snowy-Golden New Year 2027 Accent on Buttons Across Every Page */
+body.ui-2027 button.btn-primary,
+body.ui-2027 .btn-media-stream,
+body.ui-2027 .btn-media-download,
+body.ui-2027 .surprise-btn-open,
+body.ui-2027 .desktop-topnav-btn.active {
+    position: relative;
+    box-shadow: 0 0 0 1px rgba(255, 226, 138, 0.45), 0 8px 24px rgba(255, 188, 0, 0.22) !important;
+}
+
+body.ui-2027 button.btn-primary::after,
+body.ui-2027 .btn-media-stream::after,
+body.ui-2027 .btn-media-download::after,
+body.ui-2027 .surprise-btn-open::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 250, 225, 0.95), rgba(255, 204, 77, 0.9), transparent);
+    pointer-events: none;
+}
