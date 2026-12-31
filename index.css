@@ -11046,3 +11046,118 @@ body.hero-hidden #hero-ambient-glow,
 #screen-home.search-active #hero-ambient-glow {
     opacity: 0 !important;
 }
+
+/* Soften hero left-side scrim so left characters stay visible while keeping white text sharp */
+@media (min-width: 769px) {
+    body.ui-2027 #hero-carousel .carousel-overlay {
+        background:
+            linear-gradient(0deg, #07080c 0%, rgba(7, 8, 12, 0.55) 18%, rgba(7, 8, 12, 0.08) 48%, transparent 100%),
+            linear-gradient(90deg, rgba(7, 8, 12, 0.62) 0%, rgba(7, 8, 12, 0.34) 36%, rgba(7, 8, 12, 0.02) 64%, transparent 100%) !important;
+    }
+}
+
+/* Stacked-Poster Collections & Universes Cards inside Browse (ui-2027) */
+.browse-collections-row {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+}
+
+.browse-collections-row::-webkit-scrollbar {
+    display: none;
+}
+
+.browse-collection-card {
+    flex: 0 0 380px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.browse-collection-card:hover {
+    background: rgba(255, 195, 77, 0.07);
+    border-color: rgba(255, 195, 77, 0.55);
+    transform: translateY(-2px);
+}
+
+.browse-col-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.browse-col-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.browse-col-meta {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 6px;
+}
+
+.browse-col-star {
+    color: #ffc34d;
+    font-weight: 700;
+}
+
+.browse-col-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.58);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.browse-col-stack {
+    position: relative;
+    width: 146px;
+    height: 96px;
+    flex-shrink: 0;
+}
+
+.browse-col-stack img {
+    position: absolute;
+    top: 0;
+    left: calc(var(--i) * 20px);
+    width: 64px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+    z-index: calc(10 - var(--i));
+}
+
+@media (max-width: 899px) {
+    .browse-collection-card {
+        flex: 0 0 300px;
+        padding: 16px;
+    }
+
+    .browse-col-stack {
+        width: 118px;
+        height: 82px;
+    }
+
+    .browse-col-stack img {
+        left: calc(var(--i) * 16px);
+        width: 54px;
+        height: 82px;
+    }
+}

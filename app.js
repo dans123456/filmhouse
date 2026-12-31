@@ -18773,6 +18773,59 @@ setTimeout(() => {
             moveCollectionsToBrowse();
             setTimeout(moveCollectionsToBrowse, 1200);
             renderBrowseTopRated("movie");
+
+            const colRow = document.getElementById("browse-collections-row");
+            const renderCollections = () => {
+                if (!colRow) return;
+                const all = (typeof state !== "undefined" && Array.isArray(state.movies)) ? state.movies : [];
+                if (!all.length) { setTimeout(renderCollections, 700); return; }
+
+                const defs = [
+                    { name: "Harry Potter", desc: "The wizarding world saga.", match: m => /harry potter|fantastic beasts/i.test(m.title || ""), query: "Harry Potter" },
+                    { name: "John Wick", desc: "High-octane assassin action.", match: m => /john wick/i.test(m.title || ""), query: "John Wick" },
+                    { name: "Fast & Furious", desc: "Speed, family, and heists.", match: m => /fast\s*&?\s*furious|fast x|hobbs/i.test(m.title || ""), query: "Fast" },
+                    { name: "Marvel Universe", desc: "Avengers, heroes & epics.", match: m => /avengers|spider-man|iron man|black panther|thor|captain america/i.test(m.title || ""), query: "Avengers" },
+                    { name: "Anime Worlds", desc: "Top-rated Japanese anime.", match: m => (m.categories || []).some(c => /anime/i.test(c)) || m.language === "ja", query: "", cat: "Anime Series" },
+                    { name: "Asian Spotlight", desc: "K-Dramas & Asian cinema hits.", match: m => (m.categories || []).some(c => /korean|asian/i.test(c)) || m.language === "ko", query: "", cat: "Korean Drama" },
+                    { name: "African Cinema", desc: "Nollywood & African stories.", match: m => (m.categories || []).some(c => /african|nollywood|ghana|nigeria/i.test(c)), query: "", cat: "African" }
+                ];
+
+                colRow.replaceChildren();
+                defs.forEach(def => {
+                    const items = all.filter(m => m && m.title && (m.poster || m.backdrop) && def.match(m));
+                    if (items.length < 2) return;
+                    const avg = items.filter(x => parseFloat(x.rating) > 0);
+                    const avgScore = avg.length ? (avg.reduce((s, x) => s + parseFloat(x.rating), 0) / avg.length).toFixed(1) : "";
+                    const posters = items.slice(0, 5).map(x => x.poster || x.backdrop);
+
+                    const card = document.createElement("button");
+                    card.type = "button";
+                    card.className = "browse-collection-card";
+                    card.innerHTML = `
+                        <div class="browse-col-info">
+                            <div class="browse-col-title">${def.name}</div>
+                            <div class="browse-col-meta">${items.length} titles${avgScore ? ` · <span class="browse-col-star">★ ${avgScore}</span> avg` : ""}</div>
+                            <div class="browse-col-desc">${def.desc}</div>
+                        </div>
+                        <div class="browse-col-stack">
+                            ${posters.map((src, i) => `<img src="${src}" alt="" loading="lazy" style="--i:${i};">`).join("")}
+                        </div>
+                    `;
+                    card.addEventListener("click", () => {
+                        if (typeof navigateToScreen === "function") navigateToScreen("home");
+                        if (def.cat) {
+                            state.activeCategory = def.cat;
+                            state.searchQuery = "";
+                        } else if (def.query) {
+                            state.searchQuery = def.query;
+                            state.activeCategory = "Main";
+                        }
+                        if (typeof renderFeaturedGrid === "function") renderFeaturedGrid();
+                    });
+                    colRow.appendChild(card);
+                });
+            };
+            renderCollections();
         };
         setTimeout(mountBrowseHub, 600);
 
