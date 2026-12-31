@@ -7365,12 +7365,35 @@ function renderMediaRelated(movie) {
     const relatedScroll = document.getElementById("media-related-scroll");
     if (!relatedSection || !relatedScroll) return;
 
-    const relatedList = state.movies.filter(m =>
-        m.csv_id !== movie.csv_id &&
-        m.categories &&
-        movie.categories &&
-        m.categories.some(c => movie.categories.includes(c))
-    ).slice(0, 10);
+    // Smart similarity scoring: strip generic "Main" so Anime→Anime, African→African, Asian→Asian
+    const curCats = (movie.categories || []).map(c => String(c).toLowerCase()).filter(c => c && c !== "main");
+    const curGenres = (Array.isArray(movie.genres) ? movie.genres : []).map(g => String(g).toLowerCase());
+    const curType = String(movie.type || "").toLowerCase();
+    const curLang = String(movie.language || "").toLowerCase();
+    const isAnimeCur = curCats.some(c => /anime/i.test(c)) || curLang === "ja";
+    const isAfricanCur = curCats.some(c => /african|nollywood|ghana|nigeria/i.test(c));
+    const isAsianCur = curCats.some(c => /korean|asian/i.test(c)) || curLang === "ko" || curLang === "zh";
+
+    const scored = state.movies.filter(m => m && m.csv_id !== movie.csv_id && m.title).map(m => {
+        const mCats = (m.categories || []).map(c => String(c).toLowerCase()).filter(c => c && c !== "main");
+        const mGenres = (Array.isArray(m.genres) ? m.genres : []).map(g => String(g).toLowerCase());
+        const mType = String(m.type || "").toLowerCase();
+        const mLang = String(m.language || "").toLowerCase();
+        let score = 0;
+
+        if (isAnimeCur && (mCats.some(c => /anime/i.test(c)) || mLang === "ja")) score += 100;
+        if (isAfricanCur && mCats.some(c => /african|nollywood|ghana|nigeria/i.test(c))) score += 100;
+        if (isAsianCur && (mCats.some(c => /korean|asian/i.test(c)) || mLang === "ko" || mLang === "zh")) score += 90;
+
+        mCats.forEach(c => { if (curCats.includes(c)) score += 35; });
+        mGenres.forEach(g => { if (curGenres.includes(g)) score += 15; });
+        if (curType && mType === curType) score += 12;
+        if (curLang && mLang === curLang) score += 18;
+        score += (parseFloat(m.rating) || 0) * 0.5;
+        return { m, score };
+    }).filter(x => x.score >= 12).sort((a, b) => b.score - a.score);
+
+    const relatedList = scored.slice(0, 10).map(x => x.m);
 
     if (relatedList.length === 0) {
         relatedSection.style.display = "none";
