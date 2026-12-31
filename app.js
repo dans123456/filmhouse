@@ -4111,15 +4111,24 @@ function renderCarouselBanner() {
         !String(m.backdrop).includes("FilmHouse") &&
         m.backdrop !== m.poster
     );
-    let bestPool = state.movies.filter(m => m.rating >= 7.2 && hasCleanBackdrop(m));
+    const getYear = (m) => {
+        const y = parseInt(String(m?.year || m?.release_date || "").slice(0, 4), 10);
+        return isNaN(y) ? 0 : y;
+    };
+    const minFreshYear = new Date().getFullYear() - 2;
+    let bestPool = state.movies.filter(m => getYear(m) >= minFreshYear && m.rating >= 6.0 && hasCleanBackdrop(m));
     if (bestPool.length < 7) {
-        bestPool = state.movies.filter(hasCleanBackdrop);
+        bestPool = state.movies.filter(m => m.rating >= 6.8 && hasCleanBackdrop(m)).sort((a, b) => getYear(b) - getYear(a));
+    }
+    if (bestPool.length < 7) {
+        bestPool = state.movies.filter(hasCleanBackdrop).sort((a, b) => getYear(b) - getYear(a));
     }
     if (bestPool.length < 5) {
         bestPool = [...state.movies];
     }
-    // Exactly 7 items for sleek 7-dot carousel
-    let featuredList = bestPool.sort(() => 0.5 - Math.random()).slice(0, 7);
+    // Sort newest first, then pick 7 from the freshest 24 titles so hero stays new & varied
+    const freshTop = bestPool.sort((a, b) => getYear(b) - getYear(a) || (b.rating || 0) - (a.rating || 0)).slice(0, 24);
+    let featuredList = freshTop.sort(() => 0.5 - Math.random()).slice(0, 7);
 
     if (featuredList.length === 0) return;
 
