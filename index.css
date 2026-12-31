@@ -9813,12 +9813,48 @@ body.theme-newyear .hero-particle {
 
 /* Softly Rounded Hero Card on Media Detail (ui-2027 desktop) */
 @media (min-width: 769px) {
-    body.ui-2027 #screen-media-detail .media-detail-hero-wrapper,
-    body.ui-2027 #screen-media-detail .media-hero-backdrop-container {
+    body.ui-2027 #screen-media-detail .media-hero-viewport {
         border-radius: 24px !important;
         overflow: hidden !important;
-        margin: 12px var(--ui2027-gutter) 0 !important;
-        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52) !important;
+        margin: 14px var(--ui2027-gutter) 0 !important;
+        box-shadow: 0 22px 64px rgba(0, 0, 0, 0.58) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        max-height: 68vh !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-content {
+        padding-left: calc(var(--ui2027-gutter) + 28px) !important;
+        padding-right: calc(var(--ui2027-gutter) + 28px) !important;
+        margin-top: -210px !important;
+        position: relative !important;
+        z-index: 4 !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-synopsis-text {
+        max-width: 600px !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-primary-actions-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        margin-top: 16px !important;
+    }
+
+    body.ui-2027 #screen-media-detail .btn-media-action {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 148px !important;
+        padding: 12px 26px !important;
+        border-radius: 999px !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+    }
+
+    body.ui-2027 #screen-media-detail .btn-media-trailer {
+        min-width: 120px !important;
     }
 }
 
