@@ -10655,3 +10655,26 @@ body.ui-2027 .surprise-btn-open,
 body.ui-2027 .desktop-topnav-btn.active {
     box-shadow: 0 0 0 1px rgba(255, 195, 77, 0.6), 0 6px 20px rgba(255, 195, 77, 0.24) !important;
 }
+
+/* Neutral cinema obsidian charcoal (no blue tint) + stronger scrim & text-shadow over bright trailers */
+body.ui-2027 {
+    background:
+        radial-gradient(ellipse 65% 40% at 10% 4%, rgba(255, 195, 77, 0.05) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 36% at 90% 10%, rgba(255, 195, 77, 0.03) 0%, transparent 60%),
+        linear-gradient(180deg, #0d0d0f 0%, #111114 50%, #08080a 100%) !important;
+    background-attachment: fixed !important;
+}
+
+@media (min-width: 769px) {
+    body.ui-2027 #screen-media-detail .media-hero-viewport::after {
+        background:
+            linear-gradient(90deg, rgba(8, 8, 10, 0.94) 0%, rgba(8, 8, 10, 0.78) 38%, rgba(8, 8, 10, 0.25) 68%, transparent 100%),
+            linear-gradient(0deg, #08080a 0%, rgba(8, 8, 10, 0.55) 22%, transparent 55%) !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-title,
+    body.ui-2027 #screen-media-detail .media-synopsis-text,
+    body.ui-2027 #screen-media-detail .media-quick-btn {
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 20px rgba(0, 0, 0, 0.75) !important;
+    }
+}
