@@ -9806,144 +9806,278 @@ body.theme-newyear .hero-particle {
     cursor: pointer;
 }
 
+/* In-Page Surprise Me Banner Card (ui-2027) */
+#surprise-me-card-section {
+    margin: 22px 0 28px;
+}
+
+.surprise-me-heading {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.surprise-me-sub {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.surprise-me-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #10131d;
+    border: 1px solid rgba(255, 188, 0, 0.24);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.surprise-me-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.34;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.surprise-me-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 12, 20, 0.94) 0%, rgba(10, 12, 20, 0.72) 55%, rgba(10, 12, 20, 0.4) 100%);
+    pointer-events: none;
+}
+
+.surprise-me-poster {
+    position: relative;
+    z-index: 2;
+    width: 124px;
+    min-width: 124px;
+    aspect-ratio: 2 / 3;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+.surprise-me-info {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.surprise-me-meta {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 6px;
+}
+
+.surprise-me-title {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.surprise-me-overview {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.surprise-me-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.surprise-btn-open {
+    background: #fff;
+    color: #0b0d14;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.surprise-btn-roll {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .surprise-me-banner { gap: 14px; padding: 14px; }
+    .surprise-me-poster { width: 92px; min-width: 92px; }
+    .surprise-me-title { font-size: 18px; }
+}
+
 @keyframes ny2027FadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* Softly Rounded Hero Card on Media Detail (ui-2027 desktop) */
 @media (min-width: 769px) {
-    body.ui-2027 #screen-media-detail .media-hero-viewport {
-        border-radius: 24px !important;
-        overflow: hidden !important;
-        margin: 14px var(--ui2027-gutter) 0 !important;
-        box-shadow: 0 22px 64px rgba(0, 0, 0, 0.58) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        max-height: 68vh !important;
+
+    body.ui-2027 #screen-media-detail .media-detail-hero-wrapper,
+    body.ui-2027 #screen-media-detail .media-hero-backdrop-container {
+        body.ui-2027 #screen-media-detail .media-hero-viewport {
+            border-radius: 24px !important;
+            overflow: hidden !important;
+            margin: 12px var(--ui2027-gutter) 0 !important;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52) !important;
+            margin: 14px var(--ui2027-gutter) 0 !important;
+            box-shadow: 0 22px 64px rgba(0, 0, 0, 0.58) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            max-height: 68vh !important;
+        }
+
+        body.ui-2027 #screen-media-detail .media-detail-content {
+            padding-left: calc(var(--ui2027-gutter) + 28px) !important;
+            padding-right: calc(var(--ui2027-gutter) + 28px) !important;
+            margin-top: 20px !important;
+            position: relative !important;
+            z-index: 4 !important;
+        }
+
+        body.ui-2027 #screen-media-detail .media-synopsis-text {
+            max-width: 600px !important;
+        }
+
+        body.ui-2027 #screen-media-detail .media-primary-actions-row {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 12px !important;
+            margin-top: 16px !important;
+        }
+
+        body.ui-2027 #screen-media-detail .btn-media-action {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: 148px !important;
+            padding: 12px 26px !important;
+            border-radius: 999px !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+        }
+
+        body.ui-2027 #screen-media-detail .btn-media-trailer {
+            min-width: 120px !important;
+        }
     }
 
-    body.ui-2027 #screen-media-detail .media-detail-content {
-        padding-left: calc(var(--ui2027-gutter) + 28px) !important;
-        padding-right: calc(var(--ui2027-gutter) + 28px) !important;
-        margin-top: -210px !important;
-        position: relative !important;
-        z-index: 4 !important;
+    /* New Year 2027 Gold Tap Ripple */
+    .ny2027-ripple-host {
+        position: relative;
+        overflow: hidden;
     }
 
-    body.ui-2027 #screen-media-detail .media-synopsis-text {
-        max-width: 600px !important;
+    .ny2027-tap-ripple {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        margin-left: -9px;
+        margin-top: -9px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 214, 102, 0.65) 0%, rgba(255, 188, 0, 0.15) 60%, transparent 100%);
+        transform: scale(0);
+        pointer-events: none;
+        animation: ny2027RippleAnim 0.52s ease-out forwards;
     }
 
-    body.ui-2027 #screen-media-detail .media-primary-actions-row {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 12px !important;
-        margin-top: 16px !important;
+    @keyframes ny2027RippleAnim {
+        to {
+            transform: scale(8);
+            opacity: 0;
+        }
     }
 
-    body.ui-2027 #screen-media-detail .btn-media-action {
-        flex: 0 0 auto !important;
-        width: auto !important;
-        min-width: 148px !important;
-        padding: 12px 26px !important;
-        border-radius: 999px !important;
-        font-size: 14px !important;
-        font-weight: 700 !important;
+    /* Random Add to Home Screen Pop-Up */
+    #fh-a2hs-popup {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: min(92vw, 420px);
+        z-index: 99998;
+        animation: ny2027FadeIn 0.3s ease;
     }
 
-    body.ui-2027 #screen-media-detail .btn-media-trailer {
-        min-width: 120px !important;
+    .fh-a2hs-content {
+        background: rgba(16, 19, 29, 0.96);
+        border: 1px solid rgba(255, 188, 0, 0.38);
+        border-radius: 18px;
+        padding: 16px 18px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(14px);
+        text-align: center;
     }
-}
 
-/* New Year 2027 Gold Tap Ripple */
-.ny2027-ripple-host {
-    position: relative;
-    overflow: hidden;
-}
-
-.ny2027-tap-ripple {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    margin-left: -9px;
-    margin-top: -9px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 214, 102, 0.65) 0%, rgba(255, 188, 0, 0.15) 60%, transparent 100%);
-    transform: scale(0);
-    pointer-events: none;
-    animation: ny2027RippleAnim 0.52s ease-out forwards;
-}
-
-@keyframes ny2027RippleAnim {
-    to {
-        transform: scale(8);
-        opacity: 0;
+    .fh-a2hs-title {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 4px;
     }
-}
 
-/* Random Add to Home Screen Pop-Up */
-#fh-a2hs-popup {
-    position: fixed;
-    left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%);
-    width: min(92vw, 420px);
-    z-index: 99998;
-    animation: ny2027FadeIn 0.3s ease;
-}
+    .fh-a2hs-sub {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.72);
+        margin-bottom: 12px;
+    }
 
-.fh-a2hs-content {
-    background: rgba(16, 19, 29, 0.96);
-    border: 1px solid rgba(255, 188, 0, 0.38);
-    border-radius: 18px;
-    padding: 16px 18px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(14px);
-    text-align: center;
-}
+    .fh-a2hs-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
 
-.fh-a2hs-title {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 4px;
-}
+    .fh-a2hs-btn-add {
+        background: linear-gradient(90deg, #ffbc00, #ffd86b);
+        color: #0b0d14;
+        border: none;
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+    }
 
-.fh-a2hs-sub {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.72);
-    margin-bottom: 12px;
-}
-
-.fh-a2hs-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.fh-a2hs-btn-add {
-    background: linear-gradient(90deg, #ffbc00, #ffd86b);
-    color: #0b0d14;
-    border: none;
-    border-radius: 999px;
-    padding: 7px 16px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.fh-a2hs-btn-later,
-.fh-a2hs-btn-never {
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 11.5px;
-    cursor: pointer;
-}
+    .fh-a2hs-btn-later,
+    .fh-a2hs-btn-never {
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 11.5px;
+        cursor: pointer;
+    }

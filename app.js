@@ -18323,6 +18323,54 @@ setTimeout(() => {
         };
         setTimeout(maybeShowA2HS, 6500);
 
+        // In-Page Surprise Me Card (auto-rolls on Home load)
+        const mountSurpriseMeCard = () => {
+            const home = document.getElementById("screen-home");
+            if (!home || document.getElementById("surprise-me-card-section")) return;
+            const pool = (typeof state !== "undefined" && Array.isArray(state.movies))
+                ? state.movies.filter(mv => mv && mv.title && (mv.poster || mv.backdrop))
+                : [];
+            if (!pool.length) { setTimeout(mountSurpriseMeCard, 800); return; }
+
+            const sec = document.createElement("div");
+            sec.id = "surprise-me-card-section";
+            const renderPick = () => {
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                const poster = pick.poster || pick.backdrop || "";
+                const bg = pick.backdrop || pick.poster || "";
+                const genres = Array.isArray(pick.genres) ? pick.genres.slice(0, 3).join(" · ") : (pick.genre || "");
+                const rating = pick.rating ? `⭐ ${pick.rating}` : "";
+                sec.innerHTML = `
+                    <h3 class="surprise-me-heading">🎲 Surprise me</h3>
+                    <p class="surprise-me-sub">Can't decide? Let us pick one for you.</p>
+                    <div class="surprise-me-banner">
+                        <img class="surprise-me-bg" src="${bg}" alt="">
+                        <div class="surprise-me-shade"></div>
+                        <img class="surprise-me-poster" src="${poster}" alt="${(pick.title || "").replace(/"/g, "&quot;")}">
+                        <div class="surprise-me-info">
+                            <div class="surprise-me-meta">${[pick.type === "tv" ? "Series" : "Movie", pick.year || "", rating, genres].filter(Boolean).join(" · ")}</div>
+                            <h4 class="surprise-me-title">${pick.title}</h4>
+                            <p class="surprise-me-overview">${pick.overview || "Tap Open title to explore this pick."}</p>
+                            <div class="surprise-me-actions">
+                                <button type="button" class="surprise-btn-open" id="surprise-open-btn">Open title</button>
+                                <button type="button" class="surprise-btn-roll" id="surprise-roll-btn">🎲 Roll again</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                sec.querySelector("#surprise-open-btn")?.addEventListener("click", () => {
+                    if (typeof openMediaDetail === "function") openMediaDetail(pick);
+                });
+                sec.querySelector("#surprise-roll-btn")?.addEventListener("click", renderPick);
+            };
+            renderPick();
+
+            const anchor = document.getElementById("editors-choice-section-wrapper") || home.querySelector("#hero-carousel");
+            if (anchor && anchor.nextSibling) home.insertBefore(sec, anchor.nextSibling);
+            else home.appendChild(sec);
+        };
+        setTimeout(mountSurpriseMeCard, 1200);
+
         const onScrollHeader = () => {
             document.body.classList.toggle("header-scrolled", window.scrollY > 36);
         };
