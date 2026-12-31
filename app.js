@@ -18500,8 +18500,43 @@ setTimeout(() => {
                 sec.querySelector("#surprise-open-btn")?.addEventListener("click", () => {
                     if (typeof openMediaDetailPage === "function") openMediaDetailPage(pick);
                 });
-                sec.querySelector("#surprise-roll-btn")?.addEventListener("click", () => {
-                    renderPick();
+                sec.querySelector("#surprise-roll-btn")?.addEventListener("click", (e) => {
+                    const rollBtn = e.currentTarget;
+                    const banner = sec.querySelector(".surprise-me-banner");
+                    const posterEl = sec.querySelector(".surprise-me-poster");
+                    const titleEl = sec.querySelector(".surprise-me-title");
+                    const metaEl = sec.querySelector(".surprise-me-meta");
+                    if (!banner || !posterEl || !titleEl) { renderPick(); return; }
+                    rollBtn.disabled = true;
+                    rollBtn.textContent = "🎰 Scanning...";
+                    banner.classList.add("is-scanning");
+
+                    const scanPool = filterCatalogByPref(activePref);
+                    const pool = scanPool.length ? scanPool : catalogPool;
+                    let ticks = 0;
+                    const totalTicks = 8;
+                    const step = () => {
+                        ticks++;
+                        const flash = pool[Math.floor(Math.random() * pool.length)];
+                        if (flash) {
+                            posterEl.src = flash.poster || flash.backdrop || "";
+                            titleEl.textContent = flash.title || "Scanning...";
+                            if (metaEl) metaEl.textContent = "🔍 Scanning movies & series...";
+                        }
+                        if (ticks < totalTicks) {
+                            setTimeout(step, 65 + ticks * 18);
+                        } else {
+                            banner.classList.remove("is-scanning");
+                            renderPick().then(() => {
+                                const newBanner = sec.querySelector(".surprise-me-banner");
+                                if (newBanner) {
+                                    newBanner.classList.add("surprise-landed");
+                                    setTimeout(() => newBanner.classList.remove("surprise-landed"), 450);
+                                }
+                            });
+                        }
+                    };
+                    step();
                 });
             };
 

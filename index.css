@@ -10219,3 +10219,25 @@ body.ui-2027.header-scrolled .app-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
 }
+
+/* Surprise Me Roulette Poster-Scan Animation */
+.surprise-me-banner.is-scanning {
+    border-color: rgba(255, 204, 77, 0.72) !important;
+    box-shadow: 0 0 32px rgba(255, 188, 0, 0.28) !important;
+}
+
+.surprise-me-banner.is-scanning .surprise-me-poster {
+    transform: scale(0.96);
+    filter: brightness(1.12);
+    transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.surprise-me-banner.surprise-landed {
+    animation: surpriseLandPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes surpriseLandPop {
+    0% { transform: scale(0.96); opacity: 0.85; }
+    60% { transform: scale(1.02); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
