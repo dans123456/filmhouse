@@ -11945,3 +11945,41 @@ window.openActive24hModal = async function () {
         }
     }, true);
 })();
+
+// Custom Special Download Links (Director's Cut, Unrated, Specials, Behind the Scenes, etc.)
+(function initCustomSpecialLinksAdmin() {
+    const bind = () => {
+        const wrapper = document.getElementById("add-movie-links-inputs-wrapper");
+        const addBtn = document.getElementById("btn-add-movie-custom-link");
+        if (!wrapper) return;
+
+        const appendCustomRow = (presetLabel = "") => {
+            const row = document.createElement("div");
+            row.className = "movie-link-input-row custom-special-link-row";
+            row.style.cssText = "display:flex;gap:6px;align-items:center;padding:6px;border-radius:6px;background:rgba(255,195,77,0.08);border:1px solid rgba(255,195,77,0.35);";
+            row.innerHTML = `
+                <input type="text" class="link-name-input" placeholder="Button label (e.g. Director's Cut)" value="${String(presetLabel).replace(/"/g, "&quot;")}" style="flex:1;min-width:130px;padding:6px 8px;background:var(--input-bg,#12141d);border:1px solid rgba(255,195,77,0.4);border-radius:4px;color:#ffd86b;font-size:12px;font-weight:600;">
+                <input type="url" class="link-url-input" placeholder="https://t.me/... or download link" style="flex:1.4;min-width:150px;padding:6px 8px;background:var(--input-bg,#12141d);border:1px solid var(--border-color,#2b2f3d);border-radius:4px;color:#fff;font-size:12px;">
+                <button type="button" class="btn-remove-custom-link" title="Remove" style="background:rgba(255,70,70,0.2);color:#ff6b6b;border:1px solid rgba(255,70,70,0.4);border-radius:4px;padding:5px 8px;cursor:pointer;font-size:11px;">✕</button>
+            `;
+            row.querySelector(".btn-remove-custom-link")?.addEventListener("click", () => row.remove());
+            wrapper.appendChild(row);
+            row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+
+        if (addBtn && !addBtn.dataset.boundCustom) {
+            addBtn.dataset.boundCustom = "1";
+            addBtn.addEventListener("click", () => appendCustomRow(""));
+        }
+
+        document.querySelectorAll(".btn-custom-link-preset").forEach(chip => {
+            if (chip.dataset.boundCustom) return;
+            chip.dataset.boundCustom = "1";
+            chip.addEventListener("click", () => {
+                appendCustomRow(chip.getAttribute("data-label") || "");
+            });
+        });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+    else bind();
+})();

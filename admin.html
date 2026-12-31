@@ -1451,9 +1451,17 @@
                         <div id="add-movie-links-inputs-wrapper" style="display: flex; flex-direction: column; gap: 8px; max-height: 160px; overflow-y: auto; margin-bottom: 10px; padding-right: 4px;">
                             <!-- Dynamic inputs loaded here -->
                         </div>
-                        <div style="display: flex; gap: 8px;">
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                             <button type="button" class="btn btn-secondary btn-sm" id="btn-add-movie-link-input" style="font-size: 11px; padding: 6px 10px; border-radius: 4px; cursor: pointer;">+ Add Link</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-movie-custom-link" style="font-size: 11px; padding: 6px 10px; border-radius: 4px; cursor: pointer; color: #ffc34d; border-color: rgba(255, 195, 77, 0.45);">✨ + Custom Special Link</button>
                             <button type="button" class="btn btn-secondary btn-sm" id="btn-add-movie-bulk-links-toggle" style="font-size: 11px; padding: 6px 10px; border-radius: 4px; cursor: pointer; color: #ffbc00; border-color: rgba(255, 188, 0, 0.3);">📋 Bulk Paste</button>
+                        </div>
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+                            <button type="button" class="btn-custom-link-preset" data-label="Director's Cut" style="font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,195,77,0.12); color: #ffd86b; border: 1px solid rgba(255,195,77,0.3); cursor: pointer;">Director's Cut</button>
+                            <button type="button" class="btn-custom-link-preset" data-label="Unrated" style="font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,195,77,0.12); color: #ffd86b; border: 1px solid rgba(255,195,77,0.3); cursor: pointer;">Unrated</button>
+                            <button type="button" class="btn-custom-link-preset" data-label="Christmas Special" style="font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,195,77,0.12); color: #ffd86b; border: 1px solid rgba(255,195,77,0.3); cursor: pointer;">Christmas Special</button>
+                            <button type="button" class="btn-custom-link-preset" data-label="Behind the Scenes" style="font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,195,77,0.12); color: #ffd86b; border: 1px solid rgba(255,195,77,0.3); cursor: pointer;">Behind the Scenes</button>
+                            <button type="button" class="btn-custom-link-preset" data-label="Special Episode" style="font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,195,77,0.12); color: #ffd86b; border: 1px solid rgba(255,195,77,0.3); cursor: pointer;">Special Episode</button>
                         </div>
                         <div id="add-movie-bulk-links-wrapper" style="display: none; margin-top: 10px;">
                             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 11px;">
@@ -1929,7 +1937,7 @@
 
     <script src="seriesSchema.js?v=4"></script>
     <link rel="stylesheet" href="admin-v2.css?v=2">
-    <script src="admin.js?v=149"></script>
+    <script src="admin.js?v=150"></script>
     <script src="admin-v2.js?v=1"></script>
 </body>
 </html>
