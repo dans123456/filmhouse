@@ -9810,3 +9810,104 @@ body.theme-newyear .hero-particle {
     from { opacity: 0; }
     to { opacity: 1; }
 }
+
+/* Softly Rounded Hero Card on Media Detail (ui-2027 desktop) */
+@media (min-width: 769px) {
+    body.ui-2027 #screen-media-detail .media-detail-hero-wrapper,
+    body.ui-2027 #screen-media-detail .media-hero-backdrop-container {
+        border-radius: 24px !important;
+        overflow: hidden !important;
+        margin: 12px var(--ui2027-gutter) 0 !important;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52) !important;
+    }
+}
+
+/* New Year 2027 Gold Tap Ripple */
+.ny2027-ripple-host {
+    position: relative;
+    overflow: hidden;
+}
+
+.ny2027-tap-ripple {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 214, 102, 0.65) 0%, rgba(255, 188, 0, 0.15) 60%, transparent 100%);
+    transform: scale(0);
+    pointer-events: none;
+    animation: ny2027RippleAnim 0.52s ease-out forwards;
+}
+
+@keyframes ny2027RippleAnim {
+    to {
+        transform: scale(8);
+        opacity: 0;
+    }
+}
+
+/* Random Add to Home Screen Pop-Up */
+#fh-a2hs-popup {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    width: min(92vw, 420px);
+    z-index: 99998;
+    animation: ny2027FadeIn 0.3s ease;
+}
+
+.fh-a2hs-content {
+    background: rgba(16, 19, 29, 0.96);
+    border: 1px solid rgba(255, 188, 0, 0.38);
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(14px);
+    text-align: center;
+}
+
+.fh-a2hs-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.fh-a2hs-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 12px;
+}
+
+.fh-a2hs-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.fh-a2hs-btn-add {
+    background: linear-gradient(90deg, #ffbc00, #ffd86b);
+    color: #0b0d14;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.fh-a2hs-btn-later,
+.fh-a2hs-btn-never {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    cursor: pointer;
+}

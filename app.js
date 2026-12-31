@@ -5776,18 +5776,34 @@ function openMediaDetailPage(movie) {
             chipsRow.appendChild(runtimeChip);
         }
 
-        const sepRes = document.createElement("span");
-        sepRes.className = "media-dot-sep";
-        sepRes.textContent = "•";
-        chipsRow.appendChild(sepRes);
+        // Detect actual highest uploaded quality instead of hardcoding "1080p FHD"
+        const _qTexts = [];
+        if (Array.isArray(movie.links)) {
+            movie.links.forEach(l => _qTexts.push(typeof l === "string" ? l : `${l.name || ""} ${l.title || ""} ${l.quality || ""} ${l.url || ""}`));
+        }
+        if (movie.stream_url) _qTexts.push(String(movie.stream_url));
+        if (movie.quality) _qTexts.push(String(movie.quality));
+        const _qHay = _qTexts.join(" ").toLowerCase();
+        let _detectedQ = "";
+        if (/\b(4k|2160p?)\b/.test(_qHay)) _detectedQ = "4K UHD";
+        else if (/\b1080p?\b/.test(_qHay)) _detectedQ = "1080p FHD";
+        else if (/\b720p?\b/.test(_qHay)) _detectedQ = "720p HD";
+        else if (/\b480p?\b/.test(_qHay)) _detectedQ = "480p SD";
 
-        const resChip = document.createElement("span");
-        resChip.className = "media-chip-type";
-        resChip.style.background = "rgba(255, 188, 0, 0.15)";
-        resChip.style.borderColor = "rgba(255, 188, 0, 0.35)";
-        resChip.style.color = "var(--primary-color, #ffbc00)";
-        resChip.textContent = isTVShow ? "HD Series" : "1080p FHD";
-        chipsRow.appendChild(resChip);
+        if (_detectedQ) {
+            const sepRes = document.createElement("span");
+            sepRes.className = "media-dot-sep";
+            sepRes.textContent = "•";
+            chipsRow.appendChild(sepRes);
+
+            const resChip = document.createElement("span");
+            resChip.className = "media-chip-type";
+            resChip.style.background = "rgba(255, 188, 0, 0.15)";
+            resChip.style.borderColor = "rgba(255, 188, 0, 0.35)";
+            resChip.style.color = "var(--primary-color, #ffbc00)";
+            resChip.textContent = _detectedQ;
+            chipsRow.appendChild(resChip);
+        }
 
         let genres = [];
         if (Array.isArray(movie.genres) && movie.genres.length > 0) {
@@ -18245,24 +18261,67 @@ setTimeout(() => {
                 nav.appendChild(b);
             });
             const rightActions = hdr.lastElementChild;
-            const surpriseBtn = document.createElement("button");
-            surpriseBtn.type = "button";
-            surpriseBtn.className = "desktop-topnav-btn";
-            surpriseBtn.textContent = "🎲 Surprise Me";
-            surpriseBtn.addEventListener("click", () => {
-                const pool = (typeof state !== "undefined" && Array.isArray(state.movies) && state.movies.length > 0)
-                    ? state.movies.filter(mv => mv && (mv.rating >= 6.5 || !mv.rating))
-                    : [];
-                if (!pool.length) return;
-                const pick = pool[Math.floor(Math.random() * pool.length)];
-                if (typeof openMediaDetail === "function") openMediaDetail(pick);
-            });
-            nav.appendChild(surpriseBtn);
             if (rightActions) hdr.insertBefore(nav, rightActions);
             else hdr.appendChild(nav);
         };
         mountDesktopTopNav();
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountDesktopTopNav);
+
+        // New Year 2027 gold ripple feedback on button taps
+        document.addEventListener("pointerdown", (e) => {
+            const btn = e.target.closest("button, .btn, .desktop-topnav-btn, .category-pill");
+            if (!btn || !document.body.classList.contains("ui-2027")) return;
+            const rect = btn.getBoundingClientRect();
+            const ripple = document.createElement("span");
+            ripple.className = "ny2027-tap-ripple";
+            ripple.style.left = `${e.clientX - rect.left}px`;
+            ripple.style.top = `${e.clientY - rect.top}px`;
+            btn.classList.add("ny2027-ripple-host");
+            btn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 550);
+        }, { passive: true });
+
+        // Random "Add to Home Screen" prompt (until added or dismissed)
+        const maybeShowA2HS = () => {
+            try {
+                if (localStorage.getItem("fh_a2hs_dismissed") === "1") return;
+                if (document.getElementById("ny2027-welcome-overlay")) return;
+                if (Math.random() > 0.25 && !isPreview2027) return;
+                if (document.getElementById("fh-a2hs-popup")) return;
+            } catch (_) { return; }
+
+            const pop = document.createElement("div");
+            pop.id = "fh-a2hs-popup";
+            pop.innerHTML = `
+                <div class="fh-a2hs-content">
+                    <div class="fh-a2hs-title">📲 Add Film House to Home Screen</div>
+                    <div class="fh-a2hs-sub">Launch movies faster in one tap right from your phone.</div>
+                    <div class="fh-a2hs-actions">
+                        <button type="button" class="fh-a2hs-btn-add" id="fh-a2hs-add">Add Now</button>
+                        <button type="button" class="fh-a2hs-btn-later" id="fh-a2hs-later">Later</button>
+                        <button type="button" class="fh-a2hs-btn-never" id="fh-a2hs-never">Don't show again</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(pop);
+            pop.querySelector("#fh-a2hs-add")?.addEventListener("click", () => {
+                try {
+                    if (window.Telegram?.WebApp?.addToHomeScreen) {
+                        window.Telegram.WebApp.addToHomeScreen();
+                    } else if (typeof showToast === "function") {
+                        showToast("Open browser menu → Add to Home Screen 📲", "info");
+                    }
+                    localStorage.setItem("fh_a2hs_dismissed", "1");
+                } catch (_) {}
+                pop.remove();
+            });
+            pop.querySelector("#fh-a2hs-later")?.addEventListener("click", () => pop.remove());
+            pop.querySelector("#fh-a2hs-never")?.addEventListener("click", () => {
+                try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
+                pop.remove();
+            });
+        };
+        setTimeout(maybeShowA2HS, 6500);
 
         const onScrollHeader = () => {
             document.body.classList.toggle("header-scrolled", window.scrollY > 36);
@@ -18338,7 +18397,7 @@ setTimeout(() => {
     if (m === 1 || isPreview2027) {
         document.body.classList.add("theme-newyear");
         const swapNyLogos = () => {
-            document.querySelectorAll('#preloader-logo-img, #logo-icon-img, img[src*="FilmHouse"], .splash-logo img, header img').forEach(img => {
+            document.querySelectorAll('#preloader-logo-img, #logo-icon-img, img[src*="FilmHouse"], img[src*="m.png"], .splash-logo img, header img').forEach(img => {
                 if (!img.src.includes("FilmHouse_NewYear_nobg.png")) {
                     img.src = "MOVIE/img/FilmHouse_NewYear_nobg.png";
                     img.style.borderRadius = "0";
