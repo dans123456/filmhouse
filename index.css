@@ -9647,4 +9647,166 @@ body.theme-newyear .hero-particle {
         grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
         gap: 20px !important;
     }
+
+    /* 5. App-Wide Spacious Inner Screens (Watchlist, Mining, Profile, Leaderboard, Feedback, Help) */
+    body.ui-2027 #screen-watchlist,
+    body.ui-2027 #screen-mining,
+    body.ui-2027 #screen-profile,
+    body.ui-2027 #screen-leaderboard,
+    body.ui-2027 #screen-feedback,
+    body.ui-2027 #screen-help {
+        padding-top: 96px !important;
+        padding-left: var(--ui2027-gutter) !important;
+        padding-right: var(--ui2027-gutter) !important;
+        padding-bottom: 64px !important;
+        max-width: none !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    body.ui-2027 #screen-watchlist .movies-grid,
+    body.ui-2027 #watchlist-grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+        gap: 20px !important;
+    }
+
+    body.ui-2027 .mining-card-container,
+    body.ui-2027 .profile-card-container,
+    body.ui-2027 .leaderboard-container {
+        max-width: 1040px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 28px !important;
+        background: rgba(14, 17, 26, 0.72) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 22px !important;
+        backdrop-filter: blur(18px) !important;
+        -webkit-backdrop-filter: blur(18px) !important;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    body.ui-2027 .feedback-card,
+    body.ui-2027 .help-card {
+        max-width: 780px !important;
+        margin: 0 auto !important;
+        padding: 32px !important;
+        border-radius: 22px !important;
+        background: rgba(14, 17, 26, 0.78) !important;
+        border: 1px solid rgba(255, 255, 255, 0.09) !important;
+        backdrop-filter: blur(18px) !important;
+    }
+
+    /* 6. Media Detail Page & Cinema Theater Spacious Desktop Mode */
+    body.ui-2027 #screen-media-detail {
+        padding-bottom: 64px !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-top-nav {
+        padding-left: var(--ui2027-gutter) !important;
+        padding-right: var(--ui2027-gutter) !important;
+    }
+
+    body.ui-2027 #cinema-modal .cinema-theater-container {
+        max-width: 1440px !important;
+        width: 96vw !important;
+        margin: 0 auto !important;
+        border-radius: 18px !important;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78) !important;
+    }
+}
+
+/* New Year 2027 First-Open Fireworks & Glass Welcome Card */
+#ny2027-fireworks-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 100001;
+}
+
+#ny2027-welcome-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 8, 14, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100002;
+    animation: ny2027FadeIn 0.35s ease;
+}
+
+.ny2027-welcome-card {
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    padding: 32px 26px 26px;
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(22, 24, 36, 0.96), rgba(10, 12, 20, 0.96));
+    border: 1px solid rgba(255, 198, 66, 0.42);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 188, 0, 0.14);
+    color: #fff;
+}
+
+.ny2027-welcome-logo {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+    display: block;
+    filter: drop-shadow(0 6px 20px rgba(255, 196, 60, 0.38));
+}
+
+.ny2027-welcome-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #ffe394, #ffbc00, #fff4cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ny2027-welcome-text {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.ny2027-welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ny2027-btn-claim {
+    width: 100%;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffbc00, #ffd86b);
+    color: #0b0d14;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 188, 0, 0.32);
+}
+
+.ny2027-btn-close {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+@keyframes ny2027FadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
