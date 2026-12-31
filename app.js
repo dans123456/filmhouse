@@ -10885,9 +10885,6 @@ function openCinemaModalCore(movie, customStreamUrl, customTitle) {
                         if (screen.orientation && screen.orientation.unlock) {
                             screen.orientation.unlock();
                         }
-                    } catch (_) { }
-                    const tgFs = getActiveTelegramWebApp();
-                    try {
                         if (tgFs && tgFs.unlockOrientation) {
                             tgFs.unlockOrientation();
                         }
@@ -18248,6 +18245,19 @@ setTimeout(() => {
                 nav.appendChild(b);
             });
             const rightActions = hdr.lastElementChild;
+            const surpriseBtn = document.createElement("button");
+            surpriseBtn.type = "button";
+            surpriseBtn.className = "desktop-topnav-btn";
+            surpriseBtn.textContent = "🎲 Surprise Me";
+            surpriseBtn.addEventListener("click", () => {
+                const pool = (typeof state !== "undefined" && Array.isArray(state.movies) && state.movies.length > 0)
+                    ? state.movies.filter(mv => mv && (mv.rating >= 6.5 || !mv.rating))
+                    : [];
+                if (!pool.length) return;
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                if (typeof openMediaDetail === "function") openMediaDetail(pick);
+            });
+            nav.appendChild(surpriseBtn);
             if (rightActions) hdr.insertBefore(nav, rightActions);
             else hdr.appendChild(nav);
         };
@@ -18259,6 +18269,71 @@ setTimeout(() => {
         };
         window.addEventListener("scroll", onScrollHeader, { passive: true });
         onScrollHeader();
+
+        // First-Open New Year 2027 Fireworks & Welcome Card
+        const showNewYear2027Welcome = () => {
+            if (localStorage.getItem("fh_ny2027_celebrated") === "1" && !isPreview2027) return;
+            if (document.getElementById("ny2027-welcome-overlay")) return;
+            try { localStorage.setItem("fh_ny2027_celebrated", "1"); } catch (_) {}
+
+            const canvas = document.createElement("canvas");
+            canvas.id = "ny2027-fireworks-canvas";
+            document.body.appendChild(canvas);
+            const ctx = canvas.getContext("2d");
+            const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+            resize();
+
+            const particles = [];
+            const colors = ["#ffbc00", "#ffe49e", "#ffffff", "#f59e0b", "#fcd34d"];
+            const burst = (x, y) => {
+                for (let i = 0; i < 36; i++) {
+                    const ang = (Math.PI * 2 * i) / 36 + Math.random() * 0.2;
+                    const spd = 2 + Math.random() * 4.5;
+                    particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color: colors[i % colors.length] });
+                }
+            };
+            burst(canvas.width * 0.28, canvas.height * 0.32);
+            burst(canvas.width * 0.72, canvas.height * 0.28);
+            setTimeout(() => burst(canvas.width * 0.5, canvas.height * 0.24), 450);
+
+            const start = Date.now();
+            const animate = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.06;
+                    p.life -= 0.016;
+                    if (p.life <= 0) { particles.splice(i, 1); continue; }
+                    ctx.globalAlpha = p.life;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                if (Date.now() - start < 3500 && particles.length > 0) requestAnimationFrame(animate);
+                else canvas.remove();
+            };
+            requestAnimationFrame(animate);
+
+            const overlay = document.createElement("div");
+            overlay.id = "ny2027-welcome-overlay";
+            overlay.innerHTML = `
+                <div class="ny2027-welcome-card">
+                    <img src="MOVIE/img/FilmHouse_NewYear_nobg.png" alt="Film House 2027" class="ny2027-welcome-logo">
+                    <h2 class="ny2027-welcome-title">Happy New Year 2027!</h2>
+                    <p class="ny2027-welcome-text">Welcome to the refreshed Film House experience. Thank you for watching with us — we're bringing even better features and faster streams all year long! 🥂</p>
+                    <div class="ny2027-welcome-actions">
+                        <button type="button" class="ny2027-btn-claim" id="ny2027-claim-btn">🎉 Enter Film House 2027</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            overlay.querySelector("#ny2027-claim-btn")?.addEventListener("click", () => overlay.remove());
+            overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
+        };
+        setTimeout(showNewYear2027Welcome, 1400);
     }
     if (m === 1 || isPreview2027) {
         document.body.classList.add("theme-newyear");

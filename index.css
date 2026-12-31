@@ -9338,9 +9338,11 @@ body.theme-newyear .hero-particle {
     0% {
         transform: translate3d(0, -10px, 0);
     }
+
     50% {
         transform: translate3d(14px, 38vh, 0);
     }
+
     100% {
         transform: translate3d(-8px, 78vh, 0);
     }
@@ -9609,7 +9611,7 @@ body.theme-newyear .hero-particle {
     }
 
     /* 4. Full-Screen Aligned Rows & Grids Below the Hero */
-    body.ui-2027 #screen-home > :not(#hero-carousel) {
+    body.ui-2027 #screen-home> :not(#hero-carousel) {
         width: 100% !important;
         max-width: none !important;
         padding-left: var(--ui2027-gutter) !important;
