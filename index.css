@@ -11239,3 +11239,51 @@ body.ui-2027 #hero-carousel .carousel-backdrop-img {
     background: rgba(255, 195, 77, 0.18);
     border-color: rgba(255, 195, 77, 0.55);
 }
+
+/* Mobile: native touch-swipe on Browse rows, hide desktop arrows, compact Back bar */
+@media (max-width: 899px) {
+    .browse-collections-row,
+    .browse-horizontal-row {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+        scroll-snap-type: x proximity;
+        overscroll-behavior-x: contain;
+        padding-left: 2px;
+        padding-right: 14px;
+    }
+
+    .browse-collection-card,
+    .browse-poster-card {
+        scroll-snap-align: start;
+    }
+
+    .browse-scroll-arrows {
+        display: none !important;
+    }
+
+    .browse-top-bar {
+        margin-bottom: 14px;
+    }
+
+    .browse-back-btn {
+        padding: 6px 12px;
+        font-size: 12.5px;
+    }
+
+    .browse-segmented-tabs {
+        max-width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+
+    .browse-segmented-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .browse-seg-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
