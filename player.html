@@ -4165,20 +4165,40 @@
         syncCenterPlayIcon();
         setControlsVisible(true);
         emitPartyState('pause');
-        // Show sleek pause info overlay (Dexter-inspired)
+        // Show sleek pause info overlay (Dexter-inspired with live time left & finish time)
         try {
           if (document.body.classList.contains('stream-started') && !videoEl.ended) {
             let po = document.getElementById('fh-pause-info-overlay');
+            const qp = new URLSearchParams(window.location.search);
+            const t = qp.get('title') || 'Now Playing';
+            const ty = (qp.get('type') || '').toLowerCase() === 'series' ? 'Series' : 'Movie';
+            const overview = (qp.get('overview') || '').trim();
+            const remainSec = (isFinite(videoEl.duration) && videoEl.duration > videoEl.currentTime)
+              ? Math.max(0, Math.round(videoEl.duration - videoEl.currentTime))
+              : 0;
+            const metaParts = [];
+            if (remainSec > 0) {
+              const h = Math.floor(remainSec / 3600);
+              const m = Math.floor((remainSec % 3600) / 60);
+              metaParts.push((h > 0 ? h + 'h ' : '') + m + 'm left');
+              const endDt = new Date(Date.now() + remainSec * 1000);
+              const hh = String(endDt.getHours()).padStart(2, '0');
+              const mm = String(endDt.getMinutes()).padStart(2, '0');
+              metaParts.push('Ends ' + hh + ':' + mm);
+            }
+            const metaLine = metaParts.length
+              ? '<div style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.8);margin-top:4px;">' + metaParts.join(' · ') + '</div>'
+              : '';
+            const synLine = overview
+              ? '<div style="font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.72);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + overview.replace(/</g, '&lt;') + '</div>'
+              : '';
             if (!po) {
-              const qp = new URLSearchParams(window.location.search);
-              const t = qp.get('title') || 'Now Playing';
-              const ty = (qp.get('type') || '').toLowerCase() === 'series' ? 'Series' : 'Movie';
               po = document.createElement('div');
               po.id = 'fh-pause-info-overlay';
-              po.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 68px;background:linear-gradient(0deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.28) 38%,transparent 65%);transition:opacity 0.25s ease;';
-              po.innerHTML = '<div style="max-width:520px;"><div style="font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffc34d;margin-bottom:4px;">PAUSED · ' + ty + '</div><div style="font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.85);">' + t.replace(/</g, '&lt;') + '</div></div>';
+              po.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;padding:0 30px 96px;background:linear-gradient(0deg,rgba(0,0,0,0.84) 0%,rgba(0,0,0,0.34) 40%,transparent 68%);transition:opacity 0.25s ease;';
               document.body.appendChild(po);
             }
+            po.innerHTML = '<div style="max-width:540px;"><div style="font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffc34d;margin-bottom:4px;">PAUSED · ' + ty + '</div><div style="font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.85);">' + t.replace(/</g, '&lt;') + '</div>' + metaLine + synLine + '</div>';
             po.style.opacity = '1';
             po.style.display = 'flex';
           }
