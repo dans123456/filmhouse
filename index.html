@@ -37,7 +37,7 @@
     <link rel="preload" as="image" href="MOVIE/img/FilmHouse_NewYear_nobg.png">
     <link rel="stylesheet" href="index.css?v=169">
     <link rel="stylesheet" href="index.css?v=193">
-    <link rel="stylesheet" href="index.css?v=205">
+    <link rel="stylesheet" href="index.css?v=206">
 
     <style>
         /* Desktop Arrow Buttons (Hidden on mobile/touch screens to not cover posters) */
@@ -653,7 +653,10 @@
 
         <!-- BROWSE DISCOVERY HUB SCREEN (ui-2027) -->
         <section id="screen-browse" class="app-screen">
-            <h2 class="screen-title browse-page-title">Browse</h2>
+            <div class="browse-top-bar">
+                <button type="button" class="browse-back-btn" id="btn-browse-back" aria-label="Go Back to Home">← Back</button>
+                <h2 class="screen-title browse-page-title">Browse</h2>
+            </div>
 
             <div class="browse-shortcuts-grid">
                 <button type="button" class="browse-shortcut-card" data-browse-action="family">
@@ -704,6 +707,10 @@
             <div class="browse-section-block" id="browse-collections-section">
                 <div class="browse-section-header">
                     <h3 class="browse-section-heading">Collections &amp; Universes <span class="browse-heading-chevron">›</span></h3>
+                    <div class="browse-scroll-arrows">
+                        <button type="button" class="browse-arrow-btn" data-scroll-target="browse-collections-row" data-dir="-1" aria-label="Scroll left">‹</button>
+                        <button type="button" class="browse-arrow-btn" data-scroll-target="browse-collections-row" data-dir="1" aria-label="Scroll right">›</button>
+                    </div>
                 </div>
                 <div class="browse-collections-row" id="browse-collections-row">
                     <!-- Dynamically populated stacked-poster collection cards -->
@@ -2898,7 +2905,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=232"></script>
+    <script src="app.js?v=233"></script>
     <script src="filmhouse-tour.js?v=5"></script>
 </body>
 

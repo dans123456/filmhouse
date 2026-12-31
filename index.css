@@ -11182,3 +11182,60 @@ body.ui-2027 #hero-ambient-glow {
 body.ui-2027 #hero-carousel .carousel-backdrop-img {
     object-position: center 6% !important;
 }
+
+/* Browse Back Button + Desktop Horizontal Scroll Arrows */
+.browse-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.browse-top-bar .browse-page-title {
+    margin: 0 !important;
+}
+
+.browse-back-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.browse-back-btn:hover {
+    background: rgba(255, 195, 77, 0.14);
+    border-color: rgba(255, 195, 77, 0.55);
+}
+
+.browse-scroll-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.browse-arrow-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.browse-arrow-btn:hover {
+    background: rgba(255, 195, 77, 0.18);
+    border-color: rgba(255, 195, 77, 0.55);
+}

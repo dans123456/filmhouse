@@ -18320,7 +18320,7 @@ setTimeout(() => {
                 document.body.appendChild(pop);
                 if (tg && typeof tg.onEvent === "function") {
                     tg.onEvent("homeScreenAdded", () => {
-                        try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
+                        try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) { }
                         pop.remove();
                     });
                 }
@@ -18331,12 +18331,12 @@ setTimeout(() => {
                         } else if (typeof showToast === "function") {
                             showToast("Tap the three dots (⋮) → Add to Home Screen 📲", "info");
                         }
-                    } catch (_) {}
+                    } catch (_) { }
                     pop.remove();
                 });
                 pop.querySelector("#fh-a2hs-later")?.addEventListener("click", () => pop.remove());
                 pop.querySelector("#fh-a2hs-never")?.addEventListener("click", () => {
-                    try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
+                    try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) { }
                     pop.remove();
                 });
             };
@@ -18345,13 +18345,13 @@ setTimeout(() => {
                 try {
                     tg.checkHomeScreenStatus((status) => {
                         if (status === "added") {
-                            try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) {}
+                            try { localStorage.setItem("fh_a2hs_dismissed", "1"); } catch (_) { }
                             return;
                         }
                         renderPop();
                     });
                     return;
-                } catch (_) {}
+                } catch (_) { }
             }
             renderPop();
         };
@@ -18391,7 +18391,7 @@ setTimeout(() => {
                         const m = catalogPool.find(x => (x.csv_id || x.id) === id);
                         return m && Array.isArray(m.categories) && m.categories.some(c => /korean|asian/i.test(c));
                     })) return "asian";
-                } catch (_) {}
+                } catch (_) { }
                 return "all";
             };
 
@@ -18527,7 +18527,7 @@ setTimeout(() => {
                 sec.querySelectorAll(".surprise-pref-pill").forEach(btn => {
                     btn.addEventListener("click", () => {
                         activePref = btn.getAttribute("data-pref") || "all";
-                        try { localStorage.setItem("fh_surprise_pref", activePref); } catch (_) {}
+                        try { localStorage.setItem("fh_surprise_pref", activePref); } catch (_) { }
                         renderPick();
                     });
                 });
@@ -18600,7 +18600,7 @@ setTimeout(() => {
         const showNewYear2027Welcome = () => {
             if (localStorage.getItem("fh_ny2027_celebrated") === "1" && !isPreview2027) return;
             if (document.getElementById("ny2027-welcome-overlay")) return;
-            try { localStorage.setItem("fh_ny2027_celebrated", "1"); } catch (_) {}
+            try { localStorage.setItem("fh_ny2027_celebrated", "1"); } catch (_) { }
 
             const canvas = document.createElement("canvas");
             canvas.id = "ny2027-fireworks-canvas";
@@ -18835,6 +18835,40 @@ setTimeout(() => {
                 });
             };
             renderCollections();
+
+            // Back button inside Browse header
+            document.getElementById("btn-browse-back")?.addEventListener("click", () => {
+                if (typeof navigateToScreen === "function") navigateToScreen("home");
+            });
+
+            // Smooth horizontal scroll arrows for desktop mouse users
+            browse.querySelectorAll(".browse-arrow-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const targetId = btn.getAttribute("data-scroll-target");
+                    const dir = parseInt(btn.getAttribute("data-dir") || "1", 10);
+                    const row = targetId ? document.getElementById(targetId) : null;
+                    if (row) row.scrollBy({ left: dir * 420, behavior: "smooth" });
+                });
+            });
+
+            // Mouse drag-to-scroll on Collections & Universes + Top Rated rows
+            [topRow, colRow].forEach(row => {
+                if (!row) return;
+                let down = false, startX = 0, scrollLeft = 0;
+                row.addEventListener("mousedown", (e) => {
+                    down = true;
+                    startX = e.pageX - row.offsetLeft;
+                    scrollLeft = row.scrollLeft;
+                });
+                row.addEventListener("mouseleave", () => { down = false; });
+                row.addEventListener("mouseup", () => { down = false; });
+                row.addEventListener("mousemove", (e) => {
+                    if (!down) return;
+                    e.preventDefault();
+                    const x = e.pageX - row.offsetLeft;
+                    row.scrollLeft = scrollLeft - (x - startX) * 1.4;
+                });
+            });
         };
         setTimeout(mountBrowseHub, 600);
 
