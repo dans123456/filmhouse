@@ -10108,3 +10108,12 @@ body.ui-2027 .surprise-btn-open::after {
     background: linear-gradient(90deg, transparent, rgba(255, 250, 225, 0.95), rgba(255, 204, 77, 0.9), transparent);
     pointer-events: none;
 }
+
+/* Solid frosted header on scroll so section titles never bleed behind the logo */
+body.ui-2027.header-scrolled .app-header {
+    background: rgba(10, 12, 20, 0.94) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+}
