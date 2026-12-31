@@ -9993,17 +9993,17 @@ body.theme-newyear .hero-particle {
         align-items: start !important;
     }
 
-    body.ui-2027:not(.hero-hidden) #screen-home:not(.search-active) .movie-listing-section.has-surprise-sidebar > #grid-title {
+    body.ui-2027:not(.hero-hidden) #screen-home:not(.search-active) .movie-listing-section.has-surprise-sidebar>#grid-title {
         grid-column: 1 / 2 !important;
         grid-row: 1 !important;
     }
 
-    body.ui-2027:not(.hero-hidden) #screen-home:not(.search-active) .movie-listing-section.has-surprise-sidebar > #movies-grid-container {
+    body.ui-2027:not(.hero-hidden) #screen-home:not(.search-active) .movie-listing-section.has-surprise-sidebar>#movies-grid-container {
         grid-column: 1 / 2 !important;
         grid-row: 2 !important;
     }
 
-    body.ui-2027:not(.hero-hidden) #screen-home:not(.search-active) .movie-listing-section.has-surprise-sidebar > #surprise-me-card-section {
+    body.ui-2027:not(.hero-hidden) #screen-home:not(.search-active) .movie-listing-section.has-surprise-sidebar>#surprise-me-card-section {
         grid-column: 2 / 3 !important;
         grid-row: 1 / 3 !important;
         position: sticky !important;
@@ -10045,8 +10045,13 @@ body.hero-hidden #surprise-me-card-section,
 }
 
 @keyframes ny2027FadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* Softly Rounded Hero Card on Media Detail (ui-2027 desktop) */
@@ -10237,7 +10242,53 @@ body.ui-2027.header-scrolled .app-header {
 }
 
 @keyframes surpriseLandPop {
-    0% { transform: scale(0.96); opacity: 0.85; }
-    60% { transform: scale(1.02); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(0.96);
+        opacity: 0.85;
+    }
+
+    60% {
+        transform: scale(1.02);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Mobile Safety Guard (< 900px) for ui-2027 Surprise Me & Buttons */
+@media (max-width: 899px) {
+    #surprise-me-card-section {
+        margin: 18px 0 20px !important;
+    }
+
+    .surprise-me-banner {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 12px !important;
+    }
+
+    .surprise-me-poster {
+        width: 86px !important;
+        min-width: 86px !important;
+        max-height: none !important;
+    }
+
+    .surprise-me-title {
+        font-size: 16px !important;
+    }
+
+    .surprise-me-overview {
+        -webkit-line-clamp: 2 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .surprise-btn-open,
+    .surprise-btn-roll {
+        padding: 7px 12px !important;
+        font-size: 12px !important;
+    }
 }
