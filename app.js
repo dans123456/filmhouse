@@ -18639,16 +18639,17 @@ setTimeout(() => {
             const layer = document.createElement("div");
             layer.id = "ny2027-global-snow";
             layer.setAttribute("aria-hidden", "true");
-            for (let i = 0; i < 22; i++) {
+            for (let i = 0; i < 32; i++) {
                 const dot = document.createElement("span");
-                dot.className = "ny2027-snow-dot";
-                const sz = (2 + Math.random() * 3.5).toFixed(1);
+                const isFront = i >= 22;
+                dot.className = isFront ? "ny2027-snow-dot ny2027-snow-front" : "ny2027-snow-dot ny2027-snow-far";
+                const sz = isFront ? (4 + Math.random() * 3).toFixed(1) : (1.5 + Math.random() * 2).toFixed(1);
                 dot.style.left = `${(Math.random() * 100).toFixed(1)}%`;
                 dot.style.width = `${sz}px`;
                 dot.style.height = `${sz}px`;
-                dot.style.opacity = (0.22 + Math.random() * 0.48).toFixed(2);
-                dot.style.animationDuration = `${(9 + Math.random() * 11).toFixed(1)}s`;
-                dot.style.animationDelay = `${(-Math.random() * 12).toFixed(1)}s`;
+                dot.style.opacity = isFront ? (0.45 + Math.random() * 0.35).toFixed(2) : (0.18 + Math.random() * 0.28).toFixed(2);
+                dot.style.animationDuration = isFront ? `${(7 + Math.random() * 6).toFixed(1)}s` : `${(12 + Math.random() * 10).toFixed(1)}s`;
+                dot.style.animationDelay = `${(-Math.random() * 14).toFixed(1)}s`;
                 layer.appendChild(dot);
             }
             document.body.appendChild(layer);

@@ -10340,3 +10340,13 @@ body.ui-2027.header-scrolled .app-header {
     50% { transform: translateY(50vh) translateX(14px); }
     100% { transform: translateY(105vh) translateX(-10px); }
 }
+
+/* 2-layer depth for golden snow (far crisp sparkles + soft-glow foreground flakes) */
+.ny2027-snow-front {
+    filter: blur(0.6px);
+    box-shadow: 0 0 8px rgba(255, 204, 77, 0.55);
+}
+
+.ny2027-snow-far {
+    background: radial-gradient(circle, #ffffff 0%, #ffe8a3 70%, rgba(255, 188, 0, 0) 100%);
+}
