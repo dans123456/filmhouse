@@ -10656,12 +10656,12 @@ body.ui-2027 .desktop-topnav-btn.active {
     box-shadow: 0 0 0 1px rgba(255, 195, 77, 0.6), 0 6px 20px rgba(255, 195, 77, 0.24) !important;
 }
 
-/* Neutral cinema obsidian charcoal (no blue tint) + stronger scrim & text-shadow over bright trailers */
+/* Warm Cinema Charcoal + Pale Glowing Gold (#FFC34D) Gradient */
 body.ui-2027 {
     background:
-        radial-gradient(ellipse 65% 40% at 10% 4%, rgba(255, 195, 77, 0.05) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 36% at 90% 10%, rgba(255, 195, 77, 0.03) 0%, transparent 60%),
-        linear-gradient(180deg, #0d0d0f 0%, #111114 50%, #08080a 100%) !important;
+        radial-gradient(ellipse 75% 48% at 14% 6%, rgba(255, 195, 77, 0.14) 0%, rgba(230, 194, 122, 0.05) 38%, transparent 68%),
+        radial-gradient(ellipse 60% 42% at 88% 12%, rgba(230, 194, 122, 0.10) 0%, transparent 60%),
+        linear-gradient(180deg, #16130e 0%, #121113 48%, #08080a 100%) !important;
     background-attachment: fixed !important;
 }
 
