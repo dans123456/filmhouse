@@ -10349,3 +10349,67 @@ body.ui-2027.header-scrolled .app-header {
 .ny2027-snow-far {
     background: radial-gradient(circle, #ffffff 0%, #ffe8a3 70%, rgba(255, 188, 0, 0) 100%);
 }
+
+/* Hide golden snow overlay while actively streaming inside #cinema-modal */
+body:has(#cinema-modal.active) #ny2027-global-snow,
+body.cinema-modal-open #ny2027-global-snow {
+    display: none !important;
+}
+
+/* Dexter-inspired clean Media Detail layout (ui-2027 desktop, trailer-first) */
+@media (min-width: 769px) {
+    body.ui-2027 #screen-media-detail .media-hero-viewport {
+        border-radius: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        max-height: 76vh !important;
+        min-height: 460px !important;
+        width: 100% !important;
+        position: relative !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-stream-iframe-container,
+    body.ui-2027 #screen-media-detail .media-stream-iframe-container iframe,
+    body.ui-2027 #screen-media-detail .media-backdrop-wrapper,
+    body.ui-2027 #screen-media-detail .media-backdrop-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-content {
+        padding: 22px var(--ui2027-gutter) 32px !important;
+        margin-top: 0 !important;
+        background: linear-gradient(180deg, rgba(7, 8, 12, 0.96) 0%, #07080c 100%) !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-title {
+        font-size: clamp(28px, 3vw, 44px) !important;
+        font-weight: 800 !important;
+        margin-bottom: 10px !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-synopsis-text {
+        max-width: 680px !important;
+        font-size: 14px !important;
+        line-height: 1.58 !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-primary-actions-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin: 18px 0 14px !important;
+    }
+
+    body.ui-2027 #screen-media-detail .btn-media-action {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 142px !important;
+        padding: 11px 24px !important;
+        border-radius: 999px !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+    }
+}
