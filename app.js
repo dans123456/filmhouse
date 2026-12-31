@@ -18632,6 +18632,29 @@ setTimeout(() => {
             }
         };
         setTimeout(waitForPreloaderThenCelebrate, 400);
+
+        // Full-page subtle golden snowy particles across EVERY screen (ui-2027)
+        const mountGlobalGoldSnow = () => {
+            if (document.getElementById("ny2027-global-snow")) return;
+            const layer = document.createElement("div");
+            layer.id = "ny2027-global-snow";
+            layer.setAttribute("aria-hidden", "true");
+            for (let i = 0; i < 22; i++) {
+                const dot = document.createElement("span");
+                dot.className = "ny2027-snow-dot";
+                const sz = (2 + Math.random() * 3.5).toFixed(1);
+                dot.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+                dot.style.width = `${sz}px`;
+                dot.style.height = `${sz}px`;
+                dot.style.opacity = (0.22 + Math.random() * 0.48).toFixed(2);
+                dot.style.animationDuration = `${(9 + Math.random() * 11).toFixed(1)}s`;
+                dot.style.animationDelay = `${(-Math.random() * 12).toFixed(1)}s`;
+                layer.appendChild(dot);
+            }
+            document.body.appendChild(layer);
+        };
+        mountGlobalGoldSnow();
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGlobalGoldSnow);
     }
     if (m === 1 || isPreview2027) {
         document.body.classList.add("theme-newyear");

@@ -10313,3 +10313,30 @@ body.ui-2027.header-scrolled .app-header {
         order: 3 !important;
     }
 }
+
+/* Full-Page Gentle Golden Snowy Particles Across Every Screen (ui-2027) */
+#ny2027-global-snow {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9990;
+}
+
+.ny2027-snow-dot {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8dc 0%, #ffd86b 65%, rgba(255, 188, 0, 0) 100%);
+    animation-name: ny2027SnowFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes ny2027SnowFall {
+    0% { transform: translateY(-10px) translateX(0); }
+    50% { transform: translateY(50vh) translateX(14px); }
+    100% { transform: translateY(105vh) translateX(-10px); }
+}
