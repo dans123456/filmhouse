@@ -10668,10 +10668,13 @@ body.ui-2027 .desktop-topnav-btn.active {
 /* Warm Cinema Charcoal + Pale Glowing Gold (#FFC34D) Gradient */
 body.ui-2027 {
     background:
-        radial-gradient(ellipse 80% 56% at 14% 6%, rgba(255, 195, 77, 0.30) 0%, rgba(230, 194, 122, 0.14) 42%, transparent 72%),
-        radial-gradient(ellipse 70% 50% at 88% 14%, rgba(255, 195, 77, 0.22) 0%, rgba(230, 194, 122, 0.08) 45%, transparent 66%),
-        radial-gradient(ellipse 60% 40% at 50% 65%, rgba(230, 194, 122, 0.12) 0%, transparent 65%),
-        linear-gradient(180deg, #261f12 0%, #1a1610 48%, #0a0907 100%) !important;
+        radial-gradient(ellipse 78% 52% at 14% 6%, rgba(230, 194, 122, 0.21) 0%, rgba(255, 195, 77, 0.08) 40%, transparent 70%),
+        radial-gradient(ellipse 65% 46% at 88% 12%, rgba(230, 194, 122, 0.16) 0%, transparent 62%),
+        linear-gradient(180deg, #1d1912 0%, #161411 48%, #09090b 100%) !important;
+    radial-gradient(ellipse 80% 56% at 14% 6%, rgba(255, 195, 77, 0.30) 0%, rgba(230, 194, 122, 0.14) 42%, transparent 72%),
+    radial-gradient(ellipse 70% 50% at 88% 14%, rgba(255, 195, 77, 0.22) 0%, rgba(230, 194, 122, 0.08) 45%, transparent 66%),
+    radial-gradient(ellipse 60% 40% at 50% 65%, rgba(230, 194, 122, 0.12) 0%, transparent 65%),
+    linear-gradient(180deg, #261f12 0%, #1a1610 48%, #0a0907 100%) !important;
     background-attachment: fixed !important;
 }
 
