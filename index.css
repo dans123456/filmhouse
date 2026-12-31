@@ -8956,6 +8956,7 @@ body.desktop-wide-layout .mining-card-container {
     overflow: hidden;
     box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
 }
+
 .fh-mining-userbar {
     width: 100%;
     display: flex;
@@ -8963,12 +8964,14 @@ body.desktop-wide-layout .mining-card-container {
     justify-content: space-between;
     margin-bottom: 10px;
 }
+
 .fh-mining-user-left {
     display: flex;
     align-items: center;
     gap: 10px;
     text-align: left;
 }
+
 .fh-mining-avatar {
     width: 36px;
     height: 36px;
@@ -8976,15 +8979,18 @@ body.desktop-wide-layout .mining-card-container {
     object-fit: cover;
     border: 1px solid var(--primary-color);
 }
+
 .fh-mining-greeting {
     font-size: 13px;
     font-weight: 700;
     color: #fff;
 }
+
 .fh-mining-subid {
     font-size: 10.5px;
     color: var(--text-secondary);
 }
+
 .fh-mining-status-pill {
     font-size: 10.5px;
     font-weight: 800;
@@ -8994,6 +9000,7 @@ body.desktop-wide-layout .mining-card-container {
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: var(--text-secondary);
 }
+
 .fh-mining-gauge-wrap {
     position: relative;
     width: 220px;
@@ -9003,6 +9010,7 @@ body.desktop-wide-layout .mining-card-container {
     justify-content: center;
     margin-top: 4px;
 }
+
 .fh-mining-arc-svg {
     position: absolute;
     inset: 0;
@@ -9010,14 +9018,17 @@ body.desktop-wide-layout .mining-card-container {
     height: 100%;
     pointer-events: none;
 }
+
 .fh-mining-arc-bg {
     stroke: rgba(255, 255, 255, 0.08);
 }
+
 .fh-mining-arc-fill {
     stroke: var(--primary-color);
     transition: stroke-dashoffset 0.5s ease-out;
     filter: drop-shadow(0 0 6px var(--primary-glow));
 }
+
 .fh-mining-coin-stage {
     position: relative;
     width: 118px;
@@ -9027,17 +9038,21 @@ body.desktop-wide-layout .mining-card-container {
     justify-content: center;
     margin-top: 14px;
 }
+
 .fh-mining-coin-canvas {
     width: 118px;
     height: 118px;
     display: none;
 }
+
 .fh-mining-coin-canvas.is-3d-ready {
     display: block;
 }
-.fh-mining-coin-canvas.is-3d-ready + .fh-mining-2d-fallback {
+
+.fh-mining-coin-canvas.is-3d-ready+.fh-mining-2d-fallback {
     display: none !important;
 }
+
 .fh-mining-counter-pill {
     margin-top: 4px;
     background: rgba(255, 255, 255, 0.03);
@@ -9047,6 +9062,7 @@ body.desktop-wide-layout .mining-card-container {
     min-width: 165px;
     text-align: center;
 }
+
 .fh-mining-counter-val {
     font-size: 24px;
     font-weight: 800;
@@ -9054,6 +9070,7 @@ body.desktop-wide-layout .mining-card-container {
     font-family: monospace;
     display: block;
 }
+
 .fh-mining-counter-lbl {
     font-size: 9px;
     color: var(--text-secondary);
@@ -9061,6 +9078,7 @@ body.desktop-wide-layout .mining-card-container {
     font-weight: 700;
     letter-spacing: 0.5px;
 }
+
 .fh-mining-status-meta {
     margin-top: 10px;
     display: flex;
@@ -9068,6 +9086,7 @@ body.desktop-wide-layout .mining-card-container {
     align-items: center;
     gap: 3px;
 }
+
 .fh-mining-stats-row {
     width: 100%;
     margin-top: 14px;
@@ -9079,26 +9098,31 @@ body.desktop-wide-layout .mining-card-container {
     align-items: center;
     justify-content: space-around;
 }
+
 .fh-mining-stat-item {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2px;
 }
+
 .fh-mining-stat-lbl {
     font-size: 10px;
     color: var(--text-secondary);
 }
+
 .fh-mining-stat-val {
     font-size: 12.5px;
     font-weight: 800;
     color: #fff;
 }
+
 .fh-mining-stat-divider {
     width: 1px;
     height: 24px;
     background: rgba(255, 255, 255, 0.1);
 }
+
 .fh-mining-cta-btn {
     margin-top: 16px;
     width: 100%;
@@ -9110,12 +9134,14 @@ body.desktop-wide-layout .mining-card-container {
     box-shadow: 0 4px 15px var(--primary-glow);
     border: none;
 }
+
 .fh-mining-boost-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 12px;
 }
+
 .fh-mining-boost-card {
     background: var(--bg-dark-card);
     border: 1px solid var(--border-color);
@@ -9126,16 +9152,19 @@ body.desktop-wide-layout .mining-card-container {
     align-items: center;
     gap: 6px;
 }
+
 .fh-mining-boost-title {
     font-size: 11.5px;
     font-weight: 700;
     color: #fff;
 }
+
 .fh-mining-boost-val {
     font-size: 11px;
     font-weight: 700;
     color: var(--primary-color);
 }
+
 .fh-mining-boost-btn {
     width: 100%;
     padding: 8px;
@@ -9147,6 +9176,7 @@ body.desktop-wide-layout .mining-card-container {
     font-weight: 700;
     cursor: pointer;
 }
+
 .fh-mining-bonus-list {
     margin-top: 12px;
     background: var(--bg-dark-card);
@@ -9157,6 +9187,7 @@ body.desktop-wide-layout .mining-card-container {
     flex-direction: column;
     gap: 8px;
 }
+
 .fh-mining-bonus-row {
     display: flex;
     align-items: center;
@@ -9165,6 +9196,7 @@ body.desktop-wide-layout .mining-card-container {
     color: var(--text-secondary);
     padding: 4px 0;
 }
+
 .fh-mining-bonus-pts {
     font-weight: 700;
     color: var(--primary-color);
@@ -9183,6 +9215,7 @@ body.desktop-wide-layout .mining-card-container {
     margin: 8px auto 0;
     width: fit-content;
 }
+
 .fh-party-react-btn {
     background: none;
     border: none;
@@ -9191,9 +9224,11 @@ body.desktop-wide-layout .mining-card-container {
     transition: transform 0.15s ease;
     padding: 2px 4px;
 }
+
 .fh-party-react-btn:active {
     transform: scale(1.3);
 }
+
 .fh-floating-emoji {
     position: fixed;
     bottom: 90px;
@@ -9202,13 +9237,22 @@ body.desktop-wide-layout .mining-card-container {
     z-index: 2147483646;
     animation: fhFloatUp 2.2s ease-out forwards;
 }
+
 @keyframes fhFloatUp {
-    0% { opacity: 1; transform: translateY(0) scale(0.8); }
-    100% { opacity: 0; transform: translateY(-220px) scale(1.35); }
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-220px) scale(1.35);
+    }
 }
 
 /* Mobile polish for Cinema / Streaming page */
 @media (max-width: 600px) {
+
     .cinema-player-modal,
     #cinema-player-modal {
         padding-top: var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) !important;
@@ -9226,6 +9270,7 @@ body.desktop-wide-layout .mining-card-container {
 
 /* Automatic Desktop Layout (> 768px) */
 @media (min-width: 769px) {
+
     .movies-grid,
     #movies-grid {
         grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)) !important;
@@ -9251,60 +9296,352 @@ body.theme-newyear::before {
     z-index: 1;
     opacity: 0.14;
 }
+
 body.theme-christmas::before {
     background: radial-gradient(circle at 15% 10%, rgba(239, 68, 68, 0.35), transparent 40%),
-                radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.35), transparent 40%);
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.35), transparent 40%);
 }
+
 body.theme-newyear::before {
     background: radial-gradient(circle at 20% 10%, rgba(255, 215, 0, 0.35), transparent 42%),
-                radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.3), transparent 42%);
+        radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.3), transparent 42%);
 }
 
-/* Full-Bleed Desktop Hero & Floating Header (Auto-activates Jan 1, 2027 or ?preview=2027) */
+/* Desktop Top-Nav hidden by default (mobile & classic UI) */
+.desktop-topnav {
+    display: none;
+}
+
+.hero-ambient-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.hero-particle {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, rgba(255, 240, 200, 0.7) 70%, transparent 100%);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+    animation: heroSnowFall linear infinite;
+}
+
+body.theme-newyear .hero-particle {
+    background: radial-gradient(circle, #fff7d6 0%, rgba(255, 196, 0, 0.8) 70%, transparent 100%);
+    box-shadow: 0 0 8px rgba(255, 200, 0, 0.65);
+}
+
+@keyframes heroSnowFall {
+    0% {
+        transform: translate3d(0, -10px, 0);
+    }
+    50% {
+        transform: translate3d(14px, 38vh, 0);
+    }
+    100% {
+        transform: translate3d(-8px, 78vh, 0);
+    }
+}
+
+/* Full-Bleed Spacious Desktop UI (Auto-activates Jan 1, 2027 or ?preview=2027) */
 @media (min-width: 769px) {
-    body.ui-2027 header,
+    body.ui-2027 {
+        --ui2027-gutter: clamp(32px, 4.5vw, 68px);
+        display: block !important;
+    }
+
+    /* 1. Floating Full-Width Top Header */
     body.ui-2027 .app-header {
         position: fixed !important;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 900;
-        background: linear-gradient(to bottom, rgba(11, 13, 20, 0.88) 0%, rgba(11, 13, 20, 0) 100%) !important;
-        border-bottom: none !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 1000 !important;
+        padding: 14px var(--ui2027-gutter) !important;
+        background: linear-gradient(180deg, rgba(7, 8, 12, 0.86) 0%, rgba(7, 8, 12, 0.42) 62%, rgba(7, 8, 12, 0) 100%) !important;
+        border-bottom: 1px solid transparent !important;
         backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transition: background 0.28s ease, backdrop-filter 0.28s ease, border-color 0.28s ease !important;
     }
 
+    body.ui-2027.header-scrolled .app-header,
+    body.ui-2027.hero-hidden .app-header,
+    body.ui-2027.not-home-screen .app-header,
+    body.ui-2027.search-active .app-header {
+        background: rgba(7, 8, 12, 0.92) !important;
+        backdrop-filter: blur(18px) !important;
+        -webkit-backdrop-filter: blur(18px) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    body.ui-2027 .header-container {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 24px !important;
+    }
+
+    body.ui-2027 .logo-area {
+        flex-shrink: 0 !important;
+        gap: 11px !important;
+    }
+
+    body.ui-2027 .logo-icon {
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    body.ui-2027 .brand-title {
+        font-size: 17px !important;
+        letter-spacing: 1.8px !important;
+    }
+
+    body.ui-2027 .search-bar-wrapper {
+        max-width: 430px !important;
+        height: 42px !important;
+        border-radius: 999px !important;
+        background: rgba(14, 17, 26, 0.65) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        padding: 0 16px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    body.ui-2027 .desktop-topnav {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        margin-left: auto !important;
+    }
+
+    body.ui-2027 .desktop-topnav-btn {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.78);
+        font-family: var(--font-heading, 'Outfit', sans-serif);
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: color 0.2s ease, background 0.2s ease;
+        white-space: nowrap;
+    }
+
+    body.ui-2027 .desktop-topnav-btn:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    body.ui-2027 .desktop-topnav-btn.active {
+        color: #0b0d14;
+        background: #ffffff;
+        font-weight: 700;
+    }
+
+    /* Hide mobile bottom nav dock on spacious desktop so it never covers movie cards */
+    body.ui-2027 .bottom-nav {
+        display: none !important;
+    }
+
+    /* 2. Full-Width Screen Containers (No Crammed 1000px Column!) */
+    body.ui-2027 .app-content-container,
+    body.ui-2027 .app-screen {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        align-items: stretch !important;
+    }
+
+    body.ui-2027 .app-content-container {
+        padding-bottom: 56px !important;
+    }
+
+    body.ui-2027.hero-hidden #screen-home,
+    body.ui-2027 #screen-watchlist,
+    body.ui-2027 #screen-profile,
+    body.ui-2027 #screen-mining,
+    body.ui-2027 #screen-feedback {
+        padding: 92px var(--ui2027-gutter) 48px var(--ui2027-gutter) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 3. Edge-to-Edge Crisp Hero (No Foggy ::after Over Text!) */
     body.ui-2027 #hero-carousel {
-        width: 100vw !important;
-        max-width: 100vw !important;
-        margin-left: calc(50% - 50vw) !important;
-        margin-top: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 0 28px 0 !important;
         border-radius: 0 !important;
-        height: 68vh !important;
-        min-height: 460px !important;
-        max-height: 680px !important;
+        height: 75vh !important;
+        min-height: 520px !important;
+        max-height: 760px !important;
+        box-shadow: none !important;
     }
 
-    body.ui-2027 #hero-carousel .hero-slide,
-    body.ui-2027 #hero-carousel .hero-carousel-track {
+    body.ui-2027 #hero-carousel .hero-carousel-track,
+    body.ui-2027 #hero-carousel .carousel-slide {
         height: 100% !important;
         border-radius: 0 !important;
     }
 
-    body.ui-2027 #hero-carousel::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background: linear-gradient(to top, #0b0d14 0%, transparent 45%),
-                    linear-gradient(to right, rgba(11, 13, 20, 0.88) 0%, transparent 55%);
+    body.ui-2027 #hero-carousel .carousel-backdrop-img {
+        object-fit: cover !important;
+        object-position: center 18% !important;
+        filter: none !important;
     }
 
-    body.ui-2027 #hero-carousel .hero-slide > *,
-    body.ui-2027 #hero-carousel .hero-carousel-dots,
-    body.ui-2027 #hero-carousel button {
-        position: relative;
-        z-index: 3;
+    body.ui-2027 #hero-carousel .carousel-overlay {
+        z-index: 3 !important;
+        padding: 96px var(--ui2027-gutter) 54px var(--ui2027-gutter) !important;
+        box-sizing: border-box !important;
+        background:
+            linear-gradient(0deg, #07080c 0%, rgba(7, 8, 12, 0.82) 20%, rgba(7, 8, 12, 0.18) 52%, rgba(7, 8, 12, 0.08) 100%),
+            linear-gradient(90deg, rgba(7, 8, 12, 0.9) 0%, rgba(7, 8, 12, 0.58) 38%, rgba(7, 8, 12, 0.05) 68%, rgba(7, 8, 12, 0) 100%) !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-slide-badge {
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        padding: 4px 12px !important;
+        border-radius: 999px !important;
+        margin-bottom: 12px !important;
+        letter-spacing: 0.6px !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-slide-title {
+        font-size: clamp(34px, 3.5vw, 52px) !important;
+        font-weight: 800 !important;
+        color: #ffffff !important;
+        line-height: 1.12 !important;
+        margin-bottom: 12px !important;
+        max-width: 720px !important;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-slide-meta {
+        font-size: 13.5px !important;
+        color: #e2e8f0 !important;
+        gap: 14px !important;
+        margin-bottom: 12px !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-slide-desc {
+        font-size: 14.5px !important;
+        line-height: 1.55 !important;
+        color: rgba(241, 245, 249, 0.9) !important;
+        max-width: 560px !important;
+        margin-bottom: 22px !important;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-actions {
+        gap: 12px !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-actions .btn {
+        border-radius: 999px !important;
+        padding: 11px 26px !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-actions .btn-primary {
+        background: #ffffff !important;
+        color: #0b0d14 !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-actions .btn-primary:hover {
+        background: #ffbc00 !important;
+        color: #0b0d14 !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-actions .btn-secondary {
+        background: rgba(255, 255, 255, 0.14) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.24) !important;
+        backdrop-filter: blur(10px) !important;
+    }
+
+    /* Dock Prev / Dots / Next neatly together at bottom-right so < never overlaps the title */
+    body.ui-2027 #hero-carousel .carousel-arrow {
+        top: auto !important;
+        bottom: 46px !important;
+        transform: none !important;
+        width: 34px !important;
+        height: 34px !important;
+        background: rgba(15, 18, 28, 0.72) !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-arrow:hover {
+        background: #ffffff !important;
+        color: #0b0d14 !important;
+        transform: scale(1.08) !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-arrow-next {
+        right: var(--ui2027-gutter) !important;
+        left: auto !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-dots {
+        right: calc(var(--ui2027-gutter) + 44px) !important;
+        bottom: 50px !important;
+        padding: 6px 10px !important;
+    }
+
+    body.ui-2027 #hero-carousel .carousel-arrow-prev {
+        right: calc(var(--ui2027-gutter) + 156px) !important;
+        left: auto !important;
+    }
+
+    /* 4. Full-Screen Aligned Rows & Grids Below the Hero */
+    body.ui-2027 #screen-home > :not(#hero-carousel) {
+        width: 100% !important;
+        max-width: none !important;
+        padding-left: var(--ui2027-gutter) !important;
+        padding-right: var(--ui2027-gutter) !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    body.ui-2027 #editors-choice-section-wrapper,
+    body.ui-2027 #seasonal-collection-section-wrapper {
+        margin-bottom: 26px !important;
+    }
+
+    body.ui-2027 #editors-choice-scroll-container,
+    body.ui-2027 #seasonal-collection-row {
+        gap: 16px !important;
+    }
+
+    body.ui-2027 #editors-choice-scroll-container .movie-card,
+    body.ui-2027 #seasonal-collection-row .movie-card {
+        min-width: 158px !important;
+        max-width: 158px !important;
+    }
+
+    body.ui-2027 #editors-choice-scroll-container .movie-card-title,
+    body.ui-2027 #seasonal-collection-row .movie-card-title {
+        font-size: 12.5px !important;
+    }
+
+    body.ui-2027 .movies-grid,
+    body.ui-2027 #movies-grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+        gap: 20px !important;
     }
 }

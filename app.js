@@ -2986,11 +2986,15 @@ function navigateToScreen(targetScreenId, opts = {}) {
         document.body.classList.add("search-active");
     }
 
-    // Highlight corresponding bottom navigation tab if applicable
+    // Highlight corresponding bottom & desktop navigation tab if applicable
     const activeNav = Array.from(navItems).find(item => item.getAttribute("data-target") === targetScreenId);
     if (activeNav) {
         activeNav.classList.add("active");
     }
+    document.querySelectorAll(".desktop-topnav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-target") === targetScreenId);
+    });
+    document.body.classList.toggle("not-home-screen", targetScreenId !== "home");
 
     // Custom view actions
     if (targetScreenId === "home") {
@@ -3351,8 +3355,10 @@ function renderFeaturedGrid(preservePagination = false) {
         if (carousel) carousel.style.display = "none";
         if (recs) recs.style.display = "none";
         if (seasonalWrap) seasonalWrap.style.display = "none";
+        document.body.classList.add("hero-hidden");
     } else {
         if (carousel) carousel.style.display = "";
+        document.body.classList.remove("hero-hidden");
         renderEditorsChoice();
         renderSeasonalCollection();
     }
@@ -4098,8 +4104,16 @@ function renderCarouselBanner() {
     if (!container) return;
     container.replaceChildren();
 
-    // Pick highly rated movies/series (best rated pool, e.g. rating >= 7.2)
-    let bestPool = state.movies.filter(m => m.rating >= 7.2);
+    // Pick highly rated movies/series with crisp landscape backdrops
+    const hasCleanBackdrop = (m) => Boolean(
+        m && m.backdrop &&
+        !String(m.backdrop).includes("FilmHouse") &&
+        m.backdrop !== m.poster
+    );
+    let bestPool = state.movies.filter(m => m.rating >= 7.2 && hasCleanBackdrop(m));
+    if (bestPool.length < 7) {
+        bestPool = state.movies.filter(hasCleanBackdrop);
+    }
     if (bestPool.length < 5) {
         bestPool = [...state.movies];
     }
@@ -4107,6 +4121,8 @@ function renderCarouselBanner() {
     let featuredList = bestPool.sort(() => 0.5 - Math.random()).slice(0, 7);
 
     if (featuredList.length === 0) return;
+
+    const isWideDesktop = window.innerWidth >= 769;
 
     // Create the sliding track
     const track = document.createElement("div");
@@ -4121,7 +4137,15 @@ function renderCarouselBanner() {
 
         const backdropImg = document.createElement("img");
         backdropImg.className = "carousel-backdrop-img";
-        backdropImg.src = movie.backdrop;
+        const hiResBackdrop = (isWideDesktop && typeof movie.backdrop === "string")
+            ? movie.backdrop.replace(/\/t\/p\/w(780|1280)\//, "/t/p/original/")
+            : movie.backdrop;
+        backdropImg.src = hiResBackdrop;
+        backdropImg.onerror = () => {
+            if (movie.backdrop && backdropImg.src !== movie.backdrop) {
+                backdropImg.src = movie.backdrop;
+            }
+        };
         backdropImg.alt = movie.title;
         backdropImg.loading = idx === 0 ? "eager" : "lazy";
         slide.appendChild(backdropImg);
@@ -4222,6 +4246,26 @@ function renderCarouselBanner() {
     });
 
     container.appendChild(track);
+
+    // Subtle ambient snow / New Year stardust particles on ui-2027 hero
+    if (document.body.classList.contains("ui-2027")) {
+        const particleLayer = document.createElement("div");
+        particleLayer.className = "hero-ambient-particles";
+        particleLayer.setAttribute("aria-hidden", "true");
+        for (let p = 0; p < 28; p++) {
+            const flake = document.createElement("span");
+            flake.className = "hero-particle";
+            const size = (2.5 + Math.random() * 4).toFixed(1);
+            flake.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.opacity = (0.28 + Math.random() * 0.55).toFixed(2);
+            flake.style.animationDuration = `${(8 + Math.random() * 10).toFixed(1)}s`;
+            flake.style.animationDelay = `-${(Math.random() * 14).toFixed(1)}s`;
+            particleLayer.appendChild(flake);
+        }
+        container.appendChild(particleLayer);
+    }
 
     // Create Navigation Indicator Dots (Sleek 7-Dot Dynamic Pill Navigation)
     const dotsContainer = document.createElement("div");
@@ -18178,6 +18222,42 @@ setTimeout(() => {
     const isPreview2027 = new URLSearchParams(window.location.search).get("preview") === "2027";
     if (now >= new Date("2027-01-01T00:00:00") || isPreview2027) {
         document.body.classList.add("ui-2027");
+        const mountDesktopTopNav = () => {
+            const hdr = document.querySelector(".header-container");
+            if (!hdr || document.getElementById("desktop-topnav")) return;
+            const nav = document.createElement("nav");
+            nav.id = "desktop-topnav";
+            nav.className = "desktop-topnav";
+            const items = [
+                { id: "home", label: "Browse" },
+                { id: "watchlist", label: "Watchlist" },
+                { id: "mining", label: "Mining" },
+                { id: "profile", label: "Profile" },
+                { id: "feedback", label: "Feedback" }
+            ];
+            items.forEach((it, i) => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = `desktop-topnav-btn ${i === 0 ? "active" : ""}`;
+                b.setAttribute("data-target", it.id);
+                b.textContent = it.label;
+                b.addEventListener("click", () => {
+                    if (typeof navigateToScreen === "function") navigateToScreen(it.id);
+                });
+                nav.appendChild(b);
+            });
+            const rightActions = hdr.lastElementChild;
+            if (rightActions) hdr.insertBefore(nav, rightActions);
+            else hdr.appendChild(nav);
+        };
+        mountDesktopTopNav();
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountDesktopTopNav);
+
+        const onScrollHeader = () => {
+            document.body.classList.toggle("header-scrolled", window.scrollY > 36);
+        };
+        window.addEventListener("scroll", onScrollHeader, { passive: true });
+        onScrollHeader();
     }
     if (m === 12) {
         document.body.classList.add("theme-christmas");
