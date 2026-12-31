@@ -10413,3 +10413,62 @@ body.cinema-modal-open #ny2027-global-snow {
         font-weight: 700 !important;
     }
 }
+
+/* Overlay Title + Synopsis + Pills ON TOP of the left side of Media Detail hero (ui-2027 desktop) */
+@media (min-width: 769px) {
+    body.ui-2027 #screen-media-detail {
+        position: relative !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-hero-viewport {
+        position: relative !important;
+        height: 78vh !important;
+        min-height: 540px !important;
+        max-height: 780px !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-hero-viewport::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        background:
+            linear-gradient(90deg, rgba(7, 8, 12, 0.92) 0%, rgba(7, 8, 12, 0.65) 36%, rgba(7, 8, 12, 0.12) 66%, transparent 100%),
+            linear-gradient(0deg, #07080c 0%, rgba(7, 8, 12, 0.45) 18%, transparent 50%);
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-content {
+        position: relative !important;
+        z-index: 5 !important;
+        margin-top: -420px !important;
+        min-height: 420px !important;
+        padding: 0 var(--ui2027-gutter) 32px !important;
+        background: transparent !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        pointer-events: none !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-content button,
+    body.ui-2027 #screen-media-detail .media-detail-content a,
+    body.ui-2027 #screen-media-detail .media-detail-content .media-actions-row,
+    body.ui-2027 #screen-media-detail .media-detail-content .media-synopsis-expand-btn,
+    body.ui-2027 #screen-media-detail .media-detail-content > *:not(.media-detail-title):not(.media-synopsis-wrapper):not(.media-meta-chips-row):not(.media-primary-actions-row) {
+        pointer-events: auto !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-detail-title,
+    body.ui-2027 #screen-media-detail .media-synopsis-wrapper,
+    body.ui-2027 #screen-media-detail .media-meta-chips-row,
+    body.ui-2027 #screen-media-detail .media-primary-actions-row {
+        max-width: 580px !important;
+    }
+
+    body.ui-2027 #screen-media-detail .media-primary-actions-row {
+        pointer-events: auto !important;
+    }
+}
