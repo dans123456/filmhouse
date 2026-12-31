@@ -18506,9 +18506,13 @@ setTimeout(() => {
             };
 
             const grid = document.getElementById("movies-grid-container");
-            const anchor = (grid && grid.parentElement) || home.lastElementChild;
-            if (anchor && anchor.parentElement === home) home.insertBefore(sec, anchor);
-            else home.appendChild(sec);
+            const listingSection = grid && grid.parentElement;
+            if (listingSection) {
+                listingSection.classList.add("has-surprise-sidebar");
+                listingSection.appendChild(sec);
+            } else {
+                home.appendChild(sec);
+            }
 
             renderPick();
         };
