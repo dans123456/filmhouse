@@ -18319,8 +18319,11 @@ setTimeout(() => {
             try {
                 if (typeof isDesktopEnvironment === "function" && isDesktopEnvironment()) return;
                 if (localStorage.getItem("fh_a2hs_dismissed") === "1") return;
-                if (document.getElementById("ny2027-welcome-overlay")) return;
-                if (Math.random() > 0.25 && !isPreview2027) return;
+                if (document.getElementById("ny2027-welcome-overlay")) {
+                    setTimeout(maybeShowA2HS, 4000);
+                    return;
+                }
+                if (Math.random() > 0.5 && !isPreview2027) return;
                 if (document.getElementById("fh-a2hs-popup")) return;
             } catch (_) { return; }
 
