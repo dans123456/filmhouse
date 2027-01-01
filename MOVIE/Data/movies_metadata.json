@@ -7,9 +7,9 @@
     "type": "Movie",
     "categories": [
       "Main",
+      "Hollywood/British Movies",
       "Animated Movies",
-      "Kids Shows and Movies (Nickelodeon and Disney)",
-      "Hollywood/British Movies"
+      "Kids Shows and Movies (Nickelodeon and Disney)"
     ],
     "genres": [
       "Animation",
@@ -27,14 +27,32 @@
     "director": "",
     "trailer": "daZMq0AyOMc",
     "runtime": "",
-    "stream_url": "",
-    "stream_links": [],
+    "stream_url": "MjAwNzA6ODg4YzBjNTQxNTBmOTlkNQ",
+    "stream_links": [
+      {
+        "quality": "1080p",
+        "stream_url": "MjAwNzA6ODg4YzBjNTQxNTBmOTlkNQ",
+        "url": "MjAwNzA6ODg4YzBjNTQxNTBmOTlkNQ"
+      },
+      {
+        "quality": "720p",
+        "stream_url": "MjAwNzE6NGRjNTFmN2Q0YmUwODI0Yw",
+        "url": "MjAwNzE6NGRjNTFmN2Q0YmUwODI0Yw"
+      }
+    ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADBBYAApitwUWtn6ptNDHW7hYE",
-        "quality": "720p"
+        "quality": "720p",
+        "stream_url": "MjAwNzA6ODg4YzBjNTQxNTBmOTlkNQ"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADChYAApitwUXfUAUpPJkF8hYE",
+        "quality": "1080p",
+        "stream_url": "MjAwNzA6ODg4YzBjNTQxNTBmOTlkNQ"
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "4574-x-men",
