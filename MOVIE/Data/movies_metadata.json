@@ -25972,8 +25972,8 @@
     "type": "Movie",
     "categories": [
       "Main",
-      "Comic",
-      "Hollywood/British Movies"
+      "Hollywood/British Movies",
+      "Comic"
     ],
     "genres": [
       "Science Fiction",
@@ -25990,41 +25990,32 @@
     "director": "",
     "trailer": "Wb8Tq_HD4E8",
     "runtime": "",
-    "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
+    "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
     "stream_links": [
       {
         "quality": "720p",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
-        "url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
+        "url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
       },
       {
         "quality": "1080p",
         "stream_url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA",
         "url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
-      },
-      {
-        "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
       }
     ],
     "links": [
       {
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD1xUAApitwUW6U0Zu0uqmRxYE",
         "quality": "1080p",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
       },
       {
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD4hUAApitwUXSbWsGtNWz0RYE",
         "quality": "720p",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
-      },
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADQA4AAroVKEWArdEeTr5BvhYE",
-        "quality": "Cinema Cut / HDCam",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
       }
-    ]
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "231801-get-jiro",
