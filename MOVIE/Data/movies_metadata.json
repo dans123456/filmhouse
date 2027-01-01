@@ -1,5 +1,55 @@
 [
   {
+    "csv_id": "1870711-avengers-doomsday-world-premiere",
+    "tmdb_id": 1870711,
+    "imdb_id": "",
+    "title": "Avengers: Doomsday World Premiere",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Comic",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Comic"
+    ],
+    "overview": "Heroes from three distinct universes collide at the World Premiere of Marvel Studios' \"Avengers: Doomsday\" in Los Angeles. Join Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, additional members of the all-star cast, and special guests as they assemble to celebrate the highly anticipated film. Tune in for epic arrivals, big surprises, and special moments that Marvel fans will be talking about as the Countdown to Doomsday continues.",
+    "poster": "https://image.tmdb.org/t/p/w500/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
+    "rating": 6.3,
+    "release_date": "2026-12-14",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "B-sp-lHZJ2U",
+    "runtime": "",
+    "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
+        "url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
+      },
+      {
+        "quality": "1080p",
+        "stream_url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA",
+        "url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD1xUAApitwUW6U0Zu0uqmRxYE",
+        "quality": "1080p",
+        "stream_url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD4hUAApitwUXSbWsGtNWz0RYE",
+        "quality": "720p",
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
+      }
+    ]
+  },
+  {
     "csv_id": "4574-x-men",
     "tmdb_id": 4574,
     "imdb_id": "",
@@ -26069,14 +26119,9 @@
         "url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
       },
       {
-        "quality": "720p",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg",
-        "url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
-      },
-      {
         "quality": "1080P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
+        "stream_url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA",
+        "url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
       }
     ],
     "links": [
@@ -26089,11 +26134,6 @@
         "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD4hUAApitwUXSbWsGtNWz0RYE",
         "quality": "720p",
         "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
-      },
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADQA4AAroVKEWArdEeTr5BvhYE",
-        "quality": "Cinema Cut / HDCam",
-        "stream_url": "MTgxODk6NTMwYjY5NzUxZDZiOTkwNg"
       }
     ],
     "is_ongoing": false
