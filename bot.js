@@ -7876,8 +7876,12 @@ async function checkAndRunWeeklyBackup(botToUse, force = false, targetChatId = n
             }
             if (moviesList.length === 0) {
                 try {
-                    const snapshot = await db.collection("movies").get();
-                    snapshot.forEach(doc => moviesList.push(doc.data()));
+                    // Read from local disk JSON instead of full 2,954-doc Firestore collection scan (saves daily quota!)
+                    const _metaPath = path.join(__dirname, "MOVIE", "Data", "movies_metadata.json");
+                    if (fs.existsSync(_metaPath)) {
+                        const _raw = JSON.parse(fs.readFileSync(_metaPath, "utf8"));
+                        moviesList = Array.isArray(_raw) ? _raw : Object.values(_raw);
+                    }
                 } catch (e) { }
             }
 
