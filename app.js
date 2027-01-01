@@ -18862,6 +18862,74 @@ setTimeout(() => {
             };
             renderCollections();
 
+            // Personalized "Recommended For You" row based on user's Watchlist + Watched history
+            const forYouSec = document.getElementById("browse-foryou-section");
+            const forYouHeading = document.getElementById("browse-foryou-heading");
+            const forYouRow = document.getElementById("browse-foryou-row");
+            const renderForYou = () => {
+                if (!forYouSec || !forYouRow) return;
+                const all = (typeof state !== "undefined" && Array.isArray(state.movies)) ? state.movies : [];
+                if (!all.length) { setTimeout(renderForYou, 700); return; }
+
+                const historyIds = new Set([
+                    ...(Array.isArray(state.watchlist) ? state.watchlist : []),
+                    ...(Array.isArray(state.watched) ? state.watched : [])
+                ]);
+                const historyMovies = all.filter(m => m && (historyIds.has(m.csv_id) || historyIds.has(m.id)));
+                const counts = { anime: 0, asian: 0, african: 0 };
+                historyMovies.forEach(m => {
+                    const cats = (m.categories || []).join(" ").toLowerCase();
+                    if (/anime/i.test(cats) || m.language === "ja") counts.anime++;
+                    if (/korean|asian/i.test(cats) || m.language === "ko" || m.language === "zh") counts.asian++;
+                    if (/african|nollywood|ghana|nigeria/i.test(cats)) counts.african++;
+                });
+
+                let label = "✨ Recommended For You";
+                let filterFn = () => true;
+                const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+                if (top && top[1] > 0) {
+                    if (top[0] === "anime") {
+                        label = "✨ Because You Watch Anime";
+                        filterFn = m => (m.categories || []).some(c => /anime/i.test(c)) || m.language === "ja";
+                    } else if (top[0] === "asian") {
+                        label = "✨ Because You Watch Asian & K-Drama";
+                        filterFn = m => (m.categories || []).some(c => /korean|asian/i.test(c)) || m.language === "ko" || m.language === "zh";
+                    } else if (top[0] === "african") {
+                        label = "✨ Because You Watch African Cinema";
+                        filterFn = m => (m.categories || []).some(c => /african|nollywood|ghana|nigeria/i.test(c));
+                    }
+                }
+
+                const picks = all.filter(m => m && m.title && !historyIds.has(m.csv_id) && !historyIds.has(m.id) && filterFn(m))
+                    .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0))
+                    .slice(0, 14);
+                if (!picks.length) return;
+
+                if (forYouHeading) forYouHeading.innerHTML = `${label} <span class="browse-heading-chevron">›</span>`;
+                forYouRow.replaceChildren();
+                picks.forEach(movie => {
+                    const card = document.createElement("div");
+                    card.className = "browse-poster-card";
+                    const poster = movie.poster || movie.backdrop || "MOVIE/img/FilmHouse3_nobg.png";
+                    const year = movie.year || (movie.release_date ? String(movie.release_date).slice(0, 4) : "");
+                    const rating = movie.rating ? `⭐ ${movie.rating}` : "";
+                    card.innerHTML = `
+                        <img class="browse-poster-img" src="${poster}" alt="${(movie.title || "").replace(/"/g, "&quot;")}" loading="lazy">
+                        <div class="browse-poster-title">${movie.title}</div>
+                        <div class="browse-poster-badges">
+                            ${rating ? `<span class="browse-pill-rating">${rating}</span>` : ""}
+                            ${year ? `<span class="browse-pill-year">${year}</span>` : ""}
+                        </div>
+                    `;
+                    card.addEventListener("click", () => {
+                        if (typeof openMediaDetailPage === "function") openMediaDetailPage(movie);
+                    });
+                    forYouRow.appendChild(card);
+                });
+                forYouSec.style.display = "block";
+            };
+            renderForYou();
+
             // Back button inside Browse header
             document.getElementById("btn-browse-back")?.addEventListener("click", () => {
                 if (typeof navigateToScreen === "function") navigateToScreen("home");
