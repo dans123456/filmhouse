@@ -11481,3 +11481,48 @@ body.ui-2027 #cinema-modal .cinema-theater-container.is-fullscreen .cinema-ifram
         top: 96px !important;
     }
 }
+
+/* Mobile Browse Polish: pull heading up + compact sleek shortcut cards */
+@media (max-width: 899px) {
+    #screen-browse {
+        padding: 18px 14px 92px !important;
+    }
+
+    .browse-top-bar {
+        margin-bottom: 12px !important;
+        gap: 10px !important;
+    }
+
+    .browse-page-title {
+        font-size: 20px !important;
+    }
+
+    .browse-shortcuts-grid {
+        gap: 8px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .browse-shortcut-card {
+        padding: 10px 12px !important;
+        border-radius: 12px !important;
+        gap: 10px !important;
+    }
+
+    .browse-shortcut-icon {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 17px !important;
+    }
+
+    .browse-shortcut-text strong {
+        font-size: 13px !important;
+    }
+
+    .browse-shortcut-text span {
+        font-size: 11px !important;
+    }
+
+    .browse-shortcut-chevron {
+        font-size: 18px !important;
+    }
+}
