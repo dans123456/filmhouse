@@ -11430,3 +11430,54 @@ body.ui-2027 #cinema-modal .cinema-theater-container.is-fullscreen .cinema-ifram
         padding: 14px 0 0 !important;
     }
 }
+
+/* Responsive Surprise Me Fix: never stretch into a giant zoomed poster or slide under navbar */
+#surprise-me-card-section {
+    scroll-margin-top: 96px !important;
+}
+
+@media (min-width: 900px) {
+    /* When rendered as a direct child of #screen-home (e.g. resized from compact window to fullscreen PC), use sleek horizontal layout */
+    body.ui-2027 #screen-home > #surprise-me-card-section {
+        margin: 24px 0 28px !important;
+        padding-top: 8px !important;
+    }
+
+    body.ui-2027 #screen-home > #surprise-me-card-section .surprise-me-header-row {
+        flex-direction: row !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+    }
+
+    body.ui-2027 #screen-home > #surprise-me-card-section .surprise-me-banner {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 24px !important;
+        padding: 20px 24px !important;
+        max-height: 240px !important;
+    }
+
+    body.ui-2027 #screen-home > #surprise-me-card-section .surprise-me-poster {
+        width: 124px !important;
+        min-width: 124px !important;
+        max-width: 124px !important;
+        height: 186px !important;
+        max-height: 186px !important;
+        object-fit: cover !important;
+        flex-shrink: 0 !important;
+    }
+
+    body.ui-2027 #screen-home > #surprise-me-card-section .surprise-me-info {
+        flex: 1 !important;
+        max-width: 680px !important;
+    }
+
+    body.ui-2027 #screen-home > #surprise-me-card-section .surprise-me-actions {
+        max-width: 360px !important;
+    }
+
+    /* Sticky sidebar clearance so it never touches the fixed top navbar */
+    body.ui-2027:not(.hero-hidden) #screen-home:not(.search-active) .movie-listing-section.has-surprise-sidebar > #surprise-me-card-section {
+        top: 96px !important;
+    }
+}
