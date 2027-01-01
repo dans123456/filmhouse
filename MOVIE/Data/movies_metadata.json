@@ -229537,23 +229537,28 @@
     "links": [
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADNwoAAkADgEXE84ugeQXjdxYE",
-        "quality": "720p"
+        "season": "Season 1",
+        "stream_url": "MjAwNTc6MmQ2NWFhZmVhNmMxZGE4Yg"
       },
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADOAoAAkADgEUFVhSZy-pythYE",
-        "quality": "720p"
+        "season": "Season 2",
+        "stream_url": "MjAwNTg6ZTA4MThmYmFiZWI2MDk2ZQ"
       },
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADOgoAAkADgEU-CLjokHsvwxYE",
-        "quality": "720p"
+        "season": "Season 3",
+        "stream_url": "MjAwNTk6MDkzNjZmMTJjZTVmNzg2YQ"
       },
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADPgoAAkADgEXVAzOkY_D0axYE",
-        "quality": "720p"
+        "season": "Season 4",
+        "stream_url": "MjAwNjA6ODI0MTMxMWJjOTRiYmU0ZA"
       },
       {
         "url": "https://t.me/FilmHouseFilebot?start=BQADAQADQAoAAkADgEXLpF_1-ZMa_xYE",
-        "quality": "720p"
+        "season": "Season 5",
+        "stream_url": "MjAwNjE6MjhiYjliNjhkMDRmYjAxMw"
       }
     ],
     "poster": "https://image.tmdb.org/t/p/w500/8eR5Jg7CxsuCOEBU5wW0opObxpi.jpg",
@@ -229583,7 +229588,87 @@
     "trailer": "iPxq3myiQF0",
     "runtime": "43 min",
     "current_season": 1,
-    "stream_links": []
+    "stream_links": [
+      {
+        "episode": 1,
+        "season": 1,
+        "stream_url": "MjAwNTc6MmQ2NWFhZmVhNmMxZGE4Yg",
+        "url": "MjAwNTc6MmQ2NWFhZmVhNmMxZGE4Yg"
+      },
+      {
+        "episode": 2,
+        "season": 1,
+        "stream_url": "MjAwNTg6ZTA4MThmYmFiZWI2MDk2ZQ",
+        "url": "MjAwNTg6ZTA4MThmYmFiZWI2MDk2ZQ"
+      },
+      {
+        "episode": 3,
+        "season": 1,
+        "stream_url": "MjAwNTk6MDkzNjZmMTJjZTVmNzg2YQ",
+        "url": "MjAwNTk6MDkzNjZmMTJjZTVmNzg2YQ"
+      },
+      {
+        "episode": 4,
+        "season": 1,
+        "stream_url": "MjAwNjA6ODI0MTMxMWJjOTRiYmU0ZA",
+        "url": "MjAwNjA6ODI0MTMxMWJjOTRiYmU0ZA"
+      },
+      {
+        "episode": 5,
+        "season": 1,
+        "stream_url": "MjAwNjE6MjhiYjliNjhkMDRmYjAxMw",
+        "url": "MjAwNjE6MjhiYjliNjhkMDRmYjAxMw"
+      },
+      {
+        "episode": 6,
+        "season": 1,
+        "stream_url": "MjAwNjI6MmFhNjFlM2EwMzA0NmI0NA",
+        "url": "MjAwNjI6MmFhNjFlM2EwMzA0NmI0NA"
+      },
+      {
+        "episode": 7,
+        "season": 1,
+        "stream_url": "MjAwNjM6NzdlYTVjYjY2YTQxNDRjOQ",
+        "url": "MjAwNjM6NzdlYTVjYjY2YTQxNDRjOQ"
+      },
+      {
+        "episode": 8,
+        "season": 1,
+        "stream_url": "MjAwNjQ6OTRkZmQ1ZDcyMWZlYTgxMA",
+        "url": "MjAwNjQ6OTRkZmQ1ZDcyMWZlYTgxMA"
+      },
+      {
+        "episode": 9,
+        "season": 1,
+        "stream_url": "MjAwNjU6NWNkMDVlYzM3MTc4YzRiZQ",
+        "url": "MjAwNjU6NWNkMDVlYzM3MTc4YzRiZQ"
+      },
+      {
+        "episode": 10,
+        "season": 1,
+        "stream_url": "MjAwNjY6NDAzYzQ4NTk0NmZmMmMwNQ",
+        "url": "MjAwNjY6NDAzYzQ4NTk0NmZmMmMwNQ"
+      },
+      {
+        "episode": 11,
+        "season": 1,
+        "stream_url": "MjAwNjc6MmM4MGQwYmY0OWI0ODZmMw",
+        "url": "MjAwNjc6MmM4MGQwYmY0OWI0ODZmMw"
+      },
+      {
+        "episode": 12,
+        "season": 1,
+        "stream_url": "MjAwNjg6MGNkY2NhOTg1NWM1YmI5YQ",
+        "url": "MjAwNjg6MGNkY2NhOTg1NWM1YmI5YQ"
+      },
+      {
+        "episode": 13,
+        "season": 1,
+        "stream_url": "MjAwNjk6OGRlYmM3OWYyNGQ2NjMzZg",
+        "url": "MjAwNjk6OGRlYmM3OWYyNGQ2NjMzZg"
+      }
+    ],
+    "stream_url": "MjAwNTc6MmQ2NWFhZmVhNmMxZGE4Yg"
   },
   {
     "title": "Mikolo",
