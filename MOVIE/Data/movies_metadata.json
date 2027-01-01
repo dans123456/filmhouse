@@ -23530,15 +23530,26 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzMDQ6YmNiNTZjMDkxYWNkOGUyNA",
+    "stream_url": "MTgzMDQ6YmNiNTZjMDkxYWNkOGUyNA",
     "stream_links": [
       {
-        "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MTgzMDQ6YmNiNTZjMDkxYWNkOGUyNA",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MTgzMDQ6YmNiNTZjMDkxYWNkOGUyNA"
+        "quality": "720p",
+        "stream_url": "MTgzMDQ6YmNiNTZjMDkxYWNkOGUyNA",
+        "url": "MTgzMDQ6YmNiNTZjMDkxYWNkOGUyNA"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADEhYAApitwUUeTDpk2kkh-xYE",
+        "quality": "720p",
+        "stream_url": "MTgzMDQ6YmNiNTZjMDkxYWNkOGUyNA"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADExYAApitwUU6OTXn6OJ08xYE",
+        "quality": "1080p",
+        "stream_url": ""
+      }
+    ]
   },
   {
     "csv_id": "1625106-permafrost",
