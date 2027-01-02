@@ -25,15 +25,22 @@
     "director": "",
     "trailer": "",
     "runtime": "",
-    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg",
+    "stream_url": "MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg",
     "stream_links": [
       {
         "quality": "720P",
-        "url": "https://filmhouse-stream.duckdns.org/dl/MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg",
-        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg"
+        "stream_url": "MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg",
+        "url": "MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg"
       }
     ],
-    "links": []
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQADeA4AApityUVFP_r_YE5KCxYE",
+        "quality": "720p",
+        "stream_url": "MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg"
+      }
+    ],
+    "is_ongoing": false
   },
   {
     "csv_id": "4574-x-men",
