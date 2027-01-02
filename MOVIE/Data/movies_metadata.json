@@ -1,53 +1,39 @@
 [
   {
-    "csv_id": "1870711-avengers-doomsday-world-premiere",
-    "tmdb_id": 1870711,
+    "csv_id": "976573-elemental",
+    "tmdb_id": 976573,
     "imdb_id": "",
-    "title": "Avengers: Doomsday World Premiere",
+    "title": "Elemental",
     "type": "Movie",
     "categories": [
       "Main",
-      "Comic",
-      "Hollywood/British Movies"
+      "Animated Movies"
     ],
     "genres": [
-      "Comic"
+      "Animation",
+      "Comedy",
+      "Family",
+      "Romance"
     ],
-    "overview": "Heroes from three distinct universes collide at the World Premiere of Marvel Studios' \"Avengers: Doomsday\" in Los Angeles. Join Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, additional members of the all-star cast, and special guests as they assemble to celebrate the highly anticipated film. Tune in for epic arrivals, big surprises, and special moments that Marvel fans will be talking about as the Countdown to Doomsday continues.",
-    "poster": "https://image.tmdb.org/t/p/w500/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
-    "rating": 6.3,
-    "release_date": "2026-12-14",
+    "overview": "In a city where fire, water, land and air residents live together, a fiery young woman and a go-with-the-flow guy will discover something elemental: how much they have in common.",
+    "poster": "https://image.tmdb.org/t/p/w1280/4Y1WNkd88JXmGfhtWR7dmDAo1T2.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/4fLZUr1e65hKPPVw0R3PmKFKxj1.jpg",
+    "rating": 7.6,
+    "release_date": "2023-06-14",
     "language": "en",
     "cast": [],
     "director": "",
-    "trailer": "B-sp-lHZJ2U",
+    "trailer": "",
     "runtime": "",
-    "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
+    "stream_url": "https://filmhouse-stream.duckdns.org/dl/MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg",
     "stream_links": [
       {
-        "quality": "720p",
-        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
-        "url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
-      },
-      {
-        "quality": "1080p",
-        "stream_url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA",
-        "url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
+        "quality": "720P",
+        "url": "https://filmhouse-stream.duckdns.org/dl/MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg",
+        "stream_url": "https://filmhouse-stream.duckdns.org/dl/MjAwNzY6OTQ2YWQzYTUyYzA5M2ZhZg"
       }
     ],
-    "links": [
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD1xUAApitwUW6U0Zu0uqmRxYE",
-        "quality": "1080p",
-        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
-      },
-      {
-        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD4hUAApitwUXSbWsGtNWz0RYE",
-        "quality": "720p",
-        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
-      }
-    ]
+    "links": []
   },
   {
     "csv_id": "4574-x-men",
@@ -4077,6 +4063,56 @@
     ],
     "current_season": 1,
     "last_uploaded_episode": 2
+  },
+  {
+    "csv_id": "1870711-avengers-doomsday-world-premiere",
+    "tmdb_id": 1870711,
+    "imdb_id": "",
+    "title": "Avengers: Doomsday World Premiere",
+    "type": "Movie",
+    "categories": [
+      "Main",
+      "Comic",
+      "Hollywood/British Movies"
+    ],
+    "genres": [
+      "Comic"
+    ],
+    "overview": "Heroes from three distinct universes collide at the World Premiere of Marvel Studios' \"Avengers: Doomsday\" in Los Angeles. Join Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, additional members of the all-star cast, and special guests as they assemble to celebrate the highly anticipated film. Tune in for epic arrivals, big surprises, and special moments that Marvel fans will be talking about as the Countdown to Doomsday continues.",
+    "poster": "https://image.tmdb.org/t/p/w500/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
+    "rating": 6.3,
+    "release_date": "2026-12-14",
+    "language": "en",
+    "cast": [],
+    "director": "",
+    "trailer": "B-sp-lHZJ2U",
+    "runtime": "",
+    "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
+    "stream_links": [
+      {
+        "quality": "720p",
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ",
+        "url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
+      },
+      {
+        "quality": "1080p",
+        "stream_url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA",
+        "url": "MTgyMzY6Yjg1NGYzNTMxOWUwYzI5NA"
+      }
+    ],
+    "links": [
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD1xUAApitwUW6U0Zu0uqmRxYE",
+        "quality": "1080p",
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
+      },
+      {
+        "url": "https://t.me/FilmHouseFile2bot?start=BQADAQAD4hUAApitwUXSbWsGtNWz0RYE",
+        "quality": "720p",
+        "stream_url": "MjAwNTY6NzY1NmZiZjQ4NmJkZTJkMQ"
+      }
+    ]
   },
   {
     "csv_id": "1477104-shaun-the-sheep-the-beast-of-mossy-bottom",
